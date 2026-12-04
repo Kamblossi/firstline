@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS inquiries (
   estimator_summary TEXT NOT NULL DEFAULT '',
   notes TEXT NOT NULL DEFAULT '',
   attachment_name TEXT NOT NULL DEFAULT '',
+  attachment_url TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'New' CHECK (status IN ('New', 'Quoted', 'Won')),
   admin_notes TEXT NOT NULL DEFAULT '',
   submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP

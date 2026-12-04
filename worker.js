@@ -1,5 +1,12 @@
 const LEAD_PREFIX = 'lead:';
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
+const ALLOWED_MEDIA_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'application/pdf'
+]);
 const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
 const CATALOG_COLUMNS = [
   'id',
@@ -138,7 +145,8 @@ async function parseSubmission(request) {
       'selected_brief_items',
       'estimator_summary',
       'notes',
-      'attachment_name'
+      'attachment_name',
+      'attachment_url'
     ]) {
       const value = form.get(field);
       if (typeof value === 'string') data[field] = value;
@@ -192,6 +200,7 @@ function normalizeLead(data) {
     estimator_summary: readText(data, 'estimator_summary', 1000),
     notes: readText(data, 'notes', 5000),
     attachment_name: readText(data, 'attachment_name', 255),
+    attachment_url: readText(data, 'attachment_url', 2048),
     submitted_at: new Date().toISOString()
   };
 
@@ -199,6 +208,9 @@ function normalizeLead(data) {
     throw new HttpError(400, 'Enter a valid email address.');
   }
   lead.attachment_name = lead.attachment_name.replace(/[\\/\u0000-\u001f]/g, '');
+  if (lead.attachment_url && !/^\/media\/briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url)) {
+    throw new HttpError(400, 'The attachment_url field is invalid.');
+  }
   return lead;
 }
 
@@ -226,8 +238,8 @@ async function submitInquiry(request, env) {
     await env.DB.prepare(
       `INSERT INTO inquiries (
         id, ref, name, phone, email, location, scope, selected_brief_items,
-        estimator_summary, notes, attachment_name, submitted_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        estimator_summary, notes, attachment_name, attachment_url, submitted_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -241,6 +253,7 @@ async function submitInquiry(request, env) {
         lead.estimator_summary,
         lead.notes,
         lead.attachment_name,
+        lead.attachment_url,
         lead.submitted_at
       )
       .run();
@@ -400,6 +413,7 @@ async function handleKvLeads(request, env) {
         'estimator_summary',
         'notes',
         'attachment_name',
+        'attachment_url',
         'submittedAt'
       ];
       return csvResponse(columns, leads, 'firstline-leads-kv.csv');
@@ -435,7 +449,7 @@ function adminHtmlResponse() {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-      'Content-Security-Policy': "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https: data:"
+      'Content-Security-Policy': "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https: data: blob:"
     }
   });
 }
@@ -458,7 +472,8 @@ async function adminLeads(request, env, exportCsv = false) {
   try {
     const { results } = await env.DB.prepare(
       `SELECT id, ref, name, phone, email, location, scope, selected_brief_items,
-        estimator_summary, notes, attachment_name, status, admin_notes, submitted_at
+        estimator_summary, notes, attachment_name, attachment_url, status,
+        admin_notes, submitted_at
        FROM inquiries
        WHERE (? = 'All' OR status = ?)
        ORDER BY submitted_at DESC
@@ -478,6 +493,7 @@ async function adminLeads(request, env, exportCsv = false) {
       'estimator_summary',
       'notes',
       'attachment_name',
+      'attachment_url',
       'status',
       'admin_notes',
       'submitted_at'
@@ -674,9 +690,101 @@ async function updateCatalogItem(request, env, id) {
   }
 }
 
+function sanitizeMediaFilename(filename) {
+  const basename = String(filename || '').split(/[\\/]/).pop() || 'upload';
+  return basename
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9._-]+/g, '-')
+    .replace(/^[.-]+|[.-]+$/g, '')
+    .slice(0, 120) || 'upload';
+}
+
+async function uploadMedia(request, env, prefix) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
+
+  const contentLength = Number(request.headers.get('content-length'));
+  if (contentLength > MAX_MEDIA_BYTES + 64 * 1024) {
+    return jsonResponse({ ok: false, error: 'Files must be 8 MB or smaller.' }, 413);
+  }
+
+  let form;
+  try {
+    form = await request.formData();
+  } catch (error) {
+    return jsonResponse({ ok: false, error: 'Request must contain valid multipart form data.' }, 400);
+  }
+
+  const file = form.get('file');
+  if (!file || typeof file === 'string' || typeof file.stream !== 'function') {
+    return jsonResponse({ ok: false, error: 'Choose a file to upload.' }, 400);
+  }
+
+  const contentType = String(file.type || '').toLowerCase();
+  if (!ALLOWED_MEDIA_TYPES.has(contentType)) {
+    return jsonResponse(
+      { ok: false, error: 'Allowed file types are JPEG, PNG, WebP, and PDF.' },
+      415
+    );
+  }
+  if (file.size > MAX_MEDIA_BYTES) {
+    return jsonResponse({ ok: false, error: 'Files must be 8 MB or smaller.' }, 413);
+  }
+  if (file.size === 0) {
+    return jsonResponse({ ok: false, error: 'The selected file is empty.' }, 400);
+  }
+
+  const key = `${prefix}/${Date.now()}-${sanitizeMediaFilename(file.name)}`;
+  try {
+    await env.MEDIA.put(key, file.stream(), {
+      httpMetadata: { contentType }
+    });
+    return jsonResponse({ ok: true, key, url: `/media/${key}` }, 201);
+  } catch (error) {
+    console.error('Unable to upload media to R2.', error);
+    return jsonResponse({ ok: false, error: 'Unable to store the uploaded file.' }, 500);
+  }
+}
+
+async function serveMedia(request, env) {
+  if (request.method !== 'GET') return methodNotAllowed('GET');
+  if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
+
+  const match = new URL(request.url).pathname.match(
+    /^\/media\/(catalog|briefs)\/([0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
+  );
+  if (!match) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+
+  const key = `${match[1]}/${match[2]}`;
+  try {
+    const object = await env.MEDIA.get(key);
+    if (!object) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+
+    const headers = new Headers();
+    object.writeHttpMetadata(headers);
+    headers.set('Content-Type', object.httpMetadata && object.httpMetadata.contentType
+      ? object.httpMetadata.contentType
+      : 'application/octet-stream');
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('ETag', object.httpEtag);
+    return new Response(object.body, { headers });
+  } catch (error) {
+    console.error('Unable to read media from R2.', error);
+    return jsonResponse({ ok: false, error: 'Unable to retrieve the media object.' }, 500);
+  }
+}
+
 async function handleAdminApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
+
+  if (path === '/api/admin/upload') {
+    if (request.method !== 'POST') return methodNotAllowed('POST');
+    return uploadMedia(request, env, 'catalog');
+  }
 
   if (path === '/api/admin/leads' || path === '/api/admin/leads.csv') {
     if (request.method !== 'GET') return methodNotAllowed('GET');
@@ -758,6 +866,14 @@ const ADMIN_HTML = `<!doctype html>
     .wide{grid-column:span 2}.full{grid-column:1/-1}
     .check-row{display:flex;align-items:center;gap:8px;padding-top:24px}
     .check-row input{width:auto}
+    .upload-drop{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:center;padding:12px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc}
+    .upload-drop.dragging{border-color:var(--gold);background:#fffaf0}
+    .upload-drop label,.upload-status{grid-column:1/-1}
+    .upload-drop label{margin:0}
+    .upload-preview{grid-column:2;grid-row:2/4;width:112px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#fff}
+    .upload-preview[hidden]{display:none}
+    .upload-status{font-size:.76rem;color:var(--slate)}
+    .upload-status.error{color:var(--red)}
     .check-row label{margin:0}
     .note{font-size:.8rem;color:var(--slate)}
     .message{padding:10px 12px;border-radius:7px;margin:12px 0;background:#edf3f8;color:var(--navy)}
@@ -769,7 +885,7 @@ const ADMIN_HTML = `<!doctype html>
   </style>
 </head>
 <body>
-  <header><strong>FIRSTLINE INTERIORS</strong><span>OPERATIONS · PHASE 2B</span></header>
+  <header><strong>FIRSTLINE INTERIORS</strong><span>OPERATIONS · PHASE 2C</span></header>
   <main>
     <h1>Admin dashboard</h1>
     <p class="intro">Manage BOQ inquiries and the interior product catalogue. Catalogue rates are editable indicative KES values.</p>
@@ -797,7 +913,13 @@ const ADMIN_HTML = `<!doctype html>
           <div class="wide"><label for="new-name">Name</label><input id="new-name" name="name" required maxlength="240"></div>
           <div><label for="new-unit">Unit</label><input id="new-unit" name="unit" required value="item" maxlength="40"></div>
           <div><label for="new-price">Unit price (KES)</label><input id="new-price" name="unit_price_kes" type="number" min="0" step="1" value="0" required></div>
-          <div class="wide"><label for="new-image">Image URL (optional)</label><input id="new-image" name="image_url" type="url"></div>
+          <div class="wide"><label for="new-image">Image URL (optional)</label><input id="new-image" name="image_url" type="text" maxlength="2048"></div>
+          <div class="full upload-drop" data-upload-drop>
+            <label for="new-image-file">Upload product image (optional, max 8 MB)</label>
+            <input id="new-image-file" data-image-file type="file" accept="image/jpeg,image/png,image/webp">
+            <img class="upload-preview" data-upload-preview alt="Product image preview" hidden>
+            <span class="upload-status" data-upload-status>Drop an image here or choose a JPEG, PNG, or WebP file.</span>
+          </div>
           <div><label for="new-badge">Badge</label><input id="new-badge" name="badge" maxlength="120"></div>
           <div class="full"><label for="new-description">Description</label><textarea id="new-description" name="description" maxlength="3000"></textarea></div>
           <div class="wide"><label for="new-tags">Tags (comma separated)</label><input id="new-tags" name="tags" maxlength="500"></div>
@@ -816,6 +938,8 @@ const ADMIN_HTML = `<!doctype html>
   <script>
     (function () {
       const statuses = ['New', 'Quoted', 'Won'];
+      const imageUploadTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+      const imageUploadStates = new WeakMap();
       function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
           return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
@@ -855,7 +979,10 @@ const ADMIN_HTML = `<!doctype html>
             result.inquiries.map(function (lead) {
               return '<tr><td><strong>' + escapeHtml(lead.ref) + '</strong><small>' + escapeHtml(lead.submitted_at) + '</small></td>' +
                 '<td>' + escapeHtml(lead.name) + '<small>' + escapeHtml(lead.email) + '</small><small>' + escapeHtml(lead.phone) + '</small></td>' +
-                '<td>' + escapeHtml(lead.location) + '<small>' + escapeHtml(lead.scope) + '</small><small>' + escapeHtml(lead.selected_brief_items) + '</small></td>' +
+                '<td>' + escapeHtml(lead.location) + '<small>' + escapeHtml(lead.scope) + '</small><small>' + escapeHtml(lead.selected_brief_items) + '</small>' +
+                (lead.attachment_url
+                  ? '<small><a href="' + escapeHtml(lead.attachment_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lead.attachment_name || 'View attachment') + '</a></small>'
+                  : '') + '</td>' +
                 '<td><form class="lead-form" data-id="' + escapeHtml(lead.id) + '">' +
                 '<select name="status" aria-label="Lead status">' + leadStatusOptions(lead.status) + '</select>' +
                 '<span></span><textarea name="admin_notes" aria-label="Admin notes" placeholder="Internal notes">' + escapeHtml(lead.admin_notes) + '</textarea>' +
@@ -875,6 +1002,130 @@ const ADMIN_HTML = `<!doctype html>
         }).filter(Boolean));
         delete data.tags;
         return data;
+      }
+      function setUploadStatus(form, text, isError) {
+        const status = form.querySelector('[data-upload-status]');
+        if (!status) return;
+        status.textContent = text;
+        status.classList.toggle('error', Boolean(isError));
+      }
+      function uploadImage(form, file) {
+        const state = { promise: null, error: null };
+        imageUploadStates.set(form, state);
+        const imageField = form.querySelector('[name="image_url"]');
+        const fileInput = form.querySelector('[data-image-file]');
+        const preview = form.querySelector('[data-upload-preview]');
+
+        if (!imageUploadTypes.has(String(file.type || '').toLowerCase())) {
+          state.error = new Error('Choose a JPEG, PNG, or WebP image.');
+          setUploadStatus(form, state.error.message, true);
+          return Promise.reject(state.error);
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          state.error = new Error('Product images must be 8 MB or smaller.');
+          setUploadStatus(form, state.error.message, true);
+          return Promise.reject(state.error);
+        }
+        if (file.size === 0) {
+          state.error = new Error('The selected image is empty.');
+          setUploadStatus(form, state.error.message, true);
+          return Promise.reject(state.error);
+        }
+
+        const previousUrl = imageField.value;
+        const localPreviewUrl = URL.createObjectURL(file);
+        if (preview) {
+          preview.src = localPreviewUrl;
+          preview.hidden = false;
+        }
+        if (fileInput) fileInput.disabled = true;
+        setUploadStatus(form, 'Uploading image…', false);
+
+        const task = (async function () {
+          try {
+            const body = new FormData();
+            body.append('file', file, file.name);
+            const result = await api('/api/admin/upload', {
+              method: 'POST',
+              body: body
+            });
+            if (typeof result.url !== 'string') throw new Error('Upload did not return an image URL.');
+            imageField.value = result.url;
+            if (preview) preview.src = result.url;
+            setUploadStatus(form, 'Image uploaded and attached.', false);
+          } finally {
+            if (fileInput) fileInput.disabled = false;
+          }
+        })();
+        state.promise = task;
+        task.then(function () {
+          state.promise = null;
+          URL.revokeObjectURL(localPreviewUrl);
+        }, function (error) {
+          state.promise = null;
+          state.error = error;
+          URL.revokeObjectURL(localPreviewUrl);
+          if (preview) {
+            preview.hidden = !previousUrl;
+            if (previousUrl) preview.src = previousUrl;
+            else preview.removeAttribute('src');
+          }
+          setUploadStatus(form, error.message, true);
+        });
+        return task;
+      }
+      async function waitForImageUpload(form) {
+        const state = imageUploadStates.get(form);
+        if (!state) return;
+        if (state.promise) await state.promise;
+        if (state.error) throw state.error;
+      }
+      function resetImageUpload(form) {
+        imageUploadStates.delete(form);
+        const preview = form.querySelector('[data-upload-preview]');
+        if (preview) {
+          preview.hidden = true;
+          preview.removeAttribute('src');
+        }
+        setUploadStatus(form, 'Drop an image here or choose a JPEG, PNG, or WebP file.', false);
+      }
+      function bindImageUpload(form) {
+        const zone = form.querySelector('[data-upload-drop]');
+        const fileInput = form.querySelector('[data-image-file]');
+        const imageField = form.querySelector('[name="image_url"]');
+        const preview = form.querySelector('[data-upload-preview]');
+        if (!zone || !fileInput || !imageField) return;
+
+        fileInput.addEventListener('change', function () {
+          const file = fileInput.files && fileInput.files[0];
+          fileInput.value = '';
+          if (file) uploadImage(form, file).catch(function () {});
+        });
+        zone.addEventListener('dragover', function (event) {
+          event.preventDefault();
+          zone.classList.add('dragging');
+        });
+        zone.addEventListener('dragleave', function (event) {
+          if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging');
+        });
+        zone.addEventListener('drop', function (event) {
+          event.preventDefault();
+          zone.classList.remove('dragging');
+          const file = event.dataTransfer && event.dataTransfer.files[0];
+          if (file) uploadImage(form, file).catch(function () {});
+        });
+        imageField.addEventListener('input', function () {
+          const state = imageUploadStates.get(form);
+          if (state && !state.promise) state.error = null;
+          if (preview && imageField.value.trim()) {
+            preview.src = imageField.value.trim();
+            preview.hidden = false;
+          } else if (preview) {
+            preview.hidden = true;
+            preview.removeAttribute('src');
+          }
+          setUploadStatus(form, imageField.value.trim() ? 'Image URL set.' : 'Drop an image here or choose a JPEG, PNG, or WebP file.', false);
+        });
       }
       function tagsToInput(json) {
         try {
@@ -896,6 +1147,12 @@ const ADMIN_HTML = `<!doctype html>
           '<div><label>Unit</label><input name="unit" required maxlength="40" value="' + escapeHtml(item.unit) + '"></div>' +
           '<div><label>Unit price (KES)</label><input name="unit_price_kes" type="number" min="0" step="1" required value="' + Number(item.unit_price_kes || 0) + '"></div>' +
           '<div class="wide"><label>Image URL</label><input name="image_url" maxlength="2048" value="' + escapeHtml(item.image_url) + '"></div>' +
+          '<div class="full upload-drop" data-upload-drop>' +
+          '<label>Upload product image (optional, max 8 MB)</label>' +
+          '<input data-image-file type="file" accept="image/jpeg,image/png,image/webp">' +
+          '<img class="upload-preview" data-upload-preview alt="Product image preview" src="' + escapeHtml(item.image_url || '') + '"' + (item.image_url ? '' : ' hidden') + '>' +
+          '<span class="upload-status" data-upload-status>Drop an image here or choose a JPEG, PNG, or WebP file.</span>' +
+          '</div>' +
           '<div><label>Badge</label><input name="badge" maxlength="120" value="' + escapeHtml(item.badge) + '"></div>' +
           '<div class="wide"><label>Tags (comma separated)</label><input name="tags" maxlength="500" value="' + escapeHtml(tags) + '"></div>' +
           '<div class="full"><label>Description</label><textarea name="description" maxlength="3000">' + escapeHtml(item.description) + '</textarea></div>' +
@@ -911,6 +1168,7 @@ const ADMIN_HTML = `<!doctype html>
           host.innerHTML = result.catalog.length
             ? result.catalog.map(catalogForm).join('')
             : '<div class="empty">No catalog items found.</div>';
+          host.querySelectorAll('.sku-form').forEach(bindImageUpload);
         } catch (error) {
           showMessage(document.getElementById('catalog-message'), error.message, 'error');
           host.innerHTML = '';
@@ -927,6 +1185,7 @@ const ADMIN_HTML = `<!doctype html>
       document.getElementById('lead-filter').addEventListener('change', loadLeads);
       document.getElementById('refresh-leads').addEventListener('click', loadLeads);
       document.getElementById('refresh-catalog').addEventListener('click', loadCatalog);
+      bindImageUpload(document.getElementById('create-sku'));
       document.getElementById('lead-table').addEventListener('submit', async function (event) {
         const form = event.target.closest('.lead-form');
         if (!form) return;
@@ -951,12 +1210,14 @@ const ADMIN_HTML = `<!doctype html>
         const form = event.currentTarget;
         const message = document.getElementById('create-message');
         try {
+          await waitForImageUpload(form);
           await api('/api/admin/catalog', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formPayload(form))
           });
           form.reset();
+          resetImageUpload(form);
           form.elements.unit.value = 'item';
           form.elements.active.checked = true;
           form.elements.unit_price_kes.value = '0';
@@ -973,6 +1234,7 @@ const ADMIN_HTML = `<!doctype html>
         const button = form.querySelector('button');
         button.disabled = true;
         try {
+          await waitForImageUpload(form);
           await api('/api/admin/catalog/' + encodeURIComponent(form.dataset.id), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
@@ -999,6 +1261,15 @@ export default {
     if (url.pathname === '/api/inquiry') {
       if (request.method !== 'POST') return methodNotAllowed('POST');
       return submitInquiry(request, env);
+    }
+
+    if (url.pathname === '/api/upload-brief') {
+      if (request.method !== 'POST') return methodNotAllowed('POST');
+      return uploadMedia(request, env, 'briefs');
+    }
+
+    if (url.pathname.startsWith('/media/')) {
+      return serveMedia(request, env);
     }
 
     if (url.pathname === '/api/catalog') {

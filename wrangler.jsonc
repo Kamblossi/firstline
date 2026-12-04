@@ -18,5 +18,11 @@
       "database_name": "firstline-db",
       "database_id": "6a9e3dd2-3da7-43d1-ba38-40866f6b91c9"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "firstline-media"
+    }
   ]
 }

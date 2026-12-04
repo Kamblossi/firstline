@@ -1735,7 +1735,7 @@
   </section>
 
   <!-- =========================================================================
-       9. BOQ INQUIRY DESK & CLOUDFLARE KV FORM (#contact)
+       9. BOQ INQUIRY DESK & CLOUDFLARE WORKER FORM (#contact)
        ========================================================================= -->
   <section class="section" id="contact">
     <div class="container">
@@ -1857,10 +1857,10 @@
                 <div class="field">
                   <label>Attach BOQ / Floor Plan (Optional)</label>
                   <div class="file-drop">
-                    <input type="file" id="boqFile" name="boq_file" accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.jpeg,.png" />
-                    <span id="fileLabel">Upload PDF, Excel, DWG, or Image</span>
+                    <input type="file" id="boqFile" name="boq_file" accept="image/jpeg,image/png,image/webp,application/pdf" />
+                    <span id="fileLabel">Upload JPEG, PNG, WebP, or PDF (max 8 MB)</span>
                   </div>
-                  <small style="display:block; margin-top:6px; color:var(--slate);">Only the file name is saved with this inquiry; the file itself is not uploaded.</small>
+                  <small style="display:block; margin-top:6px; color:var(--slate);">The file is stored with your inquiry for project review.</small>
                 </div>
               </div>
 
@@ -3901,10 +3901,10 @@
         // File Input Display
         document.getElementById('boqFile').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
-          document.getElementById('fileLabel').textContent = file ? 'Attached: ' + file.name : 'Upload PDF, Excel, DWG, or Image';
+          document.getElementById('fileLabel').textContent = file ? 'Attached: ' + file.name : 'Upload JPEG, PNG, WebP, or PDF (max 8 MB)';
         });
 
-        // Cloudflare KV BOQ Form Submit
+        // Upload the optional brief before submitting the inquiry.
         document.getElementById('boqForm').addEventListener('submit', async function (e) {
           e.preventDefault();
           const name = document.getElementById('clientName').value.trim();
@@ -3928,8 +3928,25 @@
 
           const ref = 'FLI-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
           submitButton.disabled = true;
-          submitButton.textContent = 'Submitting...';
+          submitButton.textContent = fileName ? 'Uploading attachment...' : 'Submitting...';
           try {
+            let attachmentUrl = '';
+            const file = fileInput.files && fileInput.files[0];
+            if (file) {
+              const uploadBody = new FormData();
+              uploadBody.append('file', file, file.name);
+              const uploadResponse = await fetch('/api/upload-brief', {
+                method: 'POST',
+                body: uploadBody
+              });
+              const uploadResult = await uploadResponse.json();
+              if (!uploadResponse.ok || !uploadResult.ok || typeof uploadResult.url !== 'string') {
+                throw new Error(uploadResult.error || 'Unable to upload the selected attachment.');
+              }
+              attachmentUrl = uploadResult.url;
+              submitButton.textContent = 'Submitting...';
+            }
+
             const response = await fetch('/api/inquiry', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -3943,6 +3960,7 @@
                 selected_brief_items: document.getElementById('hiddenBrief').value,
                 estimator_summary: document.getElementById('hiddenEstimate').value,
                 attachment_name: fileName,
+                attachment_url: attachmentUrl,
                 notes: notes
               })
             });
@@ -3960,7 +3978,7 @@
             document.getElementById('receiptCard').style.display = 'block';
             showToast('Project Brief submitted (' + submittedRef + ')');
           } catch (err) {
-            errBox.textContent = 'We could not submit your inquiry. Please check your connection and try again.';
+            errBox.textContent = err && err.message ? err.message : 'We could not submit your inquiry. Please check your connection and try again.';
             errBox.style.display = 'block';
           } finally {
             submitButton.disabled = false;
