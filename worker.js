@@ -990,41 +990,32 @@ const ADMIN_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <title>Firstline Interiors · Studio Console</title>
+  <title>Firstline Interiors | Studio Console</title>
   <style>
     :root {
       color-scheme: light;
       --background: #fafafa;
       --card: #ffffff;
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --foreground: #09090b;
-      --muted: #f4f4f5;
-      --muted-foreground: #71717a;
+      --card-foreground: #09090b;
+      --popover: #ffffff;
       --primary: #18181b;
       --primary-foreground: #fafafa;
-      --primary-hover: #27272a;
+      --secondary: #f4f4f5;
+      --secondary-foreground: #18181b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
       --accent: #f4f4f5;
-      --accent-gold: #b48a46;
-      --accent-gold-bg: #fef9ee;
-      --accent-gold-border: #f3e1ba;
-      --destructive: #dc2626;
-      --destructive-bg: #fef2f2;
-      --destructive-border: #fecaca;
-      --success: #16a34a;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --info: #2563eb;
-      --info-bg: #eff6ff;
-      --info-border: #bfdbfe;
-      --warning: #d97706;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
+      --accent-foreground: #18181b;
+      --destructive: #ef4444;
+      --destructive-foreground: #fafafa;
+      --border: #e4e4e7;
+      --input: #e4e4e7;
+      --ring: #18181b;
       --radius: 0.5rem;
+      --gold: #b48a46;
       --shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
-      --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.07), 0 1px 2px -1px rgba(9, 9, 11, 0.05);
-      --shadow-md: 0 10px 30px -5px rgba(9, 9, 11, 0.14), 0 4px 10px -4px rgba(9, 9, 11, 0.06);
+      --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
+      --shadow-lg: 0 12px 32px -4px rgba(9, 9, 11, 0.14), 0 4px 12px -2px rgba(9, 9, 11, 0.06);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -1034,15 +1025,14 @@ const ADMIN_HTML = `<!doctype html>
     body {
       margin: 0;
       background: var(--background);
-      color: var(--foreground);
+      color: var(--card-foreground);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    .tabular { font-variant-numeric: tabular-nums; }
-    .mono { font-family: var(--font-mono); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* Top Navigation Bar */
     .topbar {
@@ -1054,118 +1044,98 @@ const ADMIN_HTML = `<!doctype html>
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 0 24px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius);
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
       background: var(--primary);
       color: var(--primary-foreground);
       display: grid;
       place-items: center;
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.06em;
-      box-shadow: var(--shadow-xs);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      border: 1px solid #27272a;
     }
-    .brand-title {
+    .brand-text {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand-title h1 {
-      margin: 0;
+    .brand-title {
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      color: var(--foreground);
+      color: var(--card-foreground);
     }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted-foreground);
-      display: block;
-    }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    /* Badges */
-    .badge {
+    .env-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 2px 8px;
       border-radius: 9999px;
       font-size: 11px;
-      font-weight: 600;
-      line-height: 1.4;
-      border: 1px solid var(--border);
-      background: var(--muted);
-      color: var(--foreground);
-      white-space: nowrap;
-    }
-    .badge-mono {
-      font-family: var(--font-mono);
-      border-radius: 6px;
-      font-size: 11.5px;
       font-weight: 500;
-      background: var(--muted);
-      color: var(--foreground);
-    }
-    .badge-env {
-      background: var(--accent-gold-bg);
-      color: #8c6528;
-      border-color: var(--accent-gold-border);
       font-family: var(--font-mono);
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
     }
-    .badge-new {
-      background: var(--info-bg);
-      color: #1d4ed8;
-      border-color: var(--info-border);
+    .env-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #d97706;
     }
-    .badge-quoted {
-      background: var(--warning-bg);
-      color: #b45309;
-      border-color: var(--warning-border);
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    .badge-won, .badge-active {
-      background: var(--success-bg);
-      color: #15803d;
-      border-color: var(--success-border);
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
     }
-    .badge-inactive {
-      background: var(--muted);
+    .page-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--card-foreground);
+    }
+    .page-header p {
+      margin: 4px 0 0;
       color: var(--muted-foreground);
-      border-color: var(--border);
-    }
-    .badge-unpriced {
-      background: var(--warning-bg);
-      color: #b45309;
-      border-color: var(--warning-border);
+      font-size: 14px;
     }
 
     /* Buttons */
@@ -1180,61 +1150,59 @@ const ADMIN_HTML = `<!doctype html>
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
       white-space: nowrap;
     }
     .btn:focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--ring);
       outline-offset: 2px;
     }
     .btn:disabled {
       opacity: 0.55;
-      cursor: not-allowed;
-    }
-    .btn-sm {
-      height: 30px;
-      padding: 0 10px;
-      font-size: 12px;
+      pointer-events: none;
     }
     .btn-primary {
       background: var(--primary);
       color: var(--primary-foreground);
       box-shadow: var(--shadow-xs);
     }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
+    .btn-primary:hover { background: #27272a; }
     .btn-outline {
       background: var(--card);
-      color: var(--foreground);
+      color: var(--card-foreground);
       border-color: var(--border);
       box-shadow: var(--shadow-xs);
     }
-    .btn-outline:hover:not(:disabled) {
-      background: var(--muted);
-      border-color: var(--border-strong);
-    }
+    .btn-outline:hover { background: var(--accent); }
     .btn-ghost {
       background: transparent;
       color: var(--muted-foreground);
     }
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--muted);
-      color: var(--foreground);
+    .btn-ghost:hover {
+      background: var(--accent);
+      color: var(--card-foreground);
     }
-    .btn-destructive {
+    .btn-destructive-outline {
       background: var(--card);
-      color: var(--destructive);
-      border-color: var(--destructive-border);
+      color: #dc2626;
+      border-color: #fecaca;
     }
-    .btn-destructive:hover:not(:disabled) {
-      background: var(--destructive-bg);
+    .btn-destructive-outline:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 6px;
     }
 
-    /* KPI Grid */
+    /* KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1255,28 +1223,23 @@ const ADMIN_HTML = `<!doctype html>
       margin-bottom: 8px;
     }
     .kpi-label {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted-foreground);
     }
-    .kpi-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: var(--border-strong);
+    .kpi-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
     }
-    .kpi-dot.blue { background: var(--info); }
-    .kpi-dot.green { background: var(--success); }
-    .kpi-dot.gold { background: var(--accent-gold); }
     .kpi-value {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.025em;
+      color: var(--card-foreground);
       line-height: 1.15;
-      color: var(--foreground);
-      font-variant-numeric: tabular-nums;
     }
-    .kpi-hint {
+    .kpi-sub {
       margin-top: 4px;
       font-size: 12px;
       color: var(--muted-foreground);
@@ -1286,44 +1249,50 @@ const ADMIN_HTML = `<!doctype html>
     .tabs-bar {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 4px;
       background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 20px;
-      gap: 4px;
     }
-    .tab-trigger {
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 14px;
       border: 0;
+      border-radius: 6px;
       background: transparent;
       color: var(--muted-foreground);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 14px;
-      border-radius: calc(var(--radius) - 2px);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
     }
-    .tab-trigger:hover { color: var(--foreground); }
-    .tab-trigger.active {
+    .tab-btn:hover { color: var(--card-foreground); }
+    .tab-btn[aria-selected="true"] {
       background: var(--card);
-      color: var(--foreground);
-      font-weight: 600;
+      color: var(--card-foreground);
       box-shadow: var(--shadow-xs);
+      font-weight: 600;
     }
     .tab-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
       border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
       background: var(--muted);
       color: var(--muted-foreground);
     }
-    .tab-trigger.active .tab-count {
+    .tab-btn[aria-selected="true"] .tab-count {
       background: var(--primary);
       color: var(--primary-foreground);
     }
@@ -1332,7 +1301,7 @@ const ADMIN_HTML = `<!doctype html>
     .panel.active { display: block; }
     .panel[hidden] { display: none !important; }
 
-    /* Cards */
+    /* Cards & Toolbars */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1342,7 +1311,7 @@ const ADMIN_HTML = `<!doctype html>
       overflow: hidden;
     }
     .card-header {
-      padding: 16px 20px;
+      padding: 18px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1356,23 +1325,22 @@ const ADMIN_HTML = `<!doctype html>
       font-weight: 600;
       letter-spacing: -0.01em;
     }
-    .card-description {
+    .card-desc {
       margin: 2px 0 0;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted-foreground);
     }
-    .card-body { padding: 20px; }
+    .card-body {
+      padding: 20px;
+    }
 
-    /* Toolbars & Inputs */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: #fcfcfd;
+      margin-bottom: 16px;
     }
     .toolbar-group {
       display: flex;
@@ -1380,69 +1348,231 @@ const ADMIN_HTML = `<!doctype html>
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    /* Filter Pills */
     .pill-group {
       display: inline-flex;
       align-items: center;
+      gap: 2px;
+      padding: 3px;
       background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 2px;
-      gap: 2px;
     }
     .pill-btn {
+      height: 28px;
+      padding: 0 11px;
       border: 0;
+      border-radius: 5px;
       background: transparent;
       color: var(--muted-foreground);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 5px 11px;
-      border-radius: calc(var(--radius) - 3px);
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .pill-btn:hover { color: var(--foreground); }
+    .pill-btn:hover { color: var(--card-foreground); }
     .pill-btn.active {
       background: var(--card);
-      color: var(--foreground);
-      font-weight: 600;
+      color: var(--card-foreground);
       box-shadow: var(--shadow-xs);
+      font-weight: 600;
     }
 
-    label.field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--foreground);
-      margin-bottom: 6px;
-    }
+    /* Inputs */
     .input, .select, .textarea {
       width: 100%;
-      border: 1px solid var(--border);
+      border: 1px solid var(--input);
       border-radius: var(--radius);
       background: var(--card);
-      color: var(--foreground);
+      color: var(--card-foreground);
       font-family: inherit;
-      font-size: 13.5px;
-      padding: 8px 11px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .input, .select { height: 36px; }
-    .input-sm, .select-sm { height: 34px; font-size: 13px; }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    .input, .select {
+      height: 36px;
+      padding: 0 11px;
     }
     .textarea {
-      min-height: 84px;
+      min-height: 82px;
+      padding: 9px 11px;
       resize: vertical;
+      line-height: 1.5;
     }
-    .search-input {
-      width: 250px;
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08);
+    }
+    .search-wrap {
+      position: relative;
+      width: 260px;
       max-width: 100%;
     }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    .search-wrap .input { padding-left: 32px; }
+    .filter-select { width: 200px; max-width: 100%; }
 
-    /* Tables */
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--card-foreground);
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted-foreground);
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #d4d4d8;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+    .switch input:checked + .switch-track { background: var(--primary); }
+    .switch input:checked + .switch-track::after { transform: translateX(16px); }
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* Direct Image Uploader */
+    .upload-drop {
+      border: 1.5px dashed #d4d4d8;
+      border-radius: var(--radius);
+      background: #fafafa;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .upload-drop.dragging {
+      border-color: var(--primary);
+      background: #f4f4f5;
+    }
+    .upload-thumb-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--muted-foreground);
+    }
+    .upload-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .upload-thumb-box img[hidden] { display: none; }
+    .upload-controls {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .upload-controls input[type="file"] {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .upload-controls input[type="file"]::file-selector-button {
+      height: 30px;
+      padding: 0 12px;
+      margin-right: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--card-foreground);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .upload-controls input[type="file"]::file-selector-button:hover {
+      background: var(--accent);
+    }
+    .upload-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .upload-status.error { color: #dc2626; font-weight: 500; }
+    .upload-status.success { color: #15803d; font-weight: 500; }
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 9999px;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .upload-status.uploading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Data Tables */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1453,7 +1583,7 @@ const ADMIN_HTML = `<!doctype html>
       text-align: left;
     }
     th {
-      padding: 10px 16px;
+      padding: 11px 16px;
       font-size: 12px;
       font-weight: 500;
       color: var(--muted-foreground);
@@ -1465,13 +1595,15 @@ const ADMIN_HTML = `<!doctype html>
       padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
-      font-size: 13.5px;
+      font-size: 13px;
     }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover td { background: #fafafa; }
-    .cell-main {
-      font-weight: 500;
-      color: var(--foreground);
+    tbody tr:hover { background: #fafafa; }
+
+    .cell-title {
+      font-weight: 600;
+      color: var(--card-foreground);
+      display: block;
     }
     .cell-sub {
       display: block;
@@ -1479,135 +1611,109 @@ const ADMIN_HTML = `<!doctype html>
       color: var(--muted-foreground);
       margin-top: 2px;
     }
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted-foreground);
-      font-size: 13.5px;
-    }
 
-    /* Form Grid */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .form-full { grid-column: 1 / -1; }
-
-    /* Switch */
-    .switch-row {
-      display: flex;
+    /* Badges */
+    .badge {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding-top: 4px;
-    }
-    .switch-input {
-      appearance: none;
-      width: 38px;
-      height: 22px;
+      gap: 5px;
+      padding: 2px 8px;
       border-radius: 9999px;
-      background: var(--border-strong);
-      position: relative;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      border: 1px solid transparent;
     }
-    .switch-input::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.15s ease;
-    }
-    .switch-input:checked { background: var(--primary); }
-    .switch-input:checked::after { transform: translateX(16px); }
-
-    /* Direct Image Uploader */
-    .upload-zone {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius);
-      background: #fcfcfd;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .upload-zone.dragging {
-      border-color: var(--primary);
+    .badge-mono {
+      font-family: var(--font-mono);
       background: var(--muted);
+      color: var(--card-foreground);
+      border-color: var(--border);
+      border-radius: 5px;
     }
-    .upload-preview {
-      width: 76px;
-      height: 76px;
-      object-fit: cover;
-      border-radius: calc(var(--radius) - 2px);
-      border: 1px solid var(--border);
-      background: var(--card);
-      flex-shrink: 0;
+    .badge-new {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
     }
-    .upload-meta {
-      flex: 1;
-      min-width: 220px;
-      display: grid;
-      gap: 6px;
+    .badge-quoted {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
     }
-    .upload-status {
-      font-size: 12px;
+    .badge-won {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    .badge-neutral {
+      background: var(--muted);
       color: var(--muted-foreground);
+      border-color: var(--border);
     }
-    .upload-status.error { color: var(--destructive); font-weight: 500; }
-    .upload-status.ok { color: var(--success); font-weight: 500; }
+    .badge-gold {
+      background: #faf5eb;
+      color: #8c6525;
+      border-color: #e6d5b8;
+    }
 
-    /* Catalog Thumbnail */
+    /* Catalog Thumb */
     .sku-thumb {
       width: 44px;
       height: 44px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      object-fit: cover;
       background: var(--muted);
+      object-fit: cover;
       display: block;
     }
     .sku-thumb-empty {
       width: 44px;
       height: 44px;
       border-radius: 6px;
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       background: var(--muted);
-      color: var(--muted-foreground);
       display: grid;
       place-items: center;
-      font-size: 10px;
-      font-family: var(--font-mono);
+      color: #a1a1aa;
+      font-size: 11px;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted-foreground);
+      font-size: 13px;
     }
 
     /* Dialog / Modal */
-    dialog.shadcn-dialog {
+    dialog.brief-dialog {
       width: min(820px, calc(100vw - 24px));
       max-height: calc(100vh - 32px);
+      padding: 0;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0;
       background: var(--card);
-      color: var(--foreground);
-      box-shadow: var(--shadow-md);
+      color: var(--card-foreground);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
     }
-    dialog.shadcn-dialog::backdrop {
-      background: rgba(9, 9, 11, 0.55);
+    dialog.brief-dialog::backdrop {
+      background: rgba(9, 9, 11, 0.52);
       backdrop-filter: blur(2px);
     }
     .dialog-shell {
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 34px);
+      max-height: calc(100vh - 32px);
     }
     .dialog-header {
       padding: 18px 22px;
@@ -1615,16 +1721,18 @@ const ADMIN_HTML = `<!doctype html>
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      background: var(--card);
     }
-    .dialog-title {
+    .dialog-header h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
+      letter-spacing: -0.015em;
     }
-    .dialog-subtitle {
+    .dialog-header p {
       margin: 3px 0 0;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted-foreground);
     }
     .dialog-body {
@@ -1633,83 +1741,103 @@ const ADMIN_HTML = `<!doctype html>
       display: grid;
       gap: 18px;
     }
-    .brief-section h3 {
+    .dialog-section h3 {
       margin: 0 0 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted-foreground);
     }
-    .brief-grid {
+    .detail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
     }
-    .brief-kv {
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .detail-box {
       padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafafa;
     }
-    .brief-kv strong {
+    .detail-box span.lbl {
       display: block;
       font-size: 11px;
-      font-weight: 600;
       color: var(--muted-foreground);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
-    .brief-kv a {
-      color: var(--foreground);
-      text-decoration: underline;
-      text-underline-offset: 2px;
+    .detail-box strong, .detail-box a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--card-foreground);
+      word-break: break-word;
+      text-decoration: none;
     }
-    .brief-box {
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .detail-box a:hover { text-decoration: underline; }
+    .prose-box {
       padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafafa;
+      font-size: 13px;
       white-space: pre-wrap;
-      font-size: 13.5px;
+      line-height: 1.55;
     }
-    .brief-items {
+    .items-list {
       margin: 0;
       padding: 0;
       list-style: none;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 6px;
       overflow: hidden;
     }
-    .brief-items li {
-      padding: 9px 14px;
+    .items-list li {
+      padding: 9px 12px;
+      font-size: 13px;
       border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
+      background: var(--card);
     }
-    .brief-items li:last-child { border-bottom: 0; }
+    .items-list li:last-child { border-bottom: 0; }
     .attachment-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       background: #fafafa;
       display: grid;
       gap: 12px;
     }
-    .attachment-box img {
+    .attachment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .attachment-img {
       max-width: 100%;
-      max-height: 280px;
-      object-fit: contain;
-      border-radius: var(--radius);
+      max-height: 300px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--card);
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .brief-edit-form {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
     }
 
     /* Toasts */
-    .toast-region {
+    .toast-viewport {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 100;
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
       width: min(360px, calc(100vw - 32px));
       pointer-events: none;
@@ -1717,40 +1845,44 @@ const ADMIN_HTML = `<!doctype html>
     .toast {
       pointer-events: auto;
       background: var(--card);
-      color: var(--foreground);
+      color: var(--card-foreground);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
       border-radius: var(--radius);
       padding: 12px 14px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+      gap: 12px;
+      animation: toast-in 0.18s ease-out;
     }
-    .toast.success { border-left-color: var(--success); }
-    .toast.error { border-left-color: var(--destructive); }
-    .toast-title { font-weight: 600; display: block; }
-    .toast-msg { color: var(--muted-foreground); font-size: 12.5px; }
+    .toast.toast-success { border-left: 3px solid #16a34a; }
+    .toast.toast-error { border-left: 3px solid #dc2626; }
+    .toast-title { font-size: 13px; font-weight: 600; }
+    .toast-desc { font-size: 12px; color: var(--muted-foreground); margin-top: 2px; }
     .toast-close {
       border: 0;
       background: transparent;
       color: var(--muted-foreground);
       cursor: pointer;
-      padding: 0 4px;
-      font-size: 16px;
+      padding: 2px 4px;
+      font-size: 14px;
       line-height: 1;
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .container { padding: 16px; }
       .kpi-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .search-input { width: 100%; }
+      .topbar-inner { padding: 0 16px; }
+      .container { padding: 20px 16px 48px; }
+      .search-wrap, .filter-select { width: 100%; }
     }
   </style>
 </head>
@@ -1758,89 +1890,110 @@ const ADMIN_HTML = `<!doctype html>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">FL</div>
-        <div>
-          <div class="brand-title">
-            <h1>Firstline Interiors · Studio Console</h1>
-            <span class="badge badge-env">phase-2</span>
-          </div>
-          <span class="brand-sub">Leads CRM, Project Briefs &amp; Kenyan BOQ Catalog Management</span>
+        <div class="brand-mark">FI</div>
+        <div class="brand-text">
+          <span class="brand-title">Firstline Interiors Studio Console</span>
+          <span class="env-badge"><span class="env-dot"></span>phase-2</span>
         </div>
       </div>
       <div class="topbar-actions">
-        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener noreferrer">View Live Preview</a>
-        <button type="button" class="btn btn-outline btn-sm" id="refresh-all">Refresh Data</button>
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener noreferrer">View Live Site &#8599;</a>
+        <button type="button" class="btn btn-primary btn-sm" id="refresh-all">Refresh Data</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 4 KPI Metric Cards -->
-    <section class="kpi-grid" aria-label="Studio metrics">
+    <div class="page-header">
+      <div>
+        <h1>Operations &amp; Catalog Workspace</h1>
+        <p>Manage incoming client project briefs, BOQ rates, and R2 product imagery.</p>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key metrics">
       <div class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Total Inquiries</span><span class="kpi-dot"></span></div>
-        <div class="kpi-value tabular" id="kpi-total-leads">—</div>
-        <div class="kpi-hint">All submitted project briefs</div>
+        <div class="kpi-head">
+          <span class="kpi-label">Total Inquiries</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-total-leads">--</div>
+        <div class="kpi-sub">All recorded client briefs</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">New Briefs</span><span class="kpi-dot blue"></span></div>
-        <div class="kpi-value tabular" id="kpi-new-leads">—</div>
-        <div class="kpi-hint">Awaiting estimator review</div>
+        <div class="kpi-head">
+          <span class="kpi-label">New Briefs</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-new-leads">--</div>
+        <div class="kpi-sub">Awaiting review or quote</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Active Catalog SKUs</span><span class="kpi-dot green"></span></div>
-        <div class="kpi-value tabular" id="kpi-active-skus">—</div>
-        <div class="kpi-hint">Published to client estimator</div>
+        <div class="kpi-head">
+          <span class="kpi-label">Active Catalog SKUs</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-active-skus">--</div>
+        <div class="kpi-sub">Published to client estimator</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-head"><span class="kpi-label">Priced BOQ Items</span><span class="kpi-dot gold"></span></div>
-        <div class="kpi-value tabular" id="kpi-priced-skus">—</div>
-        <div class="kpi-hint">SKUs with KES unit rate &gt; 0</div>
+        <div class="kpi-head">
+          <span class="kpi-label">Priced BOQ Items</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-priced-skus">--</div>
+        <div class="kpi-sub">Items with KES unit rate &gt; 0</div>
       </div>
     </section>
 
-    <!-- shadcn Tabs Switcher -->
-    <div class="tabs-bar" id="admin-tabs" role="tablist" aria-label="Studio sections">
-      <button type="button" class="tab-trigger active" id="tab-leads" data-tab="leads" role="tab" aria-selected="true" aria-controls="panel-leads">
-        Leads CRM <span class="tab-count tabular" id="tab-count-leads">0</span>
+    <div class="tabs-bar" role="tablist" aria-label="Studio workspace sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-leads" data-tab="leads" aria-selected="true" aria-controls="panel-leads">
+        Leads CRM <span class="tab-count tabular-nums" id="count-leads">0</span>
       </button>
-      <button type="button" class="tab-trigger" id="tab-catalog" data-tab="catalog" role="tab" aria-selected="false" aria-controls="panel-catalog">
-        Interior BOQ Catalog <span class="tab-count tabular" id="tab-count-catalog">0</span>
+      <button type="button" class="tab-btn" role="tab" id="tab-catalog" data-tab="catalog" aria-selected="false" aria-controls="panel-catalog">
+        Interior BOQ Catalog <span class="tab-count tabular-nums" id="count-catalog">0</span>
       </button>
     </div>
 
     <!-- Leads CRM Panel -->
-    <section class="panel active" id="panel-leads" role="tabpanel" aria-labelledby="tab-leads">
+    <section id="panel-leads" class="panel active" role="tabpanel" aria-labelledby="tab-leads">
       <div class="card">
-        <div class="toolbar">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Client Inquiries &amp; Project Briefs</h2>
+            <p class="card-desc">Filter by pipeline stage, inspect attached drawings, and record internal quoting notes.</p>
+          </div>
           <div class="toolbar-group">
+            <a class="btn btn-outline btn-sm" id="export-leads" href="/api/admin/leads.csv?status=All">Export CSV</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
             <div class="pill-group" id="lead-status-pills" role="group" aria-label="Filter leads by status">
               <button type="button" class="pill-btn active" data-status="All">All</button>
               <button type="button" class="pill-btn" data-status="New">New</button>
               <button type="button" class="pill-btn" data-status="Quoted">Quoted</button>
               <button type="button" class="pill-btn" data-status="Won">Won</button>
             </div>
-            <input type="search" class="input input-sm search-input" id="lead-search" placeholder="Search client, ref, or location…" aria-label="Search inquiries">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="input" id="lead-search" placeholder="Search client, ref, or location..." aria-label="Search inquiries">
+            </div>
           </div>
-          <div class="toolbar-group">
-            <a class="btn btn-outline btn-sm" id="export-leads" href="/api/admin/leads.csv?status=All">Export CSV</a>
-            <button type="button" class="btn btn-outline btn-sm" id="refresh-leads">Refresh</button>
+          <div class="table-wrap" id="lead-table">
+            <div class="empty-state">Loading inquiries...</div>
           </div>
-        </div>
-        <div class="table-wrap" id="lead-table-host">
-          <div class="empty-state">Loading inquiries…</div>
         </div>
       </div>
     </section>
 
     <!-- Interior BOQ Catalog Panel -->
-    <section class="panel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
-      <!-- Add / Edit Catalogue Item Card -->
+    <section id="panel-catalog" class="panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
       <div class="card" id="sku-editor-card">
         <div class="card-header">
           <div>
-            <h2 class="card-title" id="sku-form-title">Add Catalogue Item</h2>
-            <p class="card-description" id="sku-form-subtitle">Create a new interior SKU or Kenyan BOQ rate in D1 and attach product imagery via R2.</p>
+            <h2 class="card-title" id="sku-editor-title">Add Catalogue Item</h2>
+            <p class="card-desc" id="sku-editor-desc">Create a new interior SKU or click Edit on any catalog row below.</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="cancel-edit-sku" hidden>Cancel Edit</button>
         </div>
@@ -1848,143 +2001,154 @@ const ADMIN_HTML = `<!doctype html>
           <form id="sku-form" autocomplete="off">
             <input type="hidden" name="id" value="">
             <div class="form-grid">
-              <div>
-                <label class="field-label" for="sku-code">SKU Code</label>
-                <input class="input mono" id="sku-code" name="sku_code" required maxlength="120" placeholder="FL-CEIL-001">
+              <div class="field">
+                <label for="sku-code">SKU Code</label>
+                <input class="input" id="sku-code" name="sku_code" required maxlength="120" placeholder="e.g. FL-GVP-01">
               </div>
-              <div>
-                <label class="field-label" for="sku-category">Category</label>
-                <input class="input" id="sku-category" name="category" required maxlength="120" placeholder="Gypsum Ceilings">
+              <div class="field">
+                <label for="sku-category">Category</label>
+                <input class="input" id="sku-category" name="category" list="category-options" required maxlength="120" placeholder="e.g. Gypsum &amp; Ceilings">
+                <datalist id="category-options"></datalist>
               </div>
-              <div>
-                <label class="field-label" for="sku-name">Product / BOQ Item Name</label>
-                <input class="input" id="sku-name" name="name" required maxlength="240" placeholder="Gypsum Bulkhead Ceiling with Recessed LED Cove">
+              <div class="field">
+                <label for="sku-name">Product / BOQ Item Name</label>
+                <input class="input" id="sku-name" name="name" required maxlength="240" placeholder="e.g. Acoustic Recessed Gypsum Ceiling">
               </div>
-              <div>
-                <label class="field-label" for="sku-unit">Unit</label>
-                <select class="select" id="sku-unit" name="unit" required>
-                  <option value="item">item</option>
-                  <option value="m²">m²</option>
-                  <option value="linear m">linear m</option>
-                  <option value="point">point</option>
-                </select>
+              <div class="field">
+                <label for="sku-unit">Unit</label>
+                <input class="input" id="sku-unit" name="unit" list="unit-options" required maxlength="40" value="item" placeholder="m², linear m, point, item">
+                <datalist id="unit-options">
+                  <option value="m²"></option>
+                  <option value="linear m"></option>
+                  <option value="point"></option>
+                  <option value="item"></option>
+                </datalist>
               </div>
-              <div>
-                <label class="field-label" for="sku-price">Unit Price (KES)</label>
-                <input class="input tabular" id="sku-price" name="unit_price_kes" type="number" min="0" step="1" required value="0">
+              <div class="field">
+                <label for="sku-price">Unit Price (KES)</label>
+                <input class="input tabular-nums" id="sku-price" name="unit_price_kes" type="number" min="0" step="1" required value="0">
+                <span class="field-hint">Enter 0 to display as Unpriced.</span>
               </div>
-              <div>
-                <label class="field-label" for="sku-badge">Badge</label>
-                <input class="input" id="sku-badge" name="badge" maxlength="120" placeholder="2026 BOQ Rate">
+              <div class="field">
+                <label for="sku-badge">Badge (optional)</label>
+                <input class="input" id="sku-badge" name="badge" maxlength="120" placeholder="e.g. 2026 BOQ Rate">
               </div>
-              <div class="form-full">
-                <label class="field-label" for="sku-tags">Tags (comma-separated)</label>
-                <input class="input" id="sku-tags" name="tags" maxlength="500" placeholder="gypsum, ceiling, lighting">
+              <div class="field">
+                <label for="sku-tags">Tags (comma-separated)</label>
+                <input class="input" id="sku-tags" name="tags" maxlength="500" placeholder="acoustic, commercial, ceiling">
               </div>
-              <div class="form-full">
-                <label class="field-label">Direct Image Uploader (R2 Storage · JPEG, PNG, WebP · max 8 MB)</label>
-                <div class="upload-zone" data-upload-drop>
-                  <img class="upload-preview" data-upload-preview alt="Product preview" hidden>
-                  <div class="upload-meta">
+              <div class="field">
+                <label>Visibility</label>
+                <div class="switch-row">
+                  <label class="switch">
+                    <input type="checkbox" id="sku-active" name="active" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                  <span style="font-size:13px;color:var(--card-foreground);">Active in public catalog</span>
+                </div>
+              </div>
+              <div class="field full">
+                <label>Product Image (Direct R2 Upload)</label>
+                <div class="upload-drop" data-upload-drop>
+                  <div class="upload-thumb-box">
+                    <img data-upload-preview alt="Product preview" hidden>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" data-upload-placeholder><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </div>
+                  <div class="upload-controls">
                     <input data-image-file type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload product image">
-                    <span class="upload-status" data-upload-status>Drop an image here or choose a JPEG, PNG, or WebP file to upload to R2.</span>
+                    <span class="upload-status" data-upload-status><span class="spinner" aria-hidden="true"></span><span data-upload-status-text>Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).</span></span>
                   </div>
                 </div>
               </div>
-              <div class="form-full">
-                <label class="field-label" for="sku-image-url">Or paste an image URL</label>
+              <div class="field full">
+                <label for="sku-image-url">Or paste an image URL (optional)</label>
                 <input class="input" id="sku-image-url" name="image_url" maxlength="2048" placeholder="/media/catalog/... or https://...">
               </div>
-              <div class="form-full">
-                <label class="field-label" for="sku-description">Description</label>
-                <textarea class="textarea" id="sku-description" name="description" maxlength="3000" placeholder="Specification, finish grade, and installation scope…"></textarea>
+              <div class="field full">
+                <label for="sku-description">Description</label>
+                <textarea class="textarea" id="sku-description" name="description" maxlength="3000" placeholder="Specification, material grade, finish notes..."></textarea>
               </div>
-              <div class="form-full switch-row">
-                <input class="switch-input" id="sku-active" name="active" type="checkbox" checked>
-                <label class="field-label" for="sku-active" style="margin:0;cursor:pointer;">Active (visible in public estimator &amp; catalog)</label>
-              </div>
-              <div class="form-full" style="display:flex;gap:10px;align-items:center;">
-                <button type="submit" class="btn btn-primary" id="sku-submit-btn">Add Catalogue Item</button>
-              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn btn-primary" id="sku-submit-btn">Create Catalogue Item</button>
+              <button type="button" class="btn btn-outline" id="sku-reset-btn">Clear Form</button>
             </div>
           </form>
         </div>
       </div>
 
-      <!-- Catalog Table Card -->
       <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <input type="search" class="input input-sm search-input" id="catalog-search" placeholder="Search SKU, item name, or tags…" aria-label="Search catalog">
-            <select class="select select-sm" id="catalog-category-filter" style="width:auto;min-width:190px;" aria-label="Filter by category">
-              <option value="All">All Categories</option>
-            </select>
-          </div>
-          <div class="toolbar-group">
-            <button type="button" class="btn btn-outline btn-sm" id="refresh-catalog">Refresh</button>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Catalog SKUs &amp; BOQ Rates</h2>
+            <p class="card-desc">Search, filter by category, toggle visibility, or edit specifications.</p>
           </div>
         </div>
-        <div class="table-wrap" id="catalog-table-host">
-          <div class="empty-state">Loading catalog…</div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="input" id="catalog-search" placeholder="Search SKU, name, or tags..." aria-label="Search catalog">
+              </div>
+              <select class="select filter-select" id="catalog-category-filter" aria-label="Filter catalog by category">
+                <option value="All">All Categories</option>
+              </select>
+            </div>
+            <span class="field-hint tabular-nums" id="catalog-showing-count"></span>
+          </div>
+          <div class="table-wrap" id="catalog-table">
+            <div class="empty-state">Loading catalog...</div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Project Brief Modal -->
-  <dialog class="shadcn-dialog" id="brief-dialog" aria-labelledby="brief-title">
+  <dialog id="brief-dialog" class="brief-dialog" aria-labelledby="brief-title">
     <div class="dialog-shell" id="brief-dialog-content"></div>
   </dialog>
 
-  <!-- Toast Container -->
-  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="toast-viewport" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     (function () {
-      const STATUSES = ['New', 'Quoted', 'Won'];
-      const ALLOWED_IMG_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+      const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
+      const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-      const state = {
-        leadStatus: 'All',
-        leadSearch: '',
-        leads: [],
-        allLeadsCount: null,
-        allNewLeadsCount: null,
-        leadsById: new Map(),
-        catalog: [],
-        catalogSearch: '',
-        catalogCategory: 'All',
-        editingSkuId: null,
-        uploadState: { promise: null, error: null },
-        previousFocus: null
-      };
+      let allLeadsCache = [];
+      let visibleLeads = [];
+      let currentLeadStatus = 'All';
+      let catalogItems = [];
+      let editingSkuId = '';
+      let previousFocus = null;
+      const uploadStates = new WeakMap();
 
-      const briefDialog = document.getElementById('brief-dialog');
+      const dialog = document.getElementById('brief-dialog');
       const skuForm = document.getElementById('sku-form');
 
       function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
         });
       }
 
-      function showToast(title, message, variant) {
-        const region = document.getElementById('toast-region');
+      function toast(title, description, variant) {
+        const container = document.getElementById('toast-container');
         const el = document.createElement('div');
-        el.className = 'toast ' + (variant || 'info');
-        el.innerHTML = '<div><span class="toast-title">' + escapeHtml(title) + '</span>' +
-          (message ? '<span class="toast-msg">' + escapeHtml(message) + '</span>' : '') + '</div>' +
-          '<button type="button" class="toast-close" aria-label="Dismiss">&times;</button>';
+        el.className = 'toast' + (variant ? ' toast-' + variant : '');
+        el.innerHTML =
+          '<div><div class="toast-title">' + escapeHtml(title) + '</div>' +
+          (description ? '<div class="toast-desc">' + escapeHtml(description) + '</div>' : '') +
+          '</div><button type="button" class="toast-close" aria-label="Dismiss">&times;</button>';
         el.querySelector('.toast-close').addEventListener('click', function () { el.remove(); });
-        region.appendChild(el);
+        container.appendChild(el);
         setTimeout(function () { if (el.parentNode) el.remove(); }, 4200);
       }
 
-      async function api(path, options) {
-        const response = await fetch(path, options);
-        const text = await response.text();
-        let data = {};
-        try { data = text ? JSON.parse(text) : {}; } catch (e) { data = {}; }
+      async function api(url, options) {
+        const response = await fetch(url, options || {});
+        const data = await response.json().catch(function () { return {}; });
         if (!response.ok || data.ok === false) {
           throw new Error(data.error || ('Request failed (' + response.status + ')'));
         }
@@ -1992,18 +2156,24 @@ const ADMIN_HTML = `<!doctype html>
       }
 
       function parseBriefItems(value) {
-        if (Array.isArray(value)) return value.map(function (v) { return String(v).trim(); }).filter(Boolean);
+        if (Array.isArray(value)) {
+          return value.map(function (item) { return String(item).trim(); }).filter(Boolean);
+        }
         if (typeof value !== 'string' || !value.trim()) return [];
-        const raw = value.trim();
+        const text = value.trim();
         try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.map(function (v) { return String(v).trim(); }).filter(Boolean);
-        } catch (e) {}
-        return raw.split(/\\s*\\|\\s*|\\r?\\n/).map(function (v) { return v.trim(); }).filter(Boolean);
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) {
+            return parsed.map(function (item) { return String(item).trim(); }).filter(Boolean);
+          }
+        } catch (err) {
+          // Stored as pipe-delimited string in D1.
+        }
+        return text.split(/\\s+\\|\\s+|\\r?\\n/).map(function (item) { return item.trim(); }).filter(Boolean);
       }
 
       function formatDate(value) {
-        if (!value) return '—';
+        if (!value) return 'Unknown date';
         const d = new Date(value);
         if (Number.isNaN(d.getTime())) return String(value);
         return d.toLocaleDateString('en-KE', { year: 'numeric', month: 'short', day: 'numeric' }) +
@@ -2011,52 +2181,37 @@ const ADMIN_HTML = `<!doctype html>
       }
 
       function statusBadge(status) {
-        const s = STATUSES.indexOf(status) >= 0 ? status : 'New';
-        return '<span class="badge badge-' + s.toLowerCase() + '">' + escapeHtml(s) + '</span>';
-      }
-
-      function attachmentBadge(lead) {
-        if (!lead.attachment_url) return '<span class="cell-sub">None</span>';
-        const name = String(lead.attachment_name || lead.attachment_url);
-        const isPdf = /\\.pdf(\\?|$)/i.test(name);
-        return '<span class="badge">' + (isPdf ? 'PDF' : 'Image') + '</span>';
+        const s = LEAD_STATUSES.indexOf(status) >= 0 ? status : 'New';
+        const cls = s === 'Won' ? 'badge-won' : (s === 'Quoted' ? 'badge-quoted' : 'badge-new');
+        return '<span class="badge ' + cls + '">' + s + '</span>';
       }
 
       function updateKpis() {
-        const totalEl = document.getElementById('kpi-total-leads');
-        const newEl = document.getElementById('kpi-new-leads');
-        const activeEl = document.getElementById('kpi-active-skus');
-        const pricedEl = document.getElementById('kpi-priced-skus');
+        const totalLeads = allLeadsCache.length;
+        const newLeads = allLeadsCache.filter(function (l) { return (l.status || 'New') === 'New'; }).length;
+        const activeSkus = catalogItems.filter(function (item) { return item.active === 1 || item.active === true; }).length;
+        const pricedSkus = catalogItems.filter(function (item) { return Number(item.unit_price_kes || 0) > 0; }).length;
 
-        if (state.allLeadsCount !== null) {
-          totalEl.textContent = String(state.allLeadsCount);
-          newEl.textContent = String(state.allNewLeadsCount);
-          document.getElementById('tab-count-leads').textContent = String(state.allLeadsCount);
-        } else {
-          totalEl.textContent = String(state.leads.length);
-          newEl.textContent = String(state.leads.filter(function (l) { return l.status === 'New'; }).length);
-          document.getElementById('tab-count-leads').textContent = String(state.leads.length);
-        }
-
-        const activeCount = state.catalog.filter(function (c) { return Number(c.active) === 1; }).length;
-        const pricedCount = state.catalog.filter(function (c) { return Number(c.unit_price_kes) > 0; }).length;
-        activeEl.textContent = String(activeCount);
-        pricedEl.textContent = String(pricedCount);
-        document.getElementById('tab-count-catalog').textContent = String(state.catalog.length);
+        document.getElementById('kpi-total-leads').textContent = String(totalLeads);
+        document.getElementById('kpi-new-leads').textContent = String(newLeads);
+        document.getElementById('kpi-active-skus').textContent = String(activeSkus);
+        document.getElementById('kpi-priced-skus').textContent = String(pricedSkus);
+        document.getElementById('count-leads').textContent = String(totalLeads);
+        document.getElementById('count-catalog').textContent = String(catalogItems.length);
       }
 
-      /* ---------------- LEADS CRM ---------------- */
+      /* ---------------- Leads CRM ---------------- */
       function renderLeadsTable() {
-        const host = document.getElementById('lead-table-host');
-        const query = state.leadSearch.trim().toLowerCase();
-        const filtered = state.leads.filter(function (lead) {
+        const host = document.getElementById('lead-table');
+        const query = document.getElementById('lead-search').value.trim().toLowerCase();
+        const filtered = visibleLeads.filter(function (lead) {
           if (!query) return true;
-          return [lead.ref, lead.name, lead.email, lead.phone, lead.location, lead.scope]
-            .some(function (f) { return String(f || '').toLowerCase().includes(query); });
+          const hay = [lead.ref, lead.name, lead.location, lead.email, lead.phone, lead.scope].join(' ').toLowerCase();
+          return hay.indexOf(query) >= 0;
         });
 
         if (!filtered.length) {
-          host.innerHTML = '<div class="empty-state">No inquiries match your current filter.</div>';
+          host.innerHTML = '<div class="empty-state">No inquiries match the current filter.</div>';
           return;
         }
 
@@ -2066,15 +2221,21 @@ const ADMIN_HTML = `<!doctype html>
           '</tr></thead><tbody>' +
           filtered.map(function (lead) {
             const itemsCount = parseBriefItems(lead.selected_brief_items).length;
+            const hasAttachment = /^\\/media\\/(briefs|catalog)\\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '');
+            const ext = hasAttachment ? ((String(lead.attachment_name || '').match(/\\.([A-Za-z0-9]+)$/) || [])[1] || '').toUpperCase() : '';
+            const attachBadge = hasAttachment
+              ? '<span class="badge badge-gold">' + escapeHtml(ext || 'File') + '</span>'
+              : '<span class="badge badge-neutral">None</span>';
+
             return '<tr>' +
               '<td><span class="badge badge-mono">' + escapeHtml(lead.ref) + '</span></td>' +
-              '<td><span class="cell-main">' + escapeHtml(lead.name) + '</span>' +
-              '<span class="cell-sub">' + escapeHtml(lead.phone || '—') + ' · ' + escapeHtml(lead.email || '—') + '</span></td>' +
-              '<td><span class="cell-main">' + escapeHtml(lead.location || '—') + '</span>' +
-              '<span class="cell-sub">' + escapeHtml(lead.scope || 'Scope not specified') + ' · ' + itemsCount + ' item' + (itemsCount === 1 ? '' : 's') + '</span></td>' +
-              '<td>' + attachmentBadge(lead) + '</td>' +
+              '<td><span class="cell-title">' + escapeHtml(lead.name) + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(lead.email || 'No email') + ' &middot; ' + escapeHtml(lead.phone || 'No phone') + '</span></td>' +
+              '<td><span class="cell-title">' + escapeHtml(lead.location || 'Not specified') + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(lead.scope || 'Scope not specified') + ' &middot; ' + itemsCount + ' item' + (itemsCount === 1 ? '' : 's') + '</span></td>' +
+              '<td>' + attachBadge + '</td>' +
               '<td>' + statusBadge(lead.status) + '</td>' +
-              '<td class="tabular" style="font-size:12.5px;color:var(--muted-foreground);">' + escapeHtml(formatDate(lead.submitted_at)) + '</td>' +
+              '<td class="tabular-nums" style="color:var(--muted-foreground);white-space:nowrap;">' + escapeHtml(formatDate(lead.submitted_at)) + '</td>' +
               '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm" data-open-brief="' + escapeHtml(lead.id) + '">View Brief</button></td>' +
               '</tr>';
           }).join('') +
@@ -2082,23 +2243,24 @@ const ADMIN_HTML = `<!doctype html>
       }
 
       async function loadLeads() {
-        const host = document.getElementById('lead-table-host');
-        document.getElementById('export-leads').href = '/api/admin/leads.csv?status=' + encodeURIComponent(state.leadStatus);
-        host.innerHTML = '<div class="empty-state">Loading inquiries…</div>';
+        document.getElementById('export-leads').href = '/api/admin/leads.csv?status=' + encodeURIComponent(currentLeadStatus);
+        const host = document.getElementById('lead-table');
+        host.innerHTML = '<div class="empty-state">Loading inquiries...</div>';
         try {
-          const result = await api('/api/admin/leads?status=' + encodeURIComponent(state.leadStatus));
-          state.leads = Array.isArray(result.inquiries) ? result.inquiries : [];
-          state.leadsById.clear();
-          state.leads.forEach(function (l) { state.leadsById.set(String(l.id), l); });
-          if (state.leadStatus === 'All') {
-            state.allLeadsCount = state.leads.length;
-            state.allNewLeadsCount = state.leads.filter(function (l) { return l.status === 'New'; }).length;
+          const result = await api('/api/admin/leads?status=' + encodeURIComponent(currentLeadStatus));
+          visibleLeads = result.inquiries || [];
+          if (currentLeadStatus === 'All') {
+            allLeadsCache = visibleLeads.slice();
+            updateKpis();
+          } else if (!allLeadsCache.length) {
+            const allRes = await api('/api/admin/leads?status=All');
+            allLeadsCache = allRes.inquiries || [];
+            updateKpis();
           }
-          updateKpis();
           renderLeadsTable();
         } catch (err) {
           host.innerHTML = '<div class="empty-state">Unable to load inquiries.</div>';
-          showToast('Failed to load leads', err.message, 'error');
+          toast('Failed to load leads', err.message, 'error');
         }
       }
 
@@ -2106,391 +2268,171 @@ const ADMIN_HTML = `<!doctype html>
         const url = /^\\/media\\/(briefs|catalog)\\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '')
           ? lead.attachment_url
           : '';
-        if (!url) return '<div class="brief-box" style="color:var(--muted-foreground);">No project attachment was provided.</div>';
-        const name = String(lead.attachment_name || 'Project Attachment');
-        const isImg = /\\.(jpe?g|png|webp)$/i.test(name);
+        if (!url) {
+          return '<div class="prose-box" style="color:var(--muted-foreground);">No project attachment provided.</div>';
+        }
+        const name = String(lead.attachment_name || 'Project attachment');
+        const ext = (name.match(/\\.([A-Za-z0-9]+)$/) || [])[1] || '';
+        const isImage = /^(jpg|jpeg|png|webp)$/i.test(ext);
         const safeUrl = escapeHtml(url);
         const safeName = escapeHtml(name);
         return '<div class="attachment-box">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
-          '<div><strong>' + safeName + '</strong><span class="cell-sub">' + (isImg ? 'Image attachment' : 'PDF / Document attachment') + '</span></div>' +
-          '<div style="display:flex;gap:8px;">' +
+          '<div class="attachment-head">' +
+          '<div><strong>' + safeName + '</strong><div class="cell-sub">' + (isImage ? 'Image attachment' : 'PDF / document attachment') + '</div></div>' +
+          '<div class="toolbar-group">' +
           '<a class="btn btn-outline btn-sm" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">Open File</a>' +
           '<a class="btn btn-primary btn-sm" href="' + safeUrl + '" download="' + safeName + '">Download</a>' +
           '</div></div>' +
-          (isImg ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy"></a>' : '') +
+          (isImage ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><img class="attachment-img" src="' + safeUrl + '" alt="' + safeName + '" loading="lazy"></a>' : '') +
           '</div>';
       }
 
       function openBriefDialog(lead) {
         const items = parseBriefItems(lead.selected_brief_items);
+        const itemsHtml = items.length
+          ? items.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join('')
+          : '<li style="color:var(--muted-foreground);">No brief items selected.</li>';
         const phone = String(lead.phone || '');
         const tel = phone.replace(/[^\\d+*#,;]/g, '');
         const email = String(lead.email || '');
-        const safeStatus = STATUSES.indexOf(lead.status) >= 0 ? lead.status : 'New';
+        const safeStatus = LEAD_STATUSES.indexOf(lead.status) >= 0 ? lead.status : 'New';
+
+        const statusOptions = LEAD_STATUSES.map(function (st) {
+          return '<option value="' + st + '"' + (st === safeStatus ? ' selected' : '') + '>' + st + '</option>';
+        }).join('');
 
         document.getElementById('brief-dialog-content').innerHTML =
           '<div class="dialog-header">' +
-          '<div><h2 class="dialog-title" id="brief-title">Project Brief · ' + escapeHtml(lead.ref) + '</h2>' +
-          '<p class="dialog-subtitle">Submitted ' + escapeHtml(formatDate(lead.submitted_at)) + '</p></div>' +
-          '<div style="display:flex;align-items:center;gap:8px;">' + statusBadge(safeStatus) +
+          '<div><h2 id="brief-title">Project Brief &middot; <span class="badge badge-mono">' + escapeHtml(lead.ref) + '</span></h2>' +
+          '<p>Submitted ' + escapeHtml(formatDate(lead.submitted_at)) + '</p></div>' +
+          '<div class="toolbar-group">' + statusBadge(safeStatus) +
           '<button type="button" class="btn btn-outline btn-sm" data-close-brief>Close</button></div>' +
           '</div>' +
           '<div class="dialog-body">' +
-          '<section class="brief-section"><h3>Client &amp; Site Details</h3><div class="brief-grid">' +
-          '<div class="brief-kv"><strong>Client</strong><span>' + escapeHtml(lead.name || '—') + '</span></div>' +
-          '<div class="brief-kv"><strong>Phone</strong>' + (tel ? '<a href="tel:' + escapeHtml(tel) + '">' + escapeHtml(phone) + '</a>' : '<span>—</span>') + '</div>' +
-          '<div class="brief-kv"><strong>Email</strong>' + (email ? '<a href="mailto:' + encodeURIComponent(email) + '">' + escapeHtml(email) + '</a>' : '<span>—</span>') + '</div>' +
-          '<div class="brief-kv"><strong>Location</strong><span>' + escapeHtml(lead.location || '—') + '</span></div>' +
-          '<div class="brief-kv"><strong>Scope</strong><span>' + escapeHtml(lead.scope || 'Not specified') + '</span></div>' +
-          '</div></section>' +
-          '<section class="brief-section"><h3>Estimator Summary</h3><div class="brief-box">' +
-          escapeHtml(lead.estimator_summary || 'No estimator summary provided.') + '</div></section>' +
-          '<section class="brief-section"><h3>Selected Brief Items</h3><ul class="brief-items">' +
-          (items.length ? items.map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') : '<li style="color:var(--muted-foreground);">No items selected.</li>') +
-          '</ul></section>' +
-          '<section class="brief-section"><h3>Project Notes</h3><div class="brief-box">' +
-          escapeHtml(lead.notes || 'No additional notes.') + '</div></section>' +
-          '<section class="brief-section"><h3>Attachment</h3>' + renderBriefAttachment(lead) + '</section>' +
-          '<section class="brief-section"><h3>Manage Inquiry</h3>' +
-          '<form class="brief-edit-form" data-id="' + escapeHtml(lead.id) + '" style="display:grid;gap:12px;">' +
-          '<div><label class="field-label" for="brief-status">Pipeline Status</label>' +
-          '<select class="select" id="brief-status" name="status">' +
-          STATUSES.map(function (s) {
-            return '<option value="' + s + '"' + (s === safeStatus ? ' selected' : '') + '>' + s + '</option>';
-          }).join('') +
-          '</select></div>' +
-          '<div><label class="field-label" for="brief-admin-notes">Admin Notes</label>' +
-          '<textarea class="textarea" id="brief-admin-notes" name="admin_notes" maxlength="5000" placeholder="Internal estimator notes, site visit schedule, or quote reference…">' +
-          escapeHtml(lead.admin_notes || '') + '</textarea></div>' +
-          '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
-          '<button type="button" class="btn btn-outline" data-close-brief>Cancel</button>' +
-          '<button type="submit" class="btn btn-primary">Save Changes</button>' +
-          '</div></form></section>' +
+          '<div class="dialog-section"><h3>Client &amp; Site Details</h3>' +
+          '<div class="detail-grid">' +
+          '<div class="detail-box"><span class="lbl">Client Name</span><strong>' + escapeHtml(lead.name || '') + '</strong></div>' +
+          '<div class="detail-box"><span class="lbl">Phone</span>' + (tel ? '<a href="tel:' + escapeHtml(tel) + '">' + escapeHtml(phone) + '</a>' : '<strong>Not provided</strong>') + '</div>' +
+          '<div class="detail-box"><span class="lbl">Email</span>' + (email ? '<a href="mailto:' + encodeURIComponent(email) + '">' + escapeHtml(email) + '</a>' : '<strong>Not provided</strong>') + '</div>' +
+          '<div class="detail-box"><span class="lbl">Project Location</span><strong>' + escapeHtml(lead.location || 'Not specified') + '</strong></div>' +
+          '<div class="detail-box"><span class="lbl">Scope</span><strong>' + escapeHtml(lead.scope || 'Not specified') + '</strong></div>' +
+          '</div></div>' +
+          '<div class="dialog-section"><h3>BOQ / Estimator Summary</h3><div class="prose-box">' + escapeHtml(lead.estimator_summary || 'No estimator summary provided.') + '</div></div>' +
+          '<div class="dialog-section"><h3>Selected Brief Items (' + items.length + ')</h3><ul class="items-list">' + itemsHtml + '</ul></div>' +
+          '<div class="dialog-section"><h3>Project Notes</h3><div class="prose-box">' + escapeHtml(lead.notes || 'No additional notes.') + '</div></div>' +
+          '<div class="dialog-section"><h3>Attachment</h3>' + renderBriefAttachment(lead) + '</div>' +
+          '<div class="dialog-section"><h3>Manage Inquiry</h3>' +
+          '<form class="brief-edit-form" data-id="' + escapeHtml(lead.id) + '">' +
+          '<div class="field"><label for="brief-status">Pipeline Status</label><select class="select" id="brief-status" name="status">' + statusOptions + '</select></div>' +
+          '<div class="field"><label for="brief-admin-notes">Admin Notes</label><textarea class="textarea" id="brief-admin-notes" name="admin_notes" maxlength="5000" placeholder="Internal quoting notes, site visit schedule...">' + escapeHtml(lead.admin_notes || '') + '</textarea></div>' +
+          '<div><button type="submit" class="btn btn-primary">Save Changes</button></div>' +
+          '</form></div>' +
           '</div>';
 
-        briefDialog.showModal();
-        const closeBtn = briefDialog.querySelector('[data-close-brief]');
+        dialog.showModal();
+        const closeBtn = dialog.querySelector('[data-close-brief]');
         if (closeBtn) closeBtn.focus();
       }
 
-      /* ---------------- INTERIOR BOQ CATALOG ---------------- */
-      function setUploadStatus(text, tone) {
-        const el = skuForm.querySelector('[data-upload-status]');
-        if (!el) return;
-        el.textContent = text;
-        el.classList.remove('error', 'ok');
-        if (tone === 'error') el.classList.add('error');
-        if (tone === 'ok') el.classList.add('ok');
+      /* ---------------- Image Uploader (R2) ---------------- */
+      function setUploadStatus(form, text, mode) {
+        const statusEl = form.querySelector('[data-upload-status]');
+        const textEl = form.querySelector('[data-upload-status-text]');
+        if (!statusEl || !textEl) return;
+        textEl.textContent = text;
+        statusEl.classList.remove('error', 'success', 'uploading');
+        if (mode) statusEl.classList.add(mode);
       }
 
-      function updateImagePreview(url) {
-        const preview = skuForm.querySelector('[data-upload-preview]');
-        if (!preview) return;
+      function updateImagePreview(form, url) {
+        const preview = form.querySelector('[data-upload-preview]');
+        const placeholder = form.querySelector('[data-upload-placeholder]');
         if (url) {
-          preview.src = url;
-          preview.hidden = false;
+          if (preview) { preview.src = url; preview.hidden = false; }
+          if (placeholder) placeholder.style.display = 'none';
         } else {
-          preview.hidden = true;
-          preview.removeAttribute('src');
+          if (preview) { preview.hidden = true; preview.removeAttribute('src'); }
+          if (placeholder) placeholder.style.display = '';
         }
       }
 
-      function uploadCatalogImage(file) {
-        state.uploadState = { promise: null, error: null };
-        const fileInput = skuForm.querySelector('[data-image-file]');
-        const imageField = skuForm.elements.image_url;
+      function uploadImage(form, file) {
+        const state = { promise: null, error: null };
+        uploadStates.set(form, state);
+        const imageField = form.querySelector('[name="image_url"]');
+        const fileInput = form.querySelector('[data-image-file]');
 
-        if (!ALLOWED_IMG_TYPES.has(String(file.type || '').toLowerCase())) {
-          const err = new Error('Please choose a JPEG, PNG, or WebP image.');
-          state.uploadState.error = err;
-          setUploadStatus(err.message, 'error');
-          return Promise.reject(err);
+        if (!ALLOWED_IMAGE_TYPES.has(String(file.type || '').toLowerCase())) {
+          state.error = new Error('Choose a JPEG, PNG, or WebP image.');
+          setUploadStatus(form, state.error.message, 'error');
+          toast('Invalid image type', state.error.message, 'error');
+          return Promise.reject(state.error);
         }
         if (file.size > 8 * 1024 * 1024) {
-          const err = new Error('Image must be 8 MB or smaller.');
-          state.uploadState.error = err;
-          setUploadStatus(err.message, 'error');
-          return Promise.reject(err);
+          state.error = new Error('Images must be 8 MB or smaller.');
+          setUploadStatus(form, state.error.message, 'error');
+          toast('File too large', state.error.message, 'error');
+          return Promise.reject(state.error);
         }
         if (file.size === 0) {
-          const err = new Error('Selected file is empty.');
-          state.uploadState.error = err;
-          setUploadStatus(err.message, 'error');
-          return Promise.reject(err);
+          state.error = new Error('The selected image is empty.');
+          setUploadStatus(form, state.error.message, 'error');
+          return Promise.reject(state.error);
         }
 
         const prevUrl = imageField.value;
         const localUrl = URL.createObjectURL(file);
-        updateImagePreview(localUrl);
+        updateImagePreview(form, localUrl);
         if (fileInput) fileInput.disabled = true;
-        setUploadStatus('Uploading image to R2…', '');
+        setUploadStatus(form, 'Uploading image to R2...', 'uploading');
 
         const task = (async function () {
           try {
-            const fd = new FormData();
-            fd.append('file', file, file.name);
-            const result = await api('/api/admin/upload', { method: 'POST', body: fd });
-            if (typeof result.url !== 'string') throw new Error('Upload did not return a media URL.');
+            const body = new FormData();
+            body.append('file', file, file.name);
+            const result = await api('/api/admin/upload', { method: 'POST', body: body });
+            if (typeof result.url !== 'string') throw new Error('Upload did not return an image URL.');
             imageField.value = result.url;
-            updateImagePreview(result.url);
-            setUploadStatus('Uploaded to R2: ' + result.url, 'ok');
-            showToast('Image uploaded', 'Attached ' + file.name + ' from R2.', 'success');
+            updateImagePreview(form, result.url);
+            setUploadStatus(form, 'Uploaded to R2 (' + result.url + ')', 'success');
+            toast('Image uploaded', 'Attached ' + file.name + ' to SKU form.', 'success');
           } finally {
             if (fileInput) fileInput.disabled = false;
           }
         })();
 
-        state.uploadState.promise = task;
+        state.promise = task;
         task.then(function () {
-          state.uploadState.promise = null;
+          state.promise = null;
           URL.revokeObjectURL(localUrl);
         }, function (err) {
-          state.uploadState.promise = null;
-          state.uploadState.error = err;
+          state.promise = null;
+          state.error = err;
           URL.revokeObjectURL(localUrl);
-          updateImagePreview(prevUrl);
-          setUploadStatus(err.message, 'error');
-          showToast('Upload failed', err.message, 'error');
+          updateImagePreview(form, prevUrl);
+          setUploadStatus(form, err.message, 'error');
+          toast('Upload failed', err.message, 'error');
         });
         return task;
       }
 
-      function parseTagsInput(tagsJson) {
-        try {
-          const arr = JSON.parse(tagsJson || '[]');
-          return Array.isArray(arr) ? arr.join(', ') : '';
-        } catch (e) {
-          return '';
-        }
+      async function waitForUpload(form) {
+        const state = uploadStates.get(form);
+        if (!state) return;
+        if (state.promise) await state.promise;
+        if (state.error) throw state.error;
       }
 
-      function resetSkuForm() {
-        state.editingSkuId = null;
-        state.uploadState = { promise: null, error: null };
-        skuForm.reset();
-        skuForm.elements.id.value = '';
-        skuForm.elements.unit.value = 'item';
-        skuForm.elements.unit_price_kes.value = '0';
-        skuForm.elements.active.checked = true;
-        updateImagePreview('');
-        setUploadStatus('Drop an image here or choose a JPEG, PNG, or WebP file to upload to R2.', '');
-        document.getElementById('sku-form-title').textContent = 'Add Catalogue Item';
-        document.getElementById('sku-form-subtitle').textContent = 'Create a new interior SKU or Kenyan BOQ rate in D1 and attach product imagery via R2.';
-        document.getElementById('sku-submit-btn').textContent = 'Add Catalogue Item';
-        document.getElementById('cancel-edit-sku').hidden = true;
-      }
-
-      function startEditSku(item) {
-        state.editingSkuId = String(item.id);
-        state.uploadState = { promise: null, error: null };
-        skuForm.elements.id.value = item.id;
-        skuForm.elements.sku_code.value = item.sku_code || '';
-        skuForm.elements.category.value = item.category || '';
-        skuForm.elements.name.value = item.name || '';
-        const unitSel = skuForm.elements.unit;
-        if (!Array.from(unitSel.options).some(function (o) { return o.value === item.unit; })) {
-          const opt = document.createElement('option');
-          opt.value = item.unit || 'item';
-          opt.textContent = item.unit || 'item';
-          unitSel.appendChild(opt);
-        }
-        unitSel.value = item.unit || 'item';
-        skuForm.elements.unit_price_kes.value = Number(item.unit_price_kes || 0);
-        skuForm.elements.badge.value = item.badge || '';
-        skuForm.elements.tags.value = parseTagsInput(item.tags_json);
-        skuForm.elements.image_url.value = item.image_url || '';
-        skuForm.elements.description.value = item.description || '';
-        skuForm.elements.active.checked = Number(item.active) === 1;
-        updateImagePreview(item.image_url || '');
-        setUploadStatus(item.image_url ? 'Current image attached.' : 'Drop an image here or choose a JPEG, PNG, or WebP file to upload to R2.', '');
-        document.getElementById('sku-form-title').textContent = 'Edit Catalogue Item · ' + (item.sku_code || '');
-        document.getElementById('sku-form-subtitle').textContent = 'Updating existing SKU in D1. Upload a new image or edit fields below.';
-        document.getElementById('sku-submit-btn').textContent = 'Save Changes';
-        document.getElementById('cancel-edit-sku').hidden = false;
-        document.getElementById('sku-editor-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      function buildSkuPayload() {
-        const fd = new FormData(skuForm);
-        const tags = String(fd.get('tags') || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-        return {
-          sku_code: String(fd.get('sku_code') || '').trim(),
-          category: String(fd.get('category') || '').trim(),
-          name: String(fd.get('name') || '').trim(),
-          unit: String(fd.get('unit') || 'item').trim(),
-          unit_price_kes: Number(fd.get('unit_price_kes') || 0),
-          badge: String(fd.get('badge') || '').trim(),
-          tags_json: JSON.stringify(tags),
-          image_url: String(fd.get('image_url') || '').trim(),
-          description: String(fd.get('description') || '').trim(),
-          active: skuForm.elements.active.checked ? 1 : 0
-        };
-      }
-
-      function populateCategoryFilter() {
-        const select = document.getElementById('catalog-category-filter');
-        const current = state.catalogCategory;
-        const categories = Array.from(new Set(state.catalog.map(function (c) { return c.category; }).filter(Boolean))).sort();
-        select.innerHTML = '<option value="All">All Categories (' + state.catalog.length + ')</option>' +
-          categories.map(function (cat) {
-            return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>';
-          }).join('');
-        select.value = categories.indexOf(current) >= 0 ? current : 'All';
-        state.catalogCategory = select.value;
-      }
-
-      function renderCatalogTable() {
-        const host = document.getElementById('catalog-table-host');
-        const q = state.catalogSearch.trim().toLowerCase();
-        const filtered = state.catalog.filter(function (item) {
-          if (state.catalogCategory !== 'All' && item.category !== state.catalogCategory) return false;
-          if (!q) return true;
-          return [item.sku_code, item.name, item.category, item.badge, item.tags_json]
-            .some(function (f) { return String(f || '').toLowerCase().includes(q); });
-        });
-
-        if (!filtered.length) {
-          host.innerHTML = '<div class="empty-state">No catalog items match your search or category filter.</div>';
-          return;
-        }
-
-        host.innerHTML = '<table><thead><tr>' +
-          '<th>Image</th><th>SKU</th><th>Name &amp; Category</th><th>Unit Rate (KES)</th>' +
-          '<th>Status</th><th style="text-align:right;">Actions</th>' +
-          '</tr></thead><tbody>' +
-          filtered.map(function (item) {
-            const isActive = Number(item.active) === 1;
-            const price = Number(item.unit_price_kes || 0);
-            const rateHtml = price > 0
-              ? '<span class="cell-main tabular">KES ' + price.toLocaleString('en-KE') + '</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>'
-              : '<span class="badge badge-unpriced">Unpriced</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>';
-            const thumbHtml = item.image_url
-              ? '<img class="sku-thumb" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '" loading="lazy">'
-              : '<div class="sku-thumb-empty">NO IMG</div>';
-            return '<tr>' +
-              '<td>' + thumbHtml + '</td>' +
-              '<td><span class="badge badge-mono">' + escapeHtml(item.sku_code) + '</span></td>' +
-              '<td><span class="cell-main">' + escapeHtml(item.name) + '</span>' +
-              '<span class="cell-sub">' + escapeHtml(item.category) + (item.badge ? ' · <strong>' + escapeHtml(item.badge) + '</strong>' : '') + '</span></td>' +
-              '<td>' + rateHtml + '</td>' +
-              '<td><button type="button" class="badge ' + (isActive ? 'badge-active' : 'badge-inactive') + '" data-toggle-active="' + escapeHtml(item.id) + '" style="cursor:pointer;" title="Toggle active status">' +
-              (isActive ? 'Active' : 'Inactive') + '</button></td>' +
-              '<td style="text-align:right;white-space:nowrap;">' +
-              '<button type="button" class="btn btn-outline btn-sm" data-edit-sku="' + escapeHtml(item.id) + '">Edit</button> ' +
-              '<button type="button" class="btn btn-destructive btn-sm" data-delete-sku="' + escapeHtml(item.id) + '">Delete</button>' +
-              '</td></tr>';
-          }).join('') +
-          '</tbody></table>';
-      }
-
-      async function loadCatalog() {
-        const host = document.getElementById('catalog-table-host');
-        host.innerHTML = '<div class="empty-state">Loading catalog…</div>';
-        try {
-          const result = await api('/api/admin/catalog');
-          state.catalog = Array.isArray(result.catalog) ? result.catalog : [];
-          populateCategoryFilter();
-          updateKpis();
-          renderCatalogTable();
-        } catch (err) {
-          host.innerHTML = '<div class="empty-state">Unable to load catalog.</div>';
-          showToast('Failed to load catalog', err.message, 'error');
-        }
-      }
-
-      /* ---------------- EVENT WIRING ---------------- */
-      document.getElementById('admin-tabs').addEventListener('click', function (e) {
-        const btn = e.target.closest && e.target.closest('button[data-tab]');
-        if (!btn) return;
-        const target = btn.dataset.tab;
-        const targetPanel = document.getElementById('panel-' + target);
-        if (!targetPanel) return;
-        document.querySelectorAll('#admin-tabs .tab-trigger').forEach(function (t) {
-          const active = t === btn;
-          t.classList.toggle('active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        document.querySelectorAll('.panel').forEach(function (p) {
-          const active = p === targetPanel;
-          p.classList.toggle('active', active);
-          p.hidden = !active;
-        });
-      });
-
-      document.getElementById('lead-status-pills').addEventListener('click', function (e) {
-        const btn = e.target.closest && e.target.closest('button[data-status]');
-        if (!btn) return;
-        state.leadStatus = btn.dataset.status;
-        document.querySelectorAll('#lead-status-pills .pill-btn').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-        });
-        loadLeads();
-      });
-
-      document.getElementById('lead-search').addEventListener('input', function (e) {
-        state.leadSearch = e.target.value;
-        renderLeadsTable();
-      });
-
-      document.getElementById('refresh-leads').addEventListener('click', loadLeads);
-      document.getElementById('refresh-catalog').addEventListener('click', loadCatalog);
-      document.getElementById('refresh-all').addEventListener('click', function () {
-        loadLeads();
-        loadCatalog();
-      });
-
-      document.getElementById('lead-table-host').addEventListener('click', function (e) {
-        const btn = e.target.closest && e.target.closest('[data-open-brief]');
-        if (!btn) return;
-        const lead = state.leadsById.get(String(btn.dataset.openBrief));
-        if (!lead) return;
-        state.previousFocus = btn;
-        openBriefDialog(lead);
-      });
-
-      briefDialog.addEventListener('click', function (e) {
-        const closeBtn = e.target.closest && e.target.closest('[data-close-brief]');
-        if (e.target === briefDialog || closeBtn) briefDialog.close();
-      });
-      briefDialog.addEventListener('close', function () {
-        if (state.previousFocus && document.contains(state.previousFocus)) state.previousFocus.focus();
-        state.previousFocus = null;
-      });
-      briefDialog.addEventListener('submit', async function (e) {
-        const form = e.target.closest && e.target.closest('.brief-edit-form');
-        if (!form) return;
-        e.preventDefault();
-        const submitBtn = form.querySelector('button[type="submit"]');
-        submitBtn.disabled = true;
-        try {
-          await api('/api/admin/leads/' + encodeURIComponent(form.dataset.id), {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              status: form.elements.status.value,
-              admin_notes: form.elements.admin_notes.value
-            })
-          });
-          showToast('Inquiry updated', 'Lead status and admin notes saved.', 'success');
-          briefDialog.close();
-          await loadLeads();
-        } catch (err) {
-          showToast('Update failed', err.message, 'error');
-          submitBtn.disabled = false;
-        }
-      });
-
-      // Image Uploader bindings
-      (function bindUploader() {
-        const zone = skuForm.querySelector('[data-upload-drop]');
-        const fileInput = skuForm.querySelector('[data-image-file]');
-        const imageField = skuForm.elements.image_url;
+      function bindImageUpload(form) {
+        const zone = form.querySelector('[data-upload-drop]');
+        const fileInput = form.querySelector('[data-image-file]');
+        const imageField = form.querySelector('[name="image_url"]');
+        if (!zone || !fileInput || !imageField) return;
 
         fileInput.addEventListener('change', function () {
           const file = fileInput.files && fileInput.files[0];
           fileInput.value = '';
-          if (file) uploadCatalogImage(file).catch(function () {});
+          if (file) uploadImage(form, file).catch(function () {});
         });
         zone.addEventListener('dragover', function (e) {
           e.preventDefault();
@@ -2503,74 +2445,296 @@ const ADMIN_HTML = `<!doctype html>
           e.preventDefault();
           zone.classList.remove('dragging');
           const file = e.dataTransfer && e.dataTransfer.files[0];
-          if (file) uploadCatalogImage(file).catch(function () {});
+          if (file) uploadImage(form, file).catch(function () {});
         });
         imageField.addEventListener('input', function () {
-          if (state.uploadState && !state.uploadState.promise) state.uploadState.error = null;
+          const state = uploadStates.get(form);
+          if (state && !state.promise) state.error = null;
           const val = imageField.value.trim();
-          updateImagePreview(val);
-          setUploadStatus(val ? 'Image URL set.' : 'Drop an image here or choose a JPEG, PNG, or WebP file to upload to R2.', '');
+          updateImagePreview(form, val);
+          setUploadStatus(form, val ? 'Image URL set.' : 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
         });
-      })();
+      }
 
+      /* ---------------- Interior BOQ Catalog ---------------- */
+      function parseTagsList(json) {
+        try {
+          const arr = JSON.parse(json || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function resetSkuForm() {
+        editingSkuId = '';
+        skuForm.reset();
+        skuForm.elements.id.value = '';
+        skuForm.elements.unit.value = 'item';
+        skuForm.elements.unit_price_kes.value = '0';
+        skuForm.elements.active.checked = true;
+        uploadStates.delete(skuForm);
+        updateImagePreview(skuForm, '');
+        setUploadStatus(skuForm, 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
+        document.getElementById('sku-editor-title').textContent = 'Add Catalogue Item';
+        document.getElementById('sku-editor-desc').textContent = 'Create a new interior SKU or click Edit on any catalog row below.';
+        document.getElementById('sku-submit-btn').textContent = 'Create Catalogue Item';
+        document.getElementById('cancel-edit-sku').hidden = true;
+      }
+
+      function populateSkuForm(item) {
+        editingSkuId = String(item.id);
+        skuForm.elements.id.value = editingSkuId;
+        skuForm.elements.sku_code.value = item.sku_code || '';
+        skuForm.elements.category.value = item.category || '';
+        skuForm.elements.name.value = item.name || '';
+        skuForm.elements.unit.value = item.unit || 'item';
+        skuForm.elements.unit_price_kes.value = String(Number(item.unit_price_kes || 0));
+        skuForm.elements.badge.value = item.badge || '';
+        skuForm.elements.tags.value = parseTagsList(item.tags_json).join(', ');
+        skuForm.elements.active.checked = Boolean(item.active === 1 || item.active === true);
+        skuForm.elements.image_url.value = item.image_url || '';
+        skuForm.elements.description.value = item.description || '';
+        uploadStates.delete(skuForm);
+        updateImagePreview(skuForm, item.image_url || '');
+        setUploadStatus(skuForm, item.image_url ? 'Current image attached.' : 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
+        document.getElementById('sku-editor-title').textContent = 'Edit Catalogue Item · ' + (item.sku_code || '');
+        document.getElementById('sku-editor-desc').textContent = 'Update specifications, pricing, or product imagery and save changes.';
+        document.getElementById('sku-submit-btn').textContent = 'Save Changes';
+        document.getElementById('cancel-edit-sku').hidden = false;
+        document.getElementById('sku-editor-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function buildSkuPayload(form) {
+        const tags = (form.elements.tags.value || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+        return {
+          sku_code: form.elements.sku_code.value.trim(),
+          category: form.elements.category.value.trim(),
+          name: form.elements.name.value.trim(),
+          unit: form.elements.unit.value.trim(),
+          unit_price_kes: Number(form.elements.unit_price_kes.value || 0),
+          badge: form.elements.badge.value.trim(),
+          tags_json: JSON.stringify(tags),
+          active: form.elements.active.checked ? 1 : 0,
+          image_url: form.elements.image_url.value.trim(),
+          description: form.elements.description.value.trim()
+        };
+      }
+
+      function populateCategoryFilters() {
+        const categories = Array.from(new Set(catalogItems.map(function (i) { return i.category; }).filter(Boolean))).sort();
+        const select = document.getElementById('catalog-category-filter');
+        const current = select.value || 'All';
+        select.innerHTML = '<option value="All">All Categories (' + categories.length + ')</option>' +
+          categories.map(function (cat) {
+            return '<option value="' + escapeHtml(cat) + '"' + (cat === current ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
+          }).join('');
+
+        const datalist = document.getElementById('category-options');
+        datalist.innerHTML = categories.map(function (cat) {
+          return '<option value="' + escapeHtml(cat) + '"></option>';
+        }).join('');
+      }
+
+      function renderCatalogTable() {
+        const host = document.getElementById('catalog-table');
+        const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+        const catFilter = document.getElementById('catalog-category-filter').value;
+
+        const filtered = catalogItems.filter(function (item) {
+          if (catFilter !== 'All' && item.category !== catFilter) return false;
+          if (!query) return true;
+          const tags = parseTagsList(item.tags_json).join(' ');
+          const hay = [item.sku_code, item.name, item.category, item.badge, tags].join(' ').toLowerCase();
+          return hay.indexOf(query) >= 0;
+        });
+
+        document.getElementById('catalog-showing-count').textContent =
+          'Showing ' + filtered.length + ' of ' + catalogItems.length + ' items';
+
+        if (!filtered.length) {
+          host.innerHTML = '<div class="empty-state">No catalog items match your search.</div>';
+          return;
+        }
+
+        host.innerHTML = '<table><thead><tr>' +
+          '<th>Image</th><th>SKU</th><th>Item &amp; Category</th><th>Unit &amp; Rate</th>' +
+          '<th>Status</th><th style="text-align:right;">Actions</th>' +
+          '</tr></thead><tbody>' +
+          filtered.map(function (item) {
+            const price = Number(item.unit_price_kes || 0);
+            const rateHtml = price > 0
+              ? '<span class="cell-title tabular-nums">KES ' + price.toLocaleString('en-KE') + '</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>'
+              : '<span class="badge badge-quoted">Unpriced</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>';
+            const isActive = Boolean(item.active === 1 || item.active === true);
+            const thumb = item.image_url
+              ? '<img class="sku-thumb" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '" loading="lazy">'
+              : '<div class="sku-thumb-empty">No img</div>';
+
+            return '<tr>' +
+              '<td>' + thumb + '</td>' +
+              '<td><span class="badge badge-mono">' + escapeHtml(item.sku_code) + '</span></td>' +
+              '<td><span class="cell-title">' + escapeHtml(item.name) + (item.badge ? ' <span class="badge badge-gold">' + escapeHtml(item.badge) + '</span>' : '') + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(item.category) + '</span></td>' +
+              '<td>' + rateHtml + '</td>' +
+              '<td><button type="button" class="badge ' + (isActive ? 'badge-won' : 'badge-neutral') + '" style="cursor:pointer;" data-toggle-active="' + escapeHtml(item.id) + '" title="Click to toggle active status">' + (isActive ? 'Active' : 'Inactive') + '</button></td>' +
+              '<td><div class="row-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-edit-sku="' + escapeHtml(item.id) + '">Edit</button>' +
+              '<button type="button" class="btn btn-destructive-outline btn-sm" data-delete-sku="' + escapeHtml(item.id) + '">Delete</button>' +
+              '</div></td>' +
+              '</tr>';
+          }).join('') +
+          '</tbody></table>';
+      }
+
+      async function loadCatalog() {
+        const host = document.getElementById('catalog-table');
+        host.innerHTML = '<div class="empty-state">Loading catalog...</div>';
+        try {
+          const result = await api('/api/admin/catalog');
+          catalogItems = result.catalog || [];
+          updateKpis();
+          populateCategoryFilters();
+          renderCatalogTable();
+        } catch (err) {
+          host.innerHTML = '<div class="empty-state">Unable to load catalog.</div>';
+          toast('Failed to load catalog', err.message, 'error');
+        }
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      document.querySelector('[role="tablist"]').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        const targetPanel = document.getElementById('panel-' + btn.dataset.tab);
+        if (!targetPanel) return;
+
+        document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+          const active = tab === btn;
+          tab.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.panel').forEach(function (panel) {
+          const active = panel === targetPanel;
+          panel.classList.toggle('active', active);
+          panel.hidden = !active;
+        });
+      });
+
+      document.getElementById('refresh-all').addEventListener('click', function () {
+        loadLeads();
+        loadCatalog();
+        toast('Refreshing data', 'Fetching latest inquiries and catalog SKUs.');
+      });
+
+      document.getElementById('lead-status-pills').addEventListener('click', function (e) {
+        const pill = e.target.closest('button[data-status]');
+        if (!pill) return;
+        currentLeadStatus = pill.dataset.status;
+        document.querySelectorAll('#lead-status-pills .pill-btn').forEach(function (b) {
+          b.classList.toggle('active', b === pill);
+        });
+        loadLeads();
+      });
+
+      document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
+      document.getElementById('catalog-search').addEventListener('input', renderCatalogTable);
+      document.getElementById('catalog-category-filter').addEventListener('change', renderCatalogTable);
+
+      document.getElementById('lead-table').addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-open-brief]');
+        if (!trigger) return;
+        const lead = visibleLeads.find(function (l) { return String(l.id) === trigger.dataset.openBrief; });
+        if (!lead) return;
+        previousFocus = trigger;
+        openBriefDialog(lead);
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog || e.target.closest('[data-close-brief]')) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener('close', function () {
+        if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+        previousFocus = null;
+      });
+
+      dialog.addEventListener('submit', async function (e) {
+        const form = e.target.closest('.brief-edit-form');
+        if (!form) return;
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          await api('/api/admin/leads/' + encodeURIComponent(form.dataset.id), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              status: form.elements.status.value,
+              admin_notes: form.elements.admin_notes.value
+            })
+          });
+          toast('Inquiry updated', 'Status and admin notes saved.', 'success');
+          dialog.close();
+          if (currentLeadStatus !== 'All') {
+            allLeadsCache = [];
+          }
+          await loadLeads();
+        } catch (err) {
+          toast('Update failed', err.message, 'error');
+          btn.disabled = false;
+        }
+      });
+
+      bindImageUpload(skuForm);
       document.getElementById('cancel-edit-sku').addEventListener('click', resetSkuForm);
+      document.getElementById('sku-reset-btn').addEventListener('click', resetSkuForm);
 
       skuForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        const submitBtn = document.getElementById('sku-submit-btn');
-        submitBtn.disabled = true;
+        const btn = document.getElementById('sku-submit-btn');
+        btn.disabled = true;
         try {
-          if (state.uploadState.promise) await state.uploadState.promise;
-          if (state.uploadState.error) throw state.uploadState.error;
-
-          const payload = buildSkuPayload();
-          if (state.editingSkuId) {
-            await api('/api/admin/catalog/' + encodeURIComponent(state.editingSkuId), {
+          await waitForUpload(skuForm);
+          const payload = buildSkuPayload(skuForm);
+          if (editingSkuId) {
+            await api('/api/admin/catalog/' + encodeURIComponent(editingSkuId), {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            showToast('SKU updated', payload.sku_code + ' saved to catalog.', 'success');
+            toast('Catalogue item saved', payload.sku_code + ' updated.', 'success');
           } else {
             await api('/api/admin/catalog', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            showToast('SKU created', payload.sku_code + ' added to catalog.', 'success');
+            toast('Catalogue item created', payload.sku_code + ' added to catalog.', 'success');
           }
           resetSkuForm();
           await loadCatalog();
         } catch (err) {
-          showToast('Save failed', err.message, 'error');
+          toast('Save failed', err.message, 'error');
         } finally {
-          submitBtn.disabled = false;
+          btn.disabled = false;
         }
       });
 
-      document.getElementById('catalog-search').addEventListener('input', function (e) {
-        state.catalogSearch = e.target.value;
-        renderCatalogTable();
-      });
-
-      document.getElementById('catalog-category-filter').addEventListener('change', function (e) {
-        state.catalogCategory = e.target.value;
-        renderCatalogTable();
-      });
-
-      document.getElementById('catalog-table-host').addEventListener('click', async function (e) {
-        const editBtn = e.target.closest && e.target.closest('[data-edit-sku]');
+      document.getElementById('catalog-table').addEventListener('click', async function (e) {
+        const editBtn = e.target.closest('[data-edit-sku]');
         if (editBtn) {
-          const item = state.catalog.find(function (c) { return String(c.id) === String(editBtn.dataset.editSku); });
-          if (item) startEditSku(item);
+          const item = catalogItems.find(function (i) { return String(i.id) === editBtn.dataset.editSku; });
+          if (item) populateSkuForm(item);
           return;
         }
 
-        const toggleBtn = e.target.closest && e.target.closest('[data-toggle-active]');
+        const toggleBtn = e.target.closest('[data-toggle-active]');
         if (toggleBtn) {
-          const item = state.catalog.find(function (c) { return String(c.id) === String(toggleBtn.dataset.toggleActive); });
+          const item = catalogItems.find(function (i) { return String(i.id) === toggleBtn.dataset.toggleActive; });
           if (!item) return;
-          const nextActive = Number(item.active) === 1 ? 0 : 1;
+          const nextActive = (item.active === 1 || item.active === true) ? 0 : 1;
           toggleBtn.disabled = true;
           try {
             await api('/api/admin/catalog/' + encodeURIComponent(item.id), {
@@ -2578,28 +2742,28 @@ const ADMIN_HTML = `<!doctype html>
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ active: nextActive })
             });
-            showToast('Status updated', item.sku_code + ' is now ' + (nextActive ? 'Active' : 'Inactive') + '.', 'success');
+            toast('Visibility updated', item.sku_code + ' is now ' + (nextActive ? 'Active' : 'Inactive') + '.', 'success');
             await loadCatalog();
           } catch (err) {
-            showToast('Toggle failed', err.message, 'error');
+            toast('Toggle failed', err.message, 'error');
             toggleBtn.disabled = false;
           }
           return;
         }
 
-        const delBtn = e.target.closest && e.target.closest('[data-delete-sku]');
+        const delBtn = e.target.closest('[data-delete-sku]');
         if (delBtn) {
-          const item = state.catalog.find(function (c) { return String(c.id) === String(delBtn.dataset.deleteSku); });
+          const item = catalogItems.find(function (i) { return String(i.id) === delBtn.dataset.deleteSku; });
           if (!item) return;
-          if (!window.confirm('Delete SKU "' + item.sku_code + ' · ' + item.name + '"? This cannot be undone.')) return;
+          if (!window.confirm('Delete "' + item.name + '" (' + item.sku_code + ')? This cannot be undone.')) return;
           delBtn.disabled = true;
           try {
             await api('/api/admin/catalog/' + encodeURIComponent(item.id), { method: 'DELETE' });
-            if (state.editingSkuId === String(item.id)) resetSkuForm();
-            showToast('SKU deleted', item.sku_code + ' removed from catalog.', 'success');
+            if (editingSkuId === String(item.id)) resetSkuForm();
+            toast('Catalogue item deleted', item.sku_code + ' removed.', 'success');
             await loadCatalog();
           } catch (err) {
-            showToast('Delete failed', err.message, 'error');
+            toast('Delete failed', err.message, 'error');
             delBtn.disabled = false;
           }
         }
