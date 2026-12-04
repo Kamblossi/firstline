@@ -1152,7 +1152,7 @@ const ADMIN_HTML = `<!doctype html>
         } catch (error) {
           // Existing inquiries store selected items as a pipe-delimited string.
         }
-        return text.split(/\s+\|\s+|\r?\n/).map(function (item) { return item.trim(); }).filter(Boolean);
+        return text.split(/\\s+\\|\\s+|\\r?\\n/).map(function (item) { return item.trim(); }).filter(Boolean);
       }
       function formattedDate(value) {
         if (!value) return 'Date unavailable';
@@ -1164,13 +1164,13 @@ const ADMIN_HTML = `<!doctype html>
         return '<span class="status-pill ' + safeStatus.toLowerCase() + '">' + safeStatus + '</span>';
       }
       function briefAttachment(lead) {
-        const url = /^\/media\/briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '')
+        const url = /^\\/media\\/briefs\\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '')
           ? lead.attachment_url
           : '';
         if (!url) return '<div class="note">No project attachment was provided.</div>';
 
         const name = String(lead.attachment_name || 'Project attachment');
-        const extension = (name.match(/\.([A-Za-z0-9]+)$/) || [])[1];
+        const extension = (name.match(/\\.([A-Za-z0-9]+)$/) || [])[1];
         const isImage = /^(jpg|jpeg|png|webp)$/i.test(extension || '');
         const safeUrl = escapeHtml(url);
         const safeName = escapeHtml(name);
@@ -1187,7 +1187,7 @@ const ADMIN_HTML = `<!doctype html>
           ? selectedItems.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join('')
           : '<li>No items selected.</li>';
         const phone = String(lead.phone || '');
-        const telephone = phone.replace(/[^\d+*#,;]/g, '');
+        const telephone = phone.replace(/[^\\d+*#,;]/g, '');
         const email = String(lead.email || '');
         const safeStatus = statuses.indexOf(lead.status) >= 0 ? lead.status : 'New';
         const details = [
