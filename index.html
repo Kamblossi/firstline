@@ -828,6 +828,12 @@
        8. 4-SECTOR TIMELINE & MIXED-CONTAINER ESTIMATOR (#estimator)
        ========================================================================= */
     .estimator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .boq-rate-panel { margin-top: 24px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+    .boq-rate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+    .boq-rate-card { padding: 14px; border: 1px solid var(--border); border-radius: var(--r-sm); background: #fff; }
+    .boq-rate-card strong { display: block; color: var(--charcoal); font-size: .82rem; }
+    .boq-rate-card small { display: block; color: var(--slate); margin-top: 3px; }
+    .boq-rate-card .rate-price { color: var(--terracotta); font-weight: 700; margin: 8px 0; }
     .est-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1527,7 +1533,7 @@
       <div class="section-head">
         <div>
           <span class="eyebrow">Firstline Interiors Direct Factory Collection &middot; 685+ Verified Spec Pages</span>
-          <h2>Browse All 9 Direct Factory Collections.</h2>
+          <h2>Browse Direct Factory Collections &amp; BOQ Rates.</h2>
         </div>
         <p>Inspect technical series across our Foshan &amp; Guangzhou factory network, search SKUs live, configure custom dimensions or frame finishes, and add specs directly into your Project Brief or request white-label spec sheets on WhatsApp.</p>
       </div>
@@ -1683,6 +1689,16 @@
             Load This Plan Into My BOQ Inquiry &rarr;
           </button>
         </div>
+      </div>
+      <div class="boq-rate-panel">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <span class="eyebrow">Indicative Kenya Rates</span>
+            <h3 style="margin:0;">Turnkey Interior BOQ Reference</h3>
+          </div>
+          <p>Starter supply-and-install benchmarks. Final rates depend on measurements, specifications and site conditions.</p>
+        </div>
+        <div class="boq-rate-grid" id="estimatorBoqRates"></div>
       </div>
     </div>
   </section>
@@ -2281,7 +2297,7 @@
          5. MASTER 9-CATEGORY DIRECT FACTORY COLLECTION (685+ SPEC PAGES)
             100% WHITE-LABELED FOR FIRSTLINE INTERIORS
          ----------------------------------------------------------------------- */
-      const CATALOGUES = [
+      let CATALOGUES = [
         {
           id: 'panels',
           num: '01',
@@ -2348,6 +2364,36 @@
               img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80',
               desc: 'Precision 3-meter aluminum corner, H-joiner & shadowline edge profiles in Matte Gold, Matte Black & Rose Gold paired with DE-02 through DE-07 decorative crown and baseboard trims.',
               tags: ['DE-02 to DE-07', 'Matte Gold / Black / Rose', '3m Anodized Alloy', 'Snap-Fit Bases']
+            },
+            {
+              sku: 'FLI-BOQ-GYP-001',
+              badge: 'Standard Gypsum Ceiling',
+              title: 'Standard gypsum board ceiling - supply and installation',
+              img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative Nairobi supply-and-install benchmark for a standard flat gypsum ceiling. Final rate depends on ceiling height, framing, access, board specification and site conditions.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'm²',
+              unit_price_kes: 2200
+            },
+            {
+              sku: 'FLI-BOQ-GYP-002',
+              badge: 'Feature Gypsum Ceiling',
+              title: 'Feature gypsum ceiling with coves and detailing',
+              img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative supply-and-install benchmark for a designed gypsum ceiling with detailing. Confirm drawings, lighting coordination and site conditions before quotation.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'm²',
+              unit_price_kes: 2800
+            },
+            {
+              sku: 'FLI-BOQ-WALL-001',
+              badge: 'Acoustic Wall Panels',
+              title: 'Decorative acoustic wall panels',
+              img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative installed rate for decorative acoustic wall-panel treatment using a standard project specification. NRC target, backing, fabric/finish, framing and coverage affect the final quote.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'm²',
+              unit_price_kes: 5500
             }
           ]
         },
@@ -2409,6 +2455,26 @@
               img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80',
               desc: 'Architectural 800×1350mm 0.618 golden-ratio slabs (8135P001), soft-touch Velvet porcelain (12R590H), and structured granular Rock Stone (KS61201R).',
               tags: ['8135P001 (800×1350)', '12R590H Velvet', 'KS61201R Rock Stone', 'High Wear Rating']
+            },
+            {
+              sku: 'FLI-BOQ-FLR-001',
+              badge: 'SPC Flooring',
+              title: 'SPC flooring - supply and installation',
+              img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative installed rate for standard SPC flooring, including normal installation consumables. Floor levelling, skirting, stairs and extensive preparation are excluded.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'm²',
+              unit_price_kes: 3200
+            },
+            {
+              sku: 'FLI-BOQ-FLR-002',
+              badge: 'Porcelain Tile Flooring',
+              title: 'Porcelain floor tile - supply and installation',
+              img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative supply-and-install benchmark for standard porcelain floor tile. Tile format, tile grade, substrate preparation, adhesive, grout and pattern affect the final rate.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'm²',
+              unit_price_kes: 3400
             }
           ]
         },
@@ -2526,6 +2592,26 @@
               img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80',
               desc: 'Full-height 2.8m minimalist hinged and soft-close aluminum sliding wardrobes built for master suites, multi-unit apartments & serviced residences.',
               tags: ['Full-Height 2.8m', 'Soft-Close Tracks', 'Multi-Unit Projects']
+            },
+            {
+              sku: 'FLI-BOQ-JOIN-001',
+              badge: 'Custom Kitchen Joinery',
+              title: 'Custom kitchen cabinetry - mid-range',
+              img: 'https://s3.poliform.it/2025/10/poliform-cucine-phoenix-lifestyle-01-1.jpg',
+              desc: 'Indicative mid-range custom kitchen cabinetry rate per linear metre, including standard carcasses, fronts, hardware and installation; worktops and appliances excluded unless specified.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'linear m',
+              unit_price_kes: 65000
+            },
+            {
+              sku: 'FLI-BOQ-JOIN-002',
+              badge: 'Fitted Wardrobe Joinery',
+              title: 'Fitted wardrobe joinery - mid-range',
+              img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80',
+              desc: 'Indicative fitted wardrobe rate per linear metre for a mid-range MDF/laminate specification with standard internals and installation. Final design and hardware affect the price.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'linear m',
+              unit_price_kes: 42000
             }
           ]
         },
@@ -2716,8 +2802,36 @@
             { sku: 'SB25-CLUB', badge: '2025 Edition · 03', title: 'Equestrian & Wine Club Feature Boards', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80', desc: 'Curated saddle-leather trimmed shadowbox boards featuring equestrian motifs & vintage cellar artifacts for private lounges.', tags: ['Private Lounges', 'Saddle Leather Trim', 'Hospitality Clubs'] },
             { sku: 'SB25-AUTO', badge: '2025 Edition · 04', title: 'Collector Supercar & Superbike Shadowboxes', img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', desc: 'Museum-mounted 3D scale supercar and superbike collector shadowboxes with technical blueprint backdrops.', tags: ['3D Scale Models', 'Blueprint Backdrop', 'Executive Studies'] }
           ]
+        },
+        {
+          id: 'architectural-lighting',
+          num: '10',
+          shortTitle: 'Architectural Lighting',
+          pages: '2 BOQ Rates',
+          items: [
+            {
+              sku: 'FLI-BOQ-LIGHT-001',
+              badge: 'LED Cove Lighting',
+              title: 'LED cove strip with channel and driver',
+              desc: 'Indicative supply-and-install rate for architectural LED cove lighting with standard aluminium channel and driver allowance. Dimming, control systems, access and wiring routes may change the rate.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'linear m',
+              unit_price_kes: 2500
+            },
+            {
+              sku: 'FLI-BOQ-LIGHT-002',
+              badge: 'Recessed LED Downlight',
+              title: 'Recessed LED downlight point',
+              desc: 'Indicative supply-and-install rate per recessed LED downlight point for standard access and wiring conditions. Premium fixtures, controls and circuit alterations are excluded.',
+              tags: ['Supply & Install', 'Indicative 2026 Rate'],
+              unit: 'point',
+              unit_price_kes: 2500
+            }
+          ]
         }
       ];
+
+      const STATIC_CATALOGUES = CATALOGUES;
 
       /* -----------------------------------------------------------------------
          6. SIGNATURE SPACES LOOKBOOK DATA (6 SPACES)
@@ -3027,13 +3141,13 @@
          ----------------------------------------------------------------------- */
       function renderCatalogueTabs() {
         const host = document.getElementById('catTabsScroll');
-        host.innerHTML = CATALOGUES.map(function (c) {
+        host.innerHTML = CATALOGUES.map(function (c, index) {
           const active = c.id === state.activeCatId;
           return (
             '<button type="button" class="cat-tab' + (active ? ' active' : '') + '" data-cat-tab="' + esc(c.id) + '" role="tab" aria-selected="' + active + '">' +
               '<div class="cat-tab-meta">' +
-                '<span class="cat-tab-num">Collection ' + esc(c.num) + '</span>' +
-                '<span class="cat-tab-pg">' + esc(c.pages) + '</span>' +
+                '<span class="cat-tab-num">Collection ' + esc(c.num || String(index + 1).padStart(2, '0')) + '</span>' +
+                '<span class="cat-tab-pg">' + esc(c.pages || (c.items.length + ' Items')) + '</span>' +
               '</div>' +
               '<strong>' + esc(c.shortTitle) + '</strong>' +
             '</button>'
@@ -3129,6 +3243,10 @@
             const label = cat.shortTitle + ' [' + item.sku + ']: ' + item.title;
             const added = isInBrief(label);
             const origIndex = cat.items.indexOf(item);
+            const priceMarkup = Number(item.unit_price_kes) > 0
+              ? '<p style="font-size:.76rem; font-weight:700; color:var(--terracotta);">Indicative rate: KES ' +
+                Number(item.unit_price_kes).toLocaleString('en-KE') + ' / ' + esc(item.unit || 'item') + '</p>'
+              : '';
             return (
               '<article class="prod-card' + (added ? ' in-brief' : '') + '">' +
                 '<div>' +
@@ -3140,6 +3258,7 @@
                   '<div class="prod-body">' +
                     '<h4>' + esc(item.title) + '</h4>' +
                     '<p>' + esc(item.desc) + '</p>' +
+                    priceMarkup +
                     '<div class="tag-row">' +
                       (item.tags || []).map(function (t) {
                         const isClinical = /hospital|clinical|grab|sensor/i.test(t);
@@ -3162,6 +3281,107 @@
         }
 
         document.getElementById('catalogStage').innerHTML = html;
+      }
+
+      function renderEstimatorBoqRates() {
+        const host = document.getElementById('estimatorBoqRates');
+        const rateItems = [];
+        CATALOGUES.forEach(function (category) {
+          category.items.forEach(function (item) {
+            if (Number(item.unit_price_kes) > 0) rateItems.push(item);
+          });
+        });
+
+        if (!rateItems.length) {
+          host.innerHTML = '<p style="color:var(--slate);">BOQ rates are unavailable right now. You can still add items from the catalog to your project brief.</p>';
+          return;
+        }
+
+        const formatter = new Intl.NumberFormat('en-KE');
+        host.innerHTML = rateItems.map(function (item) {
+          const unit = item.unit || 'item';
+          const price = formatter.format(Number(item.unit_price_kes));
+          const briefLabel = 'Interior BOQ [' + item.sku + ']: ' + item.title + ' — KES ' + price + ' / ' + unit;
+          return (
+            '<article class="boq-rate-card">' +
+              '<strong>' + esc(item.title) + '</strong>' +
+              '<small>' + esc(item.sku) + '</small>' +
+              '<div class="rate-price">KES ' + price + ' / ' + esc(unit) + '</div>' +
+              '<button type="button" class="btn btn-sm btn-outline" data-rate-brief="' + esc(briefLabel) + '">Add to Project Brief</button>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function hydrateCatalogFromApi() {
+        fetch('/api/catalog')
+          .then(function (response) {
+            if (!response.ok) throw new Error('Catalog API returned ' + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            if (!result || !Array.isArray(result.catalog) || result.catalog.length === 0) return;
+
+            const categories = [];
+            const byTitle = Object.create(null);
+            STATIC_CATALOGUES.forEach(function (baseCategory) {
+              const category = Object.assign({}, baseCategory, { items: [] });
+              byTitle[baseCategory.shortTitle.toLowerCase()] = category;
+              categories.push(category);
+            });
+
+            result.catalog.forEach(function (row) {
+              const title = String(row.category || 'Interior BOQ');
+              let category = byTitle[title.toLowerCase()];
+              if (!category) {
+                category = {
+                  id: 'db-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                  num: String(categories.length + 1).padStart(2, '0'),
+                  shortTitle: title,
+                  pages: 'BOQ Rates',
+                  items: []
+                };
+                byTitle[title.toLowerCase()] = category;
+                categories.push(category);
+              }
+
+              const baseCategory = STATIC_CATALOGUES.find(function (entry) {
+                return entry.shortTitle.toLowerCase() === title.toLowerCase();
+              });
+              const baseItem = baseCategory && baseCategory.items.find(function (item) {
+                return item.sku === row.sku_code;
+              });
+              let tags = [];
+              try {
+                const parsedTags = JSON.parse(row.tags_json || '[]');
+                if (Array.isArray(parsedTags)) tags = parsedTags;
+              } catch (error) {
+                console.warn('Ignoring invalid catalog tags for ' + row.sku_code, error);
+              }
+
+              category.items.push(Object.assign({}, baseItem || {}, {
+                sku: row.sku_code,
+                badge: row.badge || (baseItem && baseItem.badge) || title,
+                title: row.name,
+                img: row.image_url || (baseItem && baseItem.img) || STATIC_CATALOGUES[0].items[0].img,
+                desc: row.description || (baseItem && baseItem.desc) || '',
+                tags: tags.length ? tags : ((baseItem && baseItem.tags) || []),
+                unit: row.unit || 'item',
+                unit_price_kes: Number(row.unit_price_kes) || 0
+              }));
+            });
+
+            CATALOGUES = categories.filter(function (category) { return category.items.length > 0; });
+            if (!CATALOGUES.some(function (category) { return category.id === state.activeCatId; })) {
+              state.activeCatId = CATALOGUES[0].id;
+            }
+            renderCatalogueTabs();
+            renderActiveCatalogue();
+            renderEstimatorBoqRates();
+          })
+          .catch(function (error) {
+            console.warn('Using built-in catalog because the catalog API is unavailable.', error);
+          });
       }
 
       /* -----------------------------------------------------------------------
@@ -3412,6 +3632,12 @@
 
         document.addEventListener('click', function (e) {
           const target = e.target;
+
+          const rateBriefBtn = target.closest('[data-rate-brief]');
+          if (rateBriefBtn) {
+            addBriefItem(rateBriefBtn.getAttribute('data-rate-brief'));
+            return;
+          }
 
           const closeBtn = target.closest('[data-close-modal]');
           if (closeBtn) {
@@ -3764,10 +3990,12 @@
         renderHealthcareGrid();
         renderCatalogueTabs();
         renderActiveCatalogue();
+        renderEstimatorBoqRates();
         renderLookbook();
         updateEstimator();
         syncBriefUI();
         bindEvents();
+        hydrateCatalogFromApi();
       }
 
       if (document.readyState === 'loading') {

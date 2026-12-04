@@ -11,5 +11,12 @@
       "binding": "FIRSTLINE_LEADS",
       "id": "89cf70c64eb5472681a5ea874babc575"
     }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "firstline-db",
+      "database_id": "6a9e3dd2-3da7-43d1-ba38-40866f6b91c9"
+    }
   ]
 }
