@@ -4,12 +4,26 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html"]
   },
   "kv_namespaces": [
     {
       "binding": "FIRSTLINE_LEADS",
       "id": "89cf70c64eb5472681a5ea874babc575"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "firstline-db",
+      "database_id": "6a9e3dd2-3da7-43d1-ba38-40866f6b91c9"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "firstline-media"
     }
   ]
 }

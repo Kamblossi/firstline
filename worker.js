@@ -1,5 +1,35 @@
 const LEAD_PREFIX = 'lead:';
+const SUPPORTED_LANGS = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
+const GEO_COUNTRY_LANG = {
+  FR: 'fr',
+  PT: 'pt',
+  IT: 'it',
+  ES: 'es',
+  AE: 'ar'
+};
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
+const ALLOWED_MEDIA_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'application/pdf'
+]);
+const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
+const CATALOG_COLUMNS = [
+  'id',
+  'sku_code',
+  'category',
+  'name',
+  'unit',
+  'unit_price_kes',
+  'description',
+  'image_url',
+  'active',
+  'created_at',
+  'badge',
+  'tags_json'
+];
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -17,6 +47,160 @@ function jsonResponse(body, status = 200, headers = {}) {
       ...headers
     }
   });
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function parseSelectedBriefItems(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value !== 'string' || !value.trim()) return [];
+
+  const text = value.trim();
+  try {
+    const parsed = JSON.parse(text);
+    if (Array.isArray(parsed)) {
+      return parsed.map((item) => String(item).trim()).filter(Boolean);
+    }
+  } catch {
+    // Existing submissions store these items as a pipe-delimited string.
+  }
+
+  return text.split(/\s+\|\s+|\r?\n/).map((item) => item.trim()).filter(Boolean);
+}
+
+function buildBriefEmailHtml(inquiry, origin) {
+  const selectedItems = parseSelectedBriefItems(inquiry.selected_brief_items);
+  const attachmentUrl = inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')
+    ? `${origin}${inquiry.attachment_url}`
+    : '';
+  const itemList = selectedItems.length
+    ? selectedItems.map((item) => `<li style="padding:8px 0;border-bottom:1px solid #e8edf2;">${escapeHtml(item)}</li>`).join('')
+    : '<li style="padding:8px 0;">No items selected.</li>';
+
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:24px 12px;background:#f4f7fa;color:#182637;font:15px/1.5 Arial,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3eb;border-radius:12px;overflow:hidden;">
+    <header style="padding:22px 26px;background:#132238;color:#fff;">
+      <div style="font-size:12px;letter-spacing:2px;color:#d9c39d;">FIRSTLINE INTERIORS · PROJECT BRIEF</div>
+      <h1 style="margin:8px 0 2px;font-size:23px;">${escapeHtml(inquiry.ref)}</h1>
+      <div style="color:#dbe3ec;font-size:13px;">Submitted ${escapeHtml(inquiry.submitted_at)}</div>
+    </header>
+    <main style="padding:24px 26px;">
+      <h2 style="margin:0 0 12px;color:#132238;font-size:17px;">Client &amp; Site Details</h2>
+      <table role="presentation" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;width:34%;">Client</td><td style="padding:7px 0;"><strong>${escapeHtml(inquiry.name)}</strong></td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Phone</td><td style="padding:7px 0;">${escapeHtml(inquiry.phone)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Email</td><td style="padding:7px 0;">${escapeHtml(inquiry.email)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Project location</td><td style="padding:7px 0;">${escapeHtml(inquiry.location)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Scope</td><td style="padding:7px 0;">${escapeHtml(inquiry.scope || 'Not specified')}</td></tr>
+      </table>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 10px;color:#132238;font-size:17px;">Estimator Summary</h2>
+        <div style="padding:14px 16px;background:#f4f7fa;border-left:3px solid #c49b58;border-radius:4px;white-space:pre-wrap;">${escapeHtml(inquiry.estimator_summary || 'No estimator summary provided.')}</div>
+      </section>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Selected Brief Items</h2>
+        <ul style="margin:0;padding-left:22px;">${itemList}</ul>
+      </section>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Project Notes</h2>
+        <div style="white-space:pre-wrap;">${escapeHtml(inquiry.notes || 'No additional notes.')}</div>
+      </section>
+      ${attachmentUrl ? `<p style="margin:22px 0 0;"><a href="${escapeHtml(attachmentUrl)}" style="display:inline-block;padding:10px 15px;background:#132238;color:#fff;text-decoration:none;border-radius:6px;">Open project attachment${inquiry.attachment_name ? `: ${escapeHtml(inquiry.attachment_name)}` : ''}</a></p>` : ''}
+    </main>
+  </div>
+</body>
+</html>`;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function sendBriefNotification(inquiry, origin, env) {
+  if (!env.RESEND_API_KEY) {
+    console.warn('Inquiry email skipped because RESEND_API_KEY is not configured.');
+    return;
+  }
+
+  const payload = {
+    from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <onboarding@resend.dev>',
+    to: ['projects@firstlineinteriors.co.ke'],
+    subject: `New Firstline Interiors Project Brief: ${inquiry.ref}`,
+    html: buildBriefEmailHtml(inquiry, origin)
+  };
+
+  if (inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')) {
+    const match = inquiry.attachment_url.match(
+      /^\/media\/(briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
+    );
+    if (match && !env.MEDIA) {
+      console.error('Media storage is unavailable for inquiry email attachment.');
+    } else if (match) {
+      try {
+        const object = await env.MEDIA.get(match[1]);
+        if (object) {
+          if (object.size > MAX_MEDIA_BYTES) {
+            console.error('Inquiry attachment exceeds the email attachment size limit.');
+          } else {
+            payload.attachments = [{
+              filename: inquiry.attachment_name || match[1].split('/').pop(),
+              content: arrayBufferToBase64(await object.arrayBuffer()),
+              content_type: object.httpMetadata && object.httpMetadata.contentType
+                ? object.httpMetadata.contentType
+                : 'application/octet-stream'
+            }];
+          }
+        } else {
+          console.error('Inquiry attachment was not found in R2.');
+        }
+      } catch (error) {
+        console.error('Unable to retrieve inquiry attachment for email.', error);
+      }
+    }
+  }
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const details = (await response.text()).slice(0, 1000);
+      console.error('Resend rejected the inquiry email.', response.status, details);
+    }
+  } catch (error) {
+    console.error('Unable to send inquiry email through Resend.', error);
+  }
+}
+
+function methodNotAllowed(allow) {
+  return jsonResponse(
+    { ok: false, error: 'Method not allowed.' },
+    405,
+    { Allow: allow }
+  );
 }
 
 async function readBody(request) {
@@ -50,6 +234,25 @@ async function readBody(request) {
     offset += chunk.byteLength;
   }
   return body;
+}
+
+async function parseJsonBody(request) {
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().startsWith('application/json')) {
+    throw new HttpError(415, 'Use application/json for this request.');
+  }
+
+  let data;
+  try {
+    data = JSON.parse(new TextDecoder().decode(await readBody(request)));
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    throw new HttpError(400, 'Request body must contain valid JSON.');
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new HttpError(400, 'Request body must be an object.');
+  }
+  return data;
 }
 
 async function parseSubmission(request) {
@@ -96,7 +299,8 @@ async function parseSubmission(request) {
       'selected_brief_items',
       'estimator_summary',
       'notes',
-      'attachment_name'
+      'attachment_name',
+      'attachment_url'
     ]) {
       const value = form.get(field);
       if (typeof value === 'string') data[field] = value;
@@ -150,33 +354,98 @@ function normalizeLead(data) {
     estimator_summary: readText(data, 'estimator_summary', 1000),
     notes: readText(data, 'notes', 5000),
     attachment_name: readText(data, 'attachment_name', 255),
-    submittedAt: new Date().toISOString()
+    attachment_url: readText(data, 'attachment_url', 2048),
+    submitted_at: new Date().toISOString()
   };
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
     throw new HttpError(400, 'Enter a valid email address.');
   }
   lead.attachment_name = lead.attachment_name.replace(/[\\/\u0000-\u001f]/g, '');
+  if (lead.attachment_url && !/^\/media\/briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url)) {
+    throw new HttpError(400, 'The attachment_url field is invalid.');
+  }
   return lead;
 }
 
-async function submitInquiry(request, env) {
-  if (!env.FIRSTLINE_LEADS) {
-    return jsonResponse({ ok: false, error: 'Lead storage is unavailable.' }, 503);
+async function submitInquiry(request, env, ctx) {
+  if (!env.DB || !env.FIRSTLINE_LEADS) {
+    return jsonResponse(
+      { ok: false, error: 'Inquiry storage is unavailable.' },
+      503
+    );
   }
 
+  let lead;
   try {
-    const lead = normalizeLead(await parseSubmission(request));
-    const key = `${LEAD_PREFIX}${Date.now()}:${lead.ref}`;
-    await env.FIRSTLINE_LEADS.put(key, JSON.stringify(lead));
-    return jsonResponse({ ok: true, ref: lead.ref });
+    lead = normalizeLead(await parseSubmission(request));
   } catch (error) {
     if (error instanceof HttpError) {
       return jsonResponse({ ok: false, error: error.message }, error.status);
     }
-    console.error('Unable to save BOQ inquiry.', error);
+    console.error('Unable to parse BOQ inquiry.', error);
+    return jsonResponse({ ok: false, error: 'Unable to process the inquiry.' }, 500);
+  }
+
+  const id = crypto.randomUUID();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO inquiries (
+        id, ref, name, phone, email, location, scope, selected_brief_items,
+        estimator_summary, notes, attachment_name, attachment_url, submitted_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        id,
+        lead.ref,
+        lead.name,
+        lead.phone,
+        lead.email,
+        lead.location,
+        lead.scope,
+        lead.selected_brief_items,
+        lead.estimator_summary,
+        lead.notes,
+        lead.attachment_name,
+        lead.attachment_url,
+        lead.submitted_at
+      )
+      .run();
+  } catch (error) {
+    if (String(error && error.message).includes('UNIQUE constraint failed')) {
+      return jsonResponse(
+        { ok: false, error: 'This inquiry reference has already been submitted.' },
+        409
+      );
+    }
+    console.error('Unable to insert BOQ inquiry into D1.', error);
     return jsonResponse({ ok: false, error: 'Unable to save the inquiry.' }, 500);
   }
+
+  try {
+    await env.FIRSTLINE_LEADS.put(
+      `${LEAD_PREFIX}${Date.now()}:${lead.ref}`,
+      JSON.stringify({
+        ...lead,
+        id,
+        status: 'New',
+        submittedAt: lead.submitted_at
+      })
+    );
+  } catch (error) {
+    console.error('D1 inquiry saved but KV redundancy write failed.', error);
+    return jsonResponse(
+      {
+        ok: false,
+        ref: lead.ref,
+        error: 'Inquiry was saved to the CRM, but the KV backup failed. Contact Firstline with this reference.'
+      },
+      503
+    );
+  }
+
+  ctx.waitUntil(sendBriefNotification(lead, new URL(request.url).origin, env));
+  return jsonResponse({ ok: true, ref: lead.ref });
 }
 
 function constantTimeEqual(left, right) {
@@ -210,7 +479,51 @@ function isAuthorized(request, passcode) {
   }
 }
 
-async function readLeads(kv) {
+function requireAdmin(request, env) {
+  if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) {
+    return jsonResponse(
+      { ok: false, error: 'Admin access is not configured. Set ADMIN_PASSCODE to at least 16 characters.' },
+      503
+    );
+  }
+  if (!isAuthorized(request, env.ADMIN_PASSCODE)) {
+    return jsonResponse(
+      { ok: false, error: 'Unauthorized' },
+      401,
+      { 'WWW-Authenticate': 'Basic realm="Firstline admin", charset="UTF-8"' }
+    );
+  }
+  return null;
+}
+
+function requireSameOrigin(request) {
+  if (request.headers.get('origin') !== new URL(request.url).origin) {
+    return jsonResponse({ ok: false, error: 'Cross-origin admin updates are not allowed.' }, 403);
+  }
+  return null;
+}
+
+function csvCell(value) {
+  const text = value == null ? '' : String(value);
+  const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+}
+
+function csvResponse(columns, rows, filename) {
+  const lines = [
+    columns.map(csvCell).join(','),
+    ...rows.map((row) => columns.map((column) => csvCell(row[column])).join(','))
+  ];
+  return new Response(`\uFEFF${lines.join('\r\n')}`, {
+    headers: {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'no-store'
+    }
+  });
+}
+
+async function readKvLeads(kv) {
   const keys = [];
   let cursor;
 
@@ -237,34 +550,12 @@ async function readLeads(kv) {
     .sort((left, right) => Date.parse(right.submittedAt) - Date.parse(left.submittedAt));
 }
 
-function csvCell(value) {
-  const text = value == null ? '' : String(value);
-  const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
-  return `"${safeText.replace(/"/g, '""')}"`;
-}
-
-async function listLeads(request, env) {
-  if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) {
-    return jsonResponse(
-      { ok: false, error: 'Admin access is not configured. Set a passcode of at least 16 characters.' },
-      503
-    );
-  }
-
-  if (!isAuthorized(request, env.ADMIN_PASSCODE)) {
-    return jsonResponse(
-      { ok: false, error: 'Unauthorized' },
-      401,
-      { 'WWW-Authenticate': 'Basic realm="Firstline leads", charset="UTF-8"' }
-    );
-  }
-
+async function handleKvLeads(request, env) {
   if (!env.FIRSTLINE_LEADS) {
     return jsonResponse({ ok: false, error: 'Lead storage is unavailable.' }, 503);
   }
-
   try {
-    const leads = await readLeads(env.FIRSTLINE_LEADS);
+    const leads = await readKvLeads(env.FIRSTLINE_LEADS);
     if (new URL(request.url).searchParams.get('format') === 'csv') {
       const columns = [
         'ref',
@@ -277,57 +568,2347 @@ async function listLeads(request, env) {
         'estimator_summary',
         'notes',
         'attachment_name',
+        'attachment_url',
         'submittedAt'
       ];
-      const rows = [
-        columns.map(csvCell).join(','),
-        ...leads.map((lead) => columns.map((column) => csvCell(lead[column])).join(','))
-      ];
-      return new Response(`\uFEFF${rows.join('\r\n')}`, {
-        headers: {
-          'Content-Type': 'text/csv; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="firstline-leads.csv"',
-          'Cache-Control': 'no-store'
-        }
-      });
+      return csvResponse(columns, leads, 'firstline-leads-kv.csv');
     }
-
     return jsonResponse({ ok: true, leads });
   } catch (error) {
-    if (error instanceof HttpError) {
-      return jsonResponse({ ok: false, error: error.message }, error.status);
-    }
-    console.error('Unable to read BOQ inquiries.', error);
+    console.error('Unable to read KV inquiries.', error);
     return jsonResponse({ ok: false, error: 'Unable to retrieve leads.' }, 500);
   }
 }
 
+async function handlePublicCatalog(request, env) {
+  if (request.method !== 'GET') return methodNotAllowed('GET');
+  if (!env.DB) return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 503);
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT sku_code, category, name, unit, unit_price_kes, description,
+        image_url, badge, tags_json
+       FROM catalog_skus
+       WHERE active = 1
+       ORDER BY category, name`
+    ).all();
+    return jsonResponse({ ok: true, catalog: results });
+  } catch (error) {
+    console.error('Unable to read public catalog from D1.', error);
+    return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 500);
+  }
+}
+
+function adminHtmlResponse() {
+  return new Response(ADMIN_HTML, {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' https: data: blob:"
+    }
+  });
+}
+
+function validatedStatus(value) {
+  if (!LEAD_STATUSES.includes(value)) {
+    throw new HttpError(400, 'Status must be New, Quoted, or Won.');
+  }
+  return value;
+}
+
+async function adminLeads(request, env, exportCsv = false) {
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+
+  const status = new URL(request.url).searchParams.get('status') || 'All';
+  if (status !== 'All' && !LEAD_STATUSES.includes(status)) {
+    return jsonResponse({ ok: false, error: 'Invalid lead status filter.' }, 400);
+  }
+
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT id, ref, name, phone, email, location, scope, selected_brief_items,
+        estimator_summary, notes, attachment_name, attachment_url, status,
+        admin_notes, submitted_at
+       FROM inquiries
+       WHERE (? = 'All' OR status = ?)
+       ORDER BY submitted_at DESC
+       LIMIT 1000`
+    )
+      .bind(status, status)
+      .all();
+
+    const columns = [
+      'ref',
+      'name',
+      'phone',
+      'email',
+      'location',
+      'scope',
+      'selected_brief_items',
+      'estimator_summary',
+      'notes',
+      'attachment_name',
+      'attachment_url',
+      'status',
+      'admin_notes',
+      'submitted_at'
+    ];
+    if (exportCsv) return csvResponse(columns, results, 'firstline-inquiries.csv');
+    return jsonResponse({ ok: true, inquiries: results });
+  } catch (error) {
+    console.error('Unable to read D1 inquiries.', error);
+    return jsonResponse({ ok: false, error: 'Unable to retrieve inquiries.' }, 500);
+  }
+}
+
+async function updateAdminLead(request, env, id) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+
+  try {
+    const body = await parseJsonBody(request);
+    const status = validatedStatus(body.status);
+    const adminNotes = readText(body, 'admin_notes', 5000);
+    const result = await env.DB.prepare(
+      'UPDATE inquiries SET status = ?, admin_notes = ? WHERE id = ?'
+    )
+      .bind(status, adminNotes, id)
+      .run();
+    if (!result.meta || result.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Inquiry not found.' }, 404);
+    }
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, error: error.message }, error.status);
+    }
+    console.error('Unable to update D1 inquiry.', error);
+    return jsonResponse({ ok: false, error: 'Unable to update inquiry.' }, 500);
+  }
+}
+
+function normalizeCatalogInput(data, existing = {}) {
+  const merged = { ...existing, ...data };
+  const skuCode = readText(merged, 'sku_code', 120, true);
+  const category = readText(merged, 'category', 120, true);
+  const name = readText(merged, 'name', 240, true);
+  const unit = readText(merged, 'unit', 40, true);
+  const description = readText(merged, 'description', 3000);
+  const imageUrl = readText(merged, 'image_url', 2048);
+  const badge = readText(merged, 'badge', 120);
+  const price = Number(merged.unit_price_kes);
+  if (!Number.isSafeInteger(price) || price < 0) {
+    throw new HttpError(400, 'Unit price must be a non-negative whole number of KES.');
+  }
+
+  let active;
+  if (merged.active === true || merged.active === 1 || merged.active === '1') {
+    active = 1;
+  } else if (merged.active === false || merged.active === 0 || merged.active === '0') {
+    active = 0;
+  } else {
+    throw new HttpError(400, 'Active must be true or false.');
+  }
+
+  let tags;
+  try {
+    tags = typeof merged.tags_json === 'string'
+      ? JSON.parse(merged.tags_json)
+      : merged.tags_json;
+  } catch {
+    throw new HttpError(400, 'Tags must be a JSON array of text values.');
+  }
+  if (!Array.isArray(tags) || tags.length > 20 || tags.some((tag) => typeof tag !== 'string' || tag.length > 80)) {
+    throw new HttpError(400, 'Tags must be a JSON array of up to 20 short text values.');
+  }
+
+  if (imageUrl && !imageUrl.startsWith('/') && !/^https?:\/\//i.test(imageUrl)) {
+    throw new HttpError(400, 'Image URL must be a relative path or an HTTP(S) URL.');
+  }
+
+  return {
+    sku_code: skuCode,
+    category,
+    name,
+    unit,
+    unit_price_kes: price,
+    description,
+    image_url: imageUrl,
+    badge,
+    tags_json: JSON.stringify(tags),
+    active
+  };
+}
+
+function catalogResponseRow(row) {
+  return Object.fromEntries(CATALOG_COLUMNS.map((column) => [column, row[column]]));
+}
+
+async function adminCatalog(request, env) {
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT ${CATALOG_COLUMNS.join(', ')}
+       FROM catalog_skus
+       ORDER BY category, name`
+    ).all();
+    return jsonResponse({ ok: true, catalog: results });
+  } catch (error) {
+    console.error('Unable to read admin catalog.', error);
+    return jsonResponse({ ok: false, error: 'Unable to retrieve catalog.' }, 500);
+  }
+}
+
+async function createCatalogItem(request, env) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+
+  try {
+    const data = normalizeCatalogInput(await parseJsonBody(request));
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      `INSERT INTO catalog_skus (
+        id, sku_code, category, name, unit, unit_price_kes, description,
+        image_url, active, badge, tags_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        id,
+        data.sku_code,
+        data.category,
+        data.name,
+        data.unit,
+        data.unit_price_kes,
+        data.description,
+        data.image_url,
+        data.active,
+        data.badge,
+        data.tags_json
+      )
+      .run();
+    return jsonResponse({ ok: true, id }, 201);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, error: error.message }, error.status);
+    }
+    console.error('Unable to create catalog item.', error);
+    return jsonResponse({ ok: false, error: 'Unable to create catalog item.' }, 500);
+  }
+}
+
+async function updateCatalogItem(request, env, id) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+
+  try {
+    const existing = await env.DB.prepare(
+      `SELECT ${CATALOG_COLUMNS.join(', ')} FROM catalog_skus WHERE id = ?`
+    )
+      .bind(id)
+      .first();
+    if (!existing) return jsonResponse({ ok: false, error: 'Catalog item not found.' }, 404);
+
+    const data = normalizeCatalogInput(await parseJsonBody(request), existing);
+    const result = await env.DB.prepare(
+      `UPDATE catalog_skus
+       SET sku_code = ?, category = ?, name = ?, unit = ?, unit_price_kes = ?,
+         description = ?, image_url = ?, active = ?, badge = ?, tags_json = ?
+       WHERE id = ?`
+    )
+      .bind(
+        data.sku_code,
+        data.category,
+        data.name,
+        data.unit,
+        data.unit_price_kes,
+        data.description,
+        data.image_url,
+        data.active,
+        data.badge,
+        data.tags_json,
+        id
+      )
+      .run();
+    if (!result.meta || result.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Catalog item was not changed.' }, 404);
+    }
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, error: error.message }, error.status);
+    }
+    console.error('Unable to update catalog item.', error);
+    return jsonResponse({ ok: false, error: 'Unable to update catalog item.' }, 500);
+  }
+}
+
+async function deleteCatalogItem(request, env, id) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+
+  try {
+    const result = await env.DB.prepare('DELETE FROM catalog_skus WHERE id = ?')
+      .bind(id)
+      .run();
+    if (!result.meta || result.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Catalog item not found.' }, 404);
+    }
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    console.error('Unable to delete catalog item.', error);
+    return jsonResponse({ ok: false, error: 'Unable to delete catalog item.' }, 500);
+  }
+}
+
+function sanitizeMediaFilename(filename) {
+  const basename = String(filename || '').split(/[\\/]/).pop() || 'upload';
+  return basename
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9._-]+/g, '-')
+    .replace(/^[.-]+|[.-]+$/g, '')
+    .slice(0, 120) || 'upload';
+}
+
+async function uploadMedia(request, env, prefix) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
+  if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
+
+  const contentLength = Number(request.headers.get('content-length'));
+  if (contentLength > MAX_MEDIA_BYTES + 64 * 1024) {
+    return jsonResponse({ ok: false, error: 'Files must be 8 MB or smaller.' }, 413);
+  }
+
+  let form;
+  try {
+    form = await request.formData();
+  } catch (error) {
+    return jsonResponse({ ok: false, error: 'Request must contain valid multipart form data.' }, 400);
+  }
+
+  const file = form.get('file');
+  if (!file || typeof file === 'string' || typeof file.stream !== 'function') {
+    return jsonResponse({ ok: false, error: 'Choose a file to upload.' }, 400);
+  }
+
+  const contentType = String(file.type || '').toLowerCase();
+  if (!ALLOWED_MEDIA_TYPES.has(contentType)) {
+    return jsonResponse(
+      { ok: false, error: 'Allowed file types are JPEG, PNG, WebP, and PDF.' },
+      415
+    );
+  }
+  if (file.size > MAX_MEDIA_BYTES) {
+    return jsonResponse({ ok: false, error: 'Files must be 8 MB or smaller.' }, 413);
+  }
+  if (file.size === 0) {
+    return jsonResponse({ ok: false, error: 'The selected file is empty.' }, 400);
+  }
+
+  const key = `${prefix}/${Date.now()}-${sanitizeMediaFilename(file.name)}`;
+  try {
+    await env.MEDIA.put(key, file.stream(), {
+      httpMetadata: { contentType }
+    });
+    return jsonResponse({ ok: true, key, url: `/media/${key}` }, 201);
+  } catch (error) {
+    console.error('Unable to upload media to R2.', error);
+    return jsonResponse({ ok: false, error: 'Unable to store the uploaded file.' }, 500);
+  }
+}
+
+async function serveMedia(request, env) {
+  if (request.method !== 'GET') return methodNotAllowed('GET');
+  if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
+
+  const match = new URL(request.url).pathname.match(
+    /^\/media\/(catalog|briefs)\/([0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
+  );
+  if (!match) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+
+  const key = `${match[1]}/${match[2]}`;
+  try {
+    const object = await env.MEDIA.get(key);
+    if (!object) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+
+    const headers = new Headers();
+    object.writeHttpMetadata(headers);
+    headers.set('Content-Type', object.httpMetadata && object.httpMetadata.contentType
+      ? object.httpMetadata.contentType
+      : 'application/octet-stream');
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('ETag', object.httpEtag);
+    return new Response(object.body, { headers });
+  } catch (error) {
+    console.error('Unable to read media from R2.', error);
+    return jsonResponse({ ok: false, error: 'Unable to retrieve the media object.' }, 500);
+  }
+}
+
+async function handleAdminApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === '/api/admin/upload') {
+    if (request.method !== 'POST') return methodNotAllowed('POST');
+    return uploadMedia(request, env, 'catalog');
+  }
+
+  if (path === '/api/admin/leads' || path === '/api/admin/leads.csv') {
+    if (request.method !== 'GET') return methodNotAllowed('GET');
+    return adminLeads(request, env, path.endsWith('.csv'));
+  }
+
+  const leadMatch = path.match(/^\/api\/admin\/leads\/([^/]+)$/);
+  if (leadMatch) {
+    if (request.method !== 'PATCH') return methodNotAllowed('PATCH');
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(leadMatch[1])) {
+      return jsonResponse({ ok: false, error: 'Invalid inquiry ID.' }, 400);
+    }
+    return updateAdminLead(request, env, leadMatch[1]);
+  }
+
+  if (path === '/api/admin/catalog') {
+    if (request.method === 'GET') return adminCatalog(request, env);
+    if (request.method === 'POST') return createCatalogItem(request, env);
+    return methodNotAllowed('GET, POST');
+  }
+
+  const skuMatch = path.match(/^\/api\/admin\/catalog\/([^/]+)$/);
+  if (skuMatch) {
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(skuMatch[1])) {
+      return jsonResponse({ ok: false, error: 'Invalid catalog item ID.' }, 400);
+    }
+    if (request.method === 'PATCH') return updateCatalogItem(request, env, skuMatch[1]);
+    if (request.method === 'DELETE') return deleteCatalogItem(request, env, skuMatch[1]);
+    return methodNotAllowed('PATCH, DELETE');
+  }
+
+  return jsonResponse({ ok: false, error: 'Admin endpoint not found.' }, 404);
+}
+
+const ADMIN_HTML = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231A1918'/%3E%3Crect x='10' y='10' width='9' height='80' fill='%23C29B61'/%3E%3Crect x='10' y='10' width='64' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='10' width='9' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='26' width='9' height='64' fill='%23C29B61'/%3E%3Crect x='43' y='81' width='47' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='32' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='9' height='26' fill='%23C29B61'/%3E%3Crect x='10' y='43' width='48' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='58' width='9' height='32' fill='%23C29B61'/%3E%3Crect x='65' y='26' width='9' height='48' fill='%23C29B61'/%3E%3Crect x='43' y='65' width='31' height='9' fill='%23C29B61'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231A1918'/%3E%3Crect x='10' y='10' width='9' height='80' fill='%23C29B61'/%3E%3Crect x='10' y='10' width='64' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='10' width='9' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='26' width='9' height='64' fill='%23C29B61'/%3E%3Crect x='43' y='81' width='47' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='32' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='9' height='26' fill='%23C29B61'/%3E%3Crect x='10' y='43' width='48' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='58' width='9' height='32' fill='%23C29B61'/%3E%3Crect x='65' y='26' width='9' height='48' fill='%23C29B61'/%3E%3Crect x='43' y='65' width='31' height='9' fill='%23C29B61'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <title>Firstline Interiors | Studio Console</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafafa;
+      --card: #ffffff;
+      --card-foreground: #09090b;
+      --popover: #ffffff;
+      --primary: #18181b;
+      --primary-foreground: #fafafa;
+      --secondary: #f4f4f5;
+      --secondary-foreground: #18181b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --accent: #f4f4f5;
+      --accent-foreground: #18181b;
+      --destructive: #ef4444;
+      --destructive-foreground: #fafafa;
+      --border: #e4e4e7;
+      --input: #e4e4e7;
+      --ring: #18181b;
+      --radius: 0.5rem;
+      --gold: #b48a46;
+      --shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
+      --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
+      --shadow-lg: 0 12px 32px -4px rgba(9, 9, 11, 0.14), 0 4px 12px -2px rgba(9, 9, 11, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body, button, input, select, textarea, table, dialog {
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--card-foreground);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #1A1918;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(194, 155, 97, 0.35);
+      box-shadow: var(--shadow-xs);
+    }
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--card-foreground);
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--muted);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      letter-spacing: 0.01em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .page-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--card-foreground);
+    }
+    .page-header p {
+      margin: 4px 0 0;
+      color: var(--muted-foreground);
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-primary:hover { background: #27272a; }
+    .btn-outline {
+      background: var(--card);
+      color: var(--card-foreground);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-outline:hover { background: var(--accent); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted-foreground);
+    }
+    .btn-ghost:hover {
+      background: var(--accent);
+      color: var(--card-foreground);
+    }
+    .btn-destructive-outline {
+      background: var(--card);
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .btn-destructive-outline:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
+    .kpi-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--card-foreground);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .tab-btn:hover { color: var(--card-foreground); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--card);
+      color: var(--card-foreground);
+      box-shadow: var(--shadow-xs);
+      font-weight: 600;
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--muted);
+      color: var(--muted-foreground);
+    }
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel[hidden] { display: none !important; }
+
+    /* Cards & Toolbars */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+    .card-body {
+      padding: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Pills */
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .pill-btn {
+      height: 28px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { color: var(--card-foreground); }
+    .pill-btn.active {
+      background: var(--card);
+      color: var(--card-foreground);
+      box-shadow: var(--shadow-xs);
+      font-weight: 600;
+    }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--input);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--card-foreground);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input, .select {
+      height: 36px;
+      padding: 0 11px;
+    }
+    .textarea {
+      min-height: 82px;
+      padding: 9px 11px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08);
+    }
+    .search-wrap {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    .search-wrap .input { padding-left: 32px; }
+    .filter-select { width: 200px; max-width: 100%; }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--card-foreground);
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted-foreground);
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #d4d4d8;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+    .switch input:checked + .switch-track { background: var(--primary); }
+    .switch input:checked + .switch-track::after { transform: translateX(16px); }
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* Direct Image Uploader */
+    .upload-drop {
+      border: 1.5px dashed #d4d4d8;
+      border-radius: var(--radius);
+      background: #fafafa;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .upload-drop.dragging {
+      border-color: var(--primary);
+      background: #f4f4f5;
+    }
+    .upload-thumb-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--muted-foreground);
+    }
+    .upload-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .upload-thumb-box img[hidden] { display: none; }
+    .upload-controls {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .upload-controls input[type="file"] {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .upload-controls input[type="file"]::file-selector-button {
+      height: 30px;
+      padding: 0 12px;
+      margin-right: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--card-foreground);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .upload-controls input[type="file"]::file-selector-button:hover {
+      background: var(--accent);
+    }
+    .upload-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .upload-status.error { color: #dc2626; font-weight: 500; }
+    .upload-status.success { color: #15803d; font-weight: 500; }
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 9999px;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .upload-status.uploading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Data Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafafa; }
+
+    .cell-title {
+      font-weight: 600;
+      color: var(--card-foreground);
+      display: block;
+    }
+    .cell-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-mono {
+      font-family: var(--font-mono);
+      background: var(--muted);
+      color: var(--card-foreground);
+      border-color: var(--border);
+      border-radius: 5px;
+    }
+    .badge-new {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .badge-quoted {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .badge-won {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    .badge-neutral {
+      background: var(--muted);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .badge-gold {
+      background: #faf5eb;
+      color: #8c6525;
+      border-color: #e6d5b8;
+    }
+
+    /* Catalog Thumb */
+    .sku-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      object-fit: cover;
+      display: block;
+    }
+    .sku-thumb-empty {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      display: grid;
+      place-items: center;
+      color: #a1a1aa;
+      font-size: 11px;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted-foreground);
+      font-size: 13px;
+    }
+
+    /* Dialog / Modal */
+    dialog.brief-dialog {
+      width: min(820px, calc(100vw - 24px));
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--card-foreground);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    dialog.brief-dialog::backdrop {
+      background: rgba(9, 9, 11, 0.52);
+      backdrop-filter: blur(2px);
+    }
+    .dialog-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 32px);
+    }
+    .dialog-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--card);
+    }
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .dialog-header p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .dialog-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 18px;
+    }
+    .dialog-section h3 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .detail-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .detail-box span.lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--muted-foreground);
+      margin-bottom: 3px;
+    }
+    .detail-box strong, .detail-box a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--card-foreground);
+      word-break: break-word;
+      text-decoration: none;
+    }
+    .detail-box a:hover { text-decoration: underline; }
+    .prose-box {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafafa;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+    .items-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .items-list li {
+      padding: 9px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .items-list li:last-child { border-bottom: 0; }
+    .attachment-box {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      display: grid;
+      gap: 12px;
+    }
+    .attachment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .attachment-img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .brief-edit-form {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    /* Toasts */
+    .toast-viewport {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--card);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      animation: toast-in 0.18s ease-out;
+    }
+    .toast.toast-success { border-left: 3px solid #16a34a; }
+    .toast.toast-error { border-left: 3px solid #dc2626; }
+    .toast-title { font-size: 13px; font-weight: 600; }
+    .toast-desc { font-size: 12px; color: var(--muted-foreground); margin-top: 2px; }
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 14px;
+      line-height: 1;
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 0 16px; }
+      .container { padding: 20px 16px 48px; }
+      .search-wrap, .filter-select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors FI Monogram">
+            <rect width="100" height="100" rx="8" fill="#1A1918"/>
+            <rect x="10" y="10" width="9" height="80" fill="#C29B61"/>
+            <rect x="10" y="10" width="64" height="9" fill="#C29B61"/>
+            <rect x="81" y="10" width="9" height="9" fill="#C29B61"/>
+            <rect x="81" y="26" width="9" height="64" fill="#C29B61"/>
+            <rect x="43" y="81" width="47" height="9" fill="#C29B61"/>
+            <rect x="26" y="26" width="32" height="9" fill="#C29B61"/>
+            <rect x="26" y="26" width="9" height="26" fill="#C29B61"/>
+            <rect x="10" y="43" width="48" height="9" fill="#C29B61"/>
+            <rect x="26" y="58" width="9" height="32" fill="#C29B61"/>
+            <rect x="65" y="26" width="9" height="48" fill="#C29B61"/>
+            <rect x="43" y="65" width="31" height="9" fill="#C29B61"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Firstline Interiors Studio Console</span>
+          <span class="admin-badge">Admin</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener noreferrer">View Live Site &#8599;</a>
+        <button type="button" class="btn btn-primary btn-sm" id="refresh-all">Refresh Data</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Operations &amp; Catalog Workspace</h1>
+        <p>Manage incoming client project briefs, BOQ rates, and R2 product imagery.</p>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key metrics">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Total Inquiries</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-total-leads">--</div>
+        <div class="kpi-sub">All recorded client briefs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">New Briefs</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-new-leads">--</div>
+        <div class="kpi-sub">Awaiting review or quote</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Active Catalog SKUs</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-active-skus">--</div>
+        <div class="kpi-sub">Published to client estimator</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Priced BOQ Items</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="kpi-value tabular-nums" id="kpi-priced-skus">--</div>
+        <div class="kpi-sub">Items with KES unit rate &gt; 0</div>
+      </div>
+    </section>
+
+    <div class="tabs-bar" role="tablist" aria-label="Studio workspace sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-leads" data-tab="leads" aria-selected="true" aria-controls="panel-leads">
+        Leads CRM <span class="tab-count tabular-nums" id="count-leads">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-catalog" data-tab="catalog" aria-selected="false" aria-controls="panel-catalog">
+        Interior BOQ Catalog <span class="tab-count tabular-nums" id="count-catalog">0</span>
+      </button>
+    </div>
+
+    <!-- Leads CRM Panel -->
+    <section id="panel-leads" class="panel active" role="tabpanel" aria-labelledby="tab-leads">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Client Inquiries &amp; Project Briefs</h2>
+            <p class="card-desc">Filter by pipeline stage, inspect attached drawings, and record internal quoting notes.</p>
+          </div>
+          <div class="toolbar-group">
+            <a class="btn btn-outline btn-sm" id="export-leads" href="/api/admin/leads.csv?status=All">Export CSV</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="pill-group" id="lead-status-pills" role="group" aria-label="Filter leads by status">
+              <button type="button" class="pill-btn active" data-status="All">All</button>
+              <button type="button" class="pill-btn" data-status="New">New</button>
+              <button type="button" class="pill-btn" data-status="Quoted">Quoted</button>
+              <button type="button" class="pill-btn" data-status="Won">Won</button>
+            </div>
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="input" id="lead-search" placeholder="Search client, ref, or location..." aria-label="Search inquiries">
+            </div>
+          </div>
+          <div class="table-wrap" id="lead-table">
+            <div class="empty-state">Loading inquiries...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interior BOQ Catalog Panel -->
+    <section id="panel-catalog" class="panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
+      <div class="card" id="sku-editor-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="sku-editor-title">Add Catalogue Item</h2>
+            <p class="card-desc" id="sku-editor-desc">Create a new interior SKU or click Edit on any catalog row below.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="cancel-edit-sku" hidden>Cancel Edit</button>
+        </div>
+        <div class="card-body">
+          <form id="sku-form" autocomplete="off">
+            <input type="hidden" name="id" value="">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sku-code">SKU Code</label>
+                <input class="input" id="sku-code" name="sku_code" required maxlength="120" placeholder="e.g. FL-GVP-01">
+              </div>
+              <div class="field">
+                <label for="sku-category">Category</label>
+                <input class="input" id="sku-category" name="category" list="category-options" required maxlength="120" placeholder="e.g. Gypsum &amp; Ceilings">
+                <datalist id="category-options"></datalist>
+              </div>
+              <div class="field">
+                <label for="sku-name">Product / BOQ Item Name</label>
+                <input class="input" id="sku-name" name="name" required maxlength="240" placeholder="e.g. Acoustic Recessed Gypsum Ceiling">
+              </div>
+              <div class="field">
+                <label for="sku-unit">Unit</label>
+                <input class="input" id="sku-unit" name="unit" list="unit-options" required maxlength="40" value="item" placeholder="m², linear m, point, item">
+                <datalist id="unit-options">
+                  <option value="m²"></option>
+                  <option value="linear m"></option>
+                  <option value="point"></option>
+                  <option value="item"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="sku-price">Unit Price (KES)</label>
+                <input class="input tabular-nums" id="sku-price" name="unit_price_kes" type="number" min="0" step="1" required value="0">
+                <span class="field-hint">Enter 0 to display as Unpriced.</span>
+              </div>
+              <div class="field">
+                <label for="sku-badge">Badge (optional)</label>
+                <input class="input" id="sku-badge" name="badge" maxlength="120" placeholder="e.g. 2026 BOQ Rate">
+              </div>
+              <div class="field">
+                <label for="sku-tags">Tags (comma-separated)</label>
+                <input class="input" id="sku-tags" name="tags" maxlength="500" placeholder="acoustic, commercial, ceiling">
+              </div>
+              <div class="field">
+                <label>Visibility</label>
+                <div class="switch-row">
+                  <label class="switch">
+                    <input type="checkbox" id="sku-active" name="active" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                  <span style="font-size:13px;color:var(--card-foreground);">Active in public catalog</span>
+                </div>
+              </div>
+              <div class="field full">
+                <label>Product Image (Direct R2 Upload)</label>
+                <div class="upload-drop" data-upload-drop>
+                  <div class="upload-thumb-box">
+                    <img data-upload-preview alt="Product preview" hidden>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" data-upload-placeholder><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </div>
+                  <div class="upload-controls">
+                    <input data-image-file type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload product image">
+                    <span class="upload-status" data-upload-status><span class="spinner" aria-hidden="true"></span><span data-upload-status-text>Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="sku-image-url">Or paste an image URL (optional)</label>
+                <input class="input" id="sku-image-url" name="image_url" maxlength="2048" placeholder="/media/catalog/... or https://...">
+              </div>
+              <div class="field full">
+                <label for="sku-description">Description</label>
+                <textarea class="textarea" id="sku-description" name="description" maxlength="3000" placeholder="Specification, material grade, finish notes..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn btn-primary" id="sku-submit-btn">Create Catalogue Item</button>
+              <button type="button" class="btn btn-outline" id="sku-reset-btn">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Catalog SKUs &amp; BOQ Rates</h2>
+            <p class="card-desc">Search, filter by category, toggle visibility, or edit specifications.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="input" id="catalog-search" placeholder="Search SKU, name, or tags..." aria-label="Search catalog">
+              </div>
+              <select class="select filter-select" id="catalog-category-filter" aria-label="Filter catalog by category">
+                <option value="All">All Categories</option>
+              </select>
+            </div>
+            <span class="field-hint tabular-nums" id="catalog-showing-count"></span>
+          </div>
+          <div class="table-wrap" id="catalog-table">
+            <div class="empty-state">Loading catalog...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="brief-dialog" class="brief-dialog" aria-labelledby="brief-title">
+    <div class="dialog-shell" id="brief-dialog-content"></div>
+  </dialog>
+
+  <div class="toast-viewport" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
+      const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+      let allLeadsCache = [];
+      let visibleLeads = [];
+      let currentLeadStatus = 'All';
+      let catalogItems = [];
+      let editingSkuId = '';
+      let previousFocus = null;
+      const uploadStates = new WeakMap();
+
+      const dialog = document.getElementById('brief-dialog');
+      const skuForm = document.getElementById('sku-form');
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+      }
+
+      function toast(title, description, variant) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast' + (variant ? ' toast-' + variant : '');
+        el.innerHTML =
+          '<div><div class="toast-title">' + escapeHtml(title) + '</div>' +
+          (description ? '<div class="toast-desc">' + escapeHtml(description) + '</div>' : '') +
+          '</div><button type="button" class="toast-close" aria-label="Dismiss">&times;</button>';
+        el.querySelector('.toast-close').addEventListener('click', function () { el.remove(); });
+        container.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 4200);
+      }
+
+      async function api(url, options) {
+        const response = await fetch(url, options || {});
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok || data.ok === false) {
+          throw new Error(data.error || ('Request failed (' + response.status + ')'));
+        }
+        return data;
+      }
+
+      function parseBriefItems(value) {
+        if (Array.isArray(value)) {
+          return value.map(function (item) { return String(item).trim(); }).filter(Boolean);
+        }
+        if (typeof value !== 'string' || !value.trim()) return [];
+        const text = value.trim();
+        try {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) {
+            return parsed.map(function (item) { return String(item).trim(); }).filter(Boolean);
+          }
+        } catch (err) {
+          // Stored as pipe-delimited string in D1.
+        }
+        return text.split(/\\s+\\|\\s+|\\r?\\n/).map(function (item) { return item.trim(); }).filter(Boolean);
+      }
+
+      function formatDate(value) {
+        if (!value) return 'Unknown date';
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return String(value);
+        return d.toLocaleDateString('en-KE', { year: 'numeric', month: 'short', day: 'numeric' }) +
+          ' ' + d.toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function statusBadge(status) {
+        const s = LEAD_STATUSES.indexOf(status) >= 0 ? status : 'New';
+        const cls = s === 'Won' ? 'badge-won' : (s === 'Quoted' ? 'badge-quoted' : 'badge-new');
+        return '<span class="badge ' + cls + '">' + s + '</span>';
+      }
+
+      function updateKpis() {
+        const totalLeads = allLeadsCache.length;
+        const newLeads = allLeadsCache.filter(function (l) { return (l.status || 'New') === 'New'; }).length;
+        const activeSkus = catalogItems.filter(function (item) { return item.active === 1 || item.active === true; }).length;
+        const pricedSkus = catalogItems.filter(function (item) { return Number(item.unit_price_kes || 0) > 0; }).length;
+
+        document.getElementById('kpi-total-leads').textContent = String(totalLeads);
+        document.getElementById('kpi-new-leads').textContent = String(newLeads);
+        document.getElementById('kpi-active-skus').textContent = String(activeSkus);
+        document.getElementById('kpi-priced-skus').textContent = String(pricedSkus);
+        document.getElementById('count-leads').textContent = String(totalLeads);
+        document.getElementById('count-catalog').textContent = String(catalogItems.length);
+      }
+
+      /* ---------------- Leads CRM ---------------- */
+      function renderLeadsTable() {
+        const host = document.getElementById('lead-table');
+        const query = document.getElementById('lead-search').value.trim().toLowerCase();
+        const filtered = visibleLeads.filter(function (lead) {
+          if (!query) return true;
+          const hay = [lead.ref, lead.name, lead.location, lead.email, lead.phone, lead.scope].join(' ').toLowerCase();
+          return hay.indexOf(query) >= 0;
+        });
+
+        if (!filtered.length) {
+          host.innerHTML = '<div class="empty-state">No inquiries match the current filter.</div>';
+          return;
+        }
+
+        host.innerHTML = '<table><thead><tr>' +
+          '<th>Ref</th><th>Client &amp; Contact</th><th>Location &amp; Scope</th>' +
+          '<th>Attachment</th><th>Status</th><th>Submitted</th><th style="text-align:right;">Action</th>' +
+          '</tr></thead><tbody>' +
+          filtered.map(function (lead) {
+            const itemsCount = parseBriefItems(lead.selected_brief_items).length;
+            const hasAttachment = /^\\/media\\/(briefs|catalog)\\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '');
+            const ext = hasAttachment ? ((String(lead.attachment_name || '').match(/\\.([A-Za-z0-9]+)$/) || [])[1] || '').toUpperCase() : '';
+            const attachBadge = hasAttachment
+              ? '<span class="badge badge-gold">' + escapeHtml(ext || 'File') + '</span>'
+              : '<span class="badge badge-neutral">None</span>';
+
+            return '<tr>' +
+              '<td><span class="badge badge-mono">' + escapeHtml(lead.ref) + '</span></td>' +
+              '<td><span class="cell-title">' + escapeHtml(lead.name) + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(lead.email || 'No email') + ' &middot; ' + escapeHtml(lead.phone || 'No phone') + '</span></td>' +
+              '<td><span class="cell-title">' + escapeHtml(lead.location || 'Not specified') + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(lead.scope || 'Scope not specified') + ' &middot; ' + itemsCount + ' item' + (itemsCount === 1 ? '' : 's') + '</span></td>' +
+              '<td>' + attachBadge + '</td>' +
+              '<td>' + statusBadge(lead.status) + '</td>' +
+              '<td class="tabular-nums" style="color:var(--muted-foreground);white-space:nowrap;">' + escapeHtml(formatDate(lead.submitted_at)) + '</td>' +
+              '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm" data-open-brief="' + escapeHtml(lead.id) + '">View Brief</button></td>' +
+              '</tr>';
+          }).join('') +
+          '</tbody></table>';
+      }
+
+      async function loadLeads() {
+        document.getElementById('export-leads').href = '/api/admin/leads.csv?status=' + encodeURIComponent(currentLeadStatus);
+        const host = document.getElementById('lead-table');
+        host.innerHTML = '<div class="empty-state">Loading inquiries...</div>';
+        try {
+          const result = await api('/api/admin/leads?status=' + encodeURIComponent(currentLeadStatus));
+          visibleLeads = result.inquiries || [];
+          if (currentLeadStatus === 'All') {
+            allLeadsCache = visibleLeads.slice();
+            updateKpis();
+          } else if (!allLeadsCache.length) {
+            const allRes = await api('/api/admin/leads?status=All');
+            allLeadsCache = allRes.inquiries || [];
+            updateKpis();
+          }
+          renderLeadsTable();
+        } catch (err) {
+          host.innerHTML = '<div class="empty-state">Unable to load inquiries.</div>';
+          toast('Failed to load leads', err.message, 'error');
+        }
+      }
+
+      function renderBriefAttachment(lead) {
+        const url = /^\\/media\\/(briefs|catalog)\\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '')
+          ? lead.attachment_url
+          : '';
+        if (!url) {
+          return '<div class="prose-box" style="color:var(--muted-foreground);">No project attachment provided.</div>';
+        }
+        const name = String(lead.attachment_name || 'Project attachment');
+        const ext = (name.match(/\\.([A-Za-z0-9]+)$/) || [])[1] || '';
+        const isImage = /^(jpg|jpeg|png|webp)$/i.test(ext);
+        const safeUrl = escapeHtml(url);
+        const safeName = escapeHtml(name);
+        return '<div class="attachment-box">' +
+          '<div class="attachment-head">' +
+          '<div><strong>' + safeName + '</strong><div class="cell-sub">' + (isImage ? 'Image attachment' : 'PDF / document attachment') + '</div></div>' +
+          '<div class="toolbar-group">' +
+          '<a class="btn btn-outline btn-sm" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">Open File</a>' +
+          '<a class="btn btn-primary btn-sm" href="' + safeUrl + '" download="' + safeName + '">Download</a>' +
+          '</div></div>' +
+          (isImage ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><img class="attachment-img" src="' + safeUrl + '" alt="' + safeName + '" loading="lazy"></a>' : '') +
+          '</div>';
+      }
+
+      function openBriefDialog(lead) {
+        const items = parseBriefItems(lead.selected_brief_items);
+        const itemsHtml = items.length
+          ? items.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join('')
+          : '<li style="color:var(--muted-foreground);">No brief items selected.</li>';
+        const phone = String(lead.phone || '');
+        const tel = phone.replace(/[^\\d+*#,;]/g, '');
+        const email = String(lead.email || '');
+        const safeStatus = LEAD_STATUSES.indexOf(lead.status) >= 0 ? lead.status : 'New';
+
+        const statusOptions = LEAD_STATUSES.map(function (st) {
+          return '<option value="' + st + '"' + (st === safeStatus ? ' selected' : '') + '>' + st + '</option>';
+        }).join('');
+
+        document.getElementById('brief-dialog-content').innerHTML =
+          '<div class="dialog-header">' +
+          '<div><h2 id="brief-title">Project Brief &middot; <span class="badge badge-mono">' + escapeHtml(lead.ref) + '</span></h2>' +
+          '<p>Submitted ' + escapeHtml(formatDate(lead.submitted_at)) + '</p></div>' +
+          '<div class="toolbar-group">' + statusBadge(safeStatus) +
+          '<button type="button" class="btn btn-outline btn-sm" data-close-brief>Close</button></div>' +
+          '</div>' +
+          '<div class="dialog-body">' +
+          '<div class="dialog-section"><h3>Client &amp; Site Details</h3>' +
+          '<div class="detail-grid">' +
+          '<div class="detail-box"><span class="lbl">Client Name</span><strong>' + escapeHtml(lead.name || '') + '</strong></div>' +
+          '<div class="detail-box"><span class="lbl">Phone</span>' + (tel ? '<a href="tel:' + escapeHtml(tel) + '">' + escapeHtml(phone) + '</a>' : '<strong>Not provided</strong>') + '</div>' +
+          '<div class="detail-box"><span class="lbl">Email</span>' + (email ? '<a href="mailto:' + encodeURIComponent(email) + '">' + escapeHtml(email) + '</a>' : '<strong>Not provided</strong>') + '</div>' +
+          '<div class="detail-box"><span class="lbl">Project Location</span><strong>' + escapeHtml(lead.location || 'Not specified') + '</strong></div>' +
+          '<div class="detail-box"><span class="lbl">Scope</span><strong>' + escapeHtml(lead.scope || 'Not specified') + '</strong></div>' +
+          '</div></div>' +
+          '<div class="dialog-section"><h3>BOQ / Estimator Summary</h3><div class="prose-box">' + escapeHtml(lead.estimator_summary || 'No estimator summary provided.') + '</div></div>' +
+          '<div class="dialog-section"><h3>Selected Brief Items (' + items.length + ')</h3><ul class="items-list">' + itemsHtml + '</ul></div>' +
+          '<div class="dialog-section"><h3>Project Notes</h3><div class="prose-box">' + escapeHtml(lead.notes || 'No additional notes.') + '</div></div>' +
+          '<div class="dialog-section"><h3>Attachment</h3>' + renderBriefAttachment(lead) + '</div>' +
+          '<div class="dialog-section"><h3>Manage Inquiry</h3>' +
+          '<form class="brief-edit-form" data-id="' + escapeHtml(lead.id) + '">' +
+          '<div class="field"><label for="brief-status">Pipeline Status</label><select class="select" id="brief-status" name="status">' + statusOptions + '</select></div>' +
+          '<div class="field"><label for="brief-admin-notes">Admin Notes</label><textarea class="textarea" id="brief-admin-notes" name="admin_notes" maxlength="5000" placeholder="Internal quoting notes, site visit schedule...">' + escapeHtml(lead.admin_notes || '') + '</textarea></div>' +
+          '<div><button type="submit" class="btn btn-primary">Save Changes</button></div>' +
+          '</form></div>' +
+          '</div>';
+
+        dialog.showModal();
+        const closeBtn = dialog.querySelector('[data-close-brief]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      /* ---------------- Image Uploader (R2) ---------------- */
+      function setUploadStatus(form, text, mode) {
+        const statusEl = form.querySelector('[data-upload-status]');
+        const textEl = form.querySelector('[data-upload-status-text]');
+        if (!statusEl || !textEl) return;
+        textEl.textContent = text;
+        statusEl.classList.remove('error', 'success', 'uploading');
+        if (mode) statusEl.classList.add(mode);
+      }
+
+      function updateImagePreview(form, url) {
+        const preview = form.querySelector('[data-upload-preview]');
+        const placeholder = form.querySelector('[data-upload-placeholder]');
+        if (url) {
+          if (preview) { preview.src = url; preview.hidden = false; }
+          if (placeholder) placeholder.style.display = 'none';
+        } else {
+          if (preview) { preview.hidden = true; preview.removeAttribute('src'); }
+          if (placeholder) placeholder.style.display = '';
+        }
+      }
+
+      function uploadImage(form, file) {
+        const state = { promise: null, error: null };
+        uploadStates.set(form, state);
+        const imageField = form.querySelector('[name="image_url"]');
+        const fileInput = form.querySelector('[data-image-file]');
+
+        if (!ALLOWED_IMAGE_TYPES.has(String(file.type || '').toLowerCase())) {
+          state.error = new Error('Choose a JPEG, PNG, or WebP image.');
+          setUploadStatus(form, state.error.message, 'error');
+          toast('Invalid image type', state.error.message, 'error');
+          return Promise.reject(state.error);
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          state.error = new Error('Images must be 8 MB or smaller.');
+          setUploadStatus(form, state.error.message, 'error');
+          toast('File too large', state.error.message, 'error');
+          return Promise.reject(state.error);
+        }
+        if (file.size === 0) {
+          state.error = new Error('The selected image is empty.');
+          setUploadStatus(form, state.error.message, 'error');
+          return Promise.reject(state.error);
+        }
+
+        const prevUrl = imageField.value;
+        const localUrl = URL.createObjectURL(file);
+        updateImagePreview(form, localUrl);
+        if (fileInput) fileInput.disabled = true;
+        setUploadStatus(form, 'Uploading image to R2...', 'uploading');
+
+        const task = (async function () {
+          try {
+            const body = new FormData();
+            body.append('file', file, file.name);
+            const result = await api('/api/admin/upload', { method: 'POST', body: body });
+            if (typeof result.url !== 'string') throw new Error('Upload did not return an image URL.');
+            imageField.value = result.url;
+            updateImagePreview(form, result.url);
+            setUploadStatus(form, 'Uploaded to R2 (' + result.url + ')', 'success');
+            toast('Image uploaded', 'Attached ' + file.name + ' to SKU form.', 'success');
+          } finally {
+            if (fileInput) fileInput.disabled = false;
+          }
+        })();
+
+        state.promise = task;
+        task.then(function () {
+          state.promise = null;
+          URL.revokeObjectURL(localUrl);
+        }, function (err) {
+          state.promise = null;
+          state.error = err;
+          URL.revokeObjectURL(localUrl);
+          updateImagePreview(form, prevUrl);
+          setUploadStatus(form, err.message, 'error');
+          toast('Upload failed', err.message, 'error');
+        });
+        return task;
+      }
+
+      async function waitForUpload(form) {
+        const state = uploadStates.get(form);
+        if (!state) return;
+        if (state.promise) await state.promise;
+        if (state.error) throw state.error;
+      }
+
+      function bindImageUpload(form) {
+        const zone = form.querySelector('[data-upload-drop]');
+        const fileInput = form.querySelector('[data-image-file]');
+        const imageField = form.querySelector('[name="image_url"]');
+        if (!zone || !fileInput || !imageField) return;
+
+        fileInput.addEventListener('change', function () {
+          const file = fileInput.files && fileInput.files[0];
+          fileInput.value = '';
+          if (file) uploadImage(form, file).catch(function () {});
+        });
+        zone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          zone.classList.add('dragging');
+        });
+        zone.addEventListener('dragleave', function (e) {
+          if (!zone.contains(e.relatedTarget)) zone.classList.remove('dragging');
+        });
+        zone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          zone.classList.remove('dragging');
+          const file = e.dataTransfer && e.dataTransfer.files[0];
+          if (file) uploadImage(form, file).catch(function () {});
+        });
+        imageField.addEventListener('input', function () {
+          const state = uploadStates.get(form);
+          if (state && !state.promise) state.error = null;
+          const val = imageField.value.trim();
+          updateImagePreview(form, val);
+          setUploadStatus(form, val ? 'Image URL set.' : 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
+        });
+      }
+
+      /* ---------------- Interior BOQ Catalog ---------------- */
+      function parseTagsList(json) {
+        try {
+          const arr = JSON.parse(json || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function resetSkuForm() {
+        editingSkuId = '';
+        skuForm.reset();
+        skuForm.elements.id.value = '';
+        skuForm.elements.unit.value = 'item';
+        skuForm.elements.unit_price_kes.value = '0';
+        skuForm.elements.active.checked = true;
+        uploadStates.delete(skuForm);
+        updateImagePreview(skuForm, '');
+        setUploadStatus(skuForm, 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
+        document.getElementById('sku-editor-title').textContent = 'Add Catalogue Item';
+        document.getElementById('sku-editor-desc').textContent = 'Create a new interior SKU or click Edit on any catalog row below.';
+        document.getElementById('sku-submit-btn').textContent = 'Create Catalogue Item';
+        document.getElementById('cancel-edit-sku').hidden = true;
+      }
+
+      function populateSkuForm(item) {
+        editingSkuId = String(item.id);
+        skuForm.elements.id.value = editingSkuId;
+        skuForm.elements.sku_code.value = item.sku_code || '';
+        skuForm.elements.category.value = item.category || '';
+        skuForm.elements.name.value = item.name || '';
+        skuForm.elements.unit.value = item.unit || 'item';
+        skuForm.elements.unit_price_kes.value = String(Number(item.unit_price_kes || 0));
+        skuForm.elements.badge.value = item.badge || '';
+        skuForm.elements.tags.value = parseTagsList(item.tags_json).join(', ');
+        skuForm.elements.active.checked = Boolean(item.active === 1 || item.active === true);
+        skuForm.elements.image_url.value = item.image_url || '';
+        skuForm.elements.description.value = item.description || '';
+        uploadStates.delete(skuForm);
+        updateImagePreview(skuForm, item.image_url || '');
+        setUploadStatus(skuForm, item.image_url ? 'Current image attached.' : 'Drop an image here or choose a JPEG, PNG, or WebP file (max 8 MB).', '');
+        document.getElementById('sku-editor-title').textContent = 'Edit Catalogue Item · ' + (item.sku_code || '');
+        document.getElementById('sku-editor-desc').textContent = 'Update specifications, pricing, or product imagery and save changes.';
+        document.getElementById('sku-submit-btn').textContent = 'Save Changes';
+        document.getElementById('cancel-edit-sku').hidden = false;
+        document.getElementById('sku-editor-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function buildSkuPayload(form) {
+        const tags = (form.elements.tags.value || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+        return {
+          sku_code: form.elements.sku_code.value.trim(),
+          category: form.elements.category.value.trim(),
+          name: form.elements.name.value.trim(),
+          unit: form.elements.unit.value.trim(),
+          unit_price_kes: Number(form.elements.unit_price_kes.value || 0),
+          badge: form.elements.badge.value.trim(),
+          tags_json: JSON.stringify(tags),
+          active: form.elements.active.checked ? 1 : 0,
+          image_url: form.elements.image_url.value.trim(),
+          description: form.elements.description.value.trim()
+        };
+      }
+
+      function populateCategoryFilters() {
+        const categories = Array.from(new Set(catalogItems.map(function (i) { return i.category; }).filter(Boolean))).sort();
+        const select = document.getElementById('catalog-category-filter');
+        const current = select.value || 'All';
+        select.innerHTML = '<option value="All">All Categories (' + categories.length + ')</option>' +
+          categories.map(function (cat) {
+            return '<option value="' + escapeHtml(cat) + '"' + (cat === current ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
+          }).join('');
+
+        const datalist = document.getElementById('category-options');
+        datalist.innerHTML = categories.map(function (cat) {
+          return '<option value="' + escapeHtml(cat) + '"></option>';
+        }).join('');
+      }
+
+      function renderCatalogTable() {
+        const host = document.getElementById('catalog-table');
+        const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+        const catFilter = document.getElementById('catalog-category-filter').value;
+
+        const filtered = catalogItems.filter(function (item) {
+          if (catFilter !== 'All' && item.category !== catFilter) return false;
+          if (!query) return true;
+          const tags = parseTagsList(item.tags_json).join(' ');
+          const hay = [item.sku_code, item.name, item.category, item.badge, tags].join(' ').toLowerCase();
+          return hay.indexOf(query) >= 0;
+        });
+
+        document.getElementById('catalog-showing-count').textContent =
+          'Showing ' + filtered.length + ' of ' + catalogItems.length + ' items';
+
+        if (!filtered.length) {
+          host.innerHTML = '<div class="empty-state">No catalog items match your search.</div>';
+          return;
+        }
+
+        host.innerHTML = '<table><thead><tr>' +
+          '<th>Image</th><th>SKU</th><th>Item &amp; Category</th><th>Unit &amp; Rate</th>' +
+          '<th>Status</th><th style="text-align:right;">Actions</th>' +
+          '</tr></thead><tbody>' +
+          filtered.map(function (item) {
+            const price = Number(item.unit_price_kes || 0);
+            const rateHtml = price > 0
+              ? '<span class="cell-title tabular-nums">KES ' + price.toLocaleString('en-KE') + '</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>'
+              : '<span class="badge badge-quoted">Unpriced</span><span class="cell-sub">per ' + escapeHtml(item.unit) + '</span>';
+            const isActive = Boolean(item.active === 1 || item.active === true);
+            const thumb = item.image_url
+              ? '<img class="sku-thumb" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '" loading="lazy">'
+              : '<div class="sku-thumb-empty">No img</div>';
+
+            return '<tr>' +
+              '<td>' + thumb + '</td>' +
+              '<td><span class="badge badge-mono">' + escapeHtml(item.sku_code) + '</span></td>' +
+              '<td><span class="cell-title">' + escapeHtml(item.name) + (item.badge ? ' <span class="badge badge-gold">' + escapeHtml(item.badge) + '</span>' : '') + '</span>' +
+              '<span class="cell-sub">' + escapeHtml(item.category) + '</span></td>' +
+              '<td>' + rateHtml + '</td>' +
+              '<td><button type="button" class="badge ' + (isActive ? 'badge-won' : 'badge-neutral') + '" style="cursor:pointer;" data-toggle-active="' + escapeHtml(item.id) + '" title="Click to toggle active status">' + (isActive ? 'Active' : 'Inactive') + '</button></td>' +
+              '<td><div class="row-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-edit-sku="' + escapeHtml(item.id) + '">Edit</button>' +
+              '<button type="button" class="btn btn-destructive-outline btn-sm" data-delete-sku="' + escapeHtml(item.id) + '">Delete</button>' +
+              '</div></td>' +
+              '</tr>';
+          }).join('') +
+          '</tbody></table>';
+      }
+
+      async function loadCatalog() {
+        const host = document.getElementById('catalog-table');
+        host.innerHTML = '<div class="empty-state">Loading catalog...</div>';
+        try {
+          const result = await api('/api/admin/catalog');
+          catalogItems = result.catalog || [];
+          updateKpis();
+          populateCategoryFilters();
+          renderCatalogTable();
+        } catch (err) {
+          host.innerHTML = '<div class="empty-state">Unable to load catalog.</div>';
+          toast('Failed to load catalog', err.message, 'error');
+        }
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      document.querySelector('[role="tablist"]').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        const targetPanel = document.getElementById('panel-' + btn.dataset.tab);
+        if (!targetPanel) return;
+
+        document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+          const active = tab === btn;
+          tab.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.panel').forEach(function (panel) {
+          const active = panel === targetPanel;
+          panel.classList.toggle('active', active);
+          panel.hidden = !active;
+        });
+      });
+
+      document.getElementById('refresh-all').addEventListener('click', function () {
+        loadLeads();
+        loadCatalog();
+        toast('Refreshing data', 'Fetching latest inquiries and catalog SKUs.');
+      });
+
+      document.getElementById('lead-status-pills').addEventListener('click', function (e) {
+        const pill = e.target.closest('button[data-status]');
+        if (!pill) return;
+        currentLeadStatus = pill.dataset.status;
+        document.querySelectorAll('#lead-status-pills .pill-btn').forEach(function (b) {
+          b.classList.toggle('active', b === pill);
+        });
+        loadLeads();
+      });
+
+      document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
+      document.getElementById('catalog-search').addEventListener('input', renderCatalogTable);
+      document.getElementById('catalog-category-filter').addEventListener('change', renderCatalogTable);
+
+      document.getElementById('lead-table').addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-open-brief]');
+        if (!trigger) return;
+        const lead = visibleLeads.find(function (l) { return String(l.id) === trigger.dataset.openBrief; });
+        if (!lead) return;
+        previousFocus = trigger;
+        openBriefDialog(lead);
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog || e.target.closest('[data-close-brief]')) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener('close', function () {
+        if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+        previousFocus = null;
+      });
+
+      dialog.addEventListener('submit', async function (e) {
+        const form = e.target.closest('.brief-edit-form');
+        if (!form) return;
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          await api('/api/admin/leads/' + encodeURIComponent(form.dataset.id), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              status: form.elements.status.value,
+              admin_notes: form.elements.admin_notes.value
+            })
+          });
+          toast('Inquiry updated', 'Status and admin notes saved.', 'success');
+          dialog.close();
+          if (currentLeadStatus !== 'All') {
+            allLeadsCache = [];
+          }
+          await loadLeads();
+        } catch (err) {
+          toast('Update failed', err.message, 'error');
+          btn.disabled = false;
+        }
+      });
+
+      bindImageUpload(skuForm);
+      document.getElementById('cancel-edit-sku').addEventListener('click', resetSkuForm);
+      document.getElementById('sku-reset-btn').addEventListener('click', resetSkuForm);
+
+      skuForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('sku-submit-btn');
+        btn.disabled = true;
+        try {
+          await waitForUpload(skuForm);
+          const payload = buildSkuPayload(skuForm);
+          if (editingSkuId) {
+            await api('/api/admin/catalog/' + encodeURIComponent(editingSkuId), {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            toast('Catalogue item saved', payload.sku_code + ' updated.', 'success');
+          } else {
+            await api('/api/admin/catalog', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            toast('Catalogue item created', payload.sku_code + ' added to catalog.', 'success');
+          }
+          resetSkuForm();
+          await loadCatalog();
+        } catch (err) {
+          toast('Save failed', err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('catalog-table').addEventListener('click', async function (e) {
+        const editBtn = e.target.closest('[data-edit-sku]');
+        if (editBtn) {
+          const item = catalogItems.find(function (i) { return String(i.id) === editBtn.dataset.editSku; });
+          if (item) populateSkuForm(item);
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-toggle-active]');
+        if (toggleBtn) {
+          const item = catalogItems.find(function (i) { return String(i.id) === toggleBtn.dataset.toggleActive; });
+          if (!item) return;
+          const nextActive = (item.active === 1 || item.active === true) ? 0 : 1;
+          toggleBtn.disabled = true;
+          try {
+            await api('/api/admin/catalog/' + encodeURIComponent(item.id), {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ active: nextActive })
+            });
+            toast('Visibility updated', item.sku_code + ' is now ' + (nextActive ? 'Active' : 'Inactive') + '.', 'success');
+            await loadCatalog();
+          } catch (err) {
+            toast('Toggle failed', err.message, 'error');
+            toggleBtn.disabled = false;
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-sku]');
+        if (delBtn) {
+          const item = catalogItems.find(function (i) { return String(i.id) === delBtn.dataset.deleteSku; });
+          if (!item) return;
+          if (!window.confirm('Delete "' + item.name + '" (' + item.sku_code + ')? This cannot be undone.')) return;
+          delBtn.disabled = true;
+          try {
+            await api('/api/admin/catalog/' + encodeURIComponent(item.id), { method: 'DELETE' });
+            if (editingSkuId === String(item.id)) resetSkuForm();
+            toast('Catalogue item deleted', item.sku_code + ' removed.', 'success');
+            await loadCatalog();
+          } catch (err) {
+            toast('Delete failed', err.message, 'error');
+            delBtn.disabled = false;
+          }
+        }
+      });
+
+      loadLeads();
+      loadCatalog();
+    })();
+  </script>
+</body>
+</html>`;
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/inquiry') {
-      if (request.method !== 'POST') {
-        return jsonResponse(
-          { ok: false, error: 'Method not allowed.' },
-          405,
-          { Allow: 'POST' }
-        );
-      }
-      return submitInquiry(request, env);
+      if (request.method !== 'POST') return methodNotAllowed('POST');
+      return submitInquiry(request, env, ctx);
+    }
+
+    if (url.pathname === '/api/upload-brief') {
+      if (request.method !== 'POST') return methodNotAllowed('POST');
+      return uploadMedia(request, env, 'briefs');
+    }
+
+    if (url.pathname.startsWith('/media/')) {
+      return serveMedia(request, env);
+    }
+
+    if (url.pathname === '/api/catalog') {
+      return handlePublicCatalog(request, env);
     }
 
     if (url.pathname === '/api/leads') {
-      if (request.method !== 'GET') {
-        return jsonResponse(
-          { ok: false, error: 'Method not allowed.' },
-          405,
-          { Allow: 'GET' }
-        );
+      if (request.method !== 'GET') return methodNotAllowed('GET');
+      const authError = requireAdmin(request, env);
+      return authError || handleKvLeads(request, env);
+    }
+
+    if (url.pathname === '/admin' || url.pathname.startsWith('/api/admin')) {
+      const authError = requireAdmin(request, env);
+      if (authError) return authError;
+      if (url.pathname === '/admin') {
+        if (request.method !== 'GET') return methodNotAllowed('GET');
+        return adminHtmlResponse();
       }
-      return listLeads(request, env);
+      return handleAdminApi(request, env);
+    }
+
+    if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/' || url.pathname === '/index.html')) {
+      return serveLocalizedIndex(request, env, url);
     }
 
     return env.ASSETS.fetch(request);
   }
 };
+
+
+function readCookieValue(cookieHeader, name) {
+  if (!cookieHeader) return '';
+  const parts = String(cookieHeader).split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(idx + 1).trim());
+      } catch {
+        return part.slice(idx + 1).trim();
+      }
+    }
+  }
+  return '';
+}
+
+function resolveInitialLanguage(request, url) {
+  const queryLang = (url.searchParams.get('lang') || '').trim().toLowerCase();
+  if (SUPPORTED_LANGS.has(queryLang)) return queryLang;
+
+  const cookieLang = readCookieValue(request.headers.get('cookie'), 'fl_lang').trim().toLowerCase();
+  if (SUPPORTED_LANGS.has(cookieLang)) return cookieLang;
+
+  const country = request.cf && request.cf.country
+    ? String(request.cf.country).trim().toUpperCase()
+    : '';
+  return GEO_COUNTRY_LANG[country] || 'en';
+}
+
+async function serveLocalizedIndex(request, env, url) {
+  const detectedLang = resolveInitialLanguage(request, url);
+  const assetResponse = await env.ASSETS.fetch(request);
+  const headers = new Headers(assetResponse.headers);
+  headers.set('X-Detected-Lang', detectedLang);
+  headers.append('Vary', 'Cookie');
+  headers.append('Vary', 'CF-IPCountry');
+
+  const contentType = headers.get('content-type') || '';
+  if (request.method === 'HEAD' || assetResponse.status !== 200 || !contentType.includes('text/html')) {
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers
+    });
+  }
+
+  let html = await assetResponse.text();
+  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `${injection}</head>`);
+  } else {
+    html = injection + html;
+  }
+  headers.delete('Content-Length');
+  return new Response(html, {
+    status: assetResponse.status,
+    statusText: assetResponse.statusText,
+    headers
+  });
+}
