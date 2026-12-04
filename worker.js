@@ -985,7 +985,7 @@ const ADMIN_HTML = `<!doctype html>
     .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:20px}
     .tab{border:0;background:transparent;padding:12px 18px;font:inherit;color:var(--slate);cursor:pointer;border-bottom:3px solid transparent}
     .tab.active{color:var(--navy);font-weight:700;border-color:var(--gold)}
-    .panel{display:none}.panel.active{display:block}
+    .panel{display:none}.panel.active{display:block}.panel[hidden]{display:none!important}
     .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px #13223808}
     .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
     .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1060,11 +1060,11 @@ const ADMIN_HTML = `<!doctype html>
   <main>
     <h1>Admin dashboard</h1>
     <p class="intro">Manage BOQ inquiries and the interior product catalogue. Catalogue rates are editable indicative KES values.</p>
-    <nav class="tabs" aria-label="Admin sections">
-      <button class="tab active" type="button" data-tab="leads">Leads CRM</button>
-      <button class="tab" type="button" data-tab="catalog">Interior BOQ Catalog</button>
+    <nav class="tabs" id="admin-tabs" aria-label="Admin sections" role="tablist">
+      <button class="tab active" type="button" data-tab="leads" id="tab-leads" role="tab" aria-controls="panel-leads" aria-selected="true">Leads CRM</button>
+      <button class="tab" type="button" data-tab="catalog" id="tab-catalog" role="tab" aria-controls="panel-catalog" aria-selected="false">Interior BOQ Catalog</button>
     </nav>
-    <section class="panel active" id="panel-leads">
+    <section class="panel active" id="panel-leads" role="tabpanel" aria-labelledby="tab-leads">
       <div class="card">
         <div class="toolbar">
           <div class="toolbar-left"><h2>Inquiries</h2><select class="filter" id="lead-filter" aria-label="Filter leads"><option value="All">All statuses</option><option>New</option><option>Quoted</option><option>Won</option></select></div>
@@ -1074,7 +1074,7 @@ const ADMIN_HTML = `<!doctype html>
         <div class="table-wrap" id="lead-table"></div>
       </div>
     </section>
-    <section class="panel" id="panel-catalog">
+    <section class="panel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
       <div class="card">
         <h2>Add catalogue item</h2>
         <p class="note">Set 0 KES for unpriced items. Indicative benchmark rates are not final project quotations.</p>
@@ -1115,6 +1115,7 @@ const ADMIN_HTML = `<!doctype html>
       const imageUploadTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
       const imageUploadStates = new WeakMap();
       const inquiriesById = new Map();
+      const adminTabs = document.getElementById('admin-tabs');
       const dialog = document.getElementById('brief-dialog');
       let previousFocus = null;
       function escapeHtml(value) {
@@ -1428,12 +1429,24 @@ const ADMIN_HTML = `<!doctype html>
           host.innerHTML = '';
         }
       }
-      document.querySelectorAll('[data-tab]').forEach(function (button) {
-        button.addEventListener('click', function () {
-          document.querySelectorAll('.tab').forEach(function (tab) { tab.classList.toggle('active', tab === button); });
-          document.querySelectorAll('.panel').forEach(function (panel) {
-            panel.classList.toggle('active', panel.id === 'panel-' + button.dataset.tab);
-          });
+      adminTabs.addEventListener('click', function (event) {
+        const button = event.target.closest && event.target.closest('button[data-tab]');
+        if (!button || !adminTabs.contains(button)) return;
+        const selectedPanel = document.getElementById('panel-' + button.dataset.tab);
+        if (!selectedPanel) {
+          console.error('Unable to activate admin tab; its panel was not found.', button.dataset.tab);
+          return;
+        }
+
+        adminTabs.querySelectorAll('button[data-tab]').forEach(function (tab) {
+          const isActive = tab === button;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', String(isActive));
+        });
+        document.querySelectorAll('.panel').forEach(function (panel) {
+          const isActive = panel === selectedPanel;
+          panel.classList.toggle('active', isActive);
+          panel.hidden = !isActive;
         });
       });
       document.getElementById('lead-filter').addEventListener('change', loadLeads);
