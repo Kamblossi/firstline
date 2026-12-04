@@ -990,7 +990,11 @@ const ADMIN_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231A1918'/%3E%3Crect x='10' y='10' width='9' height='80' fill='%23C29B61'/%3E%3Crect x='10' y='10' width='64' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='10' width='9' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='26' width='9' height='64' fill='%23C29B61'/%3E%3Crect x='43' y='81' width='47' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='32' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='9' height='26' fill='%23C29B61'/%3E%3Crect x='10' y='43' width='48' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='58' width='9' height='32' fill='%23C29B61'/%3E%3Crect x='65' y='26' width='9' height='48' fill='%23C29B61'/%3E%3Crect x='43' y='65' width='31' height='9' fill='%23C29B61'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231A1918'/%3E%3Crect x='10' y='10' width='9' height='80' fill='%23C29B61'/%3E%3Crect x='10' y='10' width='64' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='10' width='9' height='9' fill='%23C29B61'/%3E%3Crect x='81' y='26' width='9' height='64' fill='%23C29B61'/%3E%3Crect x='43' y='81' width='47' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='32' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='26' width='9' height='26' fill='%23C29B61'/%3E%3Crect x='10' y='43' width='48' height='9' fill='%23C29B61'/%3E%3Crect x='26' y='58' width='9' height='32' fill='%23C29B61'/%3E%3Crect x='65' y='26' width='9' height='48' fill='%23C29B61'/%3E%3Crect x='43' y='65' width='31' height='9' fill='%23C29B61'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <title>Firstline Interiors | Studio Console</title>
   <style>
     :root {
@@ -1017,11 +1021,15 @@ const ADMIN_HTML = `<!doctype html>
       --shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
       --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
       --shadow-lg: 0 12px 32px -4px rgba(9, 9, 11, 0.14), 0 4px 12px -2px rgba(9, 9, 11, 0.06);
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
+    body, button, input, select, textarea, table, dialog {
+      font-family: var(--font-sans);
+    }
 
     body {
       margin: 0;
@@ -1061,18 +1069,21 @@ const ADMIN_HTML = `<!doctype html>
       min-width: 0;
     }
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 7px;
-      background: var(--primary);
-      color: var(--primary-foreground);
+      background: #1A1918;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.04em;
       flex-shrink: 0;
-      border: 1px solid #27272a;
+      overflow: hidden;
+      border: 1px solid rgba(194, 155, 97, 0.35);
+      box-shadow: var(--shadow-xs);
+    }
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .brand-text {
       display: flex;
@@ -1086,24 +1097,17 @@ const ADMIN_HTML = `<!doctype html>
       letter-spacing: -0.01em;
       color: var(--card-foreground);
     }
-    .env-badge {
+    .admin-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 9999px;
       font-size: 11px;
-      font-weight: 500;
-      font-family: var(--font-mono);
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-    .env-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: #d97706;
+      font-weight: 600;
+      background: var(--muted);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      letter-spacing: 0.01em;
     }
     .topbar-actions {
       display: flex;
@@ -1891,10 +1895,25 @@ const ADMIN_HTML = `<!doctype html>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">FI</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors FI Monogram">
+            <rect width="100" height="100" rx="8" fill="#1A1918"/>
+            <rect x="10" y="10" width="9" height="80" fill="#C29B61"/>
+            <rect x="10" y="10" width="64" height="9" fill="#C29B61"/>
+            <rect x="81" y="10" width="9" height="9" fill="#C29B61"/>
+            <rect x="81" y="26" width="9" height="64" fill="#C29B61"/>
+            <rect x="43" y="81" width="47" height="9" fill="#C29B61"/>
+            <rect x="26" y="26" width="32" height="9" fill="#C29B61"/>
+            <rect x="26" y="26" width="9" height="26" fill="#C29B61"/>
+            <rect x="10" y="43" width="48" height="9" fill="#C29B61"/>
+            <rect x="26" y="58" width="9" height="32" fill="#C29B61"/>
+            <rect x="65" y="26" width="9" height="48" fill="#C29B61"/>
+            <rect x="43" y="65" width="31" height="9" fill="#C29B61"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <span class="brand-title">Firstline Interiors Studio Console</span>
-          <span class="env-badge"><span class="env-dot"></span>phase-2</span>
+          <span class="admin-badge">Admin</span>
         </div>
       </div>
       <div class="topbar-actions">
