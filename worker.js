@@ -41,6 +41,152 @@ function jsonResponse(body, status = 200, headers = {}) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function parseSelectedBriefItems(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof value !== 'string' || !value.trim()) return [];
+
+  const text = value.trim();
+  try {
+    const parsed = JSON.parse(text);
+    if (Array.isArray(parsed)) {
+      return parsed.map((item) => String(item).trim()).filter(Boolean);
+    }
+  } catch {
+    // Existing submissions store these items as a pipe-delimited string.
+  }
+
+  return text.split(/\s+\|\s+|\r?\n/).map((item) => item.trim()).filter(Boolean);
+}
+
+function buildBriefEmailHtml(inquiry, origin) {
+  const selectedItems = parseSelectedBriefItems(inquiry.selected_brief_items);
+  const attachmentUrl = inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')
+    ? `${origin}${inquiry.attachment_url}`
+    : '';
+  const itemList = selectedItems.length
+    ? selectedItems.map((item) => `<li style="padding:8px 0;border-bottom:1px solid #e8edf2;">${escapeHtml(item)}</li>`).join('')
+    : '<li style="padding:8px 0;">No items selected.</li>';
+
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:24px 12px;background:#f4f7fa;color:#182637;font:15px/1.5 Arial,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3eb;border-radius:12px;overflow:hidden;">
+    <header style="padding:22px 26px;background:#132238;color:#fff;">
+      <div style="font-size:12px;letter-spacing:2px;color:#d9c39d;">FIRSTLINE INTERIORS · PROJECT BRIEF</div>
+      <h1 style="margin:8px 0 2px;font-size:23px;">${escapeHtml(inquiry.ref)}</h1>
+      <div style="color:#dbe3ec;font-size:13px;">Submitted ${escapeHtml(inquiry.submitted_at)}</div>
+    </header>
+    <main style="padding:24px 26px;">
+      <h2 style="margin:0 0 12px;color:#132238;font-size:17px;">Client &amp; Site Details</h2>
+      <table role="presentation" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;width:34%;">Client</td><td style="padding:7px 0;"><strong>${escapeHtml(inquiry.name)}</strong></td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Phone</td><td style="padding:7px 0;">${escapeHtml(inquiry.phone)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Email</td><td style="padding:7px 0;">${escapeHtml(inquiry.email)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Project location</td><td style="padding:7px 0;">${escapeHtml(inquiry.location)}</td></tr>
+        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Scope</td><td style="padding:7px 0;">${escapeHtml(inquiry.scope || 'Not specified')}</td></tr>
+      </table>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 10px;color:#132238;font-size:17px;">Estimator Summary</h2>
+        <div style="padding:14px 16px;background:#f4f7fa;border-left:3px solid #c49b58;border-radius:4px;white-space:pre-wrap;">${escapeHtml(inquiry.estimator_summary || 'No estimator summary provided.')}</div>
+      </section>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Selected Brief Items</h2>
+        <ul style="margin:0;padding-left:22px;">${itemList}</ul>
+      </section>
+      <section style="margin-top:22px;">
+        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Project Notes</h2>
+        <div style="white-space:pre-wrap;">${escapeHtml(inquiry.notes || 'No additional notes.')}</div>
+      </section>
+      ${attachmentUrl ? `<p style="margin:22px 0 0;"><a href="${escapeHtml(attachmentUrl)}" style="display:inline-block;padding:10px 15px;background:#132238;color:#fff;text-decoration:none;border-radius:6px;">Open project attachment${inquiry.attachment_name ? `: ${escapeHtml(inquiry.attachment_name)}` : ''}</a></p>` : ''}
+    </main>
+  </div>
+</body>
+</html>`;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function sendBriefNotification(inquiry, origin, env) {
+  if (!env.RESEND_API_KEY) {
+    console.warn('Inquiry email skipped because RESEND_API_KEY is not configured.');
+    return;
+  }
+
+  const payload = {
+    from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <onboarding@resend.dev>',
+    to: ['projects@firstlineinteriors.co.ke'],
+    subject: `New Firstline Interiors Project Brief: ${inquiry.ref}`,
+    html: buildBriefEmailHtml(inquiry, origin)
+  };
+
+  if (inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')) {
+    const match = inquiry.attachment_url.match(
+      /^\/media\/(briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
+    );
+    if (match && !env.MEDIA) {
+      console.error('Media storage is unavailable for inquiry email attachment.');
+    } else if (match) {
+      try {
+        const object = await env.MEDIA.get(match[1]);
+        if (object) {
+          if (object.size > MAX_MEDIA_BYTES) {
+            console.error('Inquiry attachment exceeds the email attachment size limit.');
+          } else {
+            payload.attachments = [{
+              filename: inquiry.attachment_name || match[1].split('/').pop(),
+              content: arrayBufferToBase64(await object.arrayBuffer()),
+              content_type: object.httpMetadata && object.httpMetadata.contentType
+                ? object.httpMetadata.contentType
+                : 'application/octet-stream'
+            }];
+          }
+        } else {
+          console.error('Inquiry attachment was not found in R2.');
+        }
+      } catch (error) {
+        console.error('Unable to retrieve inquiry attachment for email.', error);
+      }
+    }
+  }
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const details = (await response.text()).slice(0, 1000);
+      console.error('Resend rejected the inquiry email.', response.status, details);
+    }
+  } catch (error) {
+    console.error('Unable to send inquiry email through Resend.', error);
+  }
+}
+
 function methodNotAllowed(allow) {
   return jsonResponse(
     { ok: false, error: 'Method not allowed.' },
@@ -214,7 +360,7 @@ function normalizeLead(data) {
   return lead;
 }
 
-async function submitInquiry(request, env) {
+async function submitInquiry(request, env, ctx) {
   if (!env.DB || !env.FIRSTLINE_LEADS) {
     return jsonResponse(
       { ok: false, error: 'Inquiry storage is unavailable.' },
@@ -290,6 +436,7 @@ async function submitInquiry(request, env) {
     );
   }
 
+  ctx.waitUntil(sendBriefNotification(lead, new URL(request.url).origin, env));
   return jsonResponse({ ok: true, ref: lead.ref });
 }
 
@@ -855,9 +1002,33 @@ const ADMIN_HTML = `<!doctype html>
     th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8edf2;vertical-align:top}
     th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--slate)}
     td small{display:block;color:var(--slate);margin-top:3px}
-    .lead-form{display:grid;grid-template-columns:130px minmax(190px,1fr) minmax(170px,1fr) 100px;gap:9px;align-items:start}
-    .lead-form textarea{grid-column:2/4}
-    .lead-form button{grid-column:4;grid-row:1/3}
+    .status-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:750;background:#edf3f8;color:var(--navy)}
+    .status-pill.quoted{background:#fff5df;color:#785b20}
+    .status-pill.won{background:#edf8f1;color:var(--green)}
+    .brief-dialog{width:min(900px,calc(100% - 24px));max-width:900px;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:14px;color:#182637;box-shadow:0 24px 80px #13223840}
+    .brief-dialog::backdrop{background:#101c2db8;backdrop-filter:blur(3px)}
+    .brief-view{background:#fff}
+    .brief-view-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 26px;background:var(--navy);color:#fff}
+    .brief-view-header h2{color:#fff;font-size:1.35rem}
+    .brief-view-header p{margin:4px 0 0;color:#dbe3ec;font-size:.84rem}
+    .brief-view-content{max-height:calc(100dvh - 150px);overflow:auto;padding:22px 26px}
+    .brief-section{margin:0 0 22px}
+    .brief-section h3{margin:0 0 10px;color:var(--navy);font-size:1rem}
+    .brief-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .brief-detail{padding:11px 13px;border:1px solid #e8edf2;border-radius:8px;background:#fbfcfd;min-width:0}
+    .brief-detail strong{display:block;margin-bottom:3px;color:var(--slate);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+    .brief-detail span,.brief-detail a{overflow-wrap:anywhere}
+    .brief-summary,.brief-notes{padding:14px 16px;border-radius:8px;background:#f4f7fa;white-space:pre-wrap;overflow-wrap:anywhere}
+    .brief-items{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .brief-items li{padding:7px 11px;border:1px solid #e2e8ef;border-radius:999px;background:#fbfcfd;font-size:.84rem}
+    .attachment-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
+    .attachment-card img{display:block;max-width:100%;max-height:280px;border-radius:6px;object-fit:contain;grid-column:1/-1}
+    .attachment-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .brief-edit-form{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:10px;align-items:end}
+    .brief-edit-form textarea{min-height:84px}
+    .brief-edit-form .message{grid-column:1/-1}
+    .upload-status{display:inline-block;width:fit-content;padding:4px 9px;border-radius:999px;background:#edf3f8;font-size:.76rem;color:var(--slate)}
+    .upload-status.error{background:#fff0f0;color:var(--red)}
     .sku-list{display:grid;gap:10px}
     details.sku{border:1px solid var(--line);border-radius:8px;background:#fff}
     details.sku summary{cursor:pointer;padding:13px 15px;font-weight:650;color:var(--navy)}
@@ -880,12 +1051,12 @@ const ADMIN_HTML = `<!doctype html>
     .message.error{background:#fff0f0;color:var(--red)}
     .message.success{background:#edf8f1;color:var(--green)}
     .empty{text-align:center;color:var(--slate);padding:24px}
-    @media(max-width:760px){main{margin:22px auto;padding:0 13px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-form{grid-template-columns:1fr 1fr}.lead-form textarea{grid-column:1/-1}.lead-form button{grid-column:1/-1;grid-row:auto}.card{padding:15px}}
-    @media(max-width:440px){header{padding:16px}.form-grid{grid-template-columns:1fr}.wide,.full{grid-column:auto}.tabs .tab{padding:10px 11px;font-size:.85rem}}
+    @media(max-width:760px){main{margin:22px auto;padding:0 13px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.brief-view-header,.brief-view-content{padding:18px}.brief-edit-form{grid-template-columns:1fr}.brief-edit-form label,.brief-edit-form .message{grid-column:auto}.attachment-card{grid-template-columns:1fr}}
+    @media(max-width:440px){header{padding:16px}.form-grid{grid-template-columns:1fr}.wide,.full{grid-column:auto}.tabs .tab{padding:10px 11px;font-size:.85rem}.brief-detail-grid{grid-template-columns:1fr}.brief-view-header{align-items:flex-start}}
   </style>
 </head>
 <body>
-  <header><strong>FIRSTLINE INTERIORS</strong><span>OPERATIONS · PHASE 2C</span></header>
+  <header><strong>FIRSTLINE INTERIORS</strong><span>OPERATIONS · PHASE 2D</span></header>
   <main>
     <h1>Admin dashboard</h1>
     <p class="intro">Manage BOQ inquiries and the interior product catalogue. Catalogue rates are editable indicative KES values.</p>
@@ -913,13 +1084,13 @@ const ADMIN_HTML = `<!doctype html>
           <div class="wide"><label for="new-name">Name</label><input id="new-name" name="name" required maxlength="240"></div>
           <div><label for="new-unit">Unit</label><input id="new-unit" name="unit" required value="item" maxlength="40"></div>
           <div><label for="new-price">Unit price (KES)</label><input id="new-price" name="unit_price_kes" type="number" min="0" step="1" value="0" required></div>
-          <div class="wide"><label for="new-image">Image URL (optional)</label><input id="new-image" name="image_url" type="text" maxlength="2048"></div>
           <div class="full upload-drop" data-upload-drop>
-            <label for="new-image-file">Upload product image (optional, max 8 MB)</label>
+            <label for="new-image-file">Upload Product Image (optional, max 8 MB)</label>
             <input id="new-image-file" data-image-file type="file" accept="image/jpeg,image/png,image/webp">
             <img class="upload-preview" data-upload-preview alt="Product image preview" hidden>
             <span class="upload-status" data-upload-status>Drop an image here or choose a JPEG, PNG, or WebP file.</span>
           </div>
+          <div class="full"><label for="new-image">Or paste an image URL (optional)</label><input id="new-image" name="image_url" type="text" maxlength="2048"></div>
           <div><label for="new-badge">Badge</label><input id="new-badge" name="badge" maxlength="120"></div>
           <div class="full"><label for="new-description">Description</label><textarea id="new-description" name="description" maxlength="3000"></textarea></div>
           <div class="wide"><label for="new-tags">Tags (comma separated)</label><input id="new-tags" name="tags" maxlength="500"></div>
@@ -935,11 +1106,17 @@ const ADMIN_HTML = `<!doctype html>
       </div>
     </section>
   </main>
+  <dialog id="brief-dialog" class="brief-dialog" aria-labelledby="brief-title">
+    <div id="brief-dialog-content"></div>
+  </dialog>
   <script>
     (function () {
       const statuses = ['New', 'Quoted', 'Won'];
       const imageUploadTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
       const imageUploadStates = new WeakMap();
+      const inquiriesById = new Map();
+      const dialog = document.getElementById('brief-dialog');
+      let previousFocus = null;
       function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
           return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
@@ -964,6 +1141,84 @@ const ADMIN_HTML = `<!doctype html>
           return '<option' + (status === value ? ' selected' : '') + '>' + status + '</option>';
         }).join('');
       }
+      function parseBriefItems(value) {
+        if (Array.isArray(value)) return value.map(function (item) { return String(item).trim(); }).filter(Boolean);
+        if (typeof value !== 'string' || !value.trim()) return [];
+        const text = value.trim();
+        try {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) return parsed.map(function (item) { return String(item).trim(); }).filter(Boolean);
+        } catch (error) {
+          // Existing inquiries store selected items as a pipe-delimited string.
+        }
+        return text.split(/\s+\|\s+|\r?\n/).map(function (item) { return item.trim(); }).filter(Boolean);
+      }
+      function formattedDate(value) {
+        if (!value) return 'Date unavailable';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+      }
+      function statusPill(status) {
+        const safeStatus = statuses.indexOf(status) >= 0 ? status : 'New';
+        return '<span class="status-pill ' + safeStatus.toLowerCase() + '">' + safeStatus + '</span>';
+      }
+      function briefAttachment(lead) {
+        const url = /^\/media\/briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url || '')
+          ? lead.attachment_url
+          : '';
+        if (!url) return '<div class="note">No project attachment was provided.</div>';
+
+        const name = String(lead.attachment_name || 'Project attachment');
+        const extension = (name.match(/\.([A-Za-z0-9]+)$/) || [])[1];
+        const isImage = /^(jpg|jpeg|png|webp)$/i.test(extension || '');
+        const safeUrl = escapeHtml(url);
+        const safeName = escapeHtml(name);
+        return '<div class="attachment-card">' +
+          '<div><strong>' + safeName + '</strong><div class="note">' + (isImage ? 'Image attachment' : 'PDF or document attachment') + '</div></div>' +
+          '<div class="attachment-actions"><a class="button secondary" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">Open Full File</a>' +
+          '<a class="button" href="' + safeUrl + '" download="' + safeName + '">Download</a></div>' +
+          (isImage ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" aria-label="Open image attachment"><img src="' + safeUrl + '" alt="' + safeName + '" loading="lazy"></a>' : '') +
+          '</div>';
+      }
+      function renderBrief(lead) {
+        const selectedItems = parseBriefItems(lead.selected_brief_items);
+        const itemsHtml = selectedItems.length
+          ? selectedItems.map(function (item) { return '<li>' + escapeHtml(item) + '</li>'; }).join('')
+          : '<li>No items selected.</li>';
+        const phone = String(lead.phone || '');
+        const telephone = phone.replace(/[^\d+*#,;]/g, '');
+        const email = String(lead.email || '');
+        const safeStatus = statuses.indexOf(lead.status) >= 0 ? lead.status : 'New';
+        const details = [
+          '<div class="brief-detail"><strong>Client Name</strong><span>' + escapeHtml(lead.name || '') + '</span></div>',
+          '<div class="brief-detail"><strong>Phone</strong>' + (telephone ? '<a href="tel:' + escapeHtml(telephone) + '">' + escapeHtml(phone) + '</a>' : '<span>Not provided</span>') + '</div>',
+          '<div class="brief-detail"><strong>Email</strong>' + (email ? '<a href="mailto:' + encodeURIComponent(email) + '">' + escapeHtml(email) + '</a>' : '<span>Not provided</span>') + '</div>',
+          '<div class="brief-detail"><strong>Project Location</strong><span>' + escapeHtml(lead.location || '') + '</span></div>',
+          '<div class="brief-detail"><strong>Scope</strong><span>' + escapeHtml(lead.scope || 'Not specified') + '</span></div>'
+        ].join('');
+
+        document.getElementById('brief-dialog-content').innerHTML =
+          '<article class="brief-view">' +
+          '<header class="brief-view-header"><div><h2 id="brief-title">Project Brief · ' + escapeHtml(lead.ref) + '</h2>' +
+          '<p>Submitted ' + escapeHtml(formattedDate(lead.submitted_at)) + '</p></div>' +
+          '<div>' + statusPill(safeStatus) + ' <button class="secondary" type="button" data-close-brief aria-label="Close project brief">Close</button></div></header>' +
+          '<div class="brief-view-content">' +
+          '<section class="brief-section"><h3>Client &amp; Site Details</h3><div class="brief-detail-grid">' + details + '</div></section>' +
+          '<section class="brief-section"><h3>BOQ / Estimator Summary</h3><div class="brief-summary">' +
+          escapeHtml(lead.estimator_summary || 'No estimator summary provided.') + '</div></section>' +
+          '<section class="brief-section"><h3>Selected Brief Items</h3><ul class="brief-items">' + itemsHtml + '</ul></section>' +
+          '<section class="brief-section"><h3>Project Notes</h3><div class="brief-notes">' +
+          escapeHtml(lead.notes || 'No additional notes.') + '</div></section>' +
+          '<section class="brief-section"><h3>Attachment</h3>' + briefAttachment(lead) + '</section>' +
+          '<section class="brief-section"><h3>Manage Inquiry</h3>' +
+          '<form class="brief-edit-form" data-id="' + escapeHtml(lead.id) + '">' +
+          '<div><label for="brief-status">Status</label><select id="brief-status" name="status">' + leadStatusOptions(safeStatus) + '</select></div>' +
+          '<div><label for="brief-admin-notes">Admin Notes</label><textarea id="brief-admin-notes" name="admin_notes" maxlength="5000" placeholder="Internal notes">' +
+          escapeHtml(lead.admin_notes || '') + '</textarea></div>' +
+          '<button type="submit">Save Changes</button>' +
+          '<div id="brief-save-message" class="message" hidden></div>' +
+          '</form></section></div></article>';
+      }
       async function loadLeads() {
         const filter = document.getElementById('lead-filter').value;
         document.getElementById('export-leads').href = '/api/admin/leads.csv?status=' + encodeURIComponent(filter);
@@ -971,22 +1226,21 @@ const ADMIN_HTML = `<!doctype html>
         host.innerHTML = '<div class="empty">Loading inquiries…</div>';
         try {
           const result = await api('/api/admin/leads?status=' + encodeURIComponent(filter));
+          inquiriesById.clear();
+          result.inquiries.forEach(function (lead) { inquiriesById.set(String(lead.id), lead); });
           if (!result.inquiries.length) {
             host.innerHTML = '<div class="empty">No inquiries match this filter.</div>';
             return;
           }
-          host.innerHTML = '<table><thead><tr><th>Inquiry</th><th>Contact</th><th>Project</th><th>Manage</th></tr></thead><tbody>' +
+          host.innerHTML = '<table><thead><tr><th>Inquiry</th><th>Client</th><th>Project</th><th>Brief</th></tr></thead><tbody>' +
             result.inquiries.map(function (lead) {
-              return '<tr><td><strong>' + escapeHtml(lead.ref) + '</strong><small>' + escapeHtml(lead.submitted_at) + '</small></td>' +
+              const itemCount = parseBriefItems(lead.selected_brief_items).length;
+              return '<tr><td><strong>' + escapeHtml(lead.ref) + '</strong><small>' + escapeHtml(formattedDate(lead.submitted_at)) + '</small>' +
+                '<small>' + statusPill(lead.status) + '</small></td>' +
                 '<td>' + escapeHtml(lead.name) + '<small>' + escapeHtml(lead.email) + '</small><small>' + escapeHtml(lead.phone) + '</small></td>' +
-                '<td>' + escapeHtml(lead.location) + '<small>' + escapeHtml(lead.scope) + '</small><small>' + escapeHtml(lead.selected_brief_items) + '</small>' +
-                (lead.attachment_url
-                  ? '<small><a href="' + escapeHtml(lead.attachment_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lead.attachment_name || 'View attachment') + '</a></small>'
-                  : '') + '</td>' +
-                '<td><form class="lead-form" data-id="' + escapeHtml(lead.id) + '">' +
-                '<select name="status" aria-label="Lead status">' + leadStatusOptions(lead.status) + '</select>' +
-                '<span></span><textarea name="admin_notes" aria-label="Admin notes" placeholder="Internal notes">' + escapeHtml(lead.admin_notes) + '</textarea>' +
-                '<button type="submit">Save</button></form></td></tr>';
+                '<td>' + escapeHtml(lead.location) + '<small>' + escapeHtml(lead.scope || 'Scope not specified') + '</small>' +
+                '<small>' + itemCount + ' selected item' + (itemCount === 1 ? '' : 's') + '</small></td>' +
+                '<td><button type="button" data-open-brief="' + escapeHtml(lead.id) + '">View Project Brief</button></td></tr>';
             }).join('') + '</tbody></table>';
         } catch (error) {
           showMessage(document.getElementById('lead-message'), error.message, 'error');
@@ -1146,13 +1400,13 @@ const ADMIN_HTML = `<!doctype html>
           '<div class="wide"><label>Name</label><input name="name" required maxlength="240" value="' + escapeHtml(item.name) + '"></div>' +
           '<div><label>Unit</label><input name="unit" required maxlength="40" value="' + escapeHtml(item.unit) + '"></div>' +
           '<div><label>Unit price (KES)</label><input name="unit_price_kes" type="number" min="0" step="1" required value="' + Number(item.unit_price_kes || 0) + '"></div>' +
-          '<div class="wide"><label>Image URL</label><input name="image_url" maxlength="2048" value="' + escapeHtml(item.image_url) + '"></div>' +
           '<div class="full upload-drop" data-upload-drop>' +
-          '<label>Upload product image (optional, max 8 MB)</label>' +
+          '<label>Upload Product Image (optional, max 8 MB)</label>' +
           '<input data-image-file type="file" accept="image/jpeg,image/png,image/webp">' +
           '<img class="upload-preview" data-upload-preview alt="Product image preview" src="' + escapeHtml(item.image_url || '') + '"' + (item.image_url ? '' : ' hidden') + '>' +
           '<span class="upload-status" data-upload-status>Drop an image here or choose a JPEG, PNG, or WebP file.</span>' +
           '</div>' +
+          '<div class="full"><label>Or paste an image URL (optional)</label><input name="image_url" maxlength="2048" value="' + escapeHtml(item.image_url) + '"></div>' +
           '<div><label>Badge</label><input name="badge" maxlength="120" value="' + escapeHtml(item.badge) + '"></div>' +
           '<div class="wide"><label>Tags (comma separated)</label><input name="tags" maxlength="500" value="' + escapeHtml(tags) + '"></div>' +
           '<div class="full"><label>Description</label><textarea name="description" maxlength="3000">' + escapeHtml(item.description) + '</textarea></div>' +
@@ -1186,8 +1440,27 @@ const ADMIN_HTML = `<!doctype html>
       document.getElementById('refresh-leads').addEventListener('click', loadLeads);
       document.getElementById('refresh-catalog').addEventListener('click', loadCatalog);
       bindImageUpload(document.getElementById('create-sku'));
-      document.getElementById('lead-table').addEventListener('submit', async function (event) {
-        const form = event.target.closest('.lead-form');
+      document.getElementById('lead-table').addEventListener('click', function (event) {
+        const trigger = event.target.closest('[data-open-brief]');
+        if (!trigger) return;
+        const lead = inquiriesById.get(trigger.dataset.openBrief);
+        if (!lead) return;
+        previousFocus = trigger;
+        renderBrief(lead);
+        dialog.showModal();
+        dialog.querySelector('[data-close-brief]').focus();
+      });
+      dialog.addEventListener('click', function (event) {
+        const closeButton = event.target.closest && event.target.closest('[data-close-brief]');
+        if (event.target === dialog || closeButton) dialog.close();
+      });
+      dialog.addEventListener('close', function () {
+        if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+        else document.getElementById('refresh-leads').focus();
+        previousFocus = null;
+      });
+      dialog.addEventListener('submit', async function (event) {
+        const form = event.target.closest('.brief-edit-form');
         if (!form) return;
         event.preventDefault();
         const button = form.querySelector('button');
@@ -1199,9 +1472,10 @@ const ADMIN_HTML = `<!doctype html>
             body: JSON.stringify({ status: form.elements.status.value, admin_notes: form.elements.admin_notes.value })
           });
           showMessage(document.getElementById('lead-message'), 'Inquiry updated.', 'success');
+          dialog.close();
           await loadLeads();
         } catch (error) {
-          showMessage(document.getElementById('lead-message'), error.message, 'error');
+          showMessage(document.getElementById('brief-save-message'), error.message, 'error');
           button.disabled = false;
         }
       });
@@ -1255,12 +1529,12 @@ const ADMIN_HTML = `<!doctype html>
 </html>`;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/inquiry') {
       if (request.method !== 'POST') return methodNotAllowed('POST');
-      return submitInquiry(request, env);
+      return submitInquiry(request, env, ctx);
     }
 
     if (url.pathname === '/api/upload-brief') {
