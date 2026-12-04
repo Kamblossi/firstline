@@ -2842,7 +2842,17 @@ export default {
       return handleAdminApi(request, env);
     }
 
-    if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/' || url.pathname === '/index.html')) {
+    const htmlRoutes = new Set([
+      '/',
+      '/index.html',
+      '/catalog',
+      '/catalog.html',
+      '/services',
+      '/services.html',
+      '/brief',
+      '/brief.html'
+    ]);
+    if ((request.method === 'GET' || request.method === 'HEAD') && htmlRoutes.has(url.pathname)) {
       return serveLocalizedIndex(request, env, url);
     }
 

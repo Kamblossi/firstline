@@ -5,7 +5,17 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html"]
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/catalog",
+      "/catalog.html",
+      "/services",
+      "/services.html",
+      "/brief",
+      "/brief.html"
+    ]
   },
   "kv_namespaces": [
     {
