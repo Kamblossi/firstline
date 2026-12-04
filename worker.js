@@ -1,4 +1,12 @@
 const LEAD_PREFIX = 'lead:';
+const SUPPORTED_LANGS = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
+const GEO_COUNTRY_LANG = {
+  FR: 'fr',
+  PT: 'pt',
+  IT: 'it',
+  ES: 'es',
+  AE: 'ar'
+};
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
 const ALLOWED_MEDIA_TYPES = new Set([
@@ -2834,6 +2842,73 @@ export default {
       return handleAdminApi(request, env);
     }
 
+    if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/' || url.pathname === '/index.html')) {
+      return serveLocalizedIndex(request, env, url);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
+
+
+function readCookieValue(cookieHeader, name) {
+  if (!cookieHeader) return '';
+  const parts = String(cookieHeader).split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(idx + 1).trim());
+      } catch {
+        return part.slice(idx + 1).trim();
+      }
+    }
+  }
+  return '';
+}
+
+function resolveInitialLanguage(request, url) {
+  const queryLang = (url.searchParams.get('lang') || '').trim().toLowerCase();
+  if (SUPPORTED_LANGS.has(queryLang)) return queryLang;
+
+  const cookieLang = readCookieValue(request.headers.get('cookie'), 'fl_lang').trim().toLowerCase();
+  if (SUPPORTED_LANGS.has(cookieLang)) return cookieLang;
+
+  const country = request.cf && request.cf.country
+    ? String(request.cf.country).trim().toUpperCase()
+    : '';
+  return GEO_COUNTRY_LANG[country] || 'en';
+}
+
+async function serveLocalizedIndex(request, env, url) {
+  const detectedLang = resolveInitialLanguage(request, url);
+  const assetResponse = await env.ASSETS.fetch(request);
+  const headers = new Headers(assetResponse.headers);
+  headers.set('X-Detected-Lang', detectedLang);
+  headers.append('Vary', 'Cookie');
+  headers.append('Vary', 'CF-IPCountry');
+
+  const contentType = headers.get('content-type') || '';
+  if (request.method === 'HEAD' || assetResponse.status !== 200 || !contentType.includes('text/html')) {
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers
+    });
+  }
+
+  let html = await assetResponse.text();
+  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `${injection}</head>`);
+  } else {
+    html = injection + html;
+  }
+  headers.delete('Content-Length');
+  return new Response(html, {
+    status: assetResponse.status,
+    statusText: assetResponse.statusText,
+    headers
+  });
+}

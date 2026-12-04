@@ -279,6 +279,51 @@
       place-items: center;
       font-weight: 700;
     }
+    .lang-switcher {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-head);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-switcher option {
+      background: var(--charcoal);
+      color: var(--alabaster);
+    }
+    .navbar.scrolled .lang-switcher option {
+      background: #fff;
+      color: var(--charcoal);
+    }
+    .lang-switcher:hover { border-color: var(--brass); color: var(--brass); }
+    .revert-en-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      background: var(--brass);
+      color: #1A1918;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--brass);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .revert-en-btn:hover { background: #d4ad73; border-color: #d4ad73; }
+    .revert-en-btn[hidden] { display: none !important; }
     .menu-btn {
       display: none;
       width: 42px; height: 42px;
@@ -1315,17 +1360,26 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#process">Design &middot; Supply &middot; Fix</a>
-        <a href="#healthcare">Hospital Division <span class="nav-pill nav-pill-clinical">Clinical</span></a>
-        <a href="#catalog">Factory Catalogues <span class="nav-pill">685+ Pgs</span></a>
-        <a href="#lookbook">Lookbook</a>
-        <a href="#estimator">Estimator</a>
-        <a href="#contact">BOQ Inquiry</a>
+        <a href="#process" data-i18n="nav.process">Design &middot; Supply &middot; Fix</a>
+        <a href="#healthcare"><span data-i18n="nav.hospital">Hospital Division</span> <span class="nav-pill nav-pill-clinical" data-i18n="nav.clinical">Clinical</span></a>
+        <a href="#catalog"><span data-i18n="nav.catalog">Factory Catalogues</span> <span class="nav-pill">685+ Pgs</span></a>
+        <a href="#lookbook" data-i18n="nav.lookbook">Lookbook</a>
+        <a href="#estimator" data-i18n="nav.estimator">Estimator</a>
+        <a href="#contact" data-i18n="nav.inquiry">BOQ Inquiry</a>
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="revert-en-btn" id="revertEnglishBtn" hidden data-i18n="nav.revertEn">Revert to English</button>
+        <select id="langSwitcher" class="lang-switcher" aria-label="Select Language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="pt">PT</option>
+          <option value="it">IT</option>
+          <option value="es">ES</option>
+          <option value="ar">AR</option>
+        </select>
         <button type="button" class="brief-trigger" id="openBriefBtn" aria-label="Open Project Brief">
-          <span>Project Brief</span>
+          <span data-i18n="nav.brief">Project Brief</span>
           <span class="brief-badge" id="navBriefCount">0</span>
         </button>
         <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
@@ -1361,7 +1415,8 @@
         </div>
       </div>
       <div class="drawer-foot">
-        <a href="#contact" class="btn btn-primary mobile-nav-link">Submit Your BOQ / Floor Plan</a>
+        <button type="button" class="revert-en-btn" id="mobileRevertEnglishBtn" hidden style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="nav.revertEn">Revert to English</button>
+        <a href="#contact" class="btn btn-primary mobile-nav-link" data-i18n="hero.ctaBoq">Submit Your BOQ / Floor Plan</a>
       </div>
     </div>
   </div>
@@ -1387,22 +1442,22 @@
         </div>
       </div>
 
-      <h1>
-        Precision Turnkey <span class="serif-accent">Design, Supply &amp; Fix</span> &mdash; Direct From Factory to Site.
+      <h1 data-i18n="hero.title">
+        Precision Turnkey Design, Supply &amp; Fix &mdash; Direct From Factory to Site.
       </h1>
 
-      <p class="hero-lead">
+      <p class="hero-lead" data-i18n="hero.lead">
         Firstline Interiors is an independent Kenyan architectural interiors and direct factory procurement house delivering complete turnkey fit-outs across Luxury Residential, Hospitality, Healthcare &amp; Hospitals, and Commercial projects &mdash; powered by our vetted Foshan &amp; Guangzhou manufacturing network and specialized medical furniture factories.
       </p>
 
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">Submit Your BOQ / Floor Plan &rarr;</a>
-        <a href="#catalog" class="btn btn-outline-light">Explore Direct Factory Collection</a>
-        <a href="#healthcare" class="btn btn-clinical">Hospital &amp; Medical Division</a>
+        <a href="#contact" class="btn btn-primary" data-i18n="hero.ctaBoq">Submit Your BOQ / Floor Plan &rarr;</a>
+        <a href="#catalog" class="btn btn-outline-light" data-i18n="hero.ctaCatalog">Explore Direct Factory Collection</a>
+        <a href="#healthcare" class="btn btn-clinical" data-i18n="hero.ctaHospital">Hospital &amp; Medical Division</a>
       </div>
 
       <div class="hero-phone-strip" aria-label="Direct Contact Numbers">
-        <span class="hero-phone-label">Direct Desk:</span>
+        <span class="hero-phone-label" data-i18n="hero.desk">Direct Desk:</span>
         <a href="tel:+254725366284" class="phone-link">+254 725 366 284</a>
         <span class="phone-sep">/</span>
         <a href="tel:+254711647056" class="phone-link">+254 711 647 056</a>
@@ -1440,38 +1495,38 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Turnkey Delivery Model</span>
-          <h2>Design. Supply. Fix. Under One Accountable Contract.</h2>
+          <span class="eyebrow" data-i18n="process.eyebrow">Turnkey Delivery Model</span>
+          <h2 data-i18n="process.title">Design. Supply. Fix. Under One Accountable Contract.</h2>
         </div>
-        <p>We eliminate the gaps between architects, overseas factories, clearing agents, and site installers &mdash; delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.</p>
+        <p data-i18n="process.desc">We eliminate the gaps between architects, overseas factories, clearing agents, and site installers &mdash; delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.</p>
       </div>
 
       <div class="pillars-tabs" role="tablist" aria-label="Three Pillars">
         <button type="button" class="pillar-tab active" data-pillar="design" role="tab" aria-selected="true">
           <div class="pillar-tab-top">
             <span class="pillar-num">01</span>
-            <span class="pillar-chip">Design &amp; BOQ</span>
+            <span class="pillar-chip" data-i18n="process.p1Chip">Design &amp; BOQ</span>
           </div>
-          <h3>Architectural Design</h3>
-          <p>3D spatial visualization, clinical &amp; hospitality planning, material boards, and factory-reconciled BOQs.</p>
+          <h3 data-i18n="process.p1Title">Architectural Design</h3>
+          <p data-i18n="process.p1Desc">3D spatial visualization, clinical &amp; hospitality planning, material boards, and factory-reconciled BOQs.</p>
         </button>
 
         <button type="button" class="pillar-tab" data-pillar="supply" role="tab" aria-selected="false">
           <div class="pillar-tab-top">
             <span class="pillar-num">02</span>
-            <span class="pillar-chip">Direct Factory QC</span>
+            <span class="pillar-chip" data-i18n="process.p2Chip">Direct Factory QC</span>
           </div>
-          <h3>Factory Procurement</h3>
-          <p>Direct Foshan &amp; Guangzhou factory production, 3-stage QC, mixed containers &amp; Port of Mombasa clearing.</p>
+          <h3 data-i18n="process.p2Title">Factory Procurement</h3>
+          <p data-i18n="process.p2Desc">Direct Foshan &amp; Guangzhou factory production, 3-stage QC, mixed containers &amp; Port of Mombasa clearing.</p>
         </button>
 
         <button type="button" class="pillar-tab" data-pillar="fix" role="tab" aria-selected="false">
           <div class="pillar-tab-top">
             <span class="pillar-num">03</span>
-            <span class="pillar-chip">Site Commissioning</span>
+            <span class="pillar-chip" data-i18n="process.p3Chip">Site Commissioning</span>
           </div>
-          <h3>Precision On-Site Fix</h3>
-          <p>Large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery &amp; FF&amp;E installation.</p>
+          <h3 data-i18n="process.p3Title">Precision On-Site Fix</h3>
+          <p data-i18n="process.p3Desc">Large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery &amp; FF&amp;E installation.</p>
         </button>
       </div>
 
@@ -1486,17 +1541,17 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow eyebrow-clinical">Healthcare &amp; Institutional Division</span>
-          <h2>Hospital Interiors, Medical &amp; Non-Medical Furniture.</h2>
+          <span class="eyebrow eyebrow-clinical" data-i18n="hc.eyebrow">Healthcare &amp; Institutional Division</span>
+          <h2 data-i18n="hc.title">Hospital Interiors, Medical &amp; Non-Medical Furniture.</h2>
         </div>
-        <p>Infection-control architecture unified with direct clinical furniture and welcoming public spaces for private hospitals, maternity wings, diagnostic labs, and specialist clinics across East Africa.</p>
+        <p data-i18n="hc.desc">Infection-control architecture unified with direct clinical furniture and welcoming public spaces for private hospitals, maternity wings, diagnostic labs, and specialist clinics across East Africa.</p>
       </div>
 
       <div class="hc-banner">
         <div class="hc-banner-body">
-          <span class="hc-badge">Turnkey Hospital Fit-Out &amp; Equipment Furniture</span>
-          <h3>Clinical Compliance Meets Hospitality-Grade Healing Environments.</h3>
-          <p>
+          <span class="hc-badge" data-i18n="hc.badge">Turnkey Hospital Fit-Out &amp; Equipment Furniture</span>
+          <h3 data-i18n="hc.bannerTitle">Clinical Compliance Meets Hospitality-Grade Healing Environments.</h3>
+          <p data-i18n="hc.bannerDesc">
             Firstline Interiors combines hygienic architectural finishes, touchless clinical sanitary fixtures, certified medical ward furniture, and heavy-duty non-medical public seating into one consolidated direct-factory procurement stream &mdash; reducing hospital capital expenditure while accelerating opening timelines.
           </p>
           <div class="hc-pills">
@@ -1507,8 +1562,8 @@
             <span class="hc-pill">3/5-Function Electric ICU Beds</span>
           </div>
           <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" class="btn btn-clinical" id="reqHospitalProposalBtn">Request Hospital Turnkey Proposal &rarr;</button>
-            <button type="button" class="btn btn-outline-light" id="addAllHospitalBtn">+ Add Complete Hospital Package to Brief</button>
+            <button type="button" class="btn btn-clinical" id="reqHospitalProposalBtn" data-i18n="hc.ctaProposal">Request Hospital Turnkey Proposal &rarr;</button>
+            <button type="button" class="btn btn-outline-light" id="addAllHospitalBtn" data-i18n="hc.ctaPackage">+ Add Complete Hospital Package to Brief</button>
           </div>
         </div>
         <div class="hc-banner-media img-box">
@@ -1532,10 +1587,10 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Firstline Interiors Direct Factory Collection &middot; 685+ Verified Spec Pages</span>
-          <h2>Browse Direct Factory Collections &amp; BOQ Rates.</h2>
+          <span class="eyebrow" data-i18n="cat.eyebrow">Firstline Interiors Direct Factory Collection &middot; 685+ Verified Spec Pages</span>
+          <h2 data-i18n="cat.title">Browse Direct Factory Collections &amp; BOQ Rates.</h2>
         </div>
-        <p>Inspect technical series across our Foshan &amp; Guangzhou factory network, search SKUs live, configure custom dimensions or frame finishes, and add specs directly into your Project Brief or request white-label spec sheets on WhatsApp.</p>
+        <p data-i18n="cat.desc">Inspect technical series across our Foshan &amp; Guangzhou factory network, search SKUs live, configure custom dimensions or frame finishes, and add specs directly into your Project Brief or request white-label spec sheets on WhatsApp.</p>
       </div>
 
       <div class="cat-controls">
@@ -1544,11 +1599,11 @@
         <div class="cat-toolbar">
           <div class="cat-search-wrap">
             <span class="cat-search-icon">&#128269;</span>
-            <input type="search" id="catSearchInput" placeholder="Search SKUs, series, finishes, or dimensions in this collection..." aria-label="Search active factory collection" />
+            <input type="search" id="catSearchInput" placeholder="Search SKUs, series, finishes, or dimensions in this collection..." data-i18n-placeholder="cat.searchPlaceholder" aria-label="Search active factory collection" />
           </div>
           <div class="cat-active-info">
             <small id="catActiveMeta">Showing items</small>
-            <button type="button" class="btn btn-wa btn-sm" id="catWaSpecBtn">Request White-Label Spec Sheet on WhatsApp</button>
+            <button type="button" class="btn btn-wa btn-sm" id="catWaSpecBtn" data-i18n="cat.waSpecBtn">Request White-Label Spec Sheet on WhatsApp</button>
           </div>
         </div>
       </div>
@@ -1564,10 +1619,10 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Signature Spaces Lookbook</span>
-          <h2>Residential, Hospitality, Healthcare &amp; Commercial Spaces.</h2>
+          <span class="eyebrow" data-i18n="lookbook.eyebrow">Signature Spaces Lookbook</span>
+          <h2 data-i18n="lookbook.title">Residential, Hospitality, Healthcare &amp; Commercial Spaces.</h2>
         </div>
-        <p>Click any architectural environment to inspect full-screen with keyboard navigation (&larr; / &rarr; / ESC) and specify the complete material palette straight into your Project Brief.</p>
+        <p data-i18n="lookbook.desc">Click any architectural environment to inspect full-screen with keyboard navigation (&larr; / &rarr; / ESC) and specify the complete material palette straight into your Project Brief.</p>
       </div>
 
       <div class="lookbook-grid" id="lookbookGrid"></div>
@@ -1581,28 +1636,28 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Logistics &amp; Scheduling Tool</span>
-          <h2>4-Sector Timeline &amp; Mixed-Container Estimator</h2>
+          <span class="eyebrow" data-i18n="est.eyebrow">Logistics &amp; Scheduling Tool</span>
+          <h2 data-i18n="est.title">4-Sector Timeline &amp; Mixed-Container Estimator</h2>
         </div>
-        <p>Model container capacity, Foshan &amp; Guangzhou production windows, Port of Mombasa clearing, and direct-sourcing cost savings tailored to your exact floor area.</p>
+        <p data-i18n="est.desc">Model container capacity, Foshan &amp; Guangzhou production windows, Port of Mombasa clearing, and direct-sourcing cost savings tailored to your exact floor area.</p>
       </div>
 
       <div class="estimator-grid">
         <div class="est-panel">
           <div>
             <div class="control-block">
-              <div class="control-label"><span>01. Project Sector</span></div>
+              <div class="control-label"><span data-i18n="est.sectorLabel">01. Project Sector</span></div>
               <div class="choice-row-2">
-                <button type="button" class="choice-btn active" data-est-type="apartment">Luxury Apartment</button>
-                <button type="button" class="choice-btn" data-est-type="villa">Private Villa</button>
-                <button type="button" class="choice-btn" data-est-type="hospital">Hospital / Healthcare</button>
-                <button type="button" class="choice-btn" data-est-type="hotel">Hotel / Commercial</button>
+                <button type="button" class="choice-btn active" data-est-type="apartment" data-i18n="est.secApartment">Luxury Apartment</button>
+                <button type="button" class="choice-btn" data-est-type="villa" data-i18n="est.secVilla">Private Villa</button>
+                <button type="button" class="choice-btn" data-est-type="hospital" data-i18n="est.secHospital">Hospital / Healthcare</button>
+                <button type="button" class="choice-btn" data-est-type="hotel" data-i18n="est.secHotel">Hotel / Commercial</button>
               </div>
             </div>
 
             <div class="control-block">
               <div class="control-label">
-                <span>02. Total Fit-Out Area</span>
+                <span data-i18n="est.areaLabel">02. Total Fit-Out Area</span>
                 <span class="area-val"><span id="estAreaVal">360</span> <small style="font-size:0.78rem; color:var(--slate); font-weight:600;">m&sup2;</small></span>
               </div>
               <input type="range" id="estAreaSlider" min="80" max="3000" step="20" value="360" aria-label="Fit-out area in square meters" />
@@ -1619,19 +1674,19 @@
             </div>
 
             <div class="control-block" style="margin-bottom:0;">
-              <div class="control-label"><span>03. Specification Tier</span></div>
+              <div class="control-label"><span data-i18n="est.tierLabel">03. Specification Tier</span></div>
               <div class="choice-row-3">
                 <button type="button" class="choice-btn" data-est-tier="contemporary">
-                  Contemporary / Clinical
-                  <small>Clean durable core</small>
+                  <span data-i18n="est.tierContemporary">Contemporary / Clinical</span>
+                  <small data-i18n="est.tierContemporarySub">Clean durable core</small>
                 </button>
                 <button type="button" class="choice-btn active-terra" data-est-tier="signature">
-                  Signature Executive
-                  <small>Slabs, panels &amp; art</small>
+                  <span data-i18n="est.tierSignature">Signature Executive</span>
+                  <small data-i18n="est.tierSignatureSub">Slabs, panels &amp; art</small>
                 </button>
                 <button type="button" class="choice-btn" data-est-tier="bespoke">
-                  Bespoke Flagship
-                  <small>5&#9733; / VIP &amp; custom</small>
+                  <span data-i18n="est.tierBespoke">Bespoke Flagship</span>
+                  <small data-i18n="est.tierBespokeSub">5&#9733; / VIP &amp; custom</small>
                 </button>
               </div>
             </div>
@@ -1685,7 +1740,7 @@
             </div>
           </div>
 
-          <button type="button" class="btn btn-primary" id="loadEstimateBtn" style="width:100%;">
+          <button type="button" class="btn btn-primary" id="loadEstimateBtn" style="width:100%;" data-i18n="est.loadBtn">
             Load This Plan Into My BOQ Inquiry &rarr;
           </button>
         </div>
@@ -1693,10 +1748,10 @@
       <div class="boq-rate-panel">
         <div class="section-head" style="margin-bottom:0;">
           <div>
-            <span class="eyebrow">Indicative Kenya Rates</span>
-            <h3 style="margin:0;">Turnkey Interior BOQ Reference</h3>
+            <span class="eyebrow" data-i18n="est.ratesEyebrow">Indicative Kenya Rates</span>
+            <h3 style="margin:0;" data-i18n="est.ratesTitle">Turnkey Interior BOQ Reference</h3>
           </div>
-          <p>Starter supply-and-install benchmarks. Final rates depend on measurements, specifications and site conditions.</p>
+          <p data-i18n="est.ratesDesc">Starter supply-and-install benchmarks. Final rates depend on measurements, specifications and site conditions.</p>
         </div>
         <div class="boq-rate-grid" id="estimatorBoqRates"></div>
       </div>
@@ -1741,10 +1796,10 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Start Your Project</span>
-          <h2>Request a Factory-Direct Quote &amp; Audited BOQ</h2>
+          <span class="eyebrow" data-i18n="contact.eyebrow">Start Your Project</span>
+          <h2 data-i18n="contact.title">Request a Factory-Direct Quote &amp; Audited BOQ</h2>
         </div>
-        <p>Attach your architectural floor plan, hospital schedule, or selected SKUs. Our Kenya advisory desk responds within 48 hours with a turnkey procurement and site-execution roadmap.</p>
+        <p data-i18n="contact.desc">Attach your architectural floor plan, hospital schedule, or selected SKUs. Our Kenya advisory desk responds within 48 hours with a turnkey procurement and site-execution roadmap.</p>
       </div>
 
       <div class="inquiry-grid">
@@ -1812,7 +1867,7 @@
 
               <div class="brief-box">
                 <div class="brief-box-head">
-                  <span>Items in Your Project Brief</span>
+                  <span data-i18n="form.briefTitle">Items in Your Project Brief</span>
                   <span id="formBriefCount" style="color:var(--terracotta);">0 Selected</span>
                 </div>
                 <div class="chips-wrap" id="formBriefChips"></div>
@@ -1820,29 +1875,29 @@
 
               <div class="form-row">
                 <div class="field">
-                  <label for="clientName">Full Name *</label>
-                  <input type="text" id="clientName" name="name" required placeholder="e.g., Dr. Wanjiku Kamau / David Otieno" />
+                  <label for="clientName" data-i18n="form.nameLabel">Full Name *</label>
+                  <input type="text" id="clientName" name="name" required placeholder="e.g., Dr. Wanjiku Kamau / David Otieno" data-i18n-placeholder="form.namePlaceholder" />
                 </div>
                 <div class="field">
-                  <label for="clientPhone">WhatsApp / Phone *</label>
-                  <input type="tel" id="clientPhone" name="phone" required placeholder="+254 7XX XXX XXX" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="clientEmail">Email Address *</label>
-                  <input type="email" id="clientEmail" name="email" required placeholder="you@organization.co.ke" />
-                </div>
-                <div class="field">
-                  <label for="projectLocation">Project Location *</label>
-                  <input type="text" id="projectLocation" name="location" required placeholder="e.g., Westlands, Nairobi / Nyali, Mombasa" />
+                  <label for="clientPhone" data-i18n="form.phoneLabel">WhatsApp / Phone *</label>
+                  <input type="tel" id="clientPhone" name="phone" required placeholder="+254 7XX XXX XXX" data-i18n-placeholder="form.phonePlaceholder" />
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="field">
-                  <label for="serviceScope">Service Scope</label>
+                  <label for="clientEmail" data-i18n="form.emailLabel">Email Address *</label>
+                  <input type="email" id="clientEmail" name="email" required placeholder="you@organization.co.ke" data-i18n-placeholder="form.emailPlaceholder" />
+                </div>
+                <div class="field">
+                  <label for="projectLocation" data-i18n="form.locationLabel">Project Location *</label>
+                  <input type="text" id="projectLocation" name="location" required placeholder="e.g., Westlands, Nairobi / Nyali, Mombasa" data-i18n-placeholder="form.locationPlaceholder" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="serviceScope" data-i18n="form.scopeLabel">Service Scope</label>
                   <select id="serviceScope" name="scope">
                     <option value="Full Turnkey (Design, Supply & Fix)">Full Turnkey (Design, Supply &amp; Fix)</option>
                     <option value="Hospital Interiors, Medical & Non-Medical Furniture">Hospital Interiors, Medical &amp; Non-Medical Furniture</option>
@@ -1855,23 +1910,23 @@
                 </div>
 
                 <div class="field">
-                  <label>Attach BOQ / Floor Plan (Optional)</label>
+                  <label data-i18n="form.attachLabel">Attach BOQ / Floor Plan (Optional)</label>
                   <div class="file-drop">
                     <input type="file" id="boqFile" name="boq_file" accept="image/jpeg,image/png,image/webp,application/pdf" />
-                    <span id="fileLabel">Upload JPEG, PNG, WebP, or PDF (max 8 MB)</span>
+                    <span id="fileLabel" data-i18n="form.filePrompt">Upload JPEG, PNG, WebP, or PDF (max 8 MB)</span>
                   </div>
-                  <small style="display:block; margin-top:6px; color:var(--slate);">The file is stored with your inquiry for project review.</small>
+                  <small style="display:block; margin-top:6px; color:var(--slate);" data-i18n="form.fileHint">The file is stored with your inquiry for project review.</small>
                 </div>
               </div>
 
               <div class="field">
-                <label for="projectNotes">Project Scope, Room/Bed Counts, SKUs &amp; Target Handover</label>
-                <textarea id="projectNotes" name="notes" rows="4" placeholder="Share fit-out area, unit or hospital bed counts, selected collection SKUs, or desired completion date..."></textarea>
+                <label for="projectNotes" data-i18n="form.notesLabel">Project Scope, Room/Bed Counts, SKUs &amp; Target Handover</label>
+                <textarea id="projectNotes" name="notes" rows="4" placeholder="Share fit-out area, unit or hospital bed counts, selected collection SKUs, or desired completion date..." data-i18n-placeholder="form.notesPlaceholder"></textarea>
               </div>
 
               <div class="form-error" id="formError"></div>
 
-              <button type="submit" class="btn btn-dark" style="width:100%;">
+              <button type="submit" class="btn btn-dark" style="width:100%;" data-i18n="form.submitBtn">
                 Submit Project Brief to Firstline Interiors
               </button>
             </form>
@@ -1881,11 +1936,11 @@
           <div class="receipt-card" id="receiptCard">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
               <div>
-                <span class="eyebrow">Brief Prepared Successfully</span>
-                <h3 style="font-size:1.35rem; text-transform:uppercase; margin-top:6px;">Firstline Interiors Project Brief</h3>
+                <span class="eyebrow" data-i18n="receipt.eyebrow">Brief Prepared Successfully</span>
+                <h3 style="font-size:1.35rem; text-transform:uppercase; margin-top:6px;" data-i18n="receipt.title">Firstline Interiors Project Brief</h3>
               </div>
               <div style="text-align:right;">
-                <small style="display:block; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--slate);">Reference</small>
+                <small style="display:block; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--slate);" data-i18n="receipt.refLabel">Reference</small>
                 <strong id="receiptRef" style="font-family:ui-monospace,monospace; font-size:0.84rem;">FLI-2026-0000</strong>
               </div>
             </div>
@@ -1893,12 +1948,12 @@
             <pre class="receipt-pre" id="receiptPreview"></pre>
 
             <div class="receipt-actions">
-              <button type="button" class="btn btn-wa btn-sm" id="receiptWaBtn">Send via WhatsApp</button>
-              <button type="button" class="btn btn-dark btn-sm" id="receiptCopyBtn">Copy Brief</button>
-              <button type="button" class="btn btn-outline btn-sm" id="receiptDownloadBtn">Download .txt</button>
+              <button type="button" class="btn btn-wa btn-sm" id="receiptWaBtn" data-i18n="receipt.waBtn">Send via WhatsApp</button>
+              <button type="button" class="btn btn-dark btn-sm" id="receiptCopyBtn" data-i18n="receipt.copyBtn">Copy Brief</button>
+              <button type="button" class="btn btn-outline btn-sm" id="receiptDownloadBtn" data-i18n="receipt.downloadBtn">Download .txt</button>
             </div>
 
-            <button type="button" id="receiptResetBtn" style="margin-top:16px; width:100%; font-size:0.78rem; color:var(--slate); text-decoration:underline;">
+            <button type="button" id="receiptResetBtn" style="margin-top:16px; width:100%; font-size:0.78rem; color:var(--slate); text-decoration:underline;" data-i18n="receipt.resetBtn">
               Edit or submit another BOQ inquiry
             </button>
           </div>
@@ -3997,12 +4052,660 @@
       }
 
       /* -----------------------------------------------------------------------
+         19B. 6-LANGUAGE I18N DICTIONARY & EDGE GEO LANGUAGE SWITCHER
+         ----------------------------------------------------------------------- */
+      const I18N_SUPPORTED = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
+      const I18N = {
+        en: {
+          'nav.process': 'Design · Supply · Fix',
+          'nav.hospital': 'Hospital Division',
+          'nav.clinical': 'Clinical',
+          'nav.catalog': 'Factory Catalogues',
+          'nav.lookbook': 'Lookbook',
+          'nav.estimator': 'Estimator',
+          'nav.inquiry': 'BOQ Inquiry',
+          'nav.brief': 'Project Brief',
+          'nav.revertEn': 'Revert to English',
+          'hero.title': 'Precision Turnkey Design, Supply & Fix — Direct From Factory to Site.',
+          'hero.lead': 'Firstline Interiors is an independent Kenyan architectural interiors and direct factory procurement house delivering complete turnkey fit-outs across Luxury Residential, Hospitality, Healthcare & Hospitals, and Commercial projects — powered by our vetted Foshan & Guangzhou manufacturing network and specialized medical furniture factories.',
+          'hero.ctaBoq': 'Submit Your BOQ / Floor Plan →',
+          'hero.ctaCatalog': 'Explore Direct Factory Collection',
+          'hero.ctaHospital': 'Hospital & Medical Division',
+          'hero.desk': 'Direct Desk:',
+          'process.eyebrow': 'Turnkey Delivery Model',
+          'process.title': 'Design. Supply. Fix. Under One Accountable Contract.',
+          'process.desc': 'We eliminate the gaps between architects, overseas factories, clearing agents, and site installers — delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.',
+          'process.p1Chip': 'Design & BOQ',
+          'process.p1Title': 'Architectural Design',
+          'process.p1Desc': '3D spatial visualization, clinical & hospitality planning, material boards, and factory-reconciled BOQs.',
+          'process.p2Chip': 'Direct Factory QC',
+          'process.p2Title': 'Factory Procurement',
+          'process.p2Desc': 'Direct Foshan & Guangzhou factory production, 3-stage QC, mixed containers & Port of Mombasa clearing.',
+          'process.p3Chip': 'Site Commissioning',
+          'process.p3Title': 'Precision On-Site Fix',
+          'process.p3Desc': 'Large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery & FF&E installation.',
+          'hc.eyebrow': 'Healthcare & Institutional Division',
+          'hc.title': 'Hospital Interiors, Medical & Non-Medical Furniture.',
+          'hc.desc': 'Infection-control architecture unified with direct clinical furniture and welcoming public spaces for private hospitals, maternity wings, diagnostic labs, and specialist clinics across East Africa.',
+          'hc.badge': 'Turnkey Hospital Fit-Out & Equipment Furniture',
+          'hc.bannerTitle': 'Clinical Compliance Meets Hospitality-Grade Healing Environments.',
+          'hc.bannerDesc': 'Firstline Interiors combines hygienic architectural finishes, touchless clinical sanitary fixtures, certified medical ward furniture, and heavy-duty non-medical public seating into one consolidated direct-factory procurement stream — reducing hospital capital expenditure while accelerating opening timelines.',
+          'hc.ctaProposal': 'Request Hospital Turnkey Proposal →',
+          'hc.ctaPackage': '+ Add Complete Hospital Package to Brief',
+          'cat.eyebrow': 'Firstline Interiors Direct Factory Collection · 685+ Verified Spec Pages',
+          'cat.title': 'Browse Direct Factory Collections & BOQ Rates.',
+          'cat.desc': 'Inspect technical series across our Foshan & Guangzhou factory network, search SKUs live, configure custom dimensions or frame finishes, and add specs directly into your Project Brief or request white-label spec sheets on WhatsApp.',
+          'cat.searchPlaceholder': 'Search SKUs, series, finishes, or dimensions in this collection...',
+          'cat.waSpecBtn': 'Request White-Label Spec Sheet on WhatsApp',
+          'lookbook.eyebrow': 'Signature Spaces Lookbook',
+          'lookbook.title': 'Residential, Hospitality, Healthcare & Commercial Spaces.',
+          'lookbook.desc': 'Click any architectural environment to inspect full-screen with keyboard navigation (← / → / ESC) and specify the complete material palette straight into your Project Brief.',
+          'est.eyebrow': 'Logistics & Scheduling Tool',
+          'est.title': '4-Sector Timeline & Mixed-Container Estimator',
+          'est.desc': 'Model container capacity, Foshan & Guangzhou production windows, Port of Mombasa clearing, and direct-sourcing cost savings tailored to your exact floor area.',
+          'est.sectorLabel': '01. Project Sector',
+          'est.secApartment': 'Luxury Apartment',
+          'est.secVilla': 'Private Villa',
+          'est.secHospital': 'Hospital / Healthcare',
+          'est.secHotel': 'Hotel / Commercial',
+          'est.areaLabel': '02. Total Fit-Out Area',
+          'est.tierLabel': '03. Specification Tier',
+          'est.tierContemporary': 'Contemporary / Clinical',
+          'est.tierContemporarySub': 'Clean durable core',
+          'est.tierSignature': 'Signature Executive',
+          'est.tierSignatureSub': 'Slabs, panels & art',
+          'est.tierBespoke': 'Bespoke Flagship',
+          'est.tierBespokeSub': '5★ / VIP & custom',
+          'est.loadBtn': 'Load This Plan Into My BOQ Inquiry →',
+          'est.ratesEyebrow': 'Indicative Kenya Rates',
+          'est.ratesTitle': 'Turnkey Interior BOQ Reference',
+          'est.ratesDesc': 'Starter supply-and-install benchmarks. Final rates depend on measurements, specifications and site conditions.',
+          'contact.eyebrow': 'Start Your Project',
+          'contact.title': 'Request a Factory-Direct Quote & Audited BOQ',
+          'contact.desc': 'Attach your architectural floor plan, hospital schedule, or selected SKUs. Our Kenya advisory desk responds within 48 hours with a turnkey procurement and site-execution roadmap.',
+          'form.briefTitle': 'Items in Your Project Brief',
+          'form.nameLabel': 'Full Name *',
+          'form.namePlaceholder': 'e.g., Dr. Wanjiku Kamau / David Otieno',
+          'form.phoneLabel': 'WhatsApp / Phone *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'Email Address *',
+          'form.emailPlaceholder': 'you@organization.co.ke',
+          'form.locationLabel': 'Project Location *',
+          'form.locationPlaceholder': 'e.g., Westlands, Nairobi / Nyali, Mombasa',
+          'form.scopeLabel': 'Service Scope',
+          'form.attachLabel': 'Attach BOQ / Floor Plan (Optional)',
+          'form.filePrompt': 'Upload JPEG, PNG, WebP, or PDF (max 8 MB)',
+          'form.fileHint': 'The file is stored with your inquiry for project review.',
+          'form.notesLabel': 'Project Scope, Room/Bed Counts, SKUs & Target Handover',
+          'form.notesPlaceholder': 'Share fit-out area, unit or hospital bed counts, selected collection SKUs, or desired completion date...',
+          'form.submitBtn': 'Submit Project Brief to Firstline Interiors',
+          'receipt.eyebrow': 'Brief Prepared Successfully',
+          'receipt.title': 'Firstline Interiors Project Brief',
+          'receipt.refLabel': 'Reference',
+          'receipt.waBtn': 'Send via WhatsApp',
+          'receipt.copyBtn': 'Copy Brief',
+          'receipt.downloadBtn': 'Download .txt',
+          'receipt.resetBtn': 'Edit or submit another BOQ inquiry'
+        },
+        fr: {
+          'nav.process': 'Conception · Fourniture · Pose',
+          'nav.hospital': 'Division Hospitalière',
+          'nav.clinical': 'Clinique',
+          'nav.catalog': 'Catalogues Usine',
+          'nav.lookbook': 'Lookbook',
+          'nav.estimator': 'Estimateur',
+          'nav.inquiry': 'Demande de DQE / BOQ',
+          'nav.brief': 'Cahier des Charges',
+          'nav.revertEn': 'Revenir en anglais (EN)',
+          'hero.title': 'Conception, Fourniture & Pose Clé en Main — Directement de l’Usine au Chantier.',
+          'hero.lead': 'Firstline Interiors est une maison kenyane d’architecture intérieure et d’approvisionnement direct usine réalisant des aménagements clé en main (résidentiel de luxe, hôtellerie, santé & hôpitaux, tertiaire) grâce à notre réseau certifié à Foshan et Guangzhou.',
+          'hero.ctaBoq': 'Soumettre Votre DQE / Plan →',
+          'hero.ctaCatalog': 'Explorer la Collection Usine',
+          'hero.ctaHospital': 'Division Hôpitaux & Médical',
+          'hero.desk': 'Ligne Directe :',
+          'process.eyebrow': 'Modèle Clé en Main',
+          'process.title': 'Concevoir. Fournir. Poser. Sous un Contrat Unique.',
+          'process.desc': 'Nous éliminons les intermédiaires entre architectes, usines et poseurs — plafonds en plâtre avec joint creux, menuiserie sur mesure, DQE audités et livraison sans réserve.',
+          'process.p1Chip': 'Étude & DQE',
+          'process.p1Title': 'Architecture Intérieure',
+          'process.p1Desc': 'Visualisation 3D, planification clinique et hôtelière, planches matériaux et DQE chiffrés au m² et mètre linéaire.',
+          'process.p2Chip': 'Contrôle Qualité Usine',
+          'process.p2Title': 'Approvisionnement Direct',
+          'process.p2Desc': 'Production directe à Foshan & Guangzhou, contrôle qualité en 3 étapes, conteneurs mixtes et dédouanement à Mombasa.',
+          'process.p3Chip': 'Exécution Chantier',
+          'process.p3Title': 'Pose & Mise en Service',
+          'process.p3Desc': 'Pose de dalles grand format, bardage WPC, finitions hospitalières hygiéniques, menuiserie et installation FF&E.',
+          'hc.eyebrow': 'Division Santé & Institutions',
+          'hc.title': 'Intérieurs Hospitaliers, Mobilier Médical & Non Médical.',
+          'hc.desc': 'Architecture anti-infectieuse alliée au mobilier clinique direct usine pour cliniques, maternités et laboratoires en Afrique de l’Est.',
+          'hc.badge': 'Aménagement Hospitalier Clé en Main',
+          'hc.bannerTitle': 'Conformité Clinique et Espaces de Soins Chaleureux.',
+          'hc.bannerDesc': 'Firstline Interiors réunit revêtements hygiéniques, robinetterie sans contact, mobilier médical certifié et assises d’accueil haute résistance dans une chaîne d’approvisionnement directe.',
+          'hc.ctaProposal': 'Demander un Devis Hospitalier →',
+          'hc.ctaPackage': '+ Ajouter le Pack Hôpital Complet au Dossier',
+          'cat.eyebrow': 'Collection Direct Usine Firstline Interiors · 685+ Pages Techniques',
+          'cat.title': 'Parcourir les Collections Usine & Tarifs BOQ.',
+          'cat.desc': 'Consultez nos gammes techniques, recherchez par référence SKU, configurez vos dimensions et ajoutez vos articles au cahier des charges.',
+          'cat.searchPlaceholder': 'Rechercher une référence SKU, série, finition ou dimension...',
+          'cat.waSpecBtn': 'Demander la Fiche Technique sur WhatsApp',
+          'lookbook.eyebrow': 'Lookbook Espaces Signature',
+          'lookbook.title': 'Espaces Résidentiels, Hôteliers, Hospitaliers & Commerciaux.',
+          'lookbook.desc': 'Cliquez sur un environnement architectural pour l’inspecter en plein écran et intégrer la palette complète à votre dossier.',
+          'est.eyebrow': 'Outil Logistique & Planning',
+          'est.title': 'Estimateur de Délais & Conteneurs Mixtes',
+          'est.desc': 'Simulez la capacité conteneur, les délais usine à Foshan & Guangzhou, le dédouanement à Mombasa et vos économies d’achat direct.',
+          'est.sectorLabel': '01. Secteur du Projet',
+          'est.secApartment': 'Appartement de Luxe',
+          'est.secVilla': 'Villa Privée',
+          'est.secHospital': 'Hôpital / Santé',
+          'est.secHotel': 'Hôtel / Tertiaire',
+          'est.areaLabel': '02. Surface Totale (m²)',
+          'est.tierLabel': '03. Niveau de Gamme',
+          'est.tierContemporary': 'Contemporain / Clinique',
+          'est.tierContemporarySub': 'Essentiel durable',
+          'est.tierSignature': 'Signature Exécutif',
+          'est.tierSignatureSub': 'Dalles, panneaux & art',
+          'est.tierBespoke': 'Sur-Mesure Prestige',
+          'est.tierBespokeSub': '5★ / VIP & bespoke',
+          'est.loadBtn': 'Charger ce Plan dans Ma Demande de DQE →',
+          'est.ratesEyebrow': 'Tarifs Indicatifs Kenya',
+          'est.ratesTitle': 'Référentiel BOQ Intérieur Clé en Main',
+          'est.ratesDesc': 'Tarifs indicatifs fourniture et pose (m², mètre linéaire, point). Les prix finaux dépendent des relevés sur site.',
+          'contact.eyebrow': 'Démarrer Votre Projet',
+          'contact.title': 'Demander un Devis BOQ Direct Usine',
+          'contact.desc': 'Joignez votre plan d’architecte, programme hospitalier ou références SKU. Notre bureau répond sous 48h.',
+          'form.briefTitle': 'Articles dans Votre Cahier des Charges',
+          'form.nameLabel': 'Nom Complet *',
+          'form.namePlaceholder': 'ex. Dr. Wanjiku Kamau / Jean-Luc Moreau',
+          'form.phoneLabel': 'WhatsApp / Téléphone *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'Adresse E-mail *',
+          'form.emailPlaceholder': 'vous@entreprise.com',
+          'form.locationLabel': 'Localisation du Projet *',
+          'form.locationPlaceholder': 'ex. Westlands, Nairobi / Mombasa',
+          'form.scopeLabel': 'Périmètre de Prestation',
+          'form.attachLabel': 'Joindre DQE / Plan (Optionnel)',
+          'form.filePrompt': 'Importer JPEG, PNG, WebP ou PDF (max 8 Mo)',
+          'form.fileHint': 'Le fichier est enregistré avec votre demande pour étude technique.',
+          'form.notesLabel': 'Surface, Nombre de Pièces/Lits, SKU & Délai Souhaité',
+          'form.notesPlaceholder': 'Indiquez la surface en m², le nombre de chambres ou lits, les SKU souhaités ou la date de livraison...',
+          'form.submitBtn': 'Soumettre le Cahier des Charges à Firstline Interiors',
+          'receipt.eyebrow': 'Dossier Préparé avec Succès',
+          'receipt.title': 'Cahier des Charges Firstline Interiors',
+          'receipt.refLabel': 'Référence',
+          'receipt.waBtn': 'Envoyer via WhatsApp',
+          'receipt.copyBtn': 'Copier le Dossier',
+          'receipt.downloadBtn': 'Télécharger .txt',
+          'receipt.resetBtn': 'Modifier ou soumettre une autre demande de DQE'
+        },
+        pt: {
+          'nav.process': 'Projeto · Fornecimento · Obra',
+          'nav.hospital': 'Divisão Hospitalar',
+          'nav.clinical': 'Clínico',
+          'nav.catalog': 'Catálogos de Fábrica',
+          'nav.lookbook': 'Lookbook',
+          'nav.estimator': 'Estimador',
+          'nav.inquiry': 'Orçamento BOQ',
+          'nav.brief': 'Resumo do Projeto',
+          'nav.revertEn': 'Voltar ao inglês (EN)',
+          'hero.title': 'Projeto, Fornecimento e Execução Chave na Mão — Direto da Fábrica para a Obra.',
+          'hero.lead': 'A Firstline Interiors é uma casa queniana de arquitetura de interiores e compras diretas de fábrica que entrega obras chave na mão em Residencial de Luxo, Hotelaria, Saúde e Hospitais e Comércio — com rede certificada em Foshan e Guangzhou.',
+          'hero.ctaBoq': 'Enviar Mapa de Quantidades / Planta →',
+          'hero.ctaCatalog': 'Explorar Coleção de Fábrica',
+          'hero.ctaHospital': 'Divisão Hospitalar e Médica',
+          'hero.desk': 'Contacto Direto:',
+          'process.eyebrow': 'Modelo Chave na Mão',
+          'process.title': 'Projetar. Fornecer. Executar. Num Contrato Único.',
+          'process.desc': 'Eliminamos falhas entre arquitetos, fábricas e equipas de obra — tetos em gesso com alheta sombra, marcenaria sob medida, mapas BOQ auditados e entrega sem falhas.',
+          'process.p1Chip': 'Projeto & BOQ',
+          'process.p1Title': 'Arquitetura de Interiores',
+          'process.p1Desc': 'Visualização 3D, planeamento clínico e hoteleiro, quadros de materiais e orçamentos por m² e metro linear.',
+          'process.p2Chip': 'Controlo de Fábrica',
+          'process.p2Title': 'Compras Diretas',
+          'process.p2Desc': 'Produção direta em Foshan e Guangzhou, controlo de qualidade em 3 etapas, contentores mistos e desalfandegamento em Mombaça.',
+          'process.p3Chip': 'Execução em Obra',
+          'process.p3Title': 'Instalação de Precisão',
+          'process.p3Desc': 'Assentamento de placas de grande formato, revestimento WPC, interiores hospitalares higiénicos, marcenaria e FF&E.',
+          'hc.eyebrow': 'Divisão Saúde e Institucional',
+          'hc.title': 'Interiores Hospitalares, Mobiliário Médico e Não Médico.',
+          'hc.desc': 'Arquitetura de controlo de infeção aliada a mobiliário clínico direto de fábrica para hospitais privados, maternidades e clínicas.',
+          'hc.badge': 'Obra Hospitalar Chave na Mão',
+          'hc.bannerTitle': 'Rigor Clínico e Ambientes de Cura de Padrão Hoteleiro.',
+          'hc.bannerDesc': 'Reunimos acabamentos higiénicos, louças sanitárias sem contacto, mobiliário hospitalar certificado e assentos públicos num único fluxo direto de fábrica.',
+          'hc.ctaProposal': 'Solicitar Proposta Hospitalar →',
+          'hc.ctaPackage': '+ Adicionar Pacote Hospitalar Completo',
+          'cat.eyebrow': 'Coleção Direta de Fábrica Firstline Interiors · 685+ Páginas Técnicas',
+          'cat.title': 'Explorar Coleções de Fábrica e Tarifas BOQ.',
+          'cat.desc': 'Pesquise SKUs em tempo real, configure dimensões ou acabamentos e adicione especificações diretamente ao seu Resumo do Projeto.',
+          'cat.searchPlaceholder': 'Pesquisar SKUs, séries, acabamentos ou dimensões...',
+          'cat.waSpecBtn': 'Pedir Ficha Técnica no WhatsApp',
+          'lookbook.eyebrow': 'Lookbook Espaços de Assinatura',
+          'lookbook.title': 'Espaços Residenciais, Hoteleiros, Hospitalares e Comerciais.',
+          'lookbook.desc': 'Clique em qualquer ambiente para inspecionar em ecrã inteiro e especificar a paleta completa no seu Resumo do Projeto.',
+          'est.eyebrow': 'Ferramenta Logística e Prazos',
+          'est.title': 'Estimador de Prazos e Contentores Mistos',
+          'est.desc': 'Modele a capacidade de contentores, janelas de produção em Foshan e Guangzhou, desalfandegamento em Mombaça e poupanças diretas.',
+          'est.sectorLabel': '01. Setor do Projeto',
+          'est.secApartment': 'Apartamento de Luxo',
+          'est.secVilla': 'Moradia Privada',
+          'est.secHospital': 'Hospital / Saúde',
+          'est.secHotel': 'Hotel / Comercial',
+          'est.areaLabel': '02. Área Total de Obra',
+          'est.tierLabel': '03. Nível de Especificação',
+          'est.tierContemporary': 'Contemporâneo / Clínico',
+          'est.tierContemporarySub': 'Base durável e limpa',
+          'est.tierSignature': 'Assinatura Executiva',
+          'est.tierSignatureSub': 'Placas, painéis e arte',
+          'est.tierBespoke': 'Exclusivo Flagship',
+          'est.tierBespokeSub': '5★ / VIP sob medida',
+          'est.loadBtn': 'Carregar Este Plano no Meu Pedido BOQ →',
+          'est.ratesEyebrow': 'Tarifas Indicativas Quénia',
+          'est.ratesTitle': 'Referência BOQ de Interiores Chave na Mão',
+          'est.ratesDesc': 'Valores indicativos de fornecimento e instalação. As tarifas finais dependem de medições e condições de obra.',
+          'contact.eyebrow': 'Iniciar o Seu Projeto',
+          'contact.title': 'Solicitar Orçamento BOQ Direto de Fábrica',
+          'contact.desc': 'Anexe a sua planta arquitetónica ou SKUs selecionados. A nossa equipa responde em 48 horas.',
+          'form.briefTitle': 'Itens no Seu Resumo do Projeto',
+          'form.nameLabel': 'Nome Completo *',
+          'form.namePlaceholder': 'ex. Dra. Wanjiku Kamau / João Silva',
+          'form.phoneLabel': 'WhatsApp / Telefone *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'Endereço de E-mail *',
+          'form.emailPlaceholder': 'voce@empresa.com',
+          'form.locationLabel': 'Localização do Projeto *',
+          'form.locationPlaceholder': 'ex. Westlands, Nairobi / Mombaça',
+          'form.scopeLabel': 'Âmbito do Serviço',
+          'form.attachLabel': 'Anexar BOQ / Planta (Opcional)',
+          'form.filePrompt': 'Carregar JPEG, PNG, WebP ou PDF (máx. 8 MB)',
+          'form.fileHint': 'O ficheiro é guardado com o seu pedido para análise técnica.',
+          'form.notesLabel': 'Área, Quartos/Camas, SKUs e Prazo Pretendido',
+          'form.notesPlaceholder': 'Indique a área em m², número de unidades ou camas hospitalares, SKUs ou data de entrega...',
+          'form.submitBtn': 'Enviar Resumo do Projeto para a Firstline Interiors',
+          'receipt.eyebrow': 'Resumo Preparado com Sucesso',
+          'receipt.title': 'Resumo do Projeto Firstline Interiors',
+          'receipt.refLabel': 'Referência',
+          'receipt.waBtn': 'Enviar via WhatsApp',
+          'receipt.copyBtn': 'Copiar Resumo',
+          'receipt.downloadBtn': 'Descarregar .txt',
+          'receipt.resetBtn': 'Editar ou enviar outro pedido BOQ'
+        },
+        it: {
+          'nav.process': 'Progetto · Fornitura · Posa',
+          'nav.hospital': 'Divisione Ospedaliera',
+          'nav.clinical': 'Clinico',
+          'nav.catalog': 'Cataloghi Fabbrica',
+          'nav.lookbook': 'Lookbook',
+          'nav.estimator': 'Stimatore',
+          'nav.inquiry': 'Richiesta BOQ',
+          'nav.brief': 'Scheda Progetto',
+          'nav.revertEn': 'Torna all’inglese (EN)',
+          'hero.title': 'Progettazione, Fornitura e Posa Chiavi in Mano — Direttamente dalla Fabbrica al Cantiere.',
+          'hero.lead': 'Firstline Interiors è uno studio keniota di architettura d’interni e approvvigionamento diretto da fabbrica per realizzazioni chiavi in mano nei settori Residenziale di Lusso, Ospitalità, Sanità e Commerciale, con rete certificata a Foshan e Guangzhou.',
+          'hero.ctaBoq': 'Invia Computo / Planimetria →',
+          'hero.ctaCatalog': 'Esplora la Collezione Fabbrica',
+          'hero.ctaHospital': 'Divisione Ospedali e Medicale',
+          'hero.desk': 'Linea Diretta:',
+          'process.eyebrow': 'Modello Chiavi in Mano',
+          'process.title': 'Progettare. Fornire. Posare. Con un Unico Contratto.',
+          'process.desc': 'Eliminiamo le distanze tra architetti, fabbriche estere e posatori — controsoffitti in cartongesso con scuretto perimetrale, falegnameria su misura e computi metrici certificati.',
+          'process.p1Chip': 'Design & BOQ',
+          'process.p1Title': 'Architettura d’Interni',
+          'process.p1Desc': 'Rendering 3D, pianificazione clinica e alberghiera, materioteche e computi metrici al m² e metro lineare.',
+          'process.p2Chip': 'Controllo Qualità',
+          'process.p2Title': 'Approvvigionamento Diretto',
+          'process.p2Desc': 'Produzione diretta a Foshan e Guangzhou, controllo qualità in 3 fasi, container misti e sdoganamento a Mombasa.',
+          'process.p3Chip': 'Direzione Lavori',
+          'process.p3Title': 'Posa di Precisione',
+          'process.p3Desc': 'Posa di grandi lastre, rivestimenti WPC, finiture ospedaliere igieniche, falegnameria su misura e arredi FF&E.',
+          'hc.eyebrow': 'Divisione Sanità e Istituzionale',
+          'hc.title': 'Interni Ospedalieri, Arredi Medici e Non Medici.',
+          'hc.desc': 'Architettura per il controllo delle infezioni unita ad arredi clinici diretti da fabbrica per cliniche, reparti maternità e laboratori.',
+          'hc.badge': 'Allestimento Ospedaliero Chiavi in Mano',
+          'hc.bannerTitle': 'Conformità Clinica e Ambienti di Cura di Livello Alberghiero.',
+          'hc.bannerDesc': 'Integriamo finiture igieniche, sanitari touchless, arredi ospedalieri certificati e sedute per aree comuni in un’unica fornitura diretta.',
+          'hc.ctaProposal': 'Richiedi Proposta Ospedaliera →',
+          'hc.ctaPackage': '+ Aggiungi Pacchetto Ospedale Completo',
+          'cat.eyebrow': 'Collezione Diretta Firstline Interiors · 685+ Pagine Tecniche',
+          'cat.title': 'Sfoglia le Collezioni Fabbrica e Tariffe BOQ.',
+          'cat.desc': 'Cerca codici SKU in tempo reale, configura dimensioni o finiture e aggiungi le specifiche alla tua Scheda Progetto.',
+          'cat.searchPlaceholder': 'Cerca SKU, serie, finiture o dimensioni...',
+          'cat.waSpecBtn': 'Richiedi Scheda Tecnica su WhatsApp',
+          'lookbook.eyebrow': 'Lookbook Spazi d’Autore',
+          'lookbook.title': 'Spazi Residenziali, Alberghieri, Ospedalieri e Commerciali.',
+          'lookbook.desc': 'Clicca su qualsiasi ambiente per ispezionarlo a schermo intero e inserire la palette completa nella tua Scheda Progetto.',
+          'est.eyebrow': 'Strumento Logistica e Tempi',
+          'est.title': 'Stimatore Tempi e Container Misti (4 Settori)',
+          'est.desc': 'Simula capacità dei container, tempi di produzione a Foshan e Guangzhou, sdoganamento a Mombasa e risparmi diretti.',
+          'est.sectorLabel': '01. Settore del Progetto',
+          'est.secApartment': 'Appartamento di Lusso',
+          'est.secVilla': 'Villa Privata',
+          'est.secHospital': 'Ospedale / Sanità',
+          'est.secHotel': 'Hotel / Commerciale',
+          'est.areaLabel': '02. Superficie Totale',
+          'est.tierLabel': '03. Livello di Finitura',
+          'est.tierContemporary': 'Contemporaneo / Clinico',
+          'est.tierContemporarySub': 'Essenziale durevole',
+          'est.tierSignature': 'Signature Executive',
+          'est.tierSignatureSub': 'Lastre, pannelli e arte',
+          'est.tierBespoke': 'Bespoke Flagship',
+          'est.tierBespokeSub': '5★ / VIP su misura',
+          'est.loadBtn': 'Carica Questo Piano nella Richiesta BOQ →',
+          'est.ratesEyebrow': 'Tariffe Indicative Kenya',
+          'est.ratesTitle': 'Riferimento BOQ Interni Chiavi in Mano',
+          'est.ratesDesc': 'Parametri indicativi fornitura e posa. Le tariffe finali dipendono da rilievi e condizioni di cantiere.',
+          'contact.eyebrow': 'Avvia il Tuo Progetto',
+          'contact.title': 'Richiedi un Preventivo BOQ Diretto da Fabbrica',
+          'contact.desc': 'Allega la tua planimetria o gli SKU selezionati. Il nostro ufficio risponde entro 48 ore.',
+          'form.briefTitle': 'Voci nella Tua Scheda Progetto',
+          'form.nameLabel': 'Nome Completo *',
+          'form.namePlaceholder': 'es. Dott.ssa Wanjiku Kamau / Marco Rossi',
+          'form.phoneLabel': 'WhatsApp / Telefono *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'Indirizzo E-mail *',
+          'form.emailPlaceholder': 'tu@azienda.com',
+          'form.locationLabel': 'Località del Progetto *',
+          'form.locationPlaceholder': 'es. Westlands, Nairobi / Mombasa',
+          'form.scopeLabel': 'Ambito del Servizio',
+          'form.attachLabel': 'Allega BOQ / Planimetria (Opzionale)',
+          'form.filePrompt': 'Carica JPEG, PNG, WebP o PDF (max 8 MB)',
+          'form.fileHint': 'Il file viene salvato con la richiesta per la revisione tecnica.',
+          'form.notesLabel': 'Superficie, Numero Stanze/Letti, SKU e Consegna',
+          'form.notesPlaceholder': 'Indica superficie in m², numero camere o posti letto, SKU selezionati o data prevista...',
+          'form.submitBtn': 'Invia Scheda Progetto a Firstline Interiors',
+          'receipt.eyebrow': 'Scheda Preparata con Successo',
+          'receipt.title': 'Scheda Progetto Firstline Interiors',
+          'receipt.refLabel': 'Riferimento',
+          'receipt.waBtn': 'Invia tramite WhatsApp',
+          'receipt.copyBtn': 'Copia Scheda',
+          'receipt.downloadBtn': 'Scarica .txt',
+          'receipt.resetBtn': 'Modifica o invia un’altra richiesta BOQ'
+        },
+        es: {
+          'nav.process': 'Diseño · Suministro · Obra',
+          'nav.hospital': 'División Hospitalaria',
+          'nav.clinical': 'Clínico',
+          'nav.catalog': 'Catálogos de Fábrica',
+          'nav.lookbook': 'Lookbook',
+          'nav.estimator': 'Estimador',
+          'nav.inquiry': 'Solicitud BOQ',
+          'nav.brief': 'Resumen del Proyecto',
+          'nav.revertEn': 'Volver a inglés (EN)',
+          'hero.title': 'Diseño, Suministro e Instalación Llave en Mano — Directo de Fábrica a Obra.',
+          'hero.lead': 'Firstline Interiors es una firma keniana de arquitectura de interiores y compra directa de fábrica que ejecuta proyectos llave en mano en Residencial de Lujo, Hotelería, Salud y Hospitales y Comercial, con nuestra red certificada en Foshan y Guangzhou.',
+          'hero.ctaBoq': 'Enviar Presupuesto BOQ / Plano →',
+          'hero.ctaCatalog': 'Explorar Colección de Fábrica',
+          'hero.ctaHospital': 'División Hospitalaria y Médica',
+          'hero.desk': 'Atención Directa:',
+          'process.eyebrow': 'Modelo Llave en Mano',
+          'process.title': 'Diseñar. Suministrar. Instalar. Bajo un Solo Contrato.',
+          'process.desc': 'Eliminamos brechas entre arquitectos, fábricas e instaladores — cielos rasos de yeso con junta perimetral, carpintería a medida y presupuestos BOQ auditados.',
+          'process.p1Chip': 'Diseño y BOQ',
+          'process.p1Title': 'Diseño Arquitectónico',
+          'process.p1Desc': 'Visualización 3D, planificación clínica y hotelera, tableros de materiales y mediciones por m² y metro lineal.',
+          'process.p2Chip': 'Control en Fábrica',
+          'process.p2Title': 'Compra Directa en Fábrica',
+          'process.p2Desc': 'Producción directa en Foshan y Guangzhou, control de calidad en 3 etapas, contenedores mixtos y aduana en Mombasa.',
+          'process.p3Chip': 'Ejecución en Obra',
+          'process.p3Title': 'Instalación de Precisión',
+          'process.p3Desc': 'Colocación de placas de gran formato, revestimiento WPC, interiores hospitalarios higiénicos, carpintería y FF&E.',
+          'hc.eyebrow': 'División Salud e Institucional',
+          'hc.title': 'Interiores Hospitalarios, Mobiliario Médico y No Médico.',
+          'hc.desc': 'Arquitectura para control de infecciones combinada con mobiliario clínico directo de fábrica para hospitales privados, maternidades y clínicas.',
+          'hc.badge': 'Equipamiento Hospitalario Llave en Mano',
+          'hc.bannerTitle': 'Cumplimiento Clínico y Espacios de Recuperación de Nivel Hotelero.',
+          'hc.bannerDesc': 'Integramos acabados higiénicos, grifería sin contacto, mobiliario médico certificado y sillería pública en un solo suministro directo.',
+          'hc.ctaProposal': 'Solicitar Propuesta Hospitalaria →',
+          'hc.ctaPackage': '+ Añadir Paquete Hospitalario Completo',
+          'cat.eyebrow': 'Colección Directa de Fábrica Firstline Interiors · 685+ Páginas Técnicas',
+          'cat.title': 'Explorar Colecciones de Fábrica y Tarifas BOQ.',
+          'cat.desc': 'Busque SKUs en tiempo real, configure dimensiones o acabados y añada especificaciones a su Resumen del Proyecto.',
+          'cat.searchPlaceholder': 'Buscar SKUs, series, acabados o dimensiones...',
+          'cat.waSpecBtn': 'Solicitar Ficha Técnica por WhatsApp',
+          'lookbook.eyebrow': 'Lookbook Espacios Insignia',
+          'lookbook.title': 'Espacios Residenciales, Hoteleros, Hospitalarios y Comerciales.',
+          'lookbook.desc': 'Haga clic en cualquier ambiente para verlo a pantalla completa y añadir la paleta de materiales a su Resumen del Proyecto.',
+          'est.eyebrow': 'Herramienta Logística y Plazos',
+          'est.title': 'Estimador de Plazos y Contenedores Mixtos',
+          'est.desc': 'Modele capacidad de contenedores, producción en Foshan y Guangzhou, despacho en Mombasa y ahorros por compra directa.',
+          'est.sectorLabel': '01. Sector del Proyecto',
+          'est.secApartment': 'Apartamento de Lujo',
+          'est.secVilla': 'Villa Privada',
+          'est.secHospital': 'Hospital / Salud',
+          'est.secHotel': 'Hotel / Comercial',
+          'est.areaLabel': '02. Superficie Total',
+          'est.tierLabel': '03. Nivel de Especificación',
+          'est.tierContemporary': 'Contemporáneo / Clínico',
+          'est.tierContemporarySub': 'Base limpia y durable',
+          'est.tierSignature': 'Signature Ejecutivo',
+          'est.tierSignatureSub': 'Placas, paneles y arte',
+          'est.tierBespoke': 'Bespoke Insignia',
+          'est.tierBespokeSub': '5★ / VIP a medida',
+          'est.loadBtn': 'Cargar Este Plan en Mi Solicitud BOQ →',
+          'est.ratesEyebrow': 'Tarifas Indicativas Kenia',
+          'est.ratesTitle': 'Referencia BOQ de Interiores Llave en Mano',
+          'est.ratesDesc': 'Referencias iniciales de suministro e instalación. Los precios finales dependen de mediciones y obra.',
+          'contact.eyebrow': 'Inicie Su Proyecto',
+          'contact.title': 'Solicitar Cotización BOQ Directa de Fábrica',
+          'contact.desc': 'Adjunte su plano arquitectónico o SKUs seleccionados. Nuestro equipo responde en 48 horas.',
+          'form.briefTitle': 'Artículos en Su Resumen del Proyecto',
+          'form.nameLabel': 'Nombre Completo *',
+          'form.namePlaceholder': 'ej. Dra. Wanjiku Kamau / Carlos Méndez',
+          'form.phoneLabel': 'WhatsApp / Teléfono *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'Correo Electrónico *',
+          'form.emailPlaceholder': 'usted@empresa.com',
+          'form.locationLabel': 'Ubicación del Proyecto *',
+          'form.locationPlaceholder': 'ej. Westlands, Nairobi / Mombasa',
+          'form.scopeLabel': 'Alcance del Servicio',
+          'form.attachLabel': 'Adjuntar BOQ / Plano (Opcional)',
+          'form.filePrompt': 'Subir JPEG, PNG, WebP o PDF (máx. 8 MB)',
+          'form.fileHint': 'El archivo se guarda con su solicitud para revisión técnica.',
+          'form.notesLabel': 'Superficie, Habitaciones/Camas, SKUs y Entrega',
+          'form.notesPlaceholder': 'Indique área en m², número de unidades o camas, SKUs seleccionados o fecha objetivo...',
+          'form.submitBtn': 'Enviar Resumen del Proyecto a Firstline Interiors',
+          'receipt.eyebrow': 'Resumen Preparado con Éxito',
+          'receipt.title': 'Resumen del Proyecto Firstline Interiors',
+          'receipt.refLabel': 'Referencia',
+          'receipt.waBtn': 'Enviar por WhatsApp',
+          'receipt.copyBtn': 'Copiar Resumen',
+          'receipt.downloadBtn': 'Descargar .txt',
+          'receipt.resetBtn': 'Editar o enviar otra solicitud BOQ'
+        },
+        ar: {
+          'nav.process': 'تصميم · توريد · تنفيذ',
+          'nav.hospital': 'قسم المستشفيات',
+          'nav.clinical': 'طبي',
+          'nav.catalog': 'كتالوجات المصانع',
+          'nav.lookbook': 'معرض الأعمال',
+          'nav.estimator': 'حاسبة المشروع',
+          'nav.inquiry': 'طلب تسعير BOQ',
+          'nav.brief': 'ملخص المشروع',
+          'nav.revertEn': 'العودة إلى الإنجليزية (EN)',
+          'hero.title': 'تصميم وتوريد وتنفيذ متكامل تسليم مفتاح — مباشرة من المصنع إلى الموقع.',
+          'hero.lead': 'فيرست لاين إنتيريورز بيت خبرة كيني للتصميم الداخلي المعماري والتوريد المباشر من المصانع لتنفيذ مشاريع الفلل الفاخرة، الضيافة، المستشفيات والرعاية الصحية، والمباني التجارية عبر شبكتنا المعتمدة في فوشان وغوانغتشو.',
+          'hero.ctaBoq': 'إرسال جدول الكميات / المخطط ←',
+          'hero.ctaCatalog': 'استكشف مجموعة المصانع المباشرة',
+          'hero.ctaHospital': 'قسم المستشفيات والتجهيز الطبي',
+          'hero.desk': 'التواصل المباشر:',
+          'process.eyebrow': 'نموذج التسليم المتكامل',
+          'process.title': 'تصميم. توريد. تنفيذ. تحت عقد واحد مسؤول.',
+          'process.desc': 'نزيل الفجوات بين المصممين والمصانع الخارجية وفرق التنفيذ — أسقف جبسية بإنارة مخفية، أعمال نجارة مخصصة، وجداول كميات BOQ مدققة بالمتر المربع والمتر الطولي.',
+          'process.p1Chip': 'التصميم و BOQ',
+          'process.p1Title': 'التصميم المعماري الداخلي',
+          'process.p1Desc': 'تصور ثلاثي الأبعاد، تخطيط طبي وفندقي، لوحات مواد، وجداول كميات مطابقة للمصنع.',
+          'process.p2Chip': 'جودة المصانع المباشرة',
+          'process.p2Title': 'التوريد المباشر من المصنع',
+          'process.p2Desc': 'إنتاج مباشر في فوشان وغوانغتشو، فحص جودة على 3 مراحل، حاويات مجمعة وتخليص في ميناء مومباسا.',
+          'process.p3Chip': 'التنفيذ والتشغيل',
+          'process.p3Title': 'التركيب الدقيق في الموقع',
+          'process.p3Desc': 'تركيب ألواح البورسلين الكبيرة، تكسية WPC، تشطيبات المستشفيات الصحية، النجارة والأثاث.',
+          'hc.eyebrow': 'قسم الرعاية الصحية والمؤسسات',
+          'hc.title': 'التجهيز الداخلي للمستشفيات والأثاث الطبي وغير الطبي.',
+          'hc.desc': 'عمارة مكافحة العدوى مع أثاث طبي مباشر من المصنع للمستشفيات الخاصة وأجنحة الولادة والمختبرات.',
+          'hc.badge': 'تجهيز المستشفيات تسليم مفتاح',
+          'hc.bannerTitle': 'المعايير السريرية تلتقي ببيئات الاستشفاء الفاخرة.',
+          'hc.bannerDesc': 'نجمع بين التشطيبات الصحية والأدوات الصحية بدون لمس والأثاث الطبي المعتمد ومقاعد الانتظار في مسار توريد مباشر واحد.',
+          'hc.ctaProposal': 'طلب عرض تجهيز مستشفى ←',
+          'hc.ctaPackage': '+ إضافة باقة المستشفى الكاملة للملخص',
+          'cat.eyebrow': 'مجموعة المصانع المباشرة · أكثر من 685 صفحة مواصفات',
+          'cat.title': 'تصفح مجموعات المصانع وأسعار BOQ.',
+          'cat.desc': 'ابحث في رموز SKU مباشرة، حدد المقاسات والتشطيبات، وأضف المواصفات إلى ملخص مشروعك.',
+          'cat.searchPlaceholder': 'ابحث برمز SKU أو السلسلة أو التشطيب أو المقاس...',
+          'cat.waSpecBtn': 'طلب ورقة المواصفات عبر واتساب',
+          'lookbook.eyebrow': 'معرض المساحات المميزة',
+          'lookbook.title': 'مساحات سكنية، فندقية، طبية وتجارية.',
+          'lookbook.desc': 'انقر على أي مساحة لاستعراضها بملء الشاشة وإضافة لوحة المواد كاملة إلى ملخص مشروعك.',
+          'est.eyebrow': 'أداة الجدولة واللوجستيات',
+          'est.title': 'حاسبة الجدول الزمني والحاويات المختلطة',
+          'est.desc': 'احسب سعة الحاويات، مدة التصنيع في فوشان وغوانغتشو، التخليص في مومباسا، والوفورات المباشرة.',
+          'est.sectorLabel': '01. قطاع المشروع',
+          'est.secApartment': 'شقة فاخرة',
+          'est.secVilla': 'فيلا خاصة',
+          'est.secHospital': 'مستشفى / رعاية صحية',
+          'est.secHotel': 'فندق / تجاري',
+          'est.areaLabel': '02. المساحة الإجمالية',
+          'est.tierLabel': '03. مستوى المواصفات',
+          'est.tierContemporary': 'معاصر / سريري',
+          'est.tierContemporarySub': 'أساس متين ونظيف',
+          'est.tierSignature': 'سيغنتشر تنفيذي',
+          'est.tierSignatureSub': 'ألواح، تكسية وفنون',
+          'est.tierBespoke': 'فاخر مخصص',
+          'est.tierBespokeSub': '5 نجوم / VIP مخصص',
+          'est.loadBtn': 'تحميل هذه الخطة في طلب التسعير ←',
+          'est.ratesEyebrow': 'أسعار استرشادية في كينيا',
+          'est.ratesTitle': 'مرجع أسعار جدول الكميات BOQ',
+          'est.ratesDesc': 'أسعار استرشادية للتوريد والتركيب. تعتمد الأسعار النهائية على القياسات وظروف الموقع.',
+          'contact.eyebrow': 'ابدأ مشروعك',
+          'contact.title': 'اطلب عرض سعر BOQ مباشر من المصنع',
+          'contact.desc': 'أرفق المخطط المعماري أو رموز SKU المختارة. يرد فريقنا الاستشاري خلال 48 ساعة.',
+          'form.briefTitle': 'العناصر المختارة في ملخص المشروع',
+          'form.nameLabel': 'الاسم الكامل *',
+          'form.namePlaceholder': 'مثال: د. وانجيكو كاماو / أحمد المنصور',
+          'form.phoneLabel': 'واتساب / الهاتف *',
+          'form.phonePlaceholder': '+254 7XX XXX XXX',
+          'form.emailLabel': 'البريد الإلكتروني *',
+          'form.emailPlaceholder': 'you@organization.co.ke',
+          'form.locationLabel': 'موقع المشروع *',
+          'form.locationPlaceholder': 'مثال: ويستلاندز، نيروبي / دبي',
+          'form.scopeLabel': 'نطاق الخدمة',
+          'form.attachLabel': 'إرفاق BOQ / مخطط هندسي (اختياري)',
+          'form.filePrompt': 'رفع JPEG أو PNG أو WebP أو PDF (بحد أقصى 8 ميجابايت)',
+          'form.fileHint': 'يتم حفظ الملف مع طلبك للمراجعة الهندسية.',
+          'form.notesLabel': 'المساحة، عدد الغرف/الأسرة، الرموز وموعد التسليم',
+          'form.notesPlaceholder': 'شاركنا المساحة بالمتر المربع، عدد الغرف أو الأسرة، رموز SKU أو تاريخ التسليم المطلوب...',
+          'form.submitBtn': 'إرسال ملخص المشروع إلى فيرست لاين إنتيريورز',
+          'receipt.eyebrow': 'تم إعداد الملخص بنجاح',
+          'receipt.title': 'ملخص مشروع فيرست لاين إنتيريورز',
+          'receipt.refLabel': 'المرجع',
+          'receipt.waBtn': 'إرسال عبر واتساب',
+          'receipt.copyBtn': 'نسخ الملخص',
+          'receipt.downloadBtn': 'تحميل .txt',
+          'receipt.resetBtn': 'تعديل أو إرسال طلب تسعير آخر'
+        }
+      };
+
+      function readCookie(name) {
+        const parts = String(document.cookie || '').split(';');
+        for (let i = 0; i < parts.length; i += 1) {
+          const part = parts[i].trim();
+          const eq = part.indexOf('=');
+          if (eq !== -1 && part.slice(0, eq).trim() === name) {
+            try { return decodeURIComponent(part.slice(eq + 1).trim()); }
+            catch (e) { return part.slice(eq + 1).trim(); }
+          }
+        }
+        return '';
+      }
+
+      function persistLanguage(lang) {
+        try { localStorage.setItem('fl_lang', lang); } catch (e) {}
+        document.cookie = 'fl_lang=' + encodeURIComponent(lang) + '; Path=/; Max-Age=31536000; SameSite=Lax';
+      }
+
+      function applyLanguage(lang, persist) {
+        const safeLang = I18N_SUPPORTED.has(lang) ? lang : 'en';
+        const dict = I18N[safeLang] || I18N.en;
+        const fallback = I18N.en;
+
+        document.documentElement.lang = safeLang;
+        document.documentElement.dir = safeLang === 'ar' ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          const val = dict[key] || fallback[key];
+          if (val) el.textContent = val;
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-placeholder');
+          const val = dict[key] || fallback[key];
+          if (val) el.setAttribute('placeholder', val);
+        });
+
+        const switcher = document.getElementById('langSwitcher');
+        if (switcher) switcher.value = safeLang;
+
+        const isNonEnglish = safeLang !== 'en';
+        const revertBtn = document.getElementById('revertEnglishBtn');
+        const mobileRevertBtn = document.getElementById('mobileRevertEnglishBtn');
+        if (revertBtn) revertBtn.hidden = !isNonEnglish;
+        if (mobileRevertBtn) mobileRevertBtn.hidden = !isNonEnglish;
+
+        if (persist) persistLanguage(safeLang);
+      }
+
+      function initI18n() {
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = (params.get('lang') || '').trim().toLowerCase();
+        let storedLang = '';
+        try { storedLang = (localStorage.getItem('fl_lang') || '').trim().toLowerCase(); } catch (e) {}
+        const cookieLang = readCookie('fl_lang').trim().toLowerCase();
+        const metaLang = ((document.querySelector('meta[name="fl-detected-lang"]') || {}).content || '').trim().toLowerCase();
+        const edgeLang = String(window.__FL_DETECTED_LANG__ || metaLang || 'en').trim().toLowerCase();
+
+        let initialLang = 'en';
+        let shouldPersist = false;
+        if (I18N_SUPPORTED.has(queryLang)) {
+          initialLang = queryLang;
+          shouldPersist = true;
+        } else if (I18N_SUPPORTED.has(cookieLang)) {
+          initialLang = cookieLang;
+        } else if (I18N_SUPPORTED.has(storedLang)) {
+          initialLang = storedLang;
+        } else if (I18N_SUPPORTED.has(edgeLang)) {
+          initialLang = edgeLang;
+        }
+
+        applyLanguage(initialLang, shouldPersist);
+
+        const switcher = document.getElementById('langSwitcher');
+        if (switcher) {
+          switcher.addEventListener('change', function () {
+            applyLanguage(switcher.value, true);
+          });
+        }
+        const revertBtn = document.getElementById('revertEnglishBtn');
+        if (revertBtn) {
+          revertBtn.addEventListener('click', function () {
+            applyLanguage('en', true);
+          });
+        }
+        const mobileRevertBtn = document.getElementById('mobileRevertEnglishBtn');
+        if (mobileRevertBtn) {
+          mobileRevertBtn.addEventListener('click', function () {
+            applyLanguage('en', true);
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------------------
          20. INITIALIZE APPLICATION
          ----------------------------------------------------------------------- */
       function init() {
         document.getElementById('yearNow').textContent = String(new Date().getFullYear());
         document.getElementById('displayEmail').textContent = CONFIG.email;
 
+        initI18n();
         mountBrandLogos();
         renderPillar('design');
         renderHealthcareGrid();
