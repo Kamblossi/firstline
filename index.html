@@ -1719,7 +1719,7 @@
   </section>
 
   <!-- =========================================================================
-       9. BOQ INQUIRY DESK & NETLIFY-READY FORM (#contact)
+       9. BOQ INQUIRY DESK & CLOUDFLARE KV FORM (#contact)
        ========================================================================= -->
   <section class="section" id="contact">
     <div class="container">
@@ -1781,20 +1781,16 @@
           </button>
         </div>
 
-        <!-- Netlify-Ready BOQ Form & Receipt -->
+        <!-- BOQ Form & Receipt -->
         <div>
           <div class="form-card" id="formCard">
             <form
               id="boqForm"
               name="firstline-boq-inquiry"
+              action="/api/inquiry"
               method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              enctype="multipart/form-data"
               novalidate
             >
-              <input type="hidden" name="form-name" value="firstline-boq-inquiry" />
-              <p style="display:none;"><label>Leave blank: <input name="bot-field" /></label></p>
               <input type="hidden" name="selected_brief_items" id="hiddenBrief" />
               <input type="hidden" name="estimator_summary" id="hiddenEstimate" />
 
@@ -1848,6 +1844,7 @@
                     <input type="file" id="boqFile" name="boq_file" accept=".pdf,.xlsx,.xls,.csv,.dwg,.jpg,.jpeg,.png" />
                     <span id="fileLabel">Upload PDF, Excel, DWG, or Image</span>
                   </div>
+                  <small style="display:block; margin-top:6px; color:var(--slate);">Only the file name is saved with this inquiry; the file itself is not uploaded.</small>
                 </div>
               </div>
 
@@ -3681,20 +3678,22 @@
           document.getElementById('fileLabel').textContent = file ? 'Attached: ' + file.name : 'Upload PDF, Excel, DWG, or Image';
         });
 
-        // Netlify-Ready BOQ Form Submit
-        document.getElementById('boqForm').addEventListener('submit', function (e) {
+        // Cloudflare KV BOQ Form Submit
+        document.getElementById('boqForm').addEventListener('submit', async function (e) {
           e.preventDefault();
           const name = document.getElementById('clientName').value.trim();
           const phone = document.getElementById('clientPhone').value.trim();
-          const email = document.getElementById('clientEmail').value.trim();
+          const emailInput = document.getElementById('clientEmail');
+          const email = emailInput.value.trim();
           const loc = document.getElementById('projectLocation').value.trim();
           const scope = document.getElementById('serviceScope').value;
           const notes = document.getElementById('projectNotes').value.trim();
           const fileInput = document.getElementById('boqFile');
           const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
           const errBox = document.getElementById('formError');
+          const submitButton = e.currentTarget.querySelector('button[type="submit"]');
 
-          if (!name || !phone || !email || !loc) {
+          if (!name || !phone || !email || !emailInput.checkValidity() || !loc) {
             errBox.textContent = 'Please complete all required fields (Full Name, Phone/WhatsApp, Email, and Project Location).';
             errBox.style.display = 'block';
             return;
@@ -3702,19 +3701,45 @@
           errBox.style.display = 'none';
 
           const ref = 'FLI-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
-          const briefText = buildBriefText(ref, name, phone, email, loc, scope, fileName, notes);
-          state.lastBriefText = briefText;
-
+          submitButton.disabled = true;
+          submitButton.textContent = 'Submitting...';
           try {
-            const fd = new FormData(e.target);
-            fetch('/', { method: 'POST', body: fd }).catch(function () {});
-          } catch (err) {}
+            const response = await fetch('/api/inquiry', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ref: ref,
+                name: name,
+                phone: phone,
+                email: email,
+                location: loc,
+                scope: scope,
+                selected_brief_items: document.getElementById('hiddenBrief').value,
+                estimator_summary: document.getElementById('hiddenEstimate').value,
+                attachment_name: fileName,
+                notes: notes
+              })
+            });
+            const result = await response.json();
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || 'Unable to submit your inquiry.');
+            }
 
-          document.getElementById('receiptRef').textContent = ref;
-          document.getElementById('receiptPreview').textContent = briefText;
-          document.getElementById('formCard').style.display = 'none';
-          document.getElementById('receiptCard').style.display = 'block';
-          showToast('Project Brief ready (' + ref + ')');
+            const submittedRef = result.ref || ref;
+            const briefText = buildBriefText(submittedRef, name, phone, email, loc, scope, fileName, notes);
+            state.lastBriefText = briefText;
+            document.getElementById('receiptRef').textContent = submittedRef;
+            document.getElementById('receiptPreview').textContent = briefText;
+            document.getElementById('formCard').style.display = 'none';
+            document.getElementById('receiptCard').style.display = 'block';
+            showToast('Project Brief submitted (' + submittedRef + ')');
+          } catch (err) {
+            errBox.textContent = 'We could not submit your inquiry. Please check your connection and try again.';
+            errBox.style.display = 'block';
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Submit Project Brief to Firstline Interiors';
+          }
         });
 
         // Receipt Controls
