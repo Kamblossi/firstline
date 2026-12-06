@@ -932,6 +932,9 @@
         if (lbModal && lbModal.classList.contains('open')) {
           updateLightboxContent();
         }
+        if (typeof initElementisMotion === 'function') {
+          initElementisMotion();
+        }
       }
 
       /* -----------------------------------------------------------------------
@@ -1174,6 +1177,7 @@
         }
 
         document.getElementById('catalogStage').innerHTML = html;
+        if (typeof initElementisMotion === 'function') initElementisMotion();
       }
 
       function renderEstimatorBoqRates() {
@@ -1273,6 +1277,7 @@
             renderActiveCatalogue();
             renderHomeFeaturedCatalog();
             renderEstimatorBoqRates();
+            if (typeof initElementisMotion === 'function') initElementisMotion();
           })
           .catch(function (error) {
             console.warn('Using built-in catalog because the catalog API is unavailable.', error);
@@ -2634,6 +2639,46 @@
         });
       }
 
+      let elRevealObserver = null;
+      function initElementisMotion() {
+        const targets = document.querySelectorAll(
+          '.el-statement, .el-story-copy, .el-media-card, .el-cap-item, ' +
+          '.el-pillars-lead, .el-pillar-row, .el-pillars-visuals .img-box, ' +
+          '.el-inquiry-body, .section-head, .sku-card, .prod-card, .look-card, ' +
+          '.workflow-step, .hc-card, .cap-card'
+        );
+        if (!targets.length) return;
+
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || typeof IntersectionObserver === 'undefined') {
+          targets.forEach(function (el) {
+            el.classList.add('el-reveal', 'is-revealed');
+          });
+          return;
+        }
+
+        if (!elRevealObserver) {
+          elRevealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                elRevealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        }
+
+        targets.forEach(function (el, idx) {
+          if (el.classList.contains('el-reveal')) return;
+          el.classList.add('el-reveal');
+          if (el.matches('.el-media-card, .el-pillars-visuals .img-box, .look-card')) {
+            el.classList.add('el-reveal-media');
+          }
+          el.style.setProperty('--reveal-delay', ((idx % 4) * 65) + 'ms');
+          elRevealObserver.observe(el);
+        });
+      }
+
       function init() {
         const yearEl = document.getElementById('yearNow');
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -2653,6 +2698,7 @@
         updateEstimator();
         syncBriefUI();
         bindEvents();
+        initElementisMotion();
         hydrateCatalogFromApi();
       }
 

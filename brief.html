@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
@@ -80,6 +82,7 @@
   </div>
 
   <section class="page-hero">
+    <div class="el-motion-mask" aria-hidden="true"></div>
     <div class="page-hero-bg"><img src="/assets/img/architectural-design.jpg" alt="Firstline Interiors BOQ estimator and project brief consultation" /></div>
     <div class="container">
       <span class="eyebrow eyebrow-light" data-i18n="contact.eyebrow">Start Your Project</span>
@@ -172,7 +175,7 @@
               </div>
               <div class="est-kpi">
                 <small>Direct-Sourcing Savings</small>
-                <strong id="estSavings" style="color:#8AD4B0;">28% &ndash; 36%</strong>
+                <strong id="estSavings" style="color:var(--sage);">28% &ndash; 36%</strong>
               </div>
             </div>
 
@@ -191,7 +194,7 @@
               </div>
               <div>
                 <div class="t-head"><span>04 &middot; On-Site Fix &amp; Turnkey Handover</span><strong id="tFix" style="color:var(--brass);">5 wks</strong></div>
-                <div class="t-track"><div class="t-fill" id="bFix" style="width:26%; background:#6BBF96;"></div></div>
+                <div class="t-track"><div class="t-fill" id="bFix" style="width:26%; background:var(--brass);"></div></div>
               </div>
             </div>
           </div>
