@@ -115,3 +115,153 @@ VALUES
   ('fit-acoustic-wall', 'FLI-BOQ-WALL-001', 'Wall Panels & Ceilings', 'Decorative acoustic wall panels', 'm²', 5500, 'Indicative installed rate for decorative acoustic wall-panel treatment using a standard project specification. NRC target, backing, fabric/finish, framing and coverage affect the final quote.', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', 1, CURRENT_TIMESTAMP, 'Acoustic Wall Panels', '["Supply & Install","Indicative 2026 Rate"]'),
   ('fit-led-cove', 'FLI-BOQ-LIGHT-001', 'Architectural Lighting', 'LED cove strip with channel and driver', 'linear m', 2500, 'Indicative supply-and-install rate for architectural LED cove lighting with standard aluminium channel and driver allowance. Dimming, control systems, access and wiring routes may change the rate.', NULL, 1, CURRENT_TIMESTAMP, 'LED Cove Lighting', '["Supply & Install","Indicative 2026 Rate"]'),
   ('fit-led-downlight', 'FLI-BOQ-LIGHT-002', 'Architectural Lighting', 'Recessed LED downlight point', 'point', 2500, 'Indicative supply-and-install rate per recessed LED downlight point for standard access and wiring conditions. Premium fixtures, controls and circuit alterations are excluded.', NULL, 1, CURRENT_TIMESTAMP, 'Recessed LED Downlight', '["Supply & Install","Indicative 2026 Rate"]');
+
+-- =========================================================================
+-- Phase 5: Track My Unit Client Portal Schema & Demo Seed (FL-DEMO-101)
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS projects (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL UNIQUE,
+  unit_label TEXT NOT NULL DEFAULT '',
+  client_name TEXT NOT NULL DEFAULT '',
+  client_email TEXT NOT NULL DEFAULT '',
+  client_phone TEXT NOT NULL DEFAULT '',
+  portal_pin TEXT NOT NULL,
+  current_stage TEXT NOT NULL DEFAULT 'Brief & Site Survey',
+  target_handover_date TEXT NOT NULL DEFAULT '',
+  site_lead_name TEXT NOT NULL DEFAULT '',
+  site_lead_phone TEXT NOT NULL DEFAULT '',
+  stage_notes TEXT NOT NULL DEFAULT '',
+  approved_boq_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(approved_boq_json)),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_projects_reference_id ON projects(reference_id);
+
+CREATE TABLE IF NOT EXISTS project_milestones (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  stage_name TEXT NOT NULL,
+  stage_order INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'upcoming' CHECK (status IN ('completed', 'in_progress', 'upcoming')),
+  target_date TEXT NOT NULL DEFAULT '',
+  completed_date TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_milestones_ref ON project_milestones(reference_id, stage_order);
+
+CREATE TABLE IF NOT EXISTS project_updates (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'Site First-Fix',
+  notes TEXT NOT NULL DEFAULT '',
+  media_url TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_updates_ref ON project_updates(reference_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS project_variations (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  amount_kes REAL NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'pending_approval' CHECK (status IN ('pending_approval', 'approved', 'declined')),
+  approved_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_variations_ref ON project_variations(reference_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS project_payments (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  installment_label TEXT NOT NULL,
+  amount_kes REAL NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'upcoming' CHECK (status IN ('paid', 'due', 'upcoming')),
+  due_date TEXT NOT NULL DEFAULT '',
+  paid_date TEXT NOT NULL DEFAULT '',
+  receipt_url TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_payments_ref ON project_payments(reference_id);
+
+CREATE TABLE IF NOT EXISTS project_documents (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  doc_title TEXT NOT NULL,
+  doc_type TEXT NOT NULL DEFAULT 'Floorplan',
+  file_url TEXT NOT NULL DEFAULT '',
+  uploaded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_documents_ref ON project_documents(reference_id, uploaded_at DESC);
+
+CREATE TABLE IF NOT EXISTS project_snags (
+  id TEXT PRIMARY KEY NOT NULL,
+  reference_id TEXT NOT NULL,
+  location_area TEXT NOT NULL,
+  description TEXT NOT NULL,
+  photo_url TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open', 'In Progress', 'Resolved')),
+  reported_by TEXT NOT NULL DEFAULT 'Client',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  resolved_at TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_project_snags_ref ON project_snags(reference_id, created_at DESC);
+
+-- Demo Client Project Seed (FL-DEMO-101 / PIN: 2026FL)
+INSERT OR IGNORE INTO projects (
+  id, reference_id, unit_label, client_name, client_email, client_phone, portal_pin,
+  current_stage, target_handover_date, site_lead_name, site_lead_phone, stage_notes, approved_boq_json, updated_at
+) VALUES (
+  'proj-demo-101',
+  'FL-DEMO-101',
+  'Unit A-08 — Kilimani Residences',
+  'Dr. Wanjiku Kamau',
+  'wanjiku.kamau@kilimani-demo.co.ke',
+  '+254 722 418 902',
+  '2026FL',
+  'On-Site Installation',
+  '2027-02-15',
+  'Eng. Brian Mwangi (Senior Site Lead)',
+  '+254 725 366 284',
+  'Gypsum shadowline ceiling and porcelain 1200x1200mm slab laying completed across living and dining zones. Custom UV lacquer kitchen carcasses arriving on site for week 14 assembly.',
+  '[{"sku":"FLI-BOQ-GYP-002","title":"Feature gypsum ceiling with coves and detailing","qty":145,"unit":"m²","rate_kes":2800,"total_kes":406000},{"sku":"FLI-BOQ-FLR-002","title":"Porcelain floor tile - supply and installation","qty":165,"unit":"m²","rate_kes":3400,"total_kes":561000},{"sku":"FLI-BOQ-JOIN-001","title":"Custom kitchen cabinetry - mid-range (UV Lacquer)","qty":8.5,"unit":"linear m","rate_kes":65000,"total_kes":552500},{"sku":"FLI-BOQ-JOIN-002","title":"Fitted wardrobe joinery - mid-range (Master & Guest)","qty":11,"unit":"linear m","rate_kes":42000,"total_kes":462000},{"sku":"FLI-BOQ-WALL-001","title":"Decorative acoustic WPC wall panels (TV & Headboard)","qty":38,"unit":"m²","rate_kes":5500,"total_kes":209000},{"sku":"FLI-BOQ-LIGHT-001","title":"LED cove strip with channel and driver","qty":64,"unit":"linear m","rate_kes":2500,"total_kes":160000}]',
+  CURRENT_TIMESTAMP
+);
+
+INSERT OR IGNORE INTO project_milestones (id, reference_id, stage_name, stage_order, status, target_date, completed_date, summary) VALUES
+  ('ms-demo-1', 'FL-DEMO-101', 'Brief & Site Survey', 1, 'completed', '2026-10-10', '2026-10-08', 'Laser measurements, MEP coordination check, and spatial zoning signed off.'),
+  ('ms-demo-2', 'FL-DEMO-101', 'BOQ & Design Approval', 2, 'completed', '2026-10-28', '2026-10-27', '3D renders, material sample board, and KES 2,350,500 base BOQ approved.'),
+  ('ms-demo-3', 'FL-DEMO-101', 'Factory Fabrication & Procurement', 3, 'completed', '2026-12-02', '2026-11-30', 'Foshan 3-stage QC passed; 40ft container cleared at Port of Mombasa.'),
+  ('ms-demo-4', 'FL-DEMO-101', 'On-Site Installation', 4, 'in_progress', '2027-01-28', '', 'Gypsum ceilings & porcelain slabs complete; kitchen & wardrobe joinery fitting underway.'),
+  ('ms-demo-5', 'FL-DEMO-101', 'Snagging & Handover', 5, 'upcoming', '2027-02-15', '', 'Final 3000K lighting commissioning, deep clean, snag sign-off & key handover.');
+
+INSERT OR IGNORE INTO project_updates (id, reference_id, title, category, notes, media_url, created_at) VALUES
+  ('upd-demo-1', 'FL-DEMO-101', 'Living & Dining Porcelain Slab Laying Complete', 'Installation', 'Completed 1200x1200mm Fish Maw White porcelain slab installation with 1.5mm epoxy grout joints and laser-leveled transitions.', '/assets/img/living-room.jpg', '2026-12-03 14:20:00'),
+  ('upd-demo-2', 'FL-DEMO-101', 'Foshan Joinery Carcass & Veneer QC Sign-Off', 'Workshop Joinery', 'Pre-shipment inspection of moisture-resistant E0 kitchen cabinetry and bronze glass walk-in closet frames passed with zero defects.', '/assets/img/wood-joinery.jpg', '2026-11-22 10:15:00'),
+  ('upd-demo-3', 'FL-DEMO-101', 'Gypsum Shadowline & Concealed Curtain Pelmets', 'Site First-Fix', '15mm shadowline perimeter framing, recessed curtain pelmets, and 240V/50Hz LED driver conduits tested across all bedrooms.', '/assets/img/story-1.jpg', '2026-11-12 16:40:00');
+
+INSERT OR IGNORE INTO project_variations (id, reference_id, title, description, amount_kes, status, approved_at, created_at) VALUES
+  ('var-demo-1', 'FL-DEMO-101', 'VO-01: Master Suite Bronze Glass Walk-In Upgrade', 'Upgrade master wardrobe doors from matte melamine to bronze-tinted anodized aluminum glass frames with vertical 3000K motion-sensor strip LEDs.', 145000, 'approved', '2026-11-18 09:30:00', '2026-11-15 11:00:00'),
+  ('var-demo-2', 'FL-DEMO-101', 'VO-02: Balcony WPC Fluted Cladding & Exterior Sconces', 'Extend B1 exterior-grade fluted WPC cladding onto the main living terrace soffit with 4 IP65 architectural wall sconces.', 88500, 'pending_approval', '', '2026-12-04 08:45:00');
+
+INSERT OR IGNORE INTO project_payments (id, reference_id, installment_label, amount_kes, status, due_date, paid_date, receipt_url) VALUES
+  ('pay-demo-1', 'FL-DEMO-101', '40% Mobilization & Factory Booking Deposit', 998200, 'paid', '2026-10-30', '2026-10-29', '/assets/img/architectural-design.jpg'),
+  ('pay-demo-2', 'FL-DEMO-101', '40% Container Arrival & On-Site Fit-Out Milestone', 998200, 'due', '2026-12-12', '', ''),
+  ('pay-demo-3', 'FL-DEMO-101', '20% Practical Completion & Handover Balance', 499100, 'upcoming', '2027-02-15', '', '');
+
+INSERT OR IGNORE INTO project_documents (id, reference_id, doc_title, doc_type, file_url, uploaded_at) VALUES
+  ('doc-demo-1', 'FL-DEMO-101', 'Unit A-08 Approved Architectural Floorplan & MEP Layout', 'Floorplan', '/assets/img/architectural-design.jpg', '2026-10-26 12:00:00'),
+  ('doc-demo-2', 'FL-DEMO-101', 'Living & Kitchen 3D Photorealistic Render Pack', '3D Render', '/assets/img/living-room.jpg', '2026-10-27 15:30:00'),
+  ('doc-demo-3', 'FL-DEMO-101', 'WPC E0/B1 & Porcelain Technical Spec Sheet', 'Material Spec', '/assets/img/story-2.jpg', '2026-11-02 09:15:00');
+
+INSERT OR IGNORE INTO project_snags (id, reference_id, location_area, description, photo_url, status, reported_by, created_at, resolved_at) VALUES
+  ('snag-demo-1', 'FL-DEMO-101', 'Guest Bedroom — Window Reveal', 'Minor paint touch-up needed along the right-hand shadowline plaster edge near curtain pelmet.', '', 'In Progress', 'Studio', '2026-12-02 11:20:00', ''),
+  ('snag-demo-2', 'FL-DEMO-101', 'Main Entry — Threshold Trim', 'Brushed brass transition strip aligned and silicon-sealed cleanly after slab curing.', '', 'Resolved', 'Studio', '2026-11-28 14:10:00', '2026-12-01 17:00:00');
