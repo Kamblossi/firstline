@@ -479,14 +479,23 @@ function isAuthorized(request, passcode) {
   }
 }
 
-function requireAdmin(request, env) {
+async function isAdminAuthorized(request, env) {
+  if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) return false;
+  if (isAuthorized(request, env.ADMIN_PASSCODE)) return true;
+  const token = readCookieValue(request.headers.get('cookie'), 'fl_admin_session');
+  if (!token) return false;
+  const session = await verifyPortalToken(token, env.ADMIN_PASSCODE);
+  return Boolean(session && session.role === 'admin');
+}
+
+async function requireAdmin(request, env) {
   if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) {
     return jsonResponse(
       { ok: false, error: 'Admin access is not configured. Set ADMIN_PASSCODE to at least 16 characters.' },
       503
     );
   }
-  if (!isAuthorized(request, env.ADMIN_PASSCODE)) {
+  if (!(await isAdminAuthorized(request, env))) {
     return jsonResponse(
       { ok: false, error: 'Unauthorized' },
       401,
@@ -1326,7 +1335,7 @@ async function verifyPortalToken(token, secret) {
     const ok = await crypto.subtle.verify('HMAC', key, sigBytes, new TextEncoder().encode(payloadB64));
     if (!ok) return null;
     const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(payloadB64)));
-    if (!payload || !payload.ref || (payload.exp && Date.now() > payload.exp)) return null;
+    if (!payload || (payload.exp && Date.now() > payload.exp)) return null;
     return payload;
   } catch {
     return null;
@@ -1336,13 +1345,77 @@ async function verifyPortalToken(token, secret) {
 async function requirePortalSession(request, env) {
   const token = readCookieValue(request.headers.get('cookie'), 'fl_portal_session');
   const session = await verifyPortalToken(token, getPortalSigningSecret(env));
-  if (!session) return { error: jsonResponse({ ok: false, error: 'Portal session required.' }, 401) };
+  if (!session || !session.ref) return { error: jsonResponse({ ok: false, error: 'Portal session required.' }, 401) };
   return { session };
 }
 
 function portalCookieHeader(value, maxAgeSeconds, url) {
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   return `fl_portal_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
+}
+
+function adminCookieHeader(value, maxAgeSeconds, url) {
+  const secure = url.protocol === 'https:' ? '; Secure' : '';
+  return `fl_admin_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
+}
+
+async function handleUnifiedLogin(request, env) {
+  if (request.method !== 'POST') return methodNotAllowed('POST');
+  const url = new URL(request.url);
+  try {
+    const body = await parseJsonBody(request);
+    const identifier = readText(body, 'identifier', 120, true);
+    const secret = readText(body, 'secret', 200, true);
+
+    if (identifier.trim().toLowerCase() === 'admin') {
+      if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) {
+        return jsonResponse({ ok: false, error: 'Admin access is not configured.' }, 503);
+      }
+      if (!constantTimeEqual(secret, env.ADMIN_PASSCODE)) {
+        return jsonResponse({ ok: false, error: 'Invalid studio credentials.' }, 401);
+      }
+      const adminToken = await signPortalToken(
+        { role: 'admin', exp: Date.now() + 24 * 60 * 60 * 1000 },
+        env.ADMIN_PASSCODE
+      );
+      return jsonResponse(
+        { ok: true, role: 'admin', redirect: '/admin' },
+        200,
+        { 'Set-Cookie': adminCookieHeader(adminToken, 86400, url) }
+      );
+    }
+
+    if (!env.DB) return jsonResponse({ ok: false, error: 'D1 is unavailable.' }, 503);
+    const refId = identifier.trim().toUpperCase();
+    const project = await env.DB.prepare(
+      'SELECT reference_id, client_email, portal_pin FROM projects WHERE UPPER(reference_id) = ?'
+    ).bind(refId).first();
+
+    if (!project) {
+      return jsonResponse({ ok: false, error: 'Unit reference not found. Please check your FL- reference code.' }, 401);
+    }
+
+    const pinMatches = constantTimeEqual(secret.trim().toUpperCase(), String(project.portal_pin || '').toUpperCase());
+    const emailMatches = project.client_email && secret.trim().toLowerCase() === String(project.client_email).trim().toLowerCase();
+    if (!pinMatches && !emailMatches) {
+      return jsonResponse({ ok: false, error: 'Invalid email address or portal access code.' }, 401);
+    }
+
+    const token = await signPortalToken(
+      { ref: project.reference_id, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 },
+      getPortalSigningSecret(env)
+    );
+    const bundle = await fetchProjectBundle(env.DB, project.reference_id);
+    return jsonResponse(
+      { ok: true, role: 'client', redirect: '/portal', ...bundle },
+      200,
+      { 'Set-Cookie': portalCookieHeader(token, 604800, url) }
+    );
+  } catch (error) {
+    if (error instanceof HttpError) return jsonResponse({ ok: false, error: error.message }, error.status);
+    console.error('Unified login error.', error);
+    return jsonResponse({ ok: false, error: 'Unable to sign in.' }, 500);
+  }
 }
 
 async function handlePortalApi(request, env) {
@@ -2384,6 +2457,7 @@ const ADMIN_HTML = `<!doctype html>
       <div class="topbar-actions">
         <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener noreferrer">View Live Site &#8599;</a>
         <button type="button" class="btn btn-primary btn-sm" id="refresh-all">Refresh Data</button>
+        <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn">Sign Out</button>
       </div>
     </div>
   </header>
@@ -3285,7 +3359,12 @@ const ADMIN_HTML = `<!doctype html>
       });
 
       document.getElementById('refresh-all').addEventListener('click', function () {
-        loadLeads();
+        document.getElementById('admin-logout-btn').addEventListener('click', async function () {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        window.location.href = '/portal';
+      });
+
+      loadLeads();
         loadCatalog();
         loadPortals();
         toast('Refreshing data', 'Fetching latest inquiries, catalog SKUs, and client portals.');
@@ -3298,7 +3377,12 @@ const ADMIN_HTML = `<!doctype html>
         document.querySelectorAll('#lead-status-pills .pill-btn').forEach(function (b) {
           b.classList.toggle('active', b === pill);
         });
-        loadLeads();
+        document.getElementById('admin-logout-btn').addEventListener('click', async function () {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        window.location.href = '/portal';
+      });
+
+      loadLeads();
       });
 
       document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
@@ -3710,6 +3794,11 @@ const ADMIN_HTML = `<!doctype html>
         }
       });
 
+      document.getElementById('admin-logout-btn').addEventListener('click', async function () {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        window.location.href = '/portal';
+      });
+
       loadLeads();
       loadCatalog();
       loadPortals();
@@ -3993,20 +4082,20 @@ const PORTAL_HTML = `<!doctype html>
   <main class="container">
     <!-- Login Gate -->
     <section id="portal-login-view" class="login-shell" hidden>
-      <h1>Track My Unit</h1>
-      <p>Sign in with your Firstline Interiors Project Reference and your registered email address or 6-character Portal PIN.</p>
+      <h1>Firstline Interiors Portal</h1>
+      <p>Sign in with your Unit Reference (<span class="mono">FL-...</span>) or Studio Administrator credentials.</p>
       <div id="portal-login-error" class="error-banner" hidden></div>
       <form id="portal-login-form">
         <div class="field">
-          <label for="portal-ref">Project / Unit Reference</label>
-          <input class="input mono" id="portal-ref" name="reference_id" required placeholder="e.g. FL-DEMO-101">
+          <label for="portal-ref">Project Reference ID (FL-...) or Studio Username (admin)</label>
+          <input class="input mono" id="portal-ref" name="identifier" required placeholder="e.g. FL-DEMO-101 or admin">
         </div>
         <div class="field">
-          <label for="portal-cred">Email Address or Portal Access Code (PIN)</label>
-          <input class="input" id="portal-cred" name="credential" required placeholder="you@domain.co.ke or 2026FL">
+          <label for="portal-cred">Client Email / Portal PIN or Admin Passcode</label>
+          <input class="input" id="portal-cred" name="secret" type="password" required placeholder="Email, Portal PIN, or Admin Passcode">
         </div>
         <div style="display:grid; gap:10px; margin-top:16px;">
-          <button type="submit" class="btn btn-primary" id="portal-login-submit">Sign In to Unit Portal</button>
+          <button type="submit" class="btn btn-primary" id="portal-login-submit">Sign In</button>
           <button type="button" class="btn btn-outline" id="portal-demo-btn">View Sample Unit (FL-DEMO-101)</button>
         </div>
       </form>
@@ -4428,17 +4517,19 @@ const PORTAL_HTML = `<!doctype html>
         const btn = document.getElementById('portal-login-submit');
         btn.disabled = true;
         try {
-          const res = await fetch('/api/portal/login', {
+          const res = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              reference_id: document.getElementById('portal-ref').value.trim(),
-              credential: document.getElementById('portal-cred').value.trim()
+              identifier: document.getElementById('portal-ref').value.trim(),
+              secret: document.getElementById('portal-cred').value.trim()
             })
           });
           const data = await res.json();
           if (!res.ok || !data.ok) {
             showLogin((data && data.error) || 'Invalid credentials.');
+          } else if (data.role === 'admin' && data.redirect) {
+            window.location.href = data.redirect;
           } else {
             renderDashboard(data);
             toast('Signed in to ' + data.project.reference_id);
@@ -4568,9 +4659,18 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/portal' || url.pathname === '/portal/') {
+    if (url.pathname === '/portal' || url.pathname === '/portal/' || url.pathname === '/login' || url.pathname === '/login/') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return methodNotAllowed('GET, HEAD');
       return portalHtmlResponse();
+    }
+
+    if (url.pathname === '/api/auth/login') {
+      return handleUnifiedLogin(request, env);
+    }
+
+    if (url.pathname === '/api/admin/logout') {
+      if (request.method !== 'POST') return methodNotAllowed('POST');
+      return jsonResponse({ ok: true }, 200, { 'Set-Cookie': adminCookieHeader('', 0, url) });
     }
 
     if (url.pathname.startsWith('/api/portal/')) {
@@ -4597,12 +4697,12 @@ export default {
 
     if (url.pathname === '/api/leads') {
       if (request.method !== 'GET') return methodNotAllowed('GET');
-      const authError = requireAdmin(request, env);
+      const authError = await requireAdmin(request, env);
       return authError || handleKvLeads(request, env);
     }
 
     if (url.pathname === '/admin' || url.pathname.startsWith('/api/admin')) {
-      const authError = requireAdmin(request, env);
+      const authError = await requireAdmin(request, env);
       if (authError) return authError;
       if (url.pathname === '/admin') {
         if (request.method !== 'GET') return methodNotAllowed('GET');
