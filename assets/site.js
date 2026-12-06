@@ -378,7 +378,7 @@
               sku: 'N-8001–N-8030 · CF-1022–2033Q · CS-8035',
               badge: 'Faucets & Hospital Sensor Taps',
               title: 'Touchless Sensor Taps & Concealed Mixers',
-              img: 'https://images.unsplash.com/photo-1600566752734-2a0cd66c42f3?auto=format&fit=crop&w=900&q=80',
+              img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80',
               desc: 'Automatic infrared touchless clinical & commercial sensor faucets (N-8001–N-8030), wall-mounted concealed brass mixers (CF-1022–CF-2033Q), and thermostatic rain showers (CS-8035).',
               tags: ['Hospital Sensor N-8001–8030', 'CF-1022–2033Q', 'CS-8035 Showers', 'Solid Brass Core']
             },
