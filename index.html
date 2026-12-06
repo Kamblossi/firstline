@@ -82,9 +82,9 @@
   <section class="hero" id="top">
     <div class="hero-media img-box">
       <img
-        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85"
+        src="/assets/img/hero-residence.jpg"
         alt="Executive contemporary architectural residence by Firstline Interiors"
-        onerror="this.style.opacity='0'; this.onerror=null;"
+        onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85'; this.onerror=null;"
       />
     </div>
     <div class="container hero-body">
@@ -127,46 +127,107 @@
     </div>
   </section>
 
-  <section class="section">
+  <!-- Editorial Story Band (elementis.co story-page pattern) -->
+  <section class="el-story" id="story">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="process.eyebrow">Core Turnkey Capabilities</span>
-          <h2 data-i18n="process.title">Design. Supply. Fix. Under One Accountable Contract.</h2>
+      <div class="el-story-grid">
+        <div class="el-story-label">
+          <span class="eyebrow">01 &middot; The Firstline Standard</span>
         </div>
-        <p data-i18n="process.desc">We eliminate the gaps between architects, overseas factories, clearing agents, and site installers &mdash; delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.</p>
+        <div class="el-story-main">
+          <p class="el-statement">
+            Architectural integrity begins where <em>bespoke spatial design</em> meets direct factory precision &mdash; delivered under one accountable East African contract.
+          </p>
+          <p class="el-story-copy" data-i18n="process.desc">
+            We eliminate the gaps between architects, overseas factories, clearing agents, and site installers &mdash; delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.
+          </p>
+
+          <div class="el-story-media">
+            <div class="el-media-card tall">
+              <div class="img-box">
+                <img src="/assets/img/story-1.jpg" alt="Architectural interior finishes and bespoke joinery showcase" loading="lazy" />
+              </div>
+              <div class="el-media-caption">
+                <strong>Foshan &amp; Guangzhou Network</strong>
+                <span>3-Stage Factory QC</span>
+              </div>
+            </div>
+            <div class="el-media-card">
+              <div class="img-box">
+                <img src="/assets/img/story-2.jpg" alt="Turnkey residential and hospitality interior commissioning" loading="lazy" />
+              </div>
+              <div class="el-media-caption">
+                <strong>Nairobi &amp; Mombasa</strong>
+                <span>Site Execution</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 50/50 Half-Grid Showcase (elementis.co half-grid pattern) -->
+  <section class="el-half-grid" id="capabilities">
+    <div class="el-half-media">
+      <div class="el-half-media-sticky img-box">
+        <img src="/assets/img/living-room.jpg" alt="Contemporary architectural living room and bespoke joinery by Firstline Interiors" loading="lazy" />
+        <div class="el-half-overlay">
+          <strong>Design &middot; Supply &middot; Fix</strong>
+          <span>Turnkey architectural fit-outs across Luxury Residential, Hospitality, Healthcare &amp; Commercial spaces.</span>
+        </div>
+      </div>
+    </div>
+    <div class="el-half-content">
+      <div>
+        <span class="eyebrow" data-i18n="process.eyebrow">Core Turnkey Capabilities</span>
+        <h2 data-i18n="process.title">Design. Supply. Fix. Under One Accountable Contract.</h2>
       </div>
 
-      <div class="capabilities-grid">
-        <article class="cap-card">
-          <div>
-            <span class="eyebrow">01 &middot; Turnkey Fit-Out</span>
-            <h3>Architectural Interiors &amp; Site Execution</h3>
-            <p>End-to-end spatial planning, gypsum ceilings with shadowline detailing, acoustic partitions, and zero-snag handover for residential, commercial, and hospital spaces.</p>
-          </div>
-          <a href="/services" class="btn btn-outline btn-sm">Explore Turnkey Process &rarr;</a>
+      <div class="el-cap-stack">
+        <article class="el-cap-item">
+          <span class="eyebrow">01 &middot; Turnkey Fit-Out</span>
+          <h3>Architectural Interiors &amp; Site Execution</h3>
+          <p>End-to-end spatial planning, gypsum ceilings with shadowline detailing, acoustic partitions, and zero-snag handover for residential, commercial, and hospital spaces.</p>
+          <div><a href="/services" class="btn btn-outline btn-sm">Explore Turnkey Process &rarr;</a></div>
         </article>
 
-        <article class="cap-card">
-          <div>
-            <span class="eyebrow">02 &middot; Custom Kitchens &amp; Joinery</span>
-            <h3>Bespoke Cabinetry &amp; Millwork</h3>
-            <p>Factory-engineered modular kitchens, wardrobes, reception desks, and hotel casegoods built to exact site measurements with moisture-resistant cores.</p>
-          </div>
-          <a href="/catalog" class="btn btn-outline btn-sm">Browse Joinery &amp; Hardware &rarr;</a>
+        <article class="el-cap-item">
+          <span class="eyebrow">02 &middot; Custom Kitchens &amp; Joinery</span>
+          <h3>Bespoke Cabinetry &amp; Millwork</h3>
+          <p>Factory-engineered modular kitchens, wardrobes, reception desks, and hotel casegoods built to exact site measurements with moisture-resistant cores.</p>
+          <div><a href="/catalog" class="btn btn-outline btn-sm">Browse Joinery &amp; Hardware &rarr;</a></div>
         </article>
 
-        <article class="cap-card">
-          <div>
-            <span class="eyebrow">03 &middot; Architectural Finishes &amp; Supply</span>
-            <h3>Direct Factory Procurement</h3>
-            <p>Consolidated 20ft/40ft containers from our vetted Foshan &amp; Guangzhou network: porcelain slabs, WPC fluted panels, smart sanitary ware, and armored doors.</p>
-          </div>
-          <a href="/catalog" class="btn btn-outline btn-sm">Inspect 65-Item Catalog &rarr;</a>
+        <article class="el-cap-item">
+          <span class="eyebrow">03 &middot; Architectural Finishes &amp; Supply</span>
+          <h3>Direct Factory Procurement</h3>
+          <p>Consolidated 20ft/40ft containers from our vetted Foshan &amp; Guangzhou network: porcelain slabs, WPC fluted panels, smart sanitary ware, and armored doors.</p>
+          <div><a href="/catalog" class="btn btn-outline btn-sm">Inspect 65-Item Catalog &rarr;</a></div>
         </article>
       </div>
     </div>
   </section>
+
+  <!-- Editorial Horizontal Marquee (elementis.co TextMarquee pattern) -->
+  <div class="el-marquee-band" aria-label="Firstline Interiors Capabilities">
+    <div class="el-marquee-track">
+      <div class="el-marquee-group">
+        <span>Design &middot; Supply &middot; Fix</span><span class="el-marquee-dot">&diams;</span>
+        <span>Nairobi &middot; Mombasa &middot; East Africa</span><span class="el-marquee-dot">&diams;</span>
+        <span>Direct Foshan &amp; Guangzhou QC</span><span class="el-marquee-dot">&diams;</span>
+        <span>65+ Verified BOQ SKUs</span><span class="el-marquee-dot">&diams;</span>
+        <span>Hospital &amp; Hospitality Division</span><span class="el-marquee-dot">&diams;</span>
+      </div>
+      <div class="el-marquee-group" aria-hidden="true">
+        <span>Design &middot; Supply &middot; Fix</span><span class="el-marquee-dot">&diams;</span>
+        <span>Nairobi &middot; Mombasa &middot; East Africa</span><span class="el-marquee-dot">&diams;</span>
+        <span>Direct Foshan &amp; Guangzhou QC</span><span class="el-marquee-dot">&diams;</span>
+        <span>65+ Verified BOQ SKUs</span><span class="el-marquee-dot">&diams;</span>
+        <span>Hospital &amp; Hospitality Division</span><span class="el-marquee-dot">&diams;</span>
+      </div>
+    </div>
+  </div>
 
   <section class="section section-sand">
     <div class="container">
@@ -180,9 +241,72 @@
 
       <div class="featured-grid" id="homeFeaturedCatalog"></div>
 
-      <div style="margin-top:28px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <div style="margin-top:32px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         <a href="/catalog" class="btn btn-primary">View Full 65-Item Catalog &amp; Rates &rarr;</a>
         <a href="/brief" class="btn btn-outline">Open BOQ Estimator &amp; Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Architectural Standards & Material Pillars (elementis.co sustainability-page pattern) -->
+  <section class="el-pillars-dark" id="standards">
+    <div class="container">
+      <div class="el-pillars-top">
+        <div class="el-story-label">
+          <span class="eyebrow eyebrow-light">02 &middot; Material &amp; QC Pillars</span>
+        </div>
+        <p class="el-pillars-lead">
+          Every porcelain slab, WPC fluted panel, medical ward fixture, and bespoke joinery module is audited from factory floor to Mombasa clearing and final site handover.
+        </p>
+      </div>
+
+      <div class="el-pillars-layout">
+        <div class="el-pillar-list">
+          <div class="el-pillar-row">
+            <span class="el-pillar-idx">01</span>
+            <div>
+              <h3>3-Stage Foshan &amp; Guangzhou Inspection</h3>
+              <p>Pre-production material sign-off, mid-line dimension checks, and container-loading photo &amp; video verification before export.</p>
+            </div>
+          </div>
+          <div class="el-pillar-row">
+            <span class="el-pillar-idx">02</span>
+            <div>
+              <h3>E0 / B1 Certified Joinery &amp; WPC Systems</h3>
+              <p>Moisture-resistant marine plywood cores, low-VOC architectural coatings, and fire-retardant B1 acoustic wall panelling.</p>
+            </div>
+          </div>
+          <div class="el-pillar-row">
+            <span class="el-pillar-idx">03</span>
+            <div>
+              <h3>Healthcare &amp; Infection-Control Division</h3>
+              <p>Seamless antibacterial vinyl flooring, touchless IR sanitary ware, SUS 304 grab bars, and 3/5-function electric ICU beds.</p>
+            </div>
+          </div>
+          <div class="el-pillar-row">
+            <span class="el-pillar-idx">04</span>
+            <div>
+              <h3>Engineered Mixed-Container Logistics</h3>
+              <p>20ft and 40ft High-Cube consolidation balancing heavy porcelain slabs below with bespoke cabinetry, lighting, and wall art above.</p>
+            </div>
+          </div>
+          <div class="el-pillar-row">
+            <span class="el-pillar-idx">05</span>
+            <div>
+              <h3>Zero-Snag Kenyan Site Commissioning</h3>
+              <p>In-house Nairobi &amp; Mombasa installation teams executing gypsum shadowlines, slab laying, joinery fitting, and FF&amp;E handover.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="el-pillars-visuals">
+          <div class="img-box">
+            <img src="/assets/img/wood-joinery.jpg" alt="Precision architectural wood joinery and bespoke millwork" loading="lazy" />
+          </div>
+          <div class="img-box">
+            <img src="/assets/img/glass-architecture.jpg" alt="Architectural glazing, aluminum partitions, and natural light integration" loading="lazy" />
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -200,20 +324,30 @@
     </div>
   </section>
 
-  <section class="section section-sand" style="padding:64px 0;">
-    <div class="container">
-      <div class="tour-card" style="grid-template-columns: 1fr;">
-        <div class="tour-body" style="text-align:center; align-items:center;">
-          <span class="eyebrow eyebrow-light">Kenya Advisory Desk &middot; 48-Hour Turnaround</span>
-          <h2>Ready to Audit Your Floor Plan or Interior BOQ?</h2>
-          <p style="max-width:660px;">
-            Upload your architectural drawings, select items from our 65-SKU factory catalog, and receive an itemized procurement and site-execution roadmap.
-          </p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
-            <a href="/brief" class="btn btn-brass" data-i18n="hero.ctaBoq">Build Your Project Brief &rarr;</a>
-            <a href="/services" class="btn btn-outline-light">Review Turnkey Standards</a>
-          </div>
+  <!-- 50/50 Structured Inquiry Split (elementis.co form-section pattern) -->
+  <section class="el-inquiry-split">
+    <div class="el-inquiry-media img-box">
+      <img src="/assets/img/inquiry-interior.webp" alt="Firstline Interiors material consultation and architectural briefing" loading="lazy" />
+    </div>
+    <div class="el-inquiry-body">
+      <span class="eyebrow">Kenya Advisory Desk &middot; 48-Hour Turnaround</span>
+      <h2>Ready to Audit Your Floor Plan or Interior BOQ?</h2>
+      <p>
+        Upload your architectural drawings, select items from our 65-SKU factory catalog, and receive an itemized procurement and site-execution roadmap in KES.
+      </p>
+      <div class="el-inquiry-meta">
+        <div class="el-inquiry-stat">
+          <strong>48-Hour BOQ Audit</strong>
+          <span>Itemized KES &amp; container schedule</span>
         </div>
+        <div class="el-inquiry-stat">
+          <strong>5-Day Sourcing Tour</strong>
+          <span>Hosted Foshan &amp; Guangzhou itinerary</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <a href="/brief" class="btn btn-dark" data-i18n="hero.ctaBoq">Build Your Project Brief &rarr;</a>
+        <a href="/services" class="btn btn-outline">Review Turnkey Standards</a>
       </div>
     </div>
   </section>
