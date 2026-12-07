@@ -2,6 +2,10 @@
   "name": "firstlineinteriors",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "firstlineinteriors.co.ke", "custom_domain": true },
+    { "pattern": "www.firstlineinteriors.co.ke", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
