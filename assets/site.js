@@ -763,6 +763,23 @@
         }
       }
 
+      const COLLECTION_ORDER = [
+        'Hospitality & Commercial',
+        'Wall Cladding & Ceilings',
+        'Kitchens & Wardrobes',
+        'Porcelain & Tiles',
+        'Doors',
+        'Stone & Slabs',
+        'Sanitary Ware & Bathroom',
+        'Furniture',
+        'Decorative Lighting',
+        'Artwork & Wall Decor'
+      ];
+      function collectionRank(name) {
+        const idx = COLLECTION_ORDER.indexOf(name);
+        return idx === -1 ? 999 : idx;
+      }
+
       const state = {
         activePillar: 'design',
         activeCatId: 'panels',
@@ -1049,6 +1066,10 @@
               const c = it.collection || 'General';
               if (!collCounts[c]) { collCounts[c] = 0; collOrder.push(c); }
               collCounts[c] += 1;
+            });
+            collOrder.sort(function (a, b) {
+              const diff = collectionRank(a) - collectionRank(b);
+              return diff !== 0 ? diff : a.localeCompare(b);
             });
             const allBtn =
               '<button type="button" class="cat-coll-btn' + (state.activeCollection === 'All' ? ' active' : '') + '" data-coll-tab="All" role="tab" aria-selected="' + (state.activeCollection === 'All') + '">' +
@@ -1360,7 +1381,16 @@
             const categories = [];
             const byTitle = Object.create(null);
 
-            result.catalog.forEach(function (row, idx) {
+            const sortedCatalog = result.catalog.slice().sort(function (a, b) {
+              const ra = collectionRank(String(a.collection || 'General'));
+              const rb = collectionRank(String(b.collection || 'General'));
+              if (ra !== rb) return ra - rb;
+              const ca = String(a.category || '').localeCompare(String(b.category || ''));
+              if (ca !== 0) return ca;
+              return String(a.name || '').localeCompare(String(b.name || ''));
+            });
+
+            sortedCatalog.forEach(function (row, idx) {
               const collection = String(row.collection || 'General');
               const title = String(row.category || 'General');
               let category = byTitle[title.toLowerCase()];

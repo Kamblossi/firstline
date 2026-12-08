@@ -31,6 +31,22 @@ const CATALOG_COLUMNS = [
   'badge',
   'tags_json'
 ];
+const COLLECTION_ORDER = [
+  'Hospitality & Commercial',
+  'Wall Cladding & Ceilings',
+  'Kitchens & Wardrobes',
+  'Porcelain & Tiles',
+  'Doors',
+  'Stone & Slabs',
+  'Sanitary Ware & Bathroom',
+  'Furniture',
+  'Decorative Lighting',
+  'Artwork & Wall Decor'
+];
+function collectionRank(name) {
+  const idx = COLLECTION_ORDER.indexOf(name);
+  return idx === -1 ? 999 : idx;
+}
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -601,7 +617,23 @@ async function handlePublicCatalog(request, env) {
        WHERE active = 1
        ORDER BY collection, category, name`
     ).all();
-    return jsonResponse({ ok: true, catalog: results });
+    results.sort((a, b) => {
+      const ra = collectionRank(a.collection);
+      const rb = collectionRank(b.collection);
+      if (ra !== rb) return ra - rb;
+      const ca = String(a.category || '').localeCompare(String(b.category || ''));
+      if (ca !== 0) return ca;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    const collMap = new Map();
+    for (const row of results) {
+      const c = row.collection || 'General';
+      collMap.set(c, (collMap.get(c) || 0) + 1);
+    }
+    const collections = Array.from(collMap.entries())
+      .sort((a, b) => collectionRank(a[0]) - collectionRank(b[0]) || a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ name, count }));
+    return jsonResponse({ ok: true, collections, catalog: results });
   } catch (error) {
     console.error('Unable to read public catalog from D1.', error);
     return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 500);
