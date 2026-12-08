@@ -763,9 +763,30 @@
         }
       }
 
+      const COLLECTION_ORDER = [
+        'Hospitality & Commercial',
+        'Wall Cladding & Ceilings',
+        'Kitchens & Wardrobes',
+        'Porcelain & Tiles',
+        'Doors',
+        'Stone & Slabs',
+        'Sanitary Ware & Bathroom',
+        'Furniture',
+        'Decorative Lighting',
+        'Artwork & Wall Decor'
+      ];
+      function collectionRank(name) {
+        const idx = COLLECTION_ORDER.indexOf(name);
+        return idx === -1 ? 999 : idx;
+      }
+
       const state = {
         activePillar: 'design',
         activeCatId: 'panels',
+        activeCollection: 'All',
+        activeCategory: 'All',
+        catPageLimit: 36,
+        apiItems: [],
         catSearch: '',
         activeFrame: 'yao-gold',
         brief: loadSavedBrief(),
@@ -1033,8 +1054,75 @@
          12. RENDER MASTER 9-CATEGORY DIRECT FACTORY COLLECTION HUB
          ----------------------------------------------------------------------- */
       function renderCatalogueTabs() {
+        const collHost = document.getElementById('catCollectionsBar');
         const host = document.getElementById('catTabsScroll');
         if (!host) return;
+
+        if (state.apiItems.length > 0) {
+          if (collHost) {
+            const collCounts = Object.create(null);
+            const collOrder = [];
+            state.apiItems.forEach(function (it) {
+              const c = it.collection || 'General';
+              if (!collCounts[c]) { collCounts[c] = 0; collOrder.push(c); }
+              collCounts[c] += 1;
+            });
+            collOrder.sort(function (a, b) {
+              const diff = collectionRank(a) - collectionRank(b);
+              return diff !== 0 ? diff : a.localeCompare(b);
+            });
+            const allBtn =
+              '<button type="button" class="cat-coll-btn' + (state.activeCollection === 'All' ? ' active' : '') + '" data-coll-tab="All" role="tab" aria-selected="' + (state.activeCollection === 'All') + '">' +
+                '<span>All Collections</span><span class="cat-coll-count">' + state.apiItems.length + '</span>' +
+              '</button>';
+            collHost.innerHTML = allBtn + collOrder.map(function (c) {
+              const active = state.activeCollection === c;
+              return (
+                '<button type="button" class="cat-coll-btn' + (active ? ' active' : '') + '" data-coll-tab="' + esc(c) + '" role="tab" aria-selected="' + active + '">' +
+                  '<span>' + esc(c) + '</span><span class="cat-coll-count">' + collCounts[c] + '</span>' +
+                '</button>'
+              );
+            }).join('');
+          }
+
+          const inColl = state.activeCollection === 'All'
+            ? state.apiItems
+            : state.apiItems.filter(function (it) { return it.collection === state.activeCollection; });
+
+          const catCounts = Object.create(null);
+          const catOrder = [];
+          inColl.forEach(function (it) {
+            const k = it.category || 'General';
+            if (!catCounts[k]) { catCounts[k] = 0; catOrder.push(k); }
+            catCounts[k] += 1;
+          });
+
+          const allCatsActive = state.activeCategory === 'All';
+          const allCatsBtn =
+            '<button type="button" class="cat-tab' + (allCatsActive ? ' active' : '') + '" data-cat-pill="All" role="tab" aria-selected="' + allCatsActive + '">' +
+              '<div class="cat-tab-meta">' +
+                '<span class="cat-tab-num">' + esc(state.activeCollection === 'All' ? 'All Collections' : state.activeCollection) + '</span>' +
+                '<span class="cat-tab-pg">' + inColl.length + ' SKUs</span>' +
+              '</div>' +
+              '<strong>All Categories</strong>' +
+            '</button>';
+
+          host.innerHTML = allCatsBtn + catOrder.map(function (catName, idx) {
+            const active = state.activeCategory === catName;
+            return (
+              '<button type="button" class="cat-tab' + (active ? ' active' : '') + '" data-cat-pill="' + esc(catName) + '" role="tab" aria-selected="' + active + '">' +
+                '<div class="cat-tab-meta">' +
+                  '<span class="cat-tab-num">Category ' + String(idx + 1).padStart(2, '0') + '</span>' +
+                  '<span class="cat-tab-pg">' + catCounts[catName] + ' SKUs</span>' +
+                '</div>' +
+                '<strong>' + esc(catName) + '</strong>' +
+              '</button>'
+            );
+          }).join('');
+          return;
+        }
+
+        if (collHost) collHost.innerHTML = '';
         host.innerHTML = CATALOGUES.map(function (c, index) {
           const active = c.id === state.activeCatId;
           return (
@@ -1052,6 +1140,75 @@
       function renderActiveCatalogue() {
         const stage = document.getElementById('catalogStage');
         if (!stage) return;
+
+        if (state.apiItems.length > 0) {
+          const q = state.catSearch.trim().toLowerCase();
+          const filtered = state.apiItems.filter(function (item) {
+            if (state.activeCollection !== 'All' && item.collection !== state.activeCollection) return false;
+            if (state.activeCategory !== 'All' && item.category !== state.activeCategory) return false;
+            if (!q) return true;
+            const hay = [item.sku, item.collection, item.category, item.title, item.desc, (item.tags || []).join(' ')].join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+
+          const visible = filtered.slice(0, state.catPageLimit);
+          const scopeLabel = (state.activeCollection === 'All' ? 'All Collections' : state.activeCollection) +
+            (state.activeCategory === 'All' ? '' : ' · ' + state.activeCategory);
+          const metaEl = document.getElementById('catActiveMeta');
+          if (metaEl) {
+            metaEl.textContent = scopeLabel + ' · Showing ' + visible.length + ' of ' + filtered.length + ' SKUs';
+          }
+
+          let html = '';
+          if (filtered.length === 0) {
+            html = '<div style="padding:36px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md); color:var(--slate);">No SKUs match "<strong>' + esc(state.catSearch) + '</strong>" in ' + esc(scopeLabel) + '. Clear your search or switch categories.</div>';
+          } else {
+            const formatter = new Intl.NumberFormat('en-KE');
+            html = '<div class="catalog-grid catalog-grid-4">' + visible.map(function (item) {
+              const label = item.collection + ' · ' + item.category + ' [' + item.sku + ']: ' + item.title;
+              const added = isInBrief(label);
+              const price = Number(item.unit_price_kes || 0);
+              const ratePill = price > 0
+                ? '<span class="rate-pill rate-pill-priced">KES ' + formatter.format(price) + ' / ' + esc(item.unit || 'piece') + '</span>'
+                : '<span class="rate-pill">Rate on Request</span>';
+              return (
+                '<article class="prod-card' + (added ? ' in-brief' : '') + '">' +
+                  '<div>' +
+                    '<div class="prod-media img-box" data-open-api-spec="' + item._idx + '">' +
+                      '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+                      '<span class="prod-badge">' + esc(item.collection + ' · ' + item.category) + '</span>' +
+                      '<span class="prod-sku-pill">' + esc(item.sku) + '</span>' +
+                    '</div>' +
+                    '<div class="prod-body">' +
+                      '<div class="prod-eyebrow">' + esc(item.collection + ' · ' + item.category) + '</div>' +
+                      '<h4>' + esc(item.title) + '</h4>' +
+                      '<p>' + esc(item.desc) + '</p>' +
+                      ratePill +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="prod-actions">' +
+                    '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-dark') + '" data-toggle-brief="' + esc(label) + '">' +
+                      (added ? '&#10003; In Brief' : '+ Add to Brief') +
+                    '</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline" data-open-api-spec="' + item._idx + '">Specs</button>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') + '</div>';
+
+            if (filtered.length > visible.length) {
+              html +=
+                '<div class="cat-pagination">' +
+                  '<button type="button" class="btn btn-outline" id="catLoadMoreBtn">Load More (' + visible.length + ' of ' + filtered.length + ' SKUs shown)</button>' +
+                '</div>';
+            }
+          }
+
+          stage.innerHTML = html;
+          if (typeof initElementisMotion === 'function') initElementisMotion();
+          return;
+        }
+
         const cat = CATALOGUES.find(function (c) { return c.id === state.activeCatId; }) || CATALOGUES[0];
         const q = state.catSearch.trim().toLowerCase();
 
@@ -1191,7 +1348,7 @@
         });
 
         if (!rateItems.length) {
-          host.innerHTML = '<p style="color:var(--slate);">BOQ rates are unavailable right now. You can still add items from the catalog to your project brief.</p>';
+          host.innerHTML = '<p style="color:var(--slate);">All current factory-direct SKUs are quoted as <strong>Rate on Request</strong> &mdash; add items from the <a href="/catalog" style="text-decoration:underline; color:var(--charcoal);">Direct Factory Collection</a> to your Project Brief to receive an itemized Kenyan BOQ.</p>';
           return;
         }
 
@@ -1220,35 +1377,36 @@
           .then(function (result) {
             if (!result || !Array.isArray(result.catalog) || result.catalog.length === 0) return;
 
+            const apiItems = [];
             const categories = [];
             const byTitle = Object.create(null);
-            STATIC_CATALOGUES.forEach(function (baseCategory) {
-              const category = Object.assign({}, baseCategory, { items: [] });
-              byTitle[baseCategory.shortTitle.toLowerCase()] = category;
-              categories.push(category);
+
+            const sortedCatalog = result.catalog.slice().sort(function (a, b) {
+              const ra = collectionRank(String(a.collection || 'General'));
+              const rb = collectionRank(String(b.collection || 'General'));
+              if (ra !== rb) return ra - rb;
+              const ca = String(a.category || '').localeCompare(String(b.category || ''));
+              if (ca !== 0) return ca;
+              return String(a.name || '').localeCompare(String(b.name || ''));
             });
 
-            result.catalog.forEach(function (row) {
-              const title = String(row.category || 'Interior BOQ');
+            sortedCatalog.forEach(function (row, idx) {
+              const collection = String(row.collection || 'General');
+              const title = String(row.category || 'General');
               let category = byTitle[title.toLowerCase()];
               if (!category) {
                 category = {
                   id: 'db-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
                   num: String(categories.length + 1).padStart(2, '0'),
                   shortTitle: title,
-                  pages: 'BOQ Rates',
+                  collection: collection,
+                  pages: 'Direct Factory',
                   items: []
                 };
                 byTitle[title.toLowerCase()] = category;
                 categories.push(category);
               }
 
-              const baseCategory = STATIC_CATALOGUES.find(function (entry) {
-                return entry.shortTitle.toLowerCase() === title.toLowerCase();
-              });
-              const baseItem = baseCategory && baseCategory.items.find(function (item) {
-                return item.sku === row.sku_code;
-              });
               let tags = [];
               try {
                 const parsedTags = JSON.parse(row.tags_json || '[]');
@@ -1257,20 +1415,26 @@
                 console.warn('Ignoring invalid catalog tags for ' + row.sku_code, error);
               }
 
-              category.items.push(Object.assign({}, baseItem || {}, {
+              const normalized = {
+                _idx: idx,
                 sku: row.sku_code,
-                badge: row.badge || (baseItem && baseItem.badge) || title,
+                collection: collection,
+                category: title,
+                badge: row.badge || (collection + ' · ' + title),
                 title: row.name,
-                img: row.image_url || (baseItem && baseItem.img) || STATIC_CATALOGUES[0].items[0].img,
-                desc: row.description || (baseItem && baseItem.desc) || '',
-                tags: tags.length ? tags : ((baseItem && baseItem.tags) || []),
-                unit: row.unit || 'item',
+                img: row.image_url || '',
+                desc: row.description || '',
+                tags: tags,
+                unit: row.unit || 'piece',
                 unit_price_kes: Number(row.unit_price_kes) || 0
-              }));
+              };
+              apiItems.push(normalized);
+              category.items.push(normalized);
             });
 
+            state.apiItems = apiItems;
             CATALOGUES = categories.filter(function (category) { return category.items.length > 0; });
-            if (!CATALOGUES.some(function (category) { return category.id === state.activeCatId; })) {
+            if (CATALOGUES.length && !CATALOGUES.some(function (category) { return category.id === state.activeCatId; })) {
               state.activeCatId = CATALOGUES[0].id;
             }
             renderCatalogueTabs();
@@ -1308,8 +1472,8 @@
           const item = entry.item;
           const cat = entry.cat;
           const price = Number(item.unit_price_kes || 0);
-          const rateText = price > 0 ? ('KES ' + formatter.format(price) + ' / ' + (item.unit || 'item')) : 'Factory-Direct Quote';
-          const briefLabel = cat.shortTitle + ' [' + item.sku + ']: ' + item.title + (price > 0 ? ' (KES ' + formatter.format(price) + ' / ' + (item.unit || 'item') + ')' : '');
+          const rateText = price > 0 ? ('KES ' + formatter.format(price) + ' / ' + (item.unit || 'piece')) : 'Rate on Request';
+          const briefLabel = (item.collection ? item.collection + ' · ' : '') + cat.shortTitle + ' [' + item.sku + ']: ' + item.title + (price > 0 ? ' (KES ' + formatter.format(price) + ' / ' + (item.unit || 'piece') + ')' : '');
           const added = isInBrief(briefLabel);
           return (
             '<article class="sku-card' + (added ? ' in-brief' : '') + '">' +
@@ -1339,6 +1503,40 @@
       /* -----------------------------------------------------------------------
          13. SPEC DETAIL & CUSTOM DOOR/SKU CONFIGURATOR MODAL
          ----------------------------------------------------------------------- */
+      function openApiSpecModal(idx) {
+        const item = state.apiItems[idx];
+        if (!item) return;
+        state.specModalCat = {
+          shortTitle: item.collection + ' · ' + item.category,
+          pages: 'Direct Factory',
+          isDoors: false
+        };
+        state.specModalItem = item;
+
+        const img = document.getElementById('specModalImg');
+        img.style.opacity = '1';
+        img.src = item.img;
+        img.alt = item.title;
+
+        document.getElementById('specModalBadge').textContent = item.collection + ' · ' + item.category;
+        document.getElementById('specModalSku').textContent = item.sku;
+        document.getElementById('specModalCat').textContent = 'Firstline Direct Factory · ' + item.collection + ' · ' + item.category;
+        document.getElementById('specModalTitle').textContent = item.title;
+        const rateLabel = Number(item.unit_price_kes) > 0
+          ? 'KES ' + Number(item.unit_price_kes).toLocaleString('en-KE') + ' / ' + (item.unit || 'piece')
+          : 'Rate on Request';
+        document.getElementById('specModalDesc').textContent = (item.desc ? item.desc + ' · ' : '') + rateLabel;
+        document.getElementById('specModalTags').innerHTML = (item.tags || []).map(function (t) {
+          return '<span class="mini-tag">' + esc(t) + '</span>';
+        }).join('');
+
+        const skuInput = document.getElementById('specCustomSku');
+        skuInput.value = '';
+        skuInput.placeholder = 'Optional finish/fabric note for ' + item.sku;
+        document.getElementById('specDoorExtra').style.display = 'none';
+        openModal('specModal');
+      }
+
       function openSpecModal(catId, itemIdx) {
         const cat = CATALOGUES.find(function (c) { return c.id === catId; });
         if (!cat || !cat.items[itemIdx]) return;
@@ -1619,6 +1817,40 @@
             return;
           }
 
+          const collBtn = target.closest('[data-coll-tab]');
+          if (collBtn) {
+            state.activeCollection = collBtn.getAttribute('data-coll-tab');
+            state.activeCategory = 'All';
+            state.catPageLimit = 36;
+            state.catSearch = '';
+            const searchEl = document.getElementById('catSearchInput');
+            if (searchEl) searchEl.value = '';
+            renderCatalogueTabs();
+            renderActiveCatalogue();
+            return;
+          }
+
+          const catPillBtn = target.closest('[data-cat-pill]');
+          if (catPillBtn) {
+            state.activeCategory = catPillBtn.getAttribute('data-cat-pill');
+            state.catPageLimit = 36;
+            renderCatalogueTabs();
+            renderActiveCatalogue();
+            return;
+          }
+
+          if (target.closest('#catLoadMoreBtn')) {
+            state.catPageLimit += 36;
+            renderActiveCatalogue();
+            return;
+          }
+
+          const apiSpecTrigger = target.closest('[data-open-api-spec]');
+          if (apiSpecTrigger) {
+            openApiSpecModal(Number(apiSpecTrigger.getAttribute('data-open-api-spec')));
+            return;
+          }
+
           const catBtn = target.closest('[data-cat-tab]');
           if (catBtn) {
             state.activeCatId = catBtn.getAttribute('data-cat-tab');
@@ -1730,6 +1962,7 @@
         // Live catalogue search
         onId('catSearchInput', 'input', function (e) {
           state.catSearch = e.target.value;
+          state.catPageLimit = 36;
           renderActiveCatalogue();
         });
 
