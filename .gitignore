@@ -56,3 +56,8 @@ logs/
 
 # Git internals
 .git/
+
+# Phase 6 catalog raw PDFs, extracted images, and D1 backups
+catalog/
+extracted_catalog/
+backups/

@@ -12,6 +12,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS catalog_skus (
   id TEXT PRIMARY KEY NOT NULL,
   sku_code TEXT NOT NULL,
+  collection TEXT NOT NULL DEFAULT 'General',
   category TEXT NOT NULL,
   name TEXT NOT NULL,
   unit TEXT NOT NULL DEFAULT 'item',
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS catalog_skus (
   tags_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(tags_json))
 );
 
+CREATE INDEX IF NOT EXISTS idx_catalog_skus_active_collection_category ON catalog_skus(active, collection, category);
 CREATE INDEX IF NOT EXISTS idx_catalog_skus_active_category ON catalog_skus(active, category);
 CREATE INDEX IF NOT EXISTS idx_catalog_skus_sku_code ON catalog_skus(sku_code);
 

@@ -19,6 +19,7 @@ const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
 const CATALOG_COLUMNS = [
   'id',
   'sku_code',
+  'collection',
   'category',
   'name',
   'unit',
@@ -594,11 +595,11 @@ async function handlePublicCatalog(request, env) {
   if (!env.DB) return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 503);
   try {
     const { results } = await env.DB.prepare(
-      `SELECT sku_code, category, name, unit, unit_price_kes, description,
+      `SELECT sku_code, collection, category, name, unit, unit_price_kes, description,
         image_url, badge, tags_json
        FROM catalog_skus
        WHERE active = 1
-       ORDER BY category, name`
+       ORDER BY collection, category, name`
     ).all();
     return jsonResponse({ ok: true, catalog: results });
   } catch (error) {
@@ -705,6 +706,7 @@ async function updateAdminLead(request, env, id) {
 function normalizeCatalogInput(data, existing = {}) {
   const merged = { ...existing, ...data };
   const skuCode = readText(merged, 'sku_code', 120, true);
+  const collection = readText(merged, 'collection', 120) || 'General';
   const category = readText(merged, 'category', 120, true);
   const name = readText(merged, 'name', 240, true);
   const unit = readText(merged, 'unit', 40, true);
@@ -743,6 +745,7 @@ function normalizeCatalogInput(data, existing = {}) {
 
   return {
     sku_code: skuCode,
+    collection,
     category,
     name,
     unit,
@@ -765,7 +768,7 @@ async function adminCatalog(request, env) {
     const { results } = await env.DB.prepare(
       `SELECT ${CATALOG_COLUMNS.join(', ')}
        FROM catalog_skus
-       ORDER BY category, name`
+       ORDER BY collection, category, name`
     ).all();
     return jsonResponse({ ok: true, catalog: results });
   } catch (error) {
@@ -784,13 +787,14 @@ async function createCatalogItem(request, env) {
     const id = crypto.randomUUID();
     await env.DB.prepare(
       `INSERT INTO catalog_skus (
-        id, sku_code, category, name, unit, unit_price_kes, description,
+        id, sku_code, collection, category, name, unit, unit_price_kes, description,
         image_url, active, badge, tags_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
         data.sku_code,
+        data.collection,
         data.category,
         data.name,
         data.unit,
@@ -828,12 +832,13 @@ async function updateCatalogItem(request, env, id) {
     const data = normalizeCatalogInput(await parseJsonBody(request), existing);
     const result = await env.DB.prepare(
       `UPDATE catalog_skus
-       SET sku_code = ?, category = ?, name = ?, unit = ?, unit_price_kes = ?,
+       SET sku_code = ?, collection = ?, category = ?, name = ?, unit = ?, unit_price_kes = ?,
          description = ?, image_url = ?, active = ?, badge = ?, tags_json = ?
        WHERE id = ?`
     )
       .bind(
         data.sku_code,
+        data.collection,
         data.category,
         data.name,
         data.unit,
@@ -941,9 +946,11 @@ async function serveMedia(request, env) {
   if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
 
   const match = new URL(request.url).pathname.match(
-    /^\/media\/(catalog|briefs)\/([0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
+    /^\/media\/(catalog|briefs)\/([A-Za-z0-9][A-Za-z0-9._\/-]{0,200})$/
   );
-  if (!match) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+  if (!match || match[2].includes('..') || match[2].includes('//')) {
+    return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
+  }
 
   const key = `${match[1]}/${match[2]}`;
   try {

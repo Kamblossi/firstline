@@ -5,3 +5,6 @@
 schema.sql
 worker.js
 wrangler.jsonc
+catalog/
+extracted_catalog/
+backups/
