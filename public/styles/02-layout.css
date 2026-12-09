@@ -351,6 +351,10 @@
       .modal-preview { border-right: none; border-bottom: 1px solid var(--border); padding: 26px; }
     }
     @media (max-width: 640px) {
+      .navbar .container { width: calc(100% - 32px); }
+      .nav-inner { gap: 8px; }
+      .nav-actions { gap: 8px; }
+      .nav-schedule-btn { gap: 4px; padding: 0 8px; font-size: 0.6rem; letter-spacing: 0.08em; }
       .section { padding: 64px 0; }
       .hc-grid, .catalog-grid, .catalog-grid-4, .form-row, .choice-row-2, .choice-row-3, .receipt-actions, .specifier-bar { grid-template-columns: 1fr; }
       .look-card, .look-card.span-7, .look-card.span-5, .look-card.span-12 { grid-column: span 12; min-height: 270px; }
