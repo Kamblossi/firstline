@@ -192,7 +192,7 @@ let elRevealObserver = null;
 export function initElementisMotion() {
   const targets = document.querySelectorAll(
     '.ed-manifesto-copy, .ed-manifesto-media, .ed-discipline-row, .ed-plate, ' +
-    '.ed-sector-item, .ed-closing-inner, .studio-hero-head, .studio-philosophy-left, ' +
+    '.ed-sector-item, .ed-closing-inner, .studio-philosophy-left, ' +
     '.studio-philosophy-right, .studio-qa-card, .studio-sector-row, ' +
     '.el-story-label, .el-statement, .el-story-copy, .el-media-card, ' +
     '.el-half-copy, .el-pillars-lead, .el-pillar-row, .el-pillars-visuals .img-box, ' +
@@ -216,7 +216,7 @@ export function initElementisMotion() {
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 80px 0px' }
     );
   }
 
@@ -226,7 +226,23 @@ export function initElementisMotion() {
     if (el.matches('.el-media-card, .el-pillars-visuals .img-box, .look-card')) {
       el.classList.add('el-reveal-media');
     }
-    el.style.setProperty('--reveal-delay', ((idx % 4) * 65) + 'ms');
-    elRevealObserver.observe(el);
+    el.style.setProperty('--reveal-delay', ((idx % 4) * 55) + 'ms');
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.15) {
+      el.classList.add('is-revealed');
+    } else {
+      elRevealObserver.observe(el);
+    }
   });
+
+  window.setTimeout(() => {
+    targets.forEach((el) => {
+      if (!el.classList.contains('is-revealed')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.35) {
+          el.classList.add('is-revealed');
+        }
+      }
+    });
+  }, 1200);
 }

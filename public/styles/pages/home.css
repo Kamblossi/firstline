@@ -611,14 +611,6 @@
     /* =========================================================================
        12. PHASE 4: ELEMENTIS-INSPIRED ARCHITECTURAL EDITORIAL BANDS
        ========================================================================= */
-    .navbar {
-      background: rgba(30, 37, 33, 0.56);
-      border-bottom-color: rgba(206, 209, 191, 0.14);
-    }
-    .navbar.scrolled {
-      background: rgba(247, 245, 240, 0.96);
-      border-bottom-color: rgba(43, 53, 48, 0.12);
-    }
 
     .page-hero {
       position: relative;

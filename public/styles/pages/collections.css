@@ -127,7 +127,7 @@
 
     /* Cards Grid */
     .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .catalog-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .catalog-grid-4 { grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); }
     .prod-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -230,7 +230,7 @@
       border: 1px solid var(--border);
     }
     .mini-tag-clinical { background: var(--clinical-soft); color: var(--clinical); border-color: rgba(46, 87, 77, 0.26); }
-    .prod-actions { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .prod-actions { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     /* Live Aluminum Frame Switcher (Modern Wall Art) */
     .frame-bar {
