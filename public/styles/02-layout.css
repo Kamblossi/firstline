@@ -53,12 +53,32 @@
       display: flex;
       align-items: center;
       gap: 24px;
+      position: relative;
       font-family: var(--font-head);
       font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #F5F3EE;
+    }
+    .nav-active-rule {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: #CED1BF;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width;
+    }
+    .nav-count-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      line-height: 1.1;
+    }
+    .nav-count-mask > span {
+      display: inline-block;
     }
     .nav-links a {
       padding: 6px 0;

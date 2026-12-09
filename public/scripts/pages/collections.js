@@ -1,6 +1,7 @@
 import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief, onBriefChange } from '../core/brief-store.js';
 import { t } from '../core/i18n.js';
+import { EASE_ARCH, animate, hover, inView, prefersReducedMotion, stagger } from '../core/motion.js';
 import {
   COLLECTION_ORDER,
   closeModal,
@@ -132,9 +133,15 @@ function setLibraryMode(mode, opts = {}) {
   if (currentViewMode === 'overview') {
     if (!opts.keepParams) updateUrlParams('', '');
     renderCollectionOverview();
+    if (!prefersReducedMotion() && overviewEl && opts.animateView !== false) {
+      animate(overviewEl, { y: [14, 0], opacity: [0, 1] }, { duration: 0.32, ease: EASE_ARCH });
+    }
   } else {
     renderCatalogueTabs();
     renderActiveCatalogue();
+    if (!prefersReducedMotion() && matrixEl && opts.animateView !== false) {
+      animate(matrixEl, { y: [14, 0], opacity: [0, 1] }, { duration: 0.32, ease: EASE_ARCH });
+    }
   }
 }
 
@@ -187,6 +194,24 @@ function renderCollectionOverview() {
       '</article>'
     );
   }).join('');
+
+  if (!prefersReducedMotion()) {
+    const plates = Array.from(grid.querySelectorAll('.col-plate'));
+    plates.forEach((p) => {
+      p.style.opacity = '0';
+      p.style.transform = 'translateY(20px)';
+      const img = p.querySelector('.col-plate-media img');
+      if (img) {
+        hover(p, () => {
+          animate(img, { scale: 1.035 }, { duration: 0.55, ease: EASE_ARCH });
+          return () => animate(img, { scale: 1 }, { duration: 0.55, ease: EASE_ARCH });
+        });
+      }
+    });
+    inView(grid, () => {
+      animate(plates, { y: [20, 0], opacity: [0, 1] }, { delay: stagger(0.06), duration: 0.55, ease: EASE_ARCH });
+    }, { margin: '-8% 0px' });
+  }
 }
 
 function renderCatalogueTabs() {
@@ -359,6 +384,18 @@ function renderActiveCatalogue() {
     : '';
 
   stage.innerHTML = '<div class="catalog-grid-4">' + cardsHtml + '</div>' + loadMoreHtml;
+
+  if (!prefersReducedMotion()) {
+    const renderedCards = Array.from(stage.querySelectorAll('.prod-card'));
+    const animateBatch = renderedCards.slice(Math.max(0, end - batchSize));
+    if (animateBatch.length > 0) {
+      animate(
+        animateBatch,
+        { opacity: [0, 1], y: [14, 0] },
+        { delay: stagger(0.025, { from: 'first' }), duration: 0.35, ease: EASE_ARCH }
+      );
+    }
+  }
 }
 
 function openApiSpecModal(idx) {
@@ -402,6 +439,12 @@ function openApiSpecModal(idx) {
   if (customEl) customEl.value = '';
 
   openModal('specModal');
+  if (!prefersReducedMotion()) {
+    const modalBackdrop = document.getElementById('specModal');
+    const modalBox = modalBackdrop && modalBackdrop.querySelector('.modal-box');
+    if (modalBackdrop) animate(modalBackdrop, { opacity: [0, 1] }, { duration: 0.22, ease: EASE_ARCH });
+    if (modalBox) animate(modalBox, { y: [18, 0], opacity: [0, 1] }, { duration: 0.35, ease: EASE_ARCH });
+  }
 }
 
 export async function initCollectionsPage() {
@@ -422,7 +465,7 @@ export async function initCollectionsPage() {
   }
 
   const startInMatrix = Boolean(initialCollection || initialQuery);
-  setLibraryMode(startInMatrix ? 'matrix' : 'overview', { keepParams: true });
+  setLibraryMode(startInMatrix ? 'matrix' : 'overview', { keepParams: true, animateView: false });
 
   onBriefChange(() => {
     if (currentViewMode === 'matrix') renderActiveCatalogue();

@@ -1,6 +1,7 @@
 import { fetchCatalog, submitInquiry, uploadBriefFile } from '../core/api-client.js';
 import { onBriefChange, removeBriefIndex, syncBriefUI } from '../core/brief-store.js';
 import { t } from '../core/i18n.js';
+import { EASE_ARCH, animate, prefersReducedMotion, press } from '../core/motion.js';
 import {
   CONFIG,
   copyTextSafely,
@@ -61,6 +62,10 @@ function updateScheduleQty(idx, delta) {
     localStorage.setItem('fl_selected_brief_items', JSON.stringify(state.briefItems));
   } catch {}
   syncBriefUI();
+  if (!prefersReducedMotion()) {
+    const span = document.querySelector('.brf-sched-row[data-sched-idx="' + idx + '"] .brf-qty-stepper span');
+    if (span) animate(span, { y: [8, 0], opacity: [0, 1] }, { duration: 0.2, ease: EASE_ARCH });
+  }
 }
 
 function renderScheduleTable() {
@@ -93,7 +98,7 @@ function renderScheduleTable() {
       : rateOnReq;
 
     return (
-      '<div class="brf-sched-row">' +
+      '<div class="brf-sched-row" data-sched-idx="' + idx + '">' +
         '<div class="brf-sched-thumb">' +
           '<img src="' + esc(thumb) + '" alt="' + esc(parsed.name) + '" onerror="this.src=\'/img/architectural-design.jpg\'; this.onerror=null;" />' +
         '</div>' +
@@ -115,6 +120,25 @@ function renderScheduleTable() {
   }).join('');
 
   wrap.innerHTML = '<div class="brf-sched-list">' + rowsHtml + '</div>';
+
+  // Press-and-hold quantity steppers (350ms hold -> 90ms repeat)
+  wrap.querySelectorAll('[data-sched-inc], [data-sched-dec]').forEach((btn) => {
+    const isInc = btn.hasAttribute('data-sched-inc');
+    const idx = Number(btn.getAttribute(isInc ? 'data-sched-inc' : 'data-sched-dec'));
+    const delta = isInc ? 1 : -1;
+    let holdTimer = null;
+    let repeatTimer = null;
+    const stopTimers = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+    };
+    press(btn, () => {
+      holdTimer = setTimeout(() => {
+        repeatTimer = setInterval(() => updateScheduleQty(idx, delta), 90);
+      }, 350);
+      return stopTimers;
+    });
+  });
 }
 
 function buildBriefText(ref, data) {
@@ -216,12 +240,37 @@ export function initBriefPage() {
   }
 
   if (dropzone) {
+    dropzone.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('is-dragover');
+      if (!prefersReducedMotion()) {
+        animate(dropzone, { backgroundColor: '#CED1BF', borderColor: '#2B3530' }, { duration: 0.2, ease: EASE_ARCH });
+      }
+    });
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
       dropzone.classList.add('is-dragover');
     });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
-    dropzone.addEventListener('drop', () => dropzone.classList.remove('is-dragover'));
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('is-dragover');
+      if (!prefersReducedMotion()) {
+        animate(dropzone, { backgroundColor: '#F5F3EE', borderColor: 'rgba(43, 53, 48, 0.22)' }, { duration: 0.2, ease: EASE_ARCH });
+      }
+    });
+    dropzone.addEventListener('drop', () => {
+      dropzone.classList.remove('is-dragover');
+      if (!prefersReducedMotion()) {
+        animate(dropzone, { backgroundColor: '#F5F3EE', borderColor: 'rgba(43, 53, 48, 0.22)' }, { duration: 0.2, ease: EASE_ARCH });
+      }
+    });
+  }
+
+  let progressBar = document.getElementById('brfUploadProgress');
+  if (dropzone && !progressBar) {
+    progressBar = document.createElement('span');
+    progressBar.id = 'brfUploadProgress';
+    progressBar.className = 'brf-upload-progress';
+    dropzone.appendChild(progressBar);
   }
 
   if (fileInput) {
@@ -246,17 +295,25 @@ export function initBriefPage() {
       }
 
       if (fileLabel) fileLabel.textContent = 'Uploading: ' + file.name + '...';
+      if (progressBar && !prefersReducedMotion()) {
+        animate(progressBar, { scaleX: [0, 0.78], opacity: 1 }, { duration: 0.55, ease: EASE_ARCH });
+      }
       try {
         const data = await uploadBriefFile(file);
+        if (progressBar && !prefersReducedMotion()) {
+          animate(progressBar, { scaleX: 1, opacity: [1, 0] }, { duration: 0.35, ease: EASE_ARCH });
+        }
         state.uploadedFileUrl = data.url;
         state.uploadedFileName = file.name;
         if (fileLabel) fileLabel.textContent = tr('brf.filePrompt', 'Drop architectural floorplan or BOQ here, or click to select');
         if (fileBadge && fileBadgeName) {
           fileBadgeName.textContent = file.name;
           fileBadge.hidden = false;
+          if (!prefersReducedMotion()) animate(fileBadge, { y: [8, 0], opacity: [0, 1] }, { duration: 0.28, ease: EASE_ARCH });
         }
         showToast('Drawing / BOQ uploaded.');
       } catch (err) {
+        if (progressBar) progressBar.style.opacity = '0';
         clearUploadedFile();
         showToast(err.message || 'Upload failed.');
       }

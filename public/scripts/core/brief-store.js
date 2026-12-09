@@ -1,3 +1,4 @@
+import { EASE_ARCH, animate, prefersReducedMotion } from './motion.js';
 import { esc, showToast, state } from './shared.js';
 
 const STORAGE_KEY = 'fl_selected_brief_items';
@@ -63,12 +64,25 @@ export function onBriefChange(fn) {
   listeners.add(fn);
 }
 
+let lastSyncedCount = null;
 export function syncBriefUI() {
   const count = state.briefItems.length;
   const navCount = document.getElementById('navBriefCount');
   const navScheduleBtn = document.getElementById('navScheduleBtn');
   const formCount = document.getElementById('formBriefCount');
-  if (navCount) navCount.textContent = count;
+  if (navCount) {
+    if (!navCount.parentElement || !navCount.parentElement.classList.contains('nav-count-mask')) {
+      const mask = document.createElement('span');
+      mask.className = 'nav-count-mask';
+      navCount.parentNode.insertBefore(mask, navCount);
+      mask.appendChild(navCount);
+    }
+    navCount.textContent = count;
+    if (lastSyncedCount !== null && lastSyncedCount !== count && !prefersReducedMotion()) {
+      animate(navCount, { y: [12, 0], opacity: [0, 1] }, { duration: 0.28, ease: EASE_ARCH });
+    }
+  }
+  lastSyncedCount = count;
   if (navScheduleBtn) navScheduleBtn.hidden = count === 0;
   if (formCount) formCount.textContent = count + (count === 1 ? ' item' : ' items');
 

@@ -1062,6 +1062,15 @@
   font-weight: 300;
   margin-bottom: 30px;
 }
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.line-inner {
+  display: inline-block;
+  will-change: transform;
+}
 .ed-narrative {
   display: grid;
   gap: 16px;
@@ -1114,12 +1123,27 @@
   border-top: 1px solid var(--border-strong);
 }
 .ed-discipline-row {
+  position: relative;
   display: grid;
   grid-template-columns: 56px 1fr;
   gap: 20px;
   padding: 34px 0;
   border-bottom: 1px solid var(--border);
   align-items: start;
+}
+.ed-discipline-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--forest);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+[dir="rtl"] .ed-discipline-rule {
+  transform-origin: right;
 }
 .ed-discipline-num {
   font-family: var(--font-head);
@@ -1455,6 +1479,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mw-pinned-track { height: auto; }
   .mw-sticky-stage { position: relative; height: min(820px, 92vh); }
+  .ed-discipline-row, .ed-sector-item { opacity: 1 !important; transform: none !important; }
+  .ed-discipline-rule { transform: scaleX(1) !important; }
 }
 
 /* Section 5: Sector Delivery Authority (Dark Forest #1E2521) */

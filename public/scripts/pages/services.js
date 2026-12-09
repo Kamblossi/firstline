@@ -1,4 +1,5 @@
 import { t } from '../core/i18n.js';
+import { EASE_ARCH, animate, hover, prefersReducedMotion, scroll } from '../core/motion.js';
 import { esc } from '../core/shared.js';
 
 const DIVISIONS = {
@@ -95,10 +96,50 @@ function renderDivision(key) {
         '<a href="/brief?scope=turnkey" class="btn btn-outline-light btn-sm">' + esc(tr('srv.div.cta', 'Discuss This Division →')) + '</a>' +
       '</div>' +
     '</div>';
+
+  if (!prefersReducedMotion()) {
+    const img = panel.querySelector('.srv-div-panel-media img');
+    if (img) {
+      animate(img, { opacity: [0, 1], scale: [1.03, 1] }, { duration: 0.45, ease: EASE_ARCH });
+    }
+  }
 }
 
 export function initServicesPage() {
   renderDivision('hospitality');
+
+  if (!prefersReducedMotion()) {
+    // 4-Stage Delivery Timeline vertical progress rule
+    const stagesList = document.querySelector('.srv-stages-list');
+    if (stagesList) {
+      stagesList.style.position = 'relative';
+      let rule = document.getElementById('timelineProgressRule');
+      if (!rule) {
+        rule = document.createElement('span');
+        rule.id = 'timelineProgressRule';
+        rule.className = 'srv-timeline-progress';
+        rule.setAttribute('aria-hidden', 'true');
+        stagesList.prepend(rule);
+      }
+      scroll(
+        animate(rule, { scaleY: [0, 1] }, { ease: 'linear' }),
+        { target: stagesList, offset: ['start center', 'end center'] }
+      );
+    }
+
+    // 3 Engagement Models: hover border emphasis & arrow nudge
+    document.querySelectorAll('.srv-model-card').forEach((card) => {
+      const link = card.querySelector('.srv-model-link');
+      hover(card, () => {
+        animate(card, { borderColor: '#2B3530' }, { duration: 0.22, ease: EASE_ARCH });
+        if (link) animate(link, { x: 5 }, { duration: 0.22, ease: EASE_ARCH });
+        return () => {
+          animate(card, { borderColor: 'rgba(43, 53, 48, 0.22)' }, { duration: 0.22, ease: EASE_ARCH });
+          if (link) animate(link, { x: 0 }, { duration: 0.22, ease: EASE_ARCH });
+        };
+      });
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-division]');

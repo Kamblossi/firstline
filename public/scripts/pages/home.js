@@ -1,5 +1,6 @@
 import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief } from '../core/brief-store.js';
+import { EASE_ARCH, animate, inView, prefersReducedMotion, scroll, splitLinesForMask, stagger } from '../core/motion.js';
 import { esc, initElementisMotion, openModal, state } from '../core/shared.js';
 import { LOOKBOOK } from './lookbook-data.js';
 
@@ -479,7 +480,7 @@ function initMaterialWorldsShowcase() {
       const u = Math.max(0, Math.min(1, (norm - segStart) / 0.27));
       if (u > 0.45) {
         const t = (u - 0.45) / 0.55;
-        wipe = t * t * (3 - 2 * t);
+        wipe = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
     }
 
@@ -564,10 +565,82 @@ function initMaterialWorldsShowcase() {
   }
 }
 
+function initHomeMotionChoreography() {
+  if (prefersReducedMotion()) return;
+
+  // Section 2 Editorial Manifesto: split-text line-mask reveal
+  const statementEl = document.querySelector('#overview .el-statement');
+  if (statementEl) {
+    requestAnimationFrame(() => {
+      const lines = splitLinesForMask(statementEl);
+      if (lines.length > 0) {
+        lines.forEach((line) => {
+          line.style.transform = 'translateY(105%)';
+        });
+        inView(statementEl, () => {
+          animate(
+            lines,
+            { y: ['105%', '0%'] },
+            { delay: stagger(0.065), duration: 0.72, ease: EASE_ARCH }
+          );
+        }, { margin: '-10% 0px' });
+      }
+    });
+  }
+
+  // Section 2 4:5 Architectural Photo: subtle scroll parallax
+  const manifestoFrame = document.querySelector('#overview .ed-frame-4x5');
+  const manifestoImg = manifestoFrame && manifestoFrame.querySelector('img');
+  if (manifestoFrame && manifestoImg) {
+    scroll(
+      animate(manifestoImg, { y: ['-6%', '6%'], scale: [1.08, 1.08] }, { ease: 'linear' }),
+      { target: manifestoFrame, offset: ['start end', 'end start'] }
+    );
+  }
+
+  // Section 3 Single-Roof Architecture: scroll highlight across 4 disciplines
+  const disciplineRows = Array.from(document.querySelectorAll('#governance .ed-discipline-row'));
+  disciplineRows.forEach((row) => {
+    let rule = row.querySelector('.ed-discipline-rule');
+    if (!rule) {
+      rule = document.createElement('span');
+      rule.className = 'ed-discipline-rule';
+      rule.setAttribute('aria-hidden', 'true');
+      row.prepend(rule);
+    }
+    row.style.opacity = '0.35';
+    inView(row, () => {
+      animate(row, { opacity: 1 }, { duration: 0.45, ease: EASE_ARCH });
+      animate(rule, { scaleX: [0, 1] }, { duration: 0.55, ease: EASE_ARCH });
+      return () => {
+        animate(row, { opacity: 0.45 }, { duration: 0.35, ease: EASE_ARCH });
+      };
+    }, { margin: '-28% 0px -28% 0px' });
+  });
+
+  // Section 5 Sector Delivery Authority: staggered 4-column entrance
+  const sectorsGrid = document.querySelector('#sectors .ed-sectors-grid');
+  const sectorItems = sectorsGrid ? Array.from(sectorsGrid.querySelectorAll('.ed-sector-item')) : [];
+  if (sectorsGrid && sectorItems.length > 0) {
+    sectorItems.forEach((item) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(22px)';
+    });
+    inView(sectorsGrid, () => {
+      animate(
+        sectorItems,
+        { y: [22, 0], opacity: [0, 1] },
+        { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH }
+      );
+    }, { margin: '-12% 0px' });
+  }
+}
+
 export async function initHomePage() {
   initBrandIntroPreloader();
   initVideoHeroControls();
   initMaterialWorldsShowcase();
+  initHomeMotionChoreography();
   renderLookbook();
 
   document.addEventListener('click', (e) => {
