@@ -2912,6 +2912,137 @@
         });
       }
 
+      function initVideoHeroControls() {
+        const ambient = document.getElementById('heroAmbientVideo');
+        const toggleAmbientBtn = document.getElementById('toggleAmbientVideoBtn');
+        const openReelBtn = document.getElementById('openVideoReelBtn');
+        const modal = document.getElementById('videoReelModal');
+        const backdrop = document.getElementById('videoReelBackdrop');
+        const closeReelBtn = document.getElementById('closeVideoReelBtn');
+        const modalVideo = document.getElementById('modalReelVideo');
+        const playPauseBtn = document.getElementById('reelPlayPauseBtn');
+        const muteBtn = document.getElementById('reelMuteBtn');
+        const seekBar = document.getElementById('reelSeekBar');
+        const timeDisplay = document.getElementById('reelTimeDisplay');
+        if (!ambient || !modal || !modalVideo) return;
+
+        let userPausedAmbient = false;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          ambient.pause();
+          if (toggleAmbientBtn) {
+            toggleAmbientBtn.textContent = 'Play Reel';
+            toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+            toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+          }
+        }
+
+        function fmtTime(sec) {
+          if (!Number.isFinite(sec) || sec < 0) return '00:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function syncModalControls() {
+          if (playPauseBtn) {
+            const playing = !modalVideo.paused && !modalVideo.ended;
+            playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+            playPauseBtn.setAttribute('aria-pressed', String(playing));
+            playPauseBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+          }
+          if (muteBtn) {
+            muteBtn.textContent = modalVideo.muted ? 'Muted' : 'Sound On';
+            muteBtn.setAttribute('aria-pressed', String(modalVideo.muted));
+            muteBtn.setAttribute('aria-label', modalVideo.muted ? 'Unmute video' : 'Mute video');
+          }
+          if (timeDisplay) {
+            timeDisplay.textContent = fmtTime(modalVideo.currentTime) + ' / ' + fmtTime(modalVideo.duration);
+          }
+          if (seekBar && Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+            seekBar.value = String((modalVideo.currentTime / modalVideo.duration) * 100);
+          }
+        }
+
+        function openModal() {
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          ambient.pause();
+          modalVideo.muted = true;
+          const p = modalVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+          syncModalControls();
+          if (closeReelBtn) closeReelBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modalVideo.pause();
+          modal.hidden = true;
+          document.body.style.overflow = '';
+          if (!userPausedAmbient && !prefersReduced) {
+            const p = ambient.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+          if (openReelBtn) openReelBtn.focus();
+        }
+
+        if (toggleAmbientBtn) {
+          toggleAmbientBtn.addEventListener('click', function () {
+            if (ambient.paused) {
+              userPausedAmbient = false;
+              const p = ambient.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+              toggleAmbientBtn.textContent = 'Pause Reel';
+              toggleAmbientBtn.setAttribute('aria-pressed', 'false');
+              toggleAmbientBtn.setAttribute('aria-label', 'Pause background video');
+            } else {
+              userPausedAmbient = true;
+              ambient.pause();
+              toggleAmbientBtn.textContent = 'Play Reel';
+              toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+              toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+            }
+          });
+        }
+
+        if (openReelBtn) openReelBtn.addEventListener('click', openModal);
+        if (closeReelBtn) closeReelBtn.addEventListener('click', closeModal);
+        if (backdrop) backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener('click', function () {
+            if (modalVideo.paused || modalVideo.ended) {
+              const p = modalVideo.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            } else {
+              modalVideo.pause();
+            }
+            syncModalControls();
+          });
+        }
+        if (muteBtn) {
+          muteBtn.addEventListener('click', function () {
+            modalVideo.muted = !modalVideo.muted;
+            syncModalControls();
+          });
+        }
+        if (seekBar) {
+          seekBar.addEventListener('input', function () {
+            if (Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+              modalVideo.currentTime = (parseFloat(seekBar.value) / 100) * modalVideo.duration;
+            }
+          });
+        }
+        modalVideo.addEventListener('timeupdate', syncModalControls);
+        modalVideo.addEventListener('loadedmetadata', syncModalControls);
+        modalVideo.addEventListener('play', syncModalControls);
+        modalVideo.addEventListener('pause', syncModalControls);
+      }
+
       function init() {
         const yearEl = document.getElementById('yearNow');
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -2932,6 +3063,7 @@
         syncBriefUI();
         bindEvents();
         initElementisMotion();
+        initVideoHeroControls();
         hydrateCatalogFromApi();
       }
 
