@@ -3109,25 +3109,83 @@
 
       function initBrandIntroPreloader() {
         const curtain = document.getElementById('elBrandIntro');
-        if (!curtain) return;
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let seen = false;
-        try {
-          seen = sessionStorage.getItem('fl_intro_seen') === '1';
-        } catch (_) {}
-        if (prefersReduced || seen) {
-          curtain.classList.add('is-done');
+        const subInner = document.getElementById('elBrandIntroSub');
+        const strokes = curtain ? Array.from(curtain.querySelectorAll('.el-wm-stroke')) : [];
+        if (!curtain) {
+          document.documentElement.classList.remove('el-intro-pending');
           return;
         }
-        try {
-          sessionStorage.setItem('fl_intro_seen', '1');
-        } catch (_) {}
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          curtain.classList.add('is-done');
+          document.documentElement.classList.remove('el-intro-pending');
+          return;
+        }
+
+        // Stage 2 (350ms - 1450ms): Left-to-right stroke-by-stroke reveal of FIRSTLINE
+        strokes.forEach(function (path, idx) {
+          const delay = 350 + idx * 42;
+          if (typeof path.animate === 'function') {
+            path.animate(
+              [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+              { duration: 340, delay: delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          } else {
+            path.style.strokeDashoffset = '0';
+          }
+        });
+
+        // Stage 2b (850ms - 1400ms): INTERIORS rises from overflow:hidden mask
+        if (subInner && typeof subInner.animate === 'function') {
+          subInner.animate(
+            [
+              { transform: 'translateY(115%)', opacity: 0 },
+              { transform: 'translateY(0)', opacity: 1 }
+            ],
+            { duration: 550, delay: 850, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+        } else if (subInner) {
+          subInner.style.transform = 'translateY(0)';
+          subInner.style.opacity = '1';
+        }
+
+        // Stage 3 (1550ms - 2150ms): Polarity inversion (#CED1BF -> #2B3530, text -> #F5F3EE)
+        window.setTimeout(function () {
+          curtain.classList.add('is-inverted');
+        }, 1550);
+
+        // Stage 4 (2250ms - 3050ms): Left-to-right stroke retraction + INTERIORS mask out
+        strokes.forEach(function (path, idx) {
+          const delay = 2250 + idx * 28;
+          if (typeof path.animate === 'function') {
+            path.animate(
+              [{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
+              { duration: 280, delay: delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          }
+        });
+        if (subInner && typeof subInner.animate === 'function') {
+          subInner.animate(
+            [
+              { transform: 'translateY(0)', opacity: 1 },
+              { transform: 'translateY(-115%)', opacity: 0 }
+            ],
+            { duration: 520, delay: 2250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+        }
+
+        // Stage 5 (3050ms - 3650ms): Curtain dissolve & masked hero entrance (3150ms - 3850ms)
         window.setTimeout(function () {
           curtain.classList.add('is-leaving');
-          window.setTimeout(function () {
-            curtain.classList.add('is-done');
-          }, 620);
-        }, 950);
+        }, 3050);
+
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('el-intro-pending');
+        }, 3150);
+
+        window.setTimeout(function () {
+          curtain.classList.add('is-done');
+        }, 3680);
       }
 
       function init() {

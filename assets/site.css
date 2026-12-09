@@ -38,7 +38,7 @@
     }
 
     /* =========================================================================
-       0B. ELEMENTIS-INSPIRED OPENING BRAND REVEAL CURTAIN
+       0B. ELEMENTIS-INSPIRED 5-STAGE OPENING BRAND WORDMARK CURTAIN
        ========================================================================= */
     .el-preloader {
       position: fixed;
@@ -49,62 +49,35 @@
       justify-content: center;
       background-color: var(--sage);
       color: var(--forest);
-      pointer-events: none;
-      clip-path: inset(0 0 0 0);
-      transition: clip-path 0.6s var(--ease), opacity 0.5s var(--ease), visibility 0.6s linear;
-      animation: elPreloaderSafety 0.5s var(--ease) 1.75s forwards;
+      pointer-events: auto;
+      will-change: opacity, background-color, color;
+      transition: background-color 0.6s var(--ease), color 0.6s var(--ease), opacity 0.6s var(--ease);
+    }
+    .el-preloader.is-inverted {
+      background-color: var(--forest);
+      color: #F5F3EE;
     }
     .el-preloader.is-leaving {
-      clip-path: inset(0 0 100% 0);
       opacity: 0;
-      visibility: hidden;
+      pointer-events: none;
     }
     .el-preloader.is-done {
       display: none !important;
+      pointer-events: none;
     }
-    .el-preloader-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 0 24px;
-    }
-    .el-preloader-mask {
-      overflow: hidden;
-    }
-    .el-preloader-wordmark {
-      display: block;
-      font-family: var(--font-head);
-      font-weight: 300;
-      font-size: clamp(1.35rem, 3.4vw, 2.5rem);
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--forest);
-      transform: translateY(115%);
-      opacity: 0;
-      animation: elWordmarkReveal 0.68s var(--ease) 0.08s forwards;
-    }
-    .el-preloader-rule {
-      width: clamp(120px, 22vw, 240px);
-      height: 1px;
-      background: rgba(43, 53, 48, 0.32);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: elRuleReveal 0.65s var(--ease) 0.22s forwards;
-    }
-    @keyframes elWordmarkReveal {
-      0% { transform: translateY(115%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-    @keyframes elRuleReveal {
-      0% { transform: scaleX(0); }
-      100% { transform: scaleX(1); }
-    }
-    @keyframes elPreloaderSafety {
-      to { opacity: 0; visibility: hidden; }
+    .el-video-hero-marquee,
+    .el-video-hero-bottom {
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
     }
     @media (prefers-reduced-motion: reduce) {
       .el-preloader { display: none !important; }
+      .el-video-hero-marquee,
+      .el-video-hero-bottom {
+        transition: none;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* =========================================================================
