@@ -467,9 +467,24 @@ function initMaterialWorldsShowcase() {
     const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
     const norm = scrolled / maxScroll; // 0 .. 1
 
-    // Map 0..1 across the 3 transitions (with crisp dwell zones at start & end)
-    const phase = Math.max(0, Math.min(3, norm * 3.15));
-    const idx = Math.max(0, Math.min(3, Math.round(phase)));
+    // Piecewise segment curve:
+    // Segments 0, 1, 2 each span 0.27 of progress (0.00-0.27, 0.27-0.54, 0.54-0.81).
+    // Within each segment: first 45% dwells cleanly at rest (wipe = 0), remaining 55% eases smoothly.
+    // Segment 3 (0.81-1.00) holds Slide 04 cleanly before releasing into the CTA below.
+    let segIndex = 3;
+    let wipe = 0;
+    if (norm < 0.81) {
+      segIndex = Math.min(2, Math.floor(norm / 0.27));
+      const segStart = segIndex * 0.27;
+      const u = Math.max(0, Math.min(1, (norm - segStart) / 0.27));
+      if (u > 0.45) {
+        const t = (u - 0.45) / 0.55;
+        wipe = t * t * (3 - 2 * t);
+      }
+    }
+
+    const phase = segIndex + wipe;
+    const idx = Math.max(0, Math.min(3, segIndex + (wipe >= 0.5 ? 1 : 0)));
     applySlideState(idx, phase);
   }
 
@@ -499,7 +514,7 @@ function initMaterialWorldsShowcase() {
       }
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
       const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      const targetNorm = targetIdx / 3.15;
+      const targetNorm = Math.min(0.98, targetIdx * 0.27 + 0.02);
       window.scrollTo({
         top: Math.round(trackTop + maxScroll * targetNorm + 4),
         behavior: 'smooth'
