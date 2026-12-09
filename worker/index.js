@@ -1,0 +1,112 @@
+import { adminCookieHeader, requireAdmin } from './middleware/auth.js';
+import { serveLocalizedHtml } from './middleware/i18n-html.js';
+import {
+  adminHtmlResponse,
+  handleAdminApi,
+  handleKvLeads,
+  handlePortalApi,
+  handleUnifiedLogin,
+  portalHtmlResponse
+} from './routes/erp-legacy.js';
+import { serveMedia } from './routes/media.js';
+import {
+  handleInquirySubmit,
+  handlePublicCatalog,
+  handleUploadBrief
+} from './routes/public-api.js';
+import { jsonResponse, methodNotAllowed } from './services/r2.js';
+
+const HTML_ROUTES = new Set([
+  '/',
+  '/index.html',
+  '/studio',
+  '/studio/',
+  '/studio.html',
+  '/services',
+  '/services/',
+  '/services.html',
+  '/collections',
+  '/collections/',
+  '/collections.html',
+  '/catalog',
+  '/catalog/',
+  '/catalog.html',
+  '/brief',
+  '/brief/',
+  '/brief.html'
+]);
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    // Preserved internal ERP / Portal routes (for future erp.firstlineinteriors.co.ke)
+    if (
+      url.pathname === '/portal' ||
+      url.pathname === '/portal/' ||
+      url.pathname === '/login' ||
+      url.pathname === '/login/'
+    ) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return methodNotAllowed('GET, HEAD');
+      }
+      return portalHtmlResponse();
+    }
+
+    if (url.pathname === '/api/auth/login') {
+      return handleUnifiedLogin(request, env);
+    }
+
+    if (url.pathname === '/api/admin/logout') {
+      if (request.method !== 'POST') return methodNotAllowed('POST');
+      return jsonResponse({ ok: true }, 200, {
+        'Set-Cookie': adminCookieHeader('', 0, url)
+      });
+    }
+
+    if (url.pathname.startsWith('/api/portal/')) {
+      return handlePortalApi(request, env);
+    }
+
+    if (url.pathname === '/api/leads') {
+      if (request.method !== 'GET') return methodNotAllowed('GET');
+      const authError = await requireAdmin(request, env);
+      return authError || handleKvLeads(request, env);
+    }
+
+    if (url.pathname === '/admin' || url.pathname.startsWith('/api/admin')) {
+      const authError = await requireAdmin(request, env);
+      if (authError) return authError;
+      if (url.pathname === '/admin') {
+        if (request.method !== 'GET') return methodNotAllowed('GET');
+        return adminHtmlResponse();
+      }
+      return handleAdminApi(request, env);
+    }
+
+    // Public API routes
+    if (url.pathname === '/api/catalog') {
+      return handlePublicCatalog(request, env);
+    }
+
+    if (url.pathname === '/api/inquiry') {
+      return handleInquirySubmit(request, env, ctx);
+    }
+
+    if (url.pathname === '/api/upload-brief') {
+      return handleUploadBrief(request, env);
+    }
+
+    // Media streaming (static /media/intro.mp4 via ASSETS + /media/catalog/* & /media/briefs/* via R2)
+    if (url.pathname.startsWith('/media/')) {
+      return serveMedia(request, env, url);
+    }
+
+    // Public localized HTML pages
+    if ((request.method === 'GET' || request.method === 'HEAD') && HTML_ROUTES.has(url.pathname)) {
+      return serveLocalizedHtml(request, env, url);
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};

@@ -1,0 +1,279 @@
+    /* =========================================================================
+       SERVICES: TURNKEY DELIVERY & ENGAGEMENT ARCHITECTURE
+       ========================================================================= */
+    .srv-hero {
+      background: #1E2521;
+      color: var(--alabaster);
+      padding: 136px 0 80px;
+      border-bottom: 1px solid rgba(209, 204, 191, 0.14);
+    }
+    .srv-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 44px;
+      align-items: end;
+    }
+    .srv-hero-title {
+      margin-top: 18px;
+      font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--alabaster);
+    }
+    .srv-hero-desc {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(209, 204, 191, 0.84);
+    }
+
+    /* Section 1: 4-Stage Delivery Timeline */
+    .srv-timeline-section {
+      background: var(--alabaster);
+      padding: 108px 0;
+    }
+    .srv-split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 64px;
+      align-items: start;
+    }
+    .srv-sticky-rail {
+      position: sticky;
+      top: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .srv-section-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--forest);
+      letter-spacing: -0.015em;
+    }
+    .srv-section-lead {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--slate);
+    }
+    .srv-stages-list {
+      border-top: 1px solid var(--border-strong);
+    }
+    .srv-stage-band {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 24px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .srv-stage-num {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      padding-top: 4px;
+    }
+    .srv-stage-band h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .srv-stage-band p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--slate);
+    }
+
+    /* Section 2: Three Engagement Models */
+    .srv-models-section {
+      background: #EDEAE2;
+      padding: 104px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .srv-models-head {
+      max-width: 720px;
+      margin-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .srv-models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-strong);
+      border-left: 1px solid var(--border-strong);
+    }
+    .srv-model-card {
+      padding: 36px 32px;
+      border-right: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--alabaster);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .srv-model-card.is-primary {
+      background: #fff;
+    }
+    .srv-model-code {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 14px;
+    }
+    .srv-model-card h3 {
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+    .srv-model-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--slate);
+    }
+    .srv-model-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .srv-model-link:hover {
+      color: var(--moss);
+    }
+
+    /* Section 3: Specialist Divisions (Dark Forest) */
+    .srv-divisions-section {
+      background: #1E2521;
+      color: var(--alabaster);
+      padding: 108px 0;
+    }
+    .srv-div-head {
+      max-width: 740px;
+      margin-bottom: 48px;
+    }
+    .srv-div-title {
+      margin-top: 14px;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--alabaster);
+    }
+    .srv-div-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .srv-div-tabs {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(209, 204, 191, 0.18);
+    }
+    .srv-div-tab {
+      text-align: left;
+      padding: 20px 18px;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid rgba(209, 204, 191, 0.18);
+      background: transparent;
+      color: rgba(209, 204, 191, 0.76);
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding-left 0.25s var(--ease);
+    }
+    .srv-div-tab:hover {
+      color: var(--alabaster);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .srv-div-tab.is-active {
+      background: #2B3530;
+      color: var(--alabaster);
+      border-left: 3px solid var(--stone);
+      padding-left: 22px;
+    }
+
+    .srv-div-panel {
+      background: #26302B;
+      border: 1px solid rgba(209, 204, 191, 0.18);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .srv-div-panel-media {
+      aspect-ratio: 16 / 9;
+      background: #171D19;
+      border-bottom: 1px solid rgba(209, 204, 191, 0.14);
+      overflow: hidden;
+    }
+    .srv-div-panel-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .srv-div-panel-body {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .srv-div-panel-body h3 {
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--alabaster);
+    }
+    .srv-div-panel-body p {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: rgba(209, 204, 191, 0.84);
+    }
+    .srv-div-standards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(209, 204, 191, 0.14);
+      font-size: 0.82rem;
+      color: var(--stone);
+    }
+
+    /* RTL Support */
+    [dir="rtl"] .srv-div-tab { text-align: right; }
+    [dir="rtl"] .srv-div-tab.is-active {
+      border-left: none;
+      border-right: 3px solid var(--stone);
+      padding-left: 18px;
+      padding-right: 22px;
+    }
+
+    @media (max-width: 980px) {
+      .srv-hero-grid,
+      .srv-split-grid,
+      .srv-models-grid,
+      .srv-div-layout {
+        grid-template-columns: 1fr;
+      }
+      .srv-sticky-rail { position: static; }
+      .srv-stage-band { grid-template-columns: 1fr; gap: 8px; }
+      .srv-div-standards { grid-template-columns: 1fr; }
+    }

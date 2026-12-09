@@ -1,0 +1,12 @@
+{
+  "name": "firstline-interiors",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check worker/index.js && node --check public/scripts/app.js",
+    "dev": "npx wrangler dev",
+    "preview": "npx wrangler versions upload --name firstlineinteriors",
+    "deploy": "npx wrangler deploy --name firstlineinteriors"
+  }
+}

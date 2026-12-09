@@ -1,0 +1,422 @@
+import { fetchCatalog } from '../core/api-client.js';
+import { addBriefItem, isInBrief } from '../core/brief-store.js';
+import { esc, initElementisMotion, openModal, state } from '../core/shared.js';
+import { LOOKBOOK } from './lookbook-data.js';
+
+function initBrandIntroPreloader() {
+  const curtain = document.getElementById('elBrandIntro');
+  const subInner = document.getElementById('elBrandIntroSub');
+  const strokes = curtain ? Array.from(curtain.querySelectorAll('.el-wm-stroke')) : [];
+  if (!curtain) {
+    document.documentElement.classList.remove('el-intro-pending');
+    return;
+  }
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    curtain.classList.add('is-done');
+    document.documentElement.classList.remove('el-intro-pending');
+    return;
+  }
+
+  strokes.forEach((path, idx) => {
+    const delay = 350 + idx * 42;
+    if (typeof path.animate === 'function') {
+      path.animate(
+        [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        { duration: 340, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+    } else {
+      path.style.strokeDashoffset = '0';
+    }
+  });
+
+  if (subInner && typeof subInner.animate === 'function') {
+    subInner.animate(
+      [
+        { transform: 'translateY(115%)', opacity: 0 },
+        { transform: 'translateY(0)', opacity: 1 }
+      ],
+      { duration: 550, delay: 850, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+    );
+  } else if (subInner) {
+    subInner.style.transform = 'translateY(0)';
+    subInner.style.opacity = '1';
+  }
+
+  window.setTimeout(() => {
+    curtain.classList.add('is-inverted');
+  }, 1550);
+
+  strokes.forEach((path, idx) => {
+    const delay = 2250 + idx * 28;
+    if (typeof path.animate === 'function') {
+      path.animate(
+        [{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
+        { duration: 280, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+    }
+  });
+  if (subInner && typeof subInner.animate === 'function') {
+    subInner.animate(
+      [
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(-115%)', opacity: 0 }
+      ],
+      { duration: 520, delay: 2250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+    );
+  }
+
+  window.setTimeout(() => {
+    curtain.classList.add('is-leaving');
+  }, 3050);
+
+  window.setTimeout(() => {
+    document.documentElement.classList.remove('el-intro-pending');
+  }, 3150);
+
+  window.setTimeout(() => {
+    curtain.classList.add('is-done');
+  }, 3680);
+}
+
+function initVideoHeroControls() {
+  const heroSection = document.getElementById('top');
+  const ambient = document.getElementById('heroAmbientVideo');
+  const toggleAmbientBtn = document.getElementById('toggleAmbientVideoBtn');
+  const openReelBtn = document.getElementById('openVideoReelBtn');
+  const cursorEl = document.getElementById('videoHeroCursor');
+  const modal = document.getElementById('videoReelModal');
+  const backdrop = document.getElementById('videoReelBackdrop');
+  const closeReelBtn = document.getElementById('closeVideoReelBtn');
+  const modalVideo = document.getElementById('modalReelVideo');
+  const playPauseBtn = document.getElementById('reelPlayPauseBtn');
+  const muteBtn = document.getElementById('reelMuteBtn');
+  const seekBar = document.getElementById('reelSeekBar');
+  const timeDisplay = document.getElementById('reelTimeDisplay');
+  if (!heroSection || !ambient || !modal || !modalVideo) return;
+
+  let userPausedAmbient = false;
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    ambient.pause();
+    if (toggleAmbientBtn) {
+      toggleAmbientBtn.textContent = 'Play Reel';
+      toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+      toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+    }
+  }
+
+  if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let targetX = -100;
+    let targetY = -100;
+    let curX = -100;
+    let curY = -100;
+    let active = false;
+    let rafId = null;
+
+    function renderCursor() {
+      curX += (targetX - curX) * 0.18;
+      curY += (targetY - curY) * 0.18;
+      cursorEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+      if (active || Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+        rafId = requestAnimationFrame(renderCursor);
+      } else {
+        rafId = null;
+      }
+    }
+
+    heroSection.addEventListener('mousemove', (e) => {
+      if (e.target.closest('.el-video-hero-bottom')) {
+        cursorEl.classList.remove('is-visible');
+        active = false;
+        return;
+      }
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        curX = targetX;
+        curY = targetY;
+        active = true;
+      }
+      cursorEl.classList.add('is-visible');
+      if (!rafId) rafId = requestAnimationFrame(renderCursor);
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      active = false;
+      cursorEl.classList.remove('is-visible');
+      cursorEl.classList.remove('is-clicked');
+    });
+
+    heroSection.addEventListener('mousedown', (e) => {
+      if (!e.target.closest('.el-video-hero-bottom')) {
+        cursorEl.classList.add('is-clicked');
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      cursorEl.classList.remove('is-clicked');
+    });
+  }
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function syncModalControls() {
+    if (playPauseBtn) {
+      const playing = !modalVideo.paused && !modalVideo.ended;
+      playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+      playPauseBtn.setAttribute('aria-pressed', String(playing));
+      playPauseBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    }
+    if (muteBtn) {
+      muteBtn.textContent = modalVideo.muted ? 'Muted' : 'Sound On';
+      muteBtn.setAttribute('aria-pressed', String(modalVideo.muted));
+      muteBtn.setAttribute('aria-label', modalVideo.muted ? 'Unmute video' : 'Mute video');
+    }
+    if (timeDisplay) {
+      timeDisplay.textContent = fmtTime(modalVideo.currentTime) + ' / ' + fmtTime(modalVideo.duration);
+    }
+    if (seekBar && Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+      seekBar.value = String((modalVideo.currentTime / modalVideo.duration) * 100);
+    }
+  }
+
+  function openReelModal() {
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (cursorEl) cursorEl.classList.remove('is-visible');
+    ambient.pause();
+    modalVideo.muted = true;
+    if (Number.isFinite(ambient.currentTime) && modalVideo.readyState >= 1) {
+      try { modalVideo.currentTime = ambient.currentTime; } catch {}
+    }
+    const p = modalVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    syncModalControls();
+    if (closeReelBtn) closeReelBtn.focus();
+  }
+
+  function closeReelModal() {
+    if (modal.hidden) return;
+    modalVideo.pause();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (!userPausedAmbient && !prefersReduced) {
+      const p = ambient.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    if (openReelBtn) openReelBtn.focus();
+  }
+
+  heroSection.addEventListener('click', (e) => {
+    if (e.target.closest('.el-video-hero-bottom')) return;
+    openReelModal();
+  });
+
+  if (toggleAmbientBtn) {
+    toggleAmbientBtn.addEventListener('click', () => {
+      if (ambient.paused) {
+        userPausedAmbient = false;
+        const p = ambient.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        toggleAmbientBtn.textContent = 'Pause Reel';
+        toggleAmbientBtn.setAttribute('aria-pressed', 'false');
+        toggleAmbientBtn.setAttribute('aria-label', 'Pause background video');
+      } else {
+        userPausedAmbient = true;
+        ambient.pause();
+        toggleAmbientBtn.textContent = 'Play Reel';
+        toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+        toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+      }
+    });
+  }
+
+  if (openReelBtn) openReelBtn.addEventListener('click', (e) => { e.stopPropagation(); openReelModal(); });
+  if (closeReelBtn) closeReelBtn.addEventListener('click', closeReelModal);
+  if (backdrop) backdrop.addEventListener('click', closeReelModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeReelModal();
+  });
+
+  if (playPauseBtn) {
+    playPauseBtn.addEventListener('click', () => {
+      if (modalVideo.paused || modalVideo.ended) {
+        const p = modalVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        modalVideo.pause();
+      }
+      syncModalControls();
+    });
+  }
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      modalVideo.muted = !modalVideo.muted;
+      syncModalControls();
+    });
+  }
+  if (seekBar) {
+    seekBar.addEventListener('input', () => {
+      if (Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+        modalVideo.currentTime = (parseFloat(seekBar.value) / 100) * modalVideo.duration;
+      }
+    });
+  }
+  modalVideo.addEventListener('timeupdate', syncModalControls);
+  modalVideo.addEventListener('loadedmetadata', syncModalControls);
+  modalVideo.addEventListener('play', syncModalControls);
+  modalVideo.addEventListener('pause', syncModalControls);
+}
+
+function renderLookbook() {
+  const grid = document.getElementById('lookbookGrid');
+  if (!grid) return;
+
+  grid.innerHTML = LOOKBOOK.map((item, idx) => {
+    const briefLabel = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
+    const specified = isInBrief(briefLabel);
+    const catCls = item.clinical ? 'look-cat look-cat-clinical' : 'look-cat';
+
+    return (
+      '<button type="button" class="look-card img-box ' + item.span + '" data-open-lb="' + idx + '">' +
+        '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' +
+        '<div class="look-overlay">' +
+          '<div class="look-top">' +
+            '<span class="' + catCls + '">' + esc(item.cat) + '</span>' +
+            (specified ? '<span class="look-specified">In Brief &#10003;</span>' : '') +
+          '</div>' +
+          '<div>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.desc) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</button>'
+    );
+  }).join('');
+}
+
+function updateLightboxContent() {
+  const item = LOOKBOOK[state.lightboxIndex];
+  if (!item) return;
+
+  const img = document.getElementById('lbImg');
+  if (img) {
+    img.style.opacity = '1';
+    img.src = item.img;
+    img.alt = item.title;
+  }
+
+  const counterEl = document.getElementById('lbCounter');
+  const catEl = document.getElementById('lbCat');
+  const titleEl = document.getElementById('lbTitle');
+  const descEl = document.getElementById('lbDesc');
+  const specEl = document.getElementById('lbSpec');
+  if (counterEl) counterEl.textContent = String(state.lightboxIndex + 1).padStart(2, '0') + ' / ' + String(LOOKBOOK.length).padStart(2, '0');
+  if (catEl) catEl.textContent = item.cat;
+  if (titleEl) titleEl.textContent = item.title;
+  if (descEl) descEl.textContent = item.desc;
+  if (specEl) specEl.textContent = item.spec;
+
+  const label = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
+  const btn = document.getElementById('lbAddBtn');
+  if (btn) {
+    const added = isInBrief(label);
+    btn.className = 'btn ' + (added ? 'btn-added' : 'btn-primary');
+    btn.textContent = added ? 'Specified in Brief ✓' : '+ Specify This Look in Brief';
+  }
+}
+
+function openLightbox(idx) {
+  state.lightboxIndex = (idx + LOOKBOOK.length) % LOOKBOOK.length;
+  updateLightboxContent();
+  openModal('lightboxModal');
+}
+
+function renderHomeFeaturedCatalog() {
+  const container = document.getElementById('homeFeaturedGrid');
+  if (!container || !state.apiLoaded) return;
+
+  const seen = new Set();
+  const featured = [];
+  for (const row of state.apiCatalog) {
+    if (!row.image_url) continue;
+    const coll = row.collection || row.category;
+    if (seen.has(coll)) continue;
+    seen.add(coll);
+    featured.push(row);
+    if (featured.length >= 6) break;
+  }
+  if (featured.length === 0) return;
+
+  container.innerHTML = featured.map((row) => {
+    const briefLabel = '[' + (row.sku_code || 'SKU') + '] ' + (row.name || '');
+    const added = isInBrief(briefLabel);
+    const rate = Number(row.unit_price_kes || 0);
+    const priceText = rate > 0
+      ? 'KES ' + rate.toLocaleString('en-KE') + ' / ' + (row.unit || 'Unit')
+      : 'Quote on Brief · ' + (row.unit || 'Unit');
+    const imgHtml = row.image_url
+      ? '<img src="' + esc(row.image_url) + '" alt="' + esc(row.name || '') + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />'
+      : '';
+
+    return (
+      '<article class="sku-card">' +
+        '<div class="sku-media img-box">' +
+          imgHtml +
+          '<div class="sku-media-badges">' +
+            '<span class="sku-badge">' + esc(row.collection || row.category || '') + '</span>' +
+            '<span class="sku-code">' + esc(row.sku_code || '') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sku-body">' +
+          '<small>' + esc(row.category || '') + '</small>' +
+          '<h4>' + esc(row.name || '') + '</h4>' +
+          '<p>' + esc((row.description || '').slice(0, 110)) + ((row.description || '').length > 110 ? '...' : '') + '</p>' +
+          '<span class="rate-pill ' + (rate > 0 ? 'rate-pill-priced' : '') + '">' + esc(priceText) + '</span>' +
+        '</div>' +
+        '<div class="sku-actions">' +
+          '<a href="/collections" class="btn btn-outline btn-sm">View in Catalog</a>' +
+          '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-primary') + '" data-toggle-brief="' + esc(briefLabel) + '">' +
+            (added ? 'In Brief ✓' : '+ Add to Brief') +
+          '</button>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join('');
+
+  initElementisMotion();
+}
+
+export async function initHomePage() {
+  initBrandIntroPreloader();
+  initVideoHeroControls();
+  renderLookbook();
+
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-open-lb]');
+    if (lbBtn) openLightbox(Number(lbBtn.getAttribute('data-open-lb')) || 0);
+  });
+
+  const lbPrev = document.getElementById('lbPrevBtn');
+  const lbNext = document.getElementById('lbNextBtn');
+  const lbAdd = document.getElementById('lbAddBtn');
+  if (lbPrev) lbPrev.addEventListener('click', () => { state.lightboxIndex = (state.lightboxIndex - 1 + LOOKBOOK.length) % LOOKBOOK.length; updateLightboxContent(); });
+  if (lbNext) lbNext.addEventListener('click', () => { state.lightboxIndex = (state.lightboxIndex + 1) % LOOKBOOK.length; updateLightboxContent(); });
+  if (lbAdd) {
+    lbAdd.addEventListener('click', () => {
+      const item = LOOKBOOK[state.lightboxIndex];
+      if (!item) return;
+      addBriefItem('Lookbook — ' + item.title + ' [' + item.skuRef + ']');
+      updateLightboxContent();
+      renderLookbook();
+    });
+  }
+
+  await fetchCatalog();
+  renderHomeFeaturedCatalog();
+}

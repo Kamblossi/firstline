@@ -1,0 +1,391 @@
+    /* Unified Architectural Button Grammar (Elementis-inspired) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 22px;
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease), opacity 0.24s var(--ease);
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    @media (max-width: 640px) {
+      .btn { white-space: normal; text-align: center; }
+    }
+    .btn-primary,
+    .btn-dark {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--stone);
+    }
+    .btn-primary:hover,
+    .btn-dark:hover {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #fff;
+    }
+    .btn-brass,
+    .btn-clinical,
+    .btn-wa {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--forest);
+    }
+    .btn-brass:hover,
+    .btn-clinical:hover,
+    .btn-wa:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--stone);
+    }
+    .hero .btn-primary {
+      background: var(--stone);
+      border-color: var(--stone);
+      color: var(--forest);
+    }
+    .hero .btn-primary:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--forest-deep);
+    }
+    .section-dark .btn-brass,
+    .section-dark .btn-clinical,
+    .section-dark .btn-wa,
+    .hero .btn-brass,
+    .hero .btn-wa,
+    .hc-banner .btn-clinical,
+    .est-output .btn-wa,
+    .desk-card .btn-wa {
+      border-color: rgba(209, 204, 191, 0.45);
+      color: var(--stone);
+      background: transparent;
+    }
+    .section-dark .btn-brass:hover,
+    .section-dark .btn-clinical:hover,
+    .section-dark .btn-wa:hover,
+    .hero .btn-brass:hover,
+    .hero .btn-wa:hover,
+    .hc-banner .btn-clinical:hover,
+    .est-output .btn-wa:hover,
+    .desk-card .btn-wa:hover {
+      background: var(--stone);
+      border-color: var(--stone);
+      color: var(--forest);
+    }
+    .btn-outline { border: 1px solid var(--border-strong); color: var(--forest); background: transparent; }
+    .btn-outline:hover { border-color: var(--forest); background: rgba(43, 53, 48, 0.06); }
+    .btn-outline-light { border: 1px solid rgba(209, 204, 191, 0.45); color: var(--stone); background: transparent; }
+    .btn-outline-light:hover { background: var(--stone); border-color: var(--stone); color: var(--forest); }
+    .btn-sm { min-height: 36px; padding: 8px 14px; font-size: 0.65rem; letter-spacing: 0.12em; }
+    .btn-added { background: var(--moss) !important; color: var(--alabaster) !important; border-color: var(--moss) !important; }
+
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(18, 17, 16, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      position: relative;
+      width: min(880px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      box-shadow: var(--shadow-xl);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      z-index: 10;
+      width: 38px; height: 38px;
+      border-radius: 0;
+      background: rgba(30, 37, 33, 0.88);
+      color: var(--stone);
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { background: var(--moss); color: #fff; }
+    .modal-preview {
+      padding: 34px;
+      background: var(--sand);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+    .modal-preview.dark-stage { background: #1D1C1A; color: var(--alabaster); }
+    .modal-body { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .modal-body h3 { font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.02em; margin: 6px 0 8px; }
+    .config-summary { padding: 11px 14px; border-radius: var(--r-sm); background: var(--sand); border: 1px solid var(--border); font-size: 0.78rem; }
+
+    /* Lightbox */
+    .lightbox-box {
+      position: relative;
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      background: var(--charcoal);
+      color: var(--alabaster);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      border: 1px solid rgba(247, 245, 240, 0.16);
+      box-shadow: var(--shadow-xl);
+    }
+    .lb-media { position: relative; min-height: 430px; max-height: 84vh; }
+    .lb-media img { width: 100%; height: 100%; object-fit: cover; }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 0;
+      background: rgba(30, 37, 33, 0.84);
+      border: 1px solid rgba(209, 204, 191, 0.28);
+      color: var(--stone);
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+    }
+    .lb-nav:hover { background: var(--moss); color: #fff; }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-counter { position: absolute; bottom: 14px; left: 16px; padding: 4px 10px; border-radius: 6px; background: rgba(26, 25, 24, 0.82); font-size: 0.72rem; font-family: ui-monospace, monospace; }
+    .lb-side { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid rgba(247, 245, 240, 0.14); }
+
+    /* Slide-Over Drawers */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(18, 17, 16, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(440px, 100%);
+      height: 100%;
+      background: var(--alabaster);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -16px 0 44px rgba(0, 0, 0, 0.26);
+    }
+    .drawer-head { padding: 22px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 20px 24px; flex: 1; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
+    .drawer-item {
+      padding: 13px 14px;
+      border-radius: var(--r-sm);
+      background: var(--sand);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+    .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--border); background: var(--sand); display: grid; gap: 10px; }
+
+    /* Floating Direct Advisory Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px; right: 22px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 0;
+      background: var(--forest);
+      color: var(--stone);
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(209, 204, 191, 0.35);
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+    .floating-wa:hover { background: var(--moss); color: #fff; border-color: var(--stone); }
+    .floating-wa svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
+
+    /* Non-blocking Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 82px; right: 22px;
+      z-index: 1200;
+      padding: 12px 18px;
+      border-radius: var(--r-sm);
+      background: var(--charcoal);
+      color: var(--alabaster);
+      border: 1px solid rgba(194, 155, 97, 0.55);
+      box-shadow: var(--shadow-xl);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brass); flex-shrink: 0; }
+
+
+    /* =========================================================================
+       13. ELEMENTIS MOTION CHOREOGRAPHY, MASK REVEALS & SCROLL ENTRANCES
+       ========================================================================= */
+    .el-motion-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-color: var(--forest-deep);
+      --mask-gradient: linear-gradient(
+        0deg,
+        #000 0% 0%, transparent 0% 3.33%,
+        #000 3.33% 3.33%, transparent 3.33% 6.66%,
+        #000 6.66% 6.666%, transparent 6.666% 10%,
+        #000 10% 10%, transparent 10% 13.33%,
+        #000 13.33% 13.33%, transparent 13.33% 16.66%,
+        #000 16.66% 16.66%, transparent 16.66% 20%,
+        #000 20% 20%, transparent 20% 23.33%,
+        #000 23.33% 23.33%, transparent 23.33% 26.66%,
+        #000 26.66% 26.66%, transparent 26.66% 30%,
+        #000 30% 30%, transparent 30% 33.33%,
+        #000 33.33% 33.33%, transparent 33.33% 36.66%,
+        #000 36.66% 36.66%, transparent 36.66% 40%,
+        #000 40% 40%, transparent 40% 43.33%,
+        #000 43.33% 43.33%, transparent 43.33% 46.66%,
+        #000 46.66% 46.66%, transparent 46.66% 50%,
+        #000 50% 50%, transparent 50% 53.33%,
+        #000 53.33% 53.33%, transparent 53.33% 56.66%,
+        #000 56.66% 56.66%, transparent 56.66% 60%,
+        #000 60% 60%, transparent 60% 63.33%,
+        #000 63.33% 63.33%, transparent 63.33% 66.66%,
+        #000 66.66% 66.66%, transparent 66.66% 70%,
+        #000 70% 70%, transparent 70% 73.33%,
+        #000 73.33% 73.33%, transparent 73.33% 76.66%,
+        #000 76.66% 76.66%, transparent 76.66% 80%,
+        #000 80% 80%, transparent 80% 83.33%,
+        #000 83.33% 83.33%, transparent 83.33% 86.66%,
+        #000 86.66% 86.66%, transparent 86.66% 90%,
+        #000 90% 90%, transparent 90% 93.33%,
+        #000 93.33% 93.33%, transparent 93.33% 96.66%,
+        #000 96.66% 96.66%, transparent 96.66% 100%
+      );
+      -webkit-mask-image: var(--mask-gradient);
+      mask-image: var(--mask-gradient);
+      animation: elMaskSweep 1.35s var(--ease) forwards;
+    }
+    @keyframes elMaskSweep {
+      0% { opacity: 0.92; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-4%); visibility: hidden; }
+    }
+
+    .hero-body > * {
+      animation: elHeroRise 0.85s var(--ease) both;
+    }
+    .hero-body > *:nth-child(1) { animation-delay: 0.08s; }
+    .hero-body > *:nth-child(2) { animation-delay: 0.16s; }
+    .hero-body > *:nth-child(3) { animation-delay: 0.24s; }
+    .hero-body > *:nth-child(4) { animation-delay: 0.32s; }
+    .hero-body > *:nth-child(5) { animation-delay: 0.40s; }
+    @keyframes elHeroRise {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll-Triggered Reveals */
+    .el-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.75s var(--ease) var(--reveal-delay, 0ms),
+        transform 0.75s var(--ease) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .el-reveal-media {
+      clip-path: inset(6% 0 0 0);
+      transition:
+        opacity 0.85s var(--ease) var(--reveal-delay, 0ms),
+        transform 0.85s var(--ease) var(--reveal-delay, 0ms),
+        clip-path 0.85s var(--ease) var(--reveal-delay, 0ms);
+    }
+    .el-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .el-reveal-media.is-revealed {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Architectural Image Hover & Pillar Hairline Motion */
+    .el-media-card .img-box img,
+    .el-pillars-visuals .img-box img,
+    .sku-card .sku-media img {
+      transition: transform 0.85s var(--ease);
+    }
+    .el-media-card:hover .img-box img,
+    .el-pillars-visuals .img-box:hover img,
+    .sku-card:hover .sku-media img {
+      transform: scale(1.045);
+    }
+    .el-pillar-row {
+      position: relative;
+    }
+    .el-pillar-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease);
+    }
+    .el-pillar-row:hover::after {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .el-motion-mask { display: none; }
+      .hero-body > * { animation: none; }
+      .el-reveal, .el-reveal-media {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        transition: none;
+      }
+    }
+

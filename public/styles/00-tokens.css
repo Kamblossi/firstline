@@ -1,0 +1,40 @@
+    /* =========================================================================
+       1. DESIGN SYSTEM TOKENS — ELEMENTIS ARCHITECTURAL EDITORIAL PALETTE
+       ========================================================================= */
+    :root {
+      --forest: #2B3530;
+      --forest-deep: #1E2521;
+      --moss: #30493D;
+      --sage: #CED1BF;
+      --stone: #D1CCBF;
+      --olive-stone: #C4C7B3;
+      --muted-sage: #9A9D86;
+      --charcoal: #2B3530;
+      --charcoal-soft: #36423C;
+      --brass: #C29B61;
+      --brass-dark: #A68049;
+      --brass-glow: rgba(194, 155, 97, 0.18);
+      --alabaster: #F7F5F0;
+      --sand: #EAE7DF;
+      --surface: #FFFFFF;
+      --terracotta: #2B3530;
+      --terracotta-dark: #1E2521;
+      --clinical: #30493D;
+      --clinical-dark: #21342B;
+      --clinical-soft: rgba(48, 73, 61, 0.09);
+      --whatsapp: #2B3530;
+      --whatsapp-dark: #1E2521;
+      --slate: #535954;
+      --border: rgba(43, 53, 48, 0.14);
+      --border-strong: rgba(43, 53, 48, 0.28);
+      --shadow-sm: 0 2px 12px rgba(30, 37, 33, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 37, 33, 0.08);
+      --shadow-xl: 0 24px 56px rgba(30, 37, 33, 0.18);
+      --r-sm: 0px;
+      --r-md: 0px;
+      --r-lg: 0px;
+      --font-head: 'Basis Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Basis Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.24, 0.43, 0.15, 0.97);
+    }
