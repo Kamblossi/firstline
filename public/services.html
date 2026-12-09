@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body data-page="services">
-    <header class="navbar" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Firstline Interiors Home">
         <div class="brand-logo-frame" data-logo-slot="navbar">
@@ -106,161 +106,166 @@
     </div>
   </div>
 
-  <section class="page-hero">
-    <div class="el-motion-mask" aria-hidden="true"></div>
-    <div class="page-hero-bg"><img src="/img/glass-architecture.jpg" alt="Turnkey architectural fit-out and clinical interior systems" /></div>
+  <!-- Editorial Turnkey Hero -->
+  <section class="srv-hero">
     <div class="container">
-      <span class="eyebrow eyebrow-light" data-i18n="process.eyebrow">Turnkey Delivery Model</span>
-      <h1 data-i18n="process.title">Design. Supply. Fix. Under One Accountable Contract.</h1>
-      <p data-i18n="process.desc">We eliminate the gaps between architects, overseas factories, clearing agents, and site installers &mdash; delivering audited BOQs, verified containers, and zero-snag commissioning across East Africa.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
+      <div class="srv-hero-grid">
         <div>
-          <span class="eyebrow">4-Stage Execution Workflow</span>
-          <h2>From Site Measurement to Turnkey Handover.</h2>
+          <span class="ed-kicker ed-kicker-light" data-i18n="srv.hero.kicker">Turnkey Fit-Out &amp; Procurement</span>
+          <h1 class="srv-hero-title" data-i18n="srv.hero.title">
+            Single-roof accountability from spatial concept to snag-free handover.
+          </h1>
         </div>
-        <p>Structured quality gates across Residential, Commercial, Hospitality, and Healthcare projects in Nairobi, Mombasa, and East Africa.</p>
-      </div>
-
-      <div class="workflow-grid">
-        <article class="workflow-step">
-          <span class="step-num">STAGE 01</span>
-          <h3>Site Survey &amp; Measurement</h3>
-          <p>Laser site surveys, MEP coordination checks, and scope alignment for residential villas, corporate offices, or clinical wards.</p>
-        </article>
-        <article class="workflow-step">
-          <span class="step-num">STAGE 02</span>
-          <h3>3D Design &amp; BOQ Specification</h3>
-          <p>Photorealistic 3D renders, material sample boards, and factory-reconciled BOQs priced in KES per m&sup2;, linear metre, or point.</p>
-        </article>
-        <article class="workflow-step">
-          <span class="step-num">STAGE 03</span>
-          <h3>Factory Joinery &amp; Procurement</h3>
-          <p>Direct Foshan &amp; Guangzhou production, 3-stage factory QC, engineered mixed-container loading, and Port of Mombasa clearing.</p>
-        </article>
-        <article class="workflow-step">
-          <span class="step-num">STAGE 04</span>
-          <h3>On-Site Installation &amp; Handover</h3>
-          <p>Gypsum ceilings with shadowline, porcelain slab laying, bespoke joinery installation, FF&amp;E placement, and zero-snag commissioning.</p>
-        </article>
+        <p class="srv-hero-desc" data-i18n="srv.hero.desc">
+          Firstline Interiors eliminates multi-vendor friction across interior architecture, factory manufacturing, international sea freight, customs clearance, and precision on-site installation.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section section-sand" id="process">
+  <!-- Section 1: 4-Stage Architectural Delivery Architecture -->
+  <section class="srv-timeline-section" id="delivery">
     <div class="container">
-      <div class="pillars-tabs" role="tablist" aria-label="Three Pillars">
-        <button type="button" class="pillar-tab active" data-pillar="design" role="tab" aria-selected="true">
-          <div class="pillar-tab-top">
-            <span class="pillar-num">01</span>
-            <span class="pillar-chip" data-i18n="process.p1Chip">Design &amp; BOQ</span>
-          </div>
-          <h3 data-i18n="process.p1Title">Architectural Design</h3>
-          <p data-i18n="process.p1Desc">3D spatial visualization, clinical &amp; hospitality planning, material boards, and factory-reconciled BOQs.</p>
-        </button>
-
-        <button type="button" class="pillar-tab" data-pillar="supply" role="tab" aria-selected="false">
-          <div class="pillar-tab-top">
-            <span class="pillar-num">02</span>
-            <span class="pillar-chip" data-i18n="process.p2Chip">Direct Factory QC</span>
-          </div>
-          <h3 data-i18n="process.p2Title">Factory Procurement</h3>
-          <p data-i18n="process.p2Desc">Direct Foshan &amp; Guangzhou factory production, 3-stage QC, mixed containers &amp; Port of Mombasa clearing.</p>
-        </button>
-
-        <button type="button" class="pillar-tab" data-pillar="fix" role="tab" aria-selected="false">
-          <div class="pillar-tab-top">
-            <span class="pillar-num">03</span>
-            <span class="pillar-chip" data-i18n="process.p3Chip">Site Commissioning</span>
-          </div>
-          <h3 data-i18n="process.p3Title">Precision On-Site Fix</h3>
-          <p data-i18n="process.p3Desc">Large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery &amp; FF&amp;E installation.</p>
-        </button>
-      </div>
-      <div class="pillar-stage" id="pillarStage"></div>
-    </div>
-  </section>
-
-  <section class="section" id="healthcare">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow eyebrow-clinical" data-i18n="hc.eyebrow">Healthcare &amp; Institutional Division</span>
-          <h2 data-i18n="hc.title">Hospital Interiors, Medical &amp; Non-Medical Furniture.</h2>
-        </div>
-        <p data-i18n="hc.desc">Infection-control architecture unified with direct clinical furniture and welcoming public spaces for private hospitals, maternity wings, diagnostic labs, and specialist clinics across East Africa.</p>
-      </div>
-
-      <div class="hc-banner">
-        <div class="hc-banner-body">
-          <span class="hc-badge" data-i18n="hc.badge">Turnkey Hospital Fit-Out &amp; Equipment Furniture</span>
-          <h3 data-i18n="hc.bannerTitle">Clinical Compliance Meets Hospitality-Grade Healing Environments.</h3>
-          <p data-i18n="hc.bannerDesc">
-            Firstline Interiors combines hygienic architectural finishes, touchless clinical sanitary fixtures, certified medical ward furniture, and heavy-duty non-medical public seating into one consolidated direct-factory procurement stream &mdash; reducing hospital capital expenditure while accelerating opening timelines.
+      <div class="srv-split-grid">
+        <div class="srv-sticky-rail">
+          <span class="ed-kicker" data-i18n="srv.tl.kicker">Delivery Architecture</span>
+          <h2 class="srv-section-title" data-i18n="srv.tl.title">
+            Four disciplined stages governing every turnkey commission.
+          </h2>
+          <p class="srv-section-lead" data-i18n="srv.tl.lead">
+            Every project moves through formal engineering checkpoints—aligning CAD drawings, physical finish boards, factory inspection certificates, and site installation tolerances under one contract.
           </p>
-          <div class="hc-pills">
-            <span class="hc-pill">Seamless Vinyl &amp; Epoxy Flooring</span>
-            <span class="hc-pill">B1 E0 WPC &amp; HPL Wall Cladding</span>
-            <span class="hc-pill">Touchless IR Taps (N-8001&ndash;N-8030)</span>
-            <span class="hc-pill">SUS 304 Grab Bars (JSJ-7074)</span>
-            <span class="hc-pill">3/5-Function Electric ICU Beds</span>
-          </div>
-          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" class="btn btn-clinical" id="reqHospitalProposalBtn" data-i18n="hc.ctaProposal">Request Hospital Turnkey Proposal &rarr;</button>
-            <button type="button" class="btn btn-outline-light" id="addAllHospitalBtn" data-i18n="hc.ctaPackage">+ Add Complete Hospital Package to Brief</button>
-          </div>
+          <a href="/brief?scope=turnkey" class="btn btn-primary" data-i18n="srv.tl.cta">
+            Commission a Turnkey Scope &rarr;
+          </a>
         </div>
-        <div class="hc-banner-media img-box">
-          <img
-            src="https://www.dlrgroup.com/media/2022/07/AtriumHealth_Pineville-Ph-3-Bed-Tower_12-1920x1280.jpg"
-            alt="Modern turnkey private hospital corridor and clinical reception by Firstline Interiors"
-            loading="lazy"
-            onerror="this.src='https://falcontgroup.com/wp-content/uploads/2025/09/LED-Lighting-for-Patient-Rooms-6.jpg'; this.onerror=null;"
-          />
-          <div class="hc-banner-caption">
-            <strong>Infection-Control Engineering</strong>
-            <span>Non-porous washable wall cladding, seamless antibacterial flooring &amp; touchless clinical hardware.</span>
-          </div>
+
+        <div class="srv-stages-list">
+          <article class="srv-stage-band">
+            <span class="srv-stage-num" data-i18n="srv.tl.s1.num">Stage I</span>
+            <div>
+              <h3 data-i18n="srv.tl.s1.title">Spatial Concept &amp; Technical Shop Drawings</h3>
+              <p data-i18n="srv.tl.s1.desc">
+                Space planning, 3D architectural visualization, MEP coordination drawings, physical material sample boards, and schedule-verified Bill of Quantities (BOQ).
+              </p>
+            </div>
+          </article>
+
+          <article class="srv-stage-band">
+            <span class="srv-stage-num" data-i18n="srv.tl.s2.num">Stage II</span>
+            <div>
+              <h3 data-i18n="srv.tl.s2.title">Direct-Factory Procurement &amp; Pre-Shipment QA/QC</h3>
+              <p data-i18n="srv.tl.s2.desc">
+                Direct factory commissioning across vetted mills, quarries, and joinery lines; stone dry-lay approvals; dimensional tolerance and finish inspection before container sealing.
+              </p>
+            </div>
+          </article>
+
+          <article class="srv-stage-band">
+            <span class="srv-stage-num" data-i18n="srv.tl.s3.num">Stage III</span>
+            <div>
+              <h3 data-i18n="srv.tl.s3.title">Consolidated Freight, Customs &amp; Bonded Warehousing</h3>
+              <p data-i18n="srv.tl.s3.desc">
+                Consolidated container shipping, Mombasa/Nairobi customs clearance, marine insurance, and climate-protected staging until site readiness.
+              </p>
+            </div>
+          </article>
+
+          <article class="srv-stage-band">
+            <span class="srv-stage-num" data-i18n="srv.tl.s4.num">Stage IV</span>
+            <div>
+              <h3 data-i18n="srv.tl.s4.title">On-Site Fit-Out, Installation &amp; Handover</h3>
+              <p data-i18n="srv.tl.s4.desc">
+                Dedicated project management, specialist joinery, stone, and lighting installation teams, acoustic and lighting commissioning, and formal snag-free handover with operation manuals.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
-
-      <div class="hc-grid" id="healthcareGrid"></div>
     </div>
   </section>
 
-  <section class="section section-sand" style="padding:72px 0;">
+  <!-- Section 2: Three Engagement Models -->
+  <section class="srv-models-section" id="models">
     <div class="container">
-      <div class="tour-card">
-        <div class="tour-body">
-          <span class="eyebrow eyebrow-light">Hosted Client Procurement Program</span>
-          <h2>Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour.</h2>
-          <p>
-            For private villa owners, hotel investors, and hospital project directors, Firstline Interiors hosts private 5-day procurement itineraries across our vetted partner showrooms and manufacturing floors in Foshan and Guangzhou.
-          </p>
-          <div class="tour-note">
-            <strong>Hosted End-to-End by Firstline Interiors:</strong> Pre-trip BOQ preparation, curated factory showroom itinerary, sample sign-off, consolidated container negotiation &amp; 3-stage QC supervision before export to Mombasa.
+      <div class="srv-models-head">
+        <span class="ed-kicker" data-i18n="srv.mod.kicker">Engagement Models</span>
+        <h2 class="srv-section-title" data-i18n="srv.mod.title">Select the commercial entry point structured for your project.</h2>
+      </div>
+
+      <div class="srv-models-grid">
+        <article class="srv-model-card">
+          <div>
+            <span class="srv-model-code">Model 01</span>
+            <h3 data-i18n="srv.mod.m1.title">Supply-Only Specification</h3>
+            <p data-i18n="srv.mod.m1.desc">
+              Ideal for architects, interior designers, and contractors with finalized drawings seeking direct-factory pricing and consolidated delivery on selected SKUs.
+            </p>
           </div>
-          <div style="margin-top:6px;">
-            <button type="button" class="btn btn-brass" id="tourCtaBtn">Request 5-Day China Sourcing Itinerary &rarr;</button>
+          <a href="/brief?scope=supply-only" class="srv-model-link" data-i18n="srv.mod.m1.cta">
+            Select Supply-Only Brief &rarr;
+          </a>
+        </article>
+
+        <article class="srv-model-card">
+          <div>
+            <span class="srv-model-code">Model 02</span>
+            <h3 data-i18n="srv.mod.m2.title">Design &amp; Direct-Factory Supply</h3>
+            <p data-i18n="srv.mod.m2.desc">
+              Complete interior architecture, material specification, custom joinery fabrication, and international logistics delivered directly to your site contractor.
+            </p>
           </div>
-        </div>
-        <div class="tour-media img-box">
-          <img
-            src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85"
-            alt="Architectural finishes and luxury material gallery"
-            loading="lazy"
-            onerror="this.style.opacity='0'; this.onerror=null;"
-          />
-        </div>
+          <a href="/brief?scope=design-supply" class="srv-model-link" data-i18n="srv.mod.m2.cta">
+            Select Design &amp; Supply &rarr;
+          </a>
+        </article>
+
+        <article class="srv-model-card is-primary">
+          <div>
+            <span class="srv-model-code">Model 03</span>
+            <h3 data-i18n="srv.mod.m3.title">Full Turnkey Fit-Out</h3>
+            <p data-i18n="srv.mod.m3.desc">
+              End-to-end single-contract responsibility covering interior design, global procurement, shipping, site civil, MEP, and finishing works through final commissioning.
+            </p>
+          </div>
+          <a href="/brief?scope=turnkey" class="srv-model-link" data-i18n="srv.mod.m3.cta">
+            Select Turnkey Fit-Out &rarr;
+          </a>
+        </article>
       </div>
     </div>
   </section>
 
-    <footer>
+  <!-- Section 3: Specialist Divisions & Technical Standards -->
+  <section class="srv-divisions-section" id="divisions">
+    <div class="container">
+      <div class="srv-div-head">
+        <span class="ed-kicker ed-kicker-light" data-i18n="srv.div.kicker">Specialist Divisions &amp; Technical Standards</span>
+        <h2 class="srv-div-title" data-i18n="srv.div.title">Calibrated engineering standards across four architectural sectors.</h2>
+      </div>
+
+      <div class="srv-div-layout">
+        <div class="srv-div-tabs" role="tablist" aria-label="Specialist Divisions">
+          <button type="button" class="srv-div-tab is-active" data-division="hospitality" role="tab" aria-selected="true" data-i18n="srv.div.d1.tab">
+            01 · Hospitality FF&amp;E &amp; OS&amp;E
+          </button>
+          <button type="button" class="srv-div-tab" data-division="healthcare" role="tab" aria-selected="false" data-i18n="srv.div.d2.tab">
+            02 · Healthcare &amp; Clean-Environment Surfaces
+          </button>
+          <button type="button" class="srv-div-tab" data-division="corporate" role="tab" aria-selected="false" data-i18n="srv.div.d3.tab">
+            03 · Corporate &amp; Acoustic Interiors
+          </button>
+          <button type="button" class="srv-div-tab" data-division="residential" role="tab" aria-selected="false" data-i18n="srv.div.d4.tab">
+            04 · Bespoke Residential Millwork &amp; Stone
+          </button>
+        </div>
+
+        <div class="srv-div-panel" id="divisionPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -309,152 +314,25 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal="specModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" style="padding:0; align-items:stretch; justify-content:stretch;">
-        <div class="img-box" style="width:100%; height:100%; min-height:300px;">
-          <img id="specModalImg" src="" alt="" onerror="this.style.opacity='0';" />
-          <span class="prod-badge" id="specModalBadge">Direct Factory Collection</span>
-          <span class="prod-sku-pill" id="specModalSku">SKU</span>
-        </div>
-      </div>
-      <div class="modal-body">
-        <div>
-          <span class="eyebrow" id="specModalCat">Collection Specification</span>
-          <h3 id="specModalTitle">Product Title</h3>
-          <p id="specModalDesc" style="font-size:0.84rem; color:var(--slate); margin-bottom:14px;"></p>
-          <div class="tag-row" id="specModalTags" style="margin-bottom:16px;"></div>
-          <div style="padding:14px; border-radius:var(--r-sm); background:var(--sand); border:1px solid var(--border);">
-            <div class="field" style="margin-bottom:10px;">
-              <label for="specCustomSku" id="specCustomSkuLabel">Specific SKU / Finish Code (Optional)</label>
-              <input type="text" id="specCustomSku" placeholder="e.g., Enter exact SKU or color code..." />
-            </div>
-            <div class="form-row" id="specDoorExtra" style="display:none;">
-              <div class="field" style="margin-bottom:0;">
-                <label for="specDoorDims">Opening Size (W &times; H mm)</label>
-                <input type="text" id="specDoorDims" placeholder="e.g., 900 × 2400 mm" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="specDoorQty">Estimated Qty</label>
-                <input type="number" id="specDoorQty" min="1" value="1" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="display:grid; gap:10px;">
-          <button type="button" class="btn btn-primary" id="specModalAddBtn" style="width:100%;">+ Add Specification to Project Brief</button>
-          <button type="button" class="btn btn-wa btn-sm" id="specModalWaBtn" style="width:100%;">Request White-Label Spec Sheet on WhatsApp</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="artModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal="artModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" id="artModalStage">
-        <div class="art-frame frame-yao-gold" id="artModalFrame" style="max-width:248px; padding:11px;">
-          <div id="artModalSvgHost" class="art-inner"></div>
-        </div>
-        <div id="artModalFrameMeta" style="margin-top:16px; font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; text-align:center;">
-          Yao Gold &middot; 0.8 cm &times; 3.5 cm
-        </div>
-      </div>
-      <div class="modal-body">
-        <div>
-          <span class="eyebrow" id="artModalSeries">Modern Wall Art</span>
-          <h3 id="artModalTitle">Artwork Series</h3>
-          <p id="artModalDesc" style="font-size:0.84rem; color:var(--slate); margin-bottom:15px;"></p>
-          <div class="field">
-            <label>01. Anodized Aluminum Frame Finish (0.8 cm &times; 3.5 cm)</label>
-            <div class="choice-row-3">
-              <button type="button" class="choice-btn active" data-mframe="yao-gold">Yao Gold<small>#C8A258</small></button>
-              <button type="button" class="choice-btn" data-mframe="dazzle-black">Dazzle Black<small>#1E1E1E</small></button>
-              <button type="button" class="choice-btn" data-mframe="rose-gold">Rose Gold<small>#C58F7D</small></button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="artSizeSelect">02. Gallery Dimensions</label>
-            <select id="artSizeSelect">
-              <option value="60×90 cm">60 &times; 90 cm (Standard Gallery)</option>
-              <option value="80×120 cm" selected>80 &times; 120 cm (Feature Wall)</option>
-              <option value="120×180 cm Oversized">120 &times; 180 cm (Oversized Statement)</option>
-              <option value="Diptych / Triptych Set">Diptych / Triptych Wall Set</option>
-            </select>
-          </div>
-          <label style="display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-radius:var(--r-sm); background:var(--sand); border:1px solid var(--border); font-size:0.8rem; cursor:pointer;">
-            <input type="checkbox" id="artLedToggle" style="margin-top:3px; accent-color:var(--terracotta);" />
-            <span><strong>Live Preview: Warm 3000K Indirect LED Backlight</strong><br /><small style="color:var(--slate);">Includes 220&ndash;240V / 50Hz Kenya-ready driver for ambient architectural wall-wash glow.</small></span>
-          </label>
-        </div>
-        <div style="display:grid; gap:10px;">
-          <div class="config-summary"><strong>Configured Specification:</strong> <span id="artConfigSummary"></span></div>
-          <button type="button" class="btn btn-primary" id="artModalAddBtn" style="width:100%;">+ Add Configured Artwork to Project Brief</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lookbook Lightbox">
-    <div class="lightbox-box">
-      <div class="lb-media img-box">
-        <img id="lbImg" src="" alt="" onerror="this.style.opacity='0';" />
-        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Space">&lsaquo;</button>
-        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Space">&rsaquo;</button>
-        <span class="lb-counter" id="lbCounter">1 / 6</span>
-      </div>
-      <div class="lb-side">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <span id="lbCat" style="font-family:var(--font-head); font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass); font-weight:700;"></span>
-            <button type="button" data-close-modal="lightboxModal" style="width:34px; height:34px; border-radius:50%; background:rgba(247,245,240,0.12); color:#fff; font-size:1.2rem;" aria-label="Close Lightbox">&times;</button>
-          </div>
-          <h3 id="lbTitle" style="font-size:1.35rem; text-transform:uppercase; margin-bottom:10px;"></h3>
-          <p id="lbDesc" style="font-size:0.86rem; color:rgba(247,245,240,0.8);"></p>
-        </div>
-        <div style="padding-top:20px; border-top:1px solid rgba(247,245,240,0.15); display:grid; gap:10px;">
-          <button type="button" class="btn btn-primary" id="lbSpecifyBtn" style="width:100%;">+ Specify This Look</button>
-          <small style="text-align:center; font-size:0.68rem; color:rgba(247,245,240,0.52);">Keyboard: &larr; / &rarr; to navigate &middot; ESC to close</small>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Brief">
+  <!-- BOQ Schedule Drawer -->
+  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Schedule">
     <div class="drawer-panel">
       <div class="drawer-head">
-        <div>
-          <span class="eyebrow">Firstline Interiors</span>
-          <h3 style="font-size:1.2rem; text-transform:uppercase; margin-top:4px;">Your Project Brief</h3>
-        </div>
-        <button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 10px;" aria-label="Close Brief">&times;</button>
+        <strong style="font-family:var(--font-head); text-transform:uppercase; letter-spacing:0.1em; font-size:0.86rem;" data-i18n="drawer.title">BOQ Specification Schedule</strong>
+        <button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 8px;" aria-label="Close">&times;</button>
       </div>
       <div class="drawer-body" id="drawerList"></div>
       <div class="drawer-foot">
-        <button type="button" class="btn btn-primary" id="drawerProceedBtn">Proceed to Project Brief &rarr;</button>
-        <button type="button" class="btn btn-wa btn-sm" id="drawerWaBtn">Send Brief via WhatsApp</button>
-        <button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn">Clear All Items</button>
+        <button type="button" class="btn btn-primary" id="drawerProceedBtn" style="width:100%;" data-i18n="col.proceedBrief">Proceed to Project Brief &rarr;</button>
+        <button type="button" class="btn btn-outline btn-sm" id="drawerWaBtn" style="width:100%;" data-i18n="drawer.waBtn">Send Schedule via WhatsApp</button>
+        <button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn" style="width:100%;" data-i18n="drawer.clearBtn">Clear Schedule</button>
       </div>
     </div>
   </div>
 
-  <a
-    href="https://wa.me/254725366284?text=Hello%20Firstline%20Interiors%2C%20I%20would%20like%20to%20request%20a%20turnkey%20Design%2C%20Supply%20%26%20Fix%20consultation."
-    target="_blank"
-    rel="noopener"
-    class="floating-wa"
-    aria-label="Chat with Firstline Interiors on WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75A12.75 12.75 0 0 0 16.01 28.8c7.06 0 12.8-5.74 12.8-12.8S23.07 3.2 16.01 3.2zm0 23.43c-1.99 0-3.93-.53-5.63-1.54l-.4-.24-3.96 1.04 1.06-3.86-.26-.41A10.56 10.56 0 0 1 5.38 16c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.51 1.11 7.51 3.12A10.56 10.56 0 0 1 26.64 16c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.31c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
-    </svg>
-    <span>WhatsApp Desk</span>
-  </a>
-
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot"></span>
-    <span id="toastMsg">Updated Project Brief</span>
+    <span id="toastMsg">Updated BOQ Schedule</span>
   </div>
 
   <script type="module" src="/scripts/app.js"></script>

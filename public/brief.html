@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body data-page="brief">
-    <header class="navbar" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Firstline Interiors Home">
         <div class="brand-logo-frame" data-logo-slot="navbar">
@@ -106,278 +106,187 @@
     </div>
   </div>
 
-  <section class="page-hero">
-    <div class="el-motion-mask" aria-hidden="true"></div>
-    <div class="page-hero-bg"><img src="/img/architectural-design.jpg" alt="Firstline Interiors BOQ estimator and project brief consultation" /></div>
+  <!-- Editorial Brief Header -->
+  <section class="brf-hero">
     <div class="container">
-      <span class="eyebrow eyebrow-light" data-i18n="contact.eyebrow">Start Your Project</span>
-      <h1 data-i18n="contact.title">BOQ Estimator &amp; Project Brief Submission.</h1>
-      <p data-i18n="contact.desc">Attach your architectural floor plan, hospital schedule, or selected SKUs. Our Kenya advisory desk responds within 48 hours with a turnkey procurement and site-execution roadmap.</p>
-    </div>
-  </section>
-
-  <section class="section" id="estimator">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="est.eyebrow">Logistics &amp; Scheduling Tool</span>
-          <h2 data-i18n="est.title">4-Sector Timeline &amp; Mixed-Container Estimator</h2>
-        </div>
-        <p data-i18n="est.desc">Model container capacity, Foshan &amp; Guangzhou production windows, Port of Mombasa clearing, and direct-sourcing cost savings tailored to your exact floor area.</p>
-      </div>
-
-      <div class="estimator-grid">
-        <div class="est-panel">
-          <div>
-            <div class="control-block">
-              <div class="control-label"><span data-i18n="est.sectorLabel">01. Project Sector</span></div>
-              <div class="choice-row-2">
-                <button type="button" class="choice-btn active" data-est-type="apartment" data-i18n="est.secApartment">Luxury Apartment</button>
-                <button type="button" class="choice-btn" data-est-type="villa" data-i18n="est.secVilla">Private Villa</button>
-                <button type="button" class="choice-btn" data-est-type="hospital" data-i18n="est.secHospital">Hospital / Healthcare</button>
-                <button type="button" class="choice-btn" data-est-type="hotel" data-i18n="est.secHotel">Hotel / Commercial</button>
-              </div>
-            </div>
-
-            <div class="control-block">
-              <div class="control-label">
-                <span data-i18n="est.areaLabel">02. Total Fit-Out Area</span>
-                <span class="area-val"><span id="estAreaVal">360</span> <small style="font-size:0.78rem; color:var(--slate); font-weight:600;">m&sup2;</small></span>
-              </div>
-              <input type="range" id="estAreaSlider" min="80" max="3000" step="20" value="360" aria-label="Fit-out area in square meters" />
-              <div class="preset-row">
-                <span>80 m&sup2;</span>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="preset-chip" data-area="180">180 m&sup2;</button>
-                  <button type="button" class="preset-chip" data-area="400">400 m&sup2;</button>
-                  <button type="button" class="preset-chip" data-area="1200">1,200 m&sup2;</button>
-                  <button type="button" class="preset-chip" data-area="2600">2,600 m&sup2;</button>
-                </div>
-                <span>3,000 m&sup2;</span>
-              </div>
-            </div>
-
-            <div class="control-block" style="margin-bottom:0;">
-              <div class="control-label"><span data-i18n="est.tierLabel">03. Specification Tier</span></div>
-              <div class="choice-row-3">
-                <button type="button" class="choice-btn" data-est-tier="contemporary">
-                  <span data-i18n="est.tierContemporary">Contemporary / Clinical</span>
-                  <small data-i18n="est.tierContemporarySub">Clean durable core</small>
-                </button>
-                <button type="button" class="choice-btn active-terra" data-est-tier="signature">
-                  <span data-i18n="est.tierSignature">Signature Executive</span>
-                  <small data-i18n="est.tierSignatureSub">Slabs, panels &amp; art</small>
-                </button>
-                <button type="button" class="choice-btn" data-est-tier="bespoke">
-                  <span data-i18n="est.tierBespoke">Bespoke Flagship</span>
-                  <small data-i18n="est.tierBespokeSub">5&#9733; / VIP &amp; custom</small>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div style="padding:14px 16px; border-radius:var(--r-sm); background:var(--sand); border:1px solid var(--border); font-size:0.78rem; color:var(--slate);">
-            <strong style="color:var(--charcoal);">Engineered Mixed-Container Loading:</strong> Heavy porcelain slabs, ceramics &amp; armored doors anchor the container floor while lightweight WPC panels, framed artwork, and medical/hospitality furniture maximize upper volume safely.
-          </div>
-        </div>
-
-        <div class="est-output">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:18px; border-bottom:1px solid rgba(247,245,240,0.14);">
-              <div>
-                <span class="eyebrow eyebrow-light">Projected Execution Plan</span>
-                <h3 id="estContainer" style="font-size:1.45rem; text-transform:uppercase; margin-top:8px;">1 &times; 40ft High-Cube Container</h3>
-              </div>
-              <span style="font-family:var(--font-head); font-size:0.62rem; letter-spacing:0.13em; text-transform:uppercase; padding:5px 10px; border-radius:6px; background:rgba(247,245,240,0.08); border:1px solid rgba(194,155,97,0.42); color:var(--brass); font-weight:700; white-space:nowrap;">
-                China &rarr; Mombasa
-              </span>
-            </div>
-
-            <div class="est-kpis">
-              <div class="est-kpi">
-                <small>Total Turnkey Window</small>
-                <strong id="estTotalWeeks">18&ndash;21 Weeks</strong>
-              </div>
-              <div class="est-kpi">
-                <small>Direct-Sourcing Savings</small>
-                <strong id="estSavings" style="color:var(--sage);">28% &ndash; 36%</strong>
-              </div>
-            </div>
-
-            <div class="t-bars">
-              <div>
-                <div class="t-head"><span>01 &middot; Design, 3D &amp; Audited BOQ</span><strong id="tDesign" style="color:var(--brass);">3 wks</strong></div>
-                <div class="t-track"><div class="t-fill" id="bDesign" style="width:16%; background:var(--brass);"></div></div>
-              </div>
-              <div>
-                <div class="t-head"><span>02 &middot; Direct Factory Production &amp; 3-Stage QC</span><strong id="tProd" style="color:var(--brass);">5 wks</strong></div>
-                <div class="t-track"><div class="t-fill" id="bProd" style="width:28%; background:var(--terracotta);"></div></div>
-              </div>
-              <div>
-                <div class="t-head"><span>03 &middot; Ocean Freight &amp; Port of Mombasa Clearing</span><strong id="tShip" style="color:var(--brass);">6 wks</strong></div>
-                <div class="t-track"><div class="t-fill" id="bShip" style="width:30%; background:rgba(247,245,240,0.75);"></div></div>
-              </div>
-              <div>
-                <div class="t-head"><span>04 &middot; On-Site Fix &amp; Turnkey Handover</span><strong id="tFix" style="color:var(--brass);">5 wks</strong></div>
-                <div class="t-track"><div class="t-fill" id="bFix" style="width:26%; background:var(--brass);"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary" id="loadEstimateBtn" style="width:100%;" data-i18n="est.loadBtn">
-            Load This Plan Into My BOQ Inquiry &rarr;
-          </button>
-        </div>
-      </div>
-
-      <div class="boq-rate-panel">
-        <div class="section-head" style="margin-bottom:0;">
-          <div>
-            <span class="eyebrow" data-i18n="est.ratesEyebrow">Indicative Kenya Rates</span>
-            <h3 style="margin:0;" data-i18n="est.ratesTitle">Turnkey Interior BOQ Reference</h3>
-          </div>
-          <p data-i18n="est.ratesDesc">Starter supply-and-install benchmarks. Final rates depend on measurements, specifications and site conditions.</p>
-        </div>
-        <div class="boq-rate-grid" id="estimatorBoqRates"></div>
+      <div class="brf-hero-inner">
+        <span class="ed-kicker ed-kicker-light" data-i18n="brf.hero.kicker">Project Brief &amp; BOQ Intake</span>
+        <h1 class="brf-hero-title" data-i18n="brf.hero.title">
+          Submit architectural drawings, a finish schedule, or your shortlisted specifications.
+        </h1>
+        <p class="brf-hero-desc" data-i18n="brf.hero.desc">
+          Firstline&rsquo;s specification engineers review every submission and respond within 48 hours with a structured commercial quotation or consultation schedule.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section section-sand" id="contact">
+  <!-- Two-Column Architectural Workspace -->
+  <section class="brf-workspace" id="contact">
     <div class="container">
-      <div class="inquiry-grid">
-        <div class="desk-card">
-          <div class="stacked-logo">
-            <div class="stacked-logo-mark" data-logo-slot="desk"></div>
-            <div class="sl-main">FIRSTLINE</div>
-            <div class="sl-sub">INTERIORS</div>
-            <div class="sl-tagline">Design &middot; Supply &middot; Fix</div>
-          </div>
-          <p style="font-size:0.85rem; color:rgba(247,245,240,0.78); text-align:center;">
-            Independent turnkey architectural interiors &amp; direct factory procurement serving Residential, Hospitality, Healthcare &amp; Commercial clients across East Africa.
-          </p>
-          <div class="desk-list">
-            <div class="desk-item">
-              <small>Regional Operations</small>
-              <strong>Nairobi &middot; Mombasa / Nyali &middot; East Africa</strong>
-              <span style="display:block; font-size:0.76rem; color:rgba(247,245,240,0.62); margin-top:2px;">Direct Foshan &amp; Guangzhou Factory QC Desk</span>
-            </div>
-            <div class="desk-item">
-              <small>Direct Telephone &amp; WhatsApp Lines</small>
-              <div class="desk-phones">
-                <div class="desk-phone-row"><a href="tel:+254725366284"><strong>+254 725 366 284</strong></a><a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="wa-mini">WhatsApp</a></div>
-                <div class="desk-phone-row"><a href="tel:+254711647056"><strong>+254 711 647 056</strong></a><a href="https://wa.me/254711647056" target="_blank" rel="noopener" class="wa-mini">WhatsApp</a></div>
-                <div class="desk-phone-row"><a href="tel:+254714000692"><strong>+254 714 000 692</strong></a><a href="https://wa.me/254714000692" target="_blank" rel="noopener" class="wa-mini">WhatsApp</a></div>
-              </div>
-            </div>
-            <div class="desk-item">
-              <small>Project Advisory Email</small>
-              <a href="mailto:projects@firstlineinteriors.co.ke"><strong id="displayEmail">projects@firstlineinteriors.co.ke</strong></a>
-            </div>
-          </div>
-          <button type="button" class="btn btn-wa" id="deskWaBtn" style="width:100%;">Send Current Brief via WhatsApp</button>
-        </div>
-
-        <div>
-          <div class="form-card" id="formCard">
+      <div class="brf-grid">
+        <!-- Left Column (7 cols): Project Scope & Floorplan Submittal -->
+        <div class="brf-form-col">
+          <div class="brf-form-card" id="formCard">
             <form id="boqForm" name="firstline-boq-inquiry" action="/api/inquiry" method="POST" novalidate>
-              <input type="hidden" name="selected_brief_items" id="hiddenBrief" />
-              <input type="hidden" name="estimator_summary" id="hiddenEstimate" />
+              <input type="hidden" name="selected_brief_items" id="selectedBriefHidden" />
 
-              <div class="brief-box">
-                <div class="brief-box-head">
-                  <span data-i18n="form.briefTitle">Items in Your Project Brief</span>
-                  <span id="formBriefCount" style="color:var(--terracotta);">0 Selected</span>
+              <!-- Group 1: Client / Practice Details -->
+              <div class="brf-group">
+                <div class="brf-group-head">
+                  <span class="brf-group-num">01</span>
+                  <h2 data-i18n="brf.g1.title">Client / Practice Details</h2>
                 </div>
-                <div class="chips-wrap" id="formBriefChips"></div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="clientName" data-i18n="form.nameLabel">Full Name *</label>
-                  <input type="text" id="clientName" name="name" required placeholder="e.g., Dr. Wanjiku Kamau / David Otieno" data-i18n-placeholder="form.namePlaceholder" />
-                </div>
-                <div class="field">
-                  <label for="clientPhone" data-i18n="form.phoneLabel">WhatsApp / Phone *</label>
-                  <input type="tel" id="clientPhone" name="phone" required placeholder="+254 7XX XXX XXX" data-i18n-placeholder="form.phonePlaceholder" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="clientEmail" data-i18n="form.emailLabel">Email Address *</label>
-                  <input type="email" id="clientEmail" name="email" required placeholder="you@organization.co.ke" data-i18n-placeholder="form.emailPlaceholder" />
-                </div>
-                <div class="field">
-                  <label for="projectLocation" data-i18n="form.locationLabel">Project Location *</label>
-                  <input type="text" id="projectLocation" name="location" required placeholder="e.g., Westlands, Nairobi / Nyali, Mombasa" data-i18n-placeholder="form.locationPlaceholder" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="serviceScope" data-i18n="form.scopeLabel">Service Scope</label>
-                  <select id="serviceScope" name="scope">
-                    <option value="Full Turnkey (Design, Supply & Fix)">Full Turnkey (Design, Supply &amp; Fix)</option>
-                    <option value="Hospital Interiors, Medical & Non-Medical Furniture">Hospital Interiors, Medical &amp; Non-Medical Furniture</option>
-                    <option value="Factory-Direct Supply & Audited BOQ">Factory-Direct Supply &amp; Audited BOQ</option>
-                    <option value="Supply & Fix Only (Have Architectural Drawings)">Supply &amp; Fix Only (Have Architectural Drawings)</option>
-                    <option value="Hotel & Hospitality OS&E / FF&E Package">Hotel &amp; Hospitality OS&amp;E / FF&amp;E Package</option>
-                    <option value="Wall Panels, Tiles, Sanitary & Doors Bulk Supply">Wall Panels, Tiles, Sanitary &amp; Doors Bulk Supply</option>
-                    <option value="Guided 5-Day Foshan & Guangzhou Sourcing Tour">Guided 5-Day Foshan &amp; Guangzhou Sourcing Tour</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label data-i18n="form.attachLabel">Attach BOQ / Floor Plan (Optional)</label>
-                  <div class="file-drop">
-                    <input type="file" id="boqFile" name="boq_file" accept="image/jpeg,image/png,image/webp,application/pdf" />
-                    <span id="fileLabel" data-i18n="form.filePrompt">Upload JPEG, PNG, WebP, or PDF (max 8 MB)</span>
+                <div class="brf-row-2">
+                  <div class="brf-field">
+                    <label for="fName" data-i18n="brf.nameLabel">Full Name *</label>
+                    <input type="text" id="fName" name="name" required placeholder="e.g., Dr. Wanjiku Kamau / David Otieno" />
                   </div>
-                  <small style="display:block; margin-top:6px; color:var(--slate);" data-i18n="form.fileHint">The file is stored with your inquiry for project review.</small>
+                  <div class="brf-field">
+                    <label for="fOrg" data-i18n="brf.orgLabel">Organization / Firm Name</label>
+                    <input type="text" id="fOrg" name="organization" placeholder="e.g., Studio / Development Co. (Optional)" />
+                  </div>
+                </div>
+                <div class="brf-row-2">
+                  <div class="brf-field">
+                    <label for="fEmail" data-i18n="brf.emailLabel">Email Address *</label>
+                    <input type="email" id="fEmail" name="email" required placeholder="you@organization.co.ke" />
+                  </div>
+                  <div class="brf-field">
+                    <label for="fPhone" data-i18n="brf.phoneLabel">Phone / WhatsApp Number *</label>
+                    <input type="tel" id="fPhone" name="phone" required placeholder="+254 7XX XXX XXX" />
+                  </div>
                 </div>
               </div>
 
-              <div class="field">
-                <label for="projectNotes" data-i18n="form.notesLabel">Project Scope, Room/Bed Counts, SKUs &amp; Target Handover</label>
-                <textarea id="projectNotes" name="notes" rows="4" placeholder="Share fit-out area, unit or hospital bed counts, selected collection SKUs, or desired completion date..." data-i18n-placeholder="form.notesPlaceholder"></textarea>
+              <!-- Group 2: Project Parameters -->
+              <div class="brf-group">
+                <div class="brf-group-head">
+                  <span class="brf-group-num">02</span>
+                  <h2 data-i18n="brf.g2.title">Project Parameters</h2>
+                </div>
+                <div class="brf-row-2">
+                  <div class="brf-field">
+                    <label for="fScope" data-i18n="brf.scopeLabel">Engagement Model</label>
+                    <select id="fScope" name="scope">
+                      <option value="Full Turnkey Fit-Out">Full Turnkey Fit-Out</option>
+                      <option value="Design & Direct-Factory Supply">Design &amp; Direct-Factory Supply</option>
+                      <option value="Supply-Only Specification">Supply-Only Specification</option>
+                    </select>
+                  </div>
+                  <div class="brf-field">
+                    <label for="fSector" data-i18n="brf.sectorLabel">Sector Typology</label>
+                    <select id="fSector" name="sector">
+                      <option value="Residential">Residential</option>
+                      <option value="Hospitality & Hotels">Hospitality &amp; Hotels</option>
+                      <option value="Commercial & Corporate">Commercial &amp; Corporate</option>
+                      <option value="Healthcare & Institutional">Healthcare &amp; Institutional</option>
+                      <option value="Retail & Mixed-Use">Retail &amp; Mixed-Use</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="brf-row-2">
+                  <div class="brf-field">
+                    <label for="fLocation" data-i18n="brf.locationLabel">Project Location *</label>
+                    <input type="text" id="fLocation" name="location" required placeholder="e.g., Nairobi, Mombasa, Kisumu, Kampala, Kigali" />
+                  </div>
+                  <div class="brf-field">
+                    <label for="fTimeline" data-i18n="brf.timelineLabel">Estimated Target Timeline</label>
+                    <select id="fTimeline" name="timeline">
+                      <option value="Immediate (0–3 Months)">Immediate (0–3 Months)</option>
+                      <option value="Near-Term (3–6 Months)">Near-Term (3–6 Months)</option>
+                      <option value="Medium-Term (6–12 Months)">Medium-Term (6–12 Months)</option>
+                      <option value="Planning / Design Stage">Planning / Design Stage</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="brf-field">
+                  <label for="fNotes" data-i18n="brf.notesLabel">Project Scope Notes</label>
+                  <textarea id="fNotes" name="notes" rows="4" placeholder="Share approximate fit-out area (m²), unit/key/bed counts, or key specification requirements..."></textarea>
+                </div>
               </div>
 
-              <div class="form-error" id="formError"></div>
+              <!-- Group 3: Architectural Drawings / Finish Schedule Dropzone -->
+              <div class="brf-group brf-group-last">
+                <div class="brf-group-head">
+                  <span class="brf-group-num">03</span>
+                  <h2 data-i18n="brf.g3.title">Architectural Drawings / Finish Schedule</h2>
+                </div>
+                <div class="brf-dropzone" id="brfDropzone">
+                  <input type="file" id="fileInput" name="boq_file" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Upload architectural drawing or finish schedule" />
+                  <div class="brf-dropzone-inner">
+                    <strong id="fileLabel" data-i18n="brf.filePrompt">Drop architectural floorplan or BOQ here, or click to select</strong>
+                    <span id="fileHint" data-i18n="brf.fileHint">Supports JPEG, PNG, WebP, or PDF up to 8 MB</span>
+                  </div>
+                </div>
+                <div class="brf-file-badge" id="fileBadge" hidden>
+                  <span id="fileBadgeName">document.pdf</span>
+                  <button type="button" id="fileRemoveBtn" aria-label="Remove uploaded file" data-i18n="brf.fileRemove">Remove &times;</button>
+                </div>
+              </div>
 
-              <button type="submit" class="btn btn-dark" style="width:100%;" data-i18n="form.submitBtn">
-                Submit Project Brief to Firstline Interiors
+              <div class="form-error" id="formError" style="display:none;"></div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; min-height:50px;" data-i18n="brf.submitBtn">
+                Submit Project Brief &amp; BOQ Schedule &rarr;
               </button>
             </form>
           </div>
 
-          <div class="receipt-card" id="receiptCard">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <!-- Confirmation State -->
+          <div class="brf-receipt-card" id="receiptCard" style="display:none;">
+            <div class="brf-receipt-head">
               <div>
-                <span class="eyebrow" data-i18n="receipt.eyebrow">Brief Prepared Successfully</span>
-                <h3 style="font-size:1.35rem; text-transform:uppercase; margin-top:6px;" data-i18n="receipt.title">Firstline Interiors Project Brief</h3>
+                <span class="ed-kicker" data-i18n="brf.receipt.kicker">Brief Registered</span>
+                <h2 data-i18n="brf.receipt.title">Project Brief &amp; Specification Submittal</h2>
               </div>
-              <div style="text-align:right;">
-                <small style="display:block; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--slate);" data-i18n="receipt.refLabel">Reference</small>
-                <strong id="receiptRef" style="font-family:ui-monospace,monospace; font-size:0.84rem;">FLI-2026-0000</strong>
+              <div class="brf-receipt-ref-box">
+                <small data-i18n="brf.receipt.refLabel">Reference Code</small>
+                <strong id="receiptRef">FL-000000</strong>
               </div>
             </div>
-            <pre class="receipt-pre" id="receiptPreview"></pre>
-            <div class="receipt-actions">
-              <button type="button" class="btn btn-wa btn-sm" id="receiptWaBtn" data-i18n="receipt.waBtn">Send via WhatsApp</button>
-              <button type="button" class="btn btn-dark btn-sm" id="receiptCopyBtn" data-i18n="receipt.copyBtn">Copy Brief</button>
-              <button type="button" class="btn btn-outline btn-sm" id="receiptDownloadBtn" data-i18n="receipt.downloadBtn">Download .txt</button>
+            <pre class="receipt-pre" id="receiptPre"></pre>
+            <div class="brf-receipt-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="receiptWaBtn" data-i18n="brf.receipt.waBtn">Open Summary in WhatsApp</button>
+              <button type="button" class="btn btn-outline btn-sm" id="receiptCopyBtn" data-i18n="brf.receipt.copyBtn">Copy Summary</button>
+              <button type="button" class="btn btn-outline btn-sm" id="receiptDownloadBtn" data-i18n="brf.receipt.downloadBtn">Download .txt</button>
             </div>
-            <button type="button" id="receiptResetBtn" style="margin-top:16px; width:100%; font-size:0.78rem; color:var(--slate); text-decoration:underline;" data-i18n="receipt.resetBtn">
-              Edit or submit another BOQ inquiry
+            <button type="button" class="brf-reset-link" id="receiptResetBtn" data-i18n="brf.receipt.resetBtn">
+              Submit another architectural brief
             </button>
           </div>
         </div>
+
+        <!-- Right Column (5 cols, Sticky): Live BOQ Specification Schedule -->
+        <aside class="brf-schedule-col">
+          <div class="brf-schedule-card">
+            <div class="brf-schedule-head">
+              <div>
+                <span class="ed-kicker" data-i18n="brf.sched.kicker">Live Schedule</span>
+                <h2 data-i18n="brf.sched.title">Shortlisted Specifications (<span id="formBriefCount">0</span>)</h2>
+              </div>
+              <a href="/collections" class="brf-add-more-link" data-i18n="brf.sched.addMore">+ Add More Specifications</a>
+            </div>
+
+            <div id="scheduleTableWrap"></div>
+
+            <div class="brf-desk-footer">
+              <small data-i18n="brf.desk.label">Nairobi Specification Desk</small>
+              <div class="brf-desk-contacts">
+                <a href="tel:+254725366284">+254 725 366 284</a>
+                <a href="mailto:projects@firstlineinteriors.co.ke">projects@firstlineinteriors.co.ke</a>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="deskWaBtn" style="width:100%;" data-i18n="brf.desk.waBtn">
+                Send Current Schedule via WhatsApp
+              </button>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-    <footer>
+  <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -426,152 +335,25 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal="specModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" style="padding:0; align-items:stretch; justify-content:stretch;">
-        <div class="img-box" style="width:100%; height:100%; min-height:300px;">
-          <img id="specModalImg" src="" alt="" onerror="this.style.opacity='0';" />
-          <span class="prod-badge" id="specModalBadge">Direct Factory Collection</span>
-          <span class="prod-sku-pill" id="specModalSku">SKU</span>
-        </div>
-      </div>
-      <div class="modal-body">
-        <div>
-          <span class="eyebrow" id="specModalCat">Collection Specification</span>
-          <h3 id="specModalTitle">Product Title</h3>
-          <p id="specModalDesc" style="font-size:0.84rem; color:var(--slate); margin-bottom:14px;"></p>
-          <div class="tag-row" id="specModalTags" style="margin-bottom:16px;"></div>
-          <div style="padding:14px; border-radius:var(--r-sm); background:var(--sand); border:1px solid var(--border);">
-            <div class="field" style="margin-bottom:10px;">
-              <label for="specCustomSku" id="specCustomSkuLabel">Specific SKU / Finish Code (Optional)</label>
-              <input type="text" id="specCustomSku" placeholder="e.g., Enter exact SKU or color code..." />
-            </div>
-            <div class="form-row" id="specDoorExtra" style="display:none;">
-              <div class="field" style="margin-bottom:0;">
-                <label for="specDoorDims">Opening Size (W &times; H mm)</label>
-                <input type="text" id="specDoorDims" placeholder="e.g., 900 × 2400 mm" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="specDoorQty">Estimated Qty</label>
-                <input type="number" id="specDoorQty" min="1" value="1" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="display:grid; gap:10px;">
-          <button type="button" class="btn btn-primary" id="specModalAddBtn" style="width:100%;">+ Add Specification to Project Brief</button>
-          <button type="button" class="btn btn-wa btn-sm" id="specModalWaBtn" style="width:100%;">Request White-Label Spec Sheet on WhatsApp</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="artModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal="artModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" id="artModalStage">
-        <div class="art-frame frame-yao-gold" id="artModalFrame" style="max-width:248px; padding:11px;">
-          <div id="artModalSvgHost" class="art-inner"></div>
-        </div>
-        <div id="artModalFrameMeta" style="margin-top:16px; font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; text-align:center;">
-          Yao Gold &middot; 0.8 cm &times; 3.5 cm
-        </div>
-      </div>
-      <div class="modal-body">
-        <div>
-          <span class="eyebrow" id="artModalSeries">Modern Wall Art</span>
-          <h3 id="artModalTitle">Artwork Series</h3>
-          <p id="artModalDesc" style="font-size:0.84rem; color:var(--slate); margin-bottom:15px;"></p>
-          <div class="field">
-            <label>01. Anodized Aluminum Frame Finish (0.8 cm &times; 3.5 cm)</label>
-            <div class="choice-row-3">
-              <button type="button" class="choice-btn active" data-mframe="yao-gold">Yao Gold<small>#C8A258</small></button>
-              <button type="button" class="choice-btn" data-mframe="dazzle-black">Dazzle Black<small>#1E1E1E</small></button>
-              <button type="button" class="choice-btn" data-mframe="rose-gold">Rose Gold<small>#C58F7D</small></button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="artSizeSelect">02. Gallery Dimensions</label>
-            <select id="artSizeSelect">
-              <option value="60×90 cm">60 &times; 90 cm (Standard Gallery)</option>
-              <option value="80×120 cm" selected>80 &times; 120 cm (Feature Wall)</option>
-              <option value="120×180 cm Oversized">120 &times; 180 cm (Oversized Statement)</option>
-              <option value="Diptych / Triptych Set">Diptych / Triptych Wall Set</option>
-            </select>
-          </div>
-          <label style="display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-radius:var(--r-sm); background:var(--sand); border:1px solid var(--border); font-size:0.8rem; cursor:pointer;">
-            <input type="checkbox" id="artLedToggle" style="margin-top:3px; accent-color:var(--terracotta);" />
-            <span><strong>Live Preview: Warm 3000K Indirect LED Backlight</strong><br /><small style="color:var(--slate);">Includes 220&ndash;240V / 50Hz Kenya-ready driver for ambient architectural wall-wash glow.</small></span>
-          </label>
-        </div>
-        <div style="display:grid; gap:10px;">
-          <div class="config-summary"><strong>Configured Specification:</strong> <span id="artConfigSummary"></span></div>
-          <button type="button" class="btn btn-primary" id="artModalAddBtn" style="width:100%;">+ Add Configured Artwork to Project Brief</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lookbook Lightbox">
-    <div class="lightbox-box">
-      <div class="lb-media img-box">
-        <img id="lbImg" src="" alt="" onerror="this.style.opacity='0';" />
-        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Space">&lsaquo;</button>
-        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Space">&rsaquo;</button>
-        <span class="lb-counter" id="lbCounter">1 / 6</span>
-      </div>
-      <div class="lb-side">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <span id="lbCat" style="font-family:var(--font-head); font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass); font-weight:700;"></span>
-            <button type="button" data-close-modal="lightboxModal" style="width:34px; height:34px; border-radius:50%; background:rgba(247,245,240,0.12); color:#fff; font-size:1.2rem;" aria-label="Close Lightbox">&times;</button>
-          </div>
-          <h3 id="lbTitle" style="font-size:1.35rem; text-transform:uppercase; margin-bottom:10px;"></h3>
-          <p id="lbDesc" style="font-size:0.86rem; color:rgba(247,245,240,0.8);"></p>
-        </div>
-        <div style="padding-top:20px; border-top:1px solid rgba(247,245,240,0.15); display:grid; gap:10px;">
-          <button type="button" class="btn btn-primary" id="lbSpecifyBtn" style="width:100%;">+ Specify This Look</button>
-          <small style="text-align:center; font-size:0.68rem; color:rgba(247,245,240,0.52);">Keyboard: &larr; / &rarr; to navigate &middot; ESC to close</small>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Brief">
+  <!-- BOQ Schedule Drawer -->
+  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Schedule">
     <div class="drawer-panel">
       <div class="drawer-head">
-        <div>
-          <span class="eyebrow">Firstline Interiors</span>
-          <h3 style="font-size:1.2rem; text-transform:uppercase; margin-top:4px;">Your Project Brief</h3>
-        </div>
-        <button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 10px;" aria-label="Close Brief">&times;</button>
+        <strong style="font-family:var(--font-head); text-transform:uppercase; letter-spacing:0.1em; font-size:0.86rem;" data-i18n="drawer.title">BOQ Specification Schedule</strong>
+        <button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 8px;" aria-label="Close">&times;</button>
       </div>
       <div class="drawer-body" id="drawerList"></div>
       <div class="drawer-foot">
-        <button type="button" class="btn btn-primary" id="drawerProceedBtn">Proceed to Project Brief &rarr;</button>
-        <button type="button" class="btn btn-wa btn-sm" id="drawerWaBtn">Send Brief via WhatsApp</button>
-        <button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn">Clear All Items</button>
+        <button type="button" class="btn btn-primary" id="drawerProceedBtn" style="width:100%;" data-i18n="col.proceedBrief">Proceed to Project Brief &rarr;</button>
+        <button type="button" class="btn btn-outline btn-sm" id="drawerWaBtn" style="width:100%;" data-i18n="drawer.waBtn">Send Schedule via WhatsApp</button>
+        <button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn" style="width:100%;" data-i18n="drawer.clearBtn">Clear Schedule</button>
       </div>
     </div>
   </div>
 
-  <a
-    href="https://wa.me/254725366284?text=Hello%20Firstline%20Interiors%2C%20I%20would%20like%20to%20request%20a%20turnkey%20Design%2C%20Supply%20%26%20Fix%20consultation."
-    target="_blank"
-    rel="noopener"
-    class="floating-wa"
-    aria-label="Chat with Firstline Interiors on WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75A12.75 12.75 0 0 0 16.01 28.8c7.06 0 12.8-5.74 12.8-12.8S23.07 3.2 16.01 3.2zm0 23.43c-1.99 0-3.93-.53-5.63-1.54l-.4-.24-3.96 1.04 1.06-3.86-.26-.41A10.56 10.56 0 0 1 5.38 16c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.51 1.11 7.51 3.12A10.56 10.56 0 0 1 26.64 16c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.31c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
-    </svg>
-    <span>WhatsApp Desk</span>
-  </a>
-
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot"></span>
-    <span id="toastMsg">Updated Project Brief</span>
+    <span id="toastMsg">Updated BOQ Schedule</span>
   </div>
 
   <script type="module" src="/scripts/app.js"></script>

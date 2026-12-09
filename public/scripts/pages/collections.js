@@ -1,27 +1,192 @@
 import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief, onBriefChange } from '../core/brief-store.js';
+import { t } from '../core/i18n.js';
 import {
+  COLLECTION_ORDER,
   closeModal,
   dispatchWhatsApp,
   esc,
-  initElementisMotion,
   openModal,
   showToast,
   state
 } from '../core/shared.js';
-import { CATALOGUES } from './collections-data.js';
 
-function getArtworkSVG(kind) {
-  if (kind === 'obsidian') {
-    return '<svg viewBox="0 0 180 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ob" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#292826"/><stop offset="100%" stop-color="#0D0C0B"/></linearGradient></defs><rect width="180" height="240" fill="url(#ob)"/><path d="M18 190 Q74 126 164 56" stroke="#C29B61" stroke-width="2.2" fill="none"/><path d="M24 210 Q86 150 162 96" stroke="#E8CA8C" stroke-width="1" opacity="0.55" fill="none"/><circle cx="130" cy="60" r="20" fill="none" stroke="#C29B61" stroke-width="1.2"/></svg>';
+const COLLECTION_META = [
+  {
+    name: 'Hospitality & Commercial',
+    subCount: 14,
+    fallbackImg: '/img/glass-architecture.jpg',
+    descKey: 'col.c1.desc',
+    defaultDesc: 'Contract furniture, lobby millwork & acoustic commercial finishes'
+  },
+  {
+    name: 'Wall Cladding & Ceilings',
+    subCount: 6,
+    fallbackImg: '/img/wood-joinery.jpg',
+    descKey: 'col.c2.desc',
+    defaultDesc: 'Architectural timber slats, fluted panels, acoustic baffles & feature surfaces'
+  },
+  {
+    name: 'Kitchens & Wardrobes',
+    subCount: 5,
+    fallbackImg: '/img/story-1.jpg',
+    descKey: 'col.c3.desc',
+    defaultDesc: 'Custom modular cabinetry, walk-in dressing systems & architectural hardware'
+  },
+  {
+    name: 'Porcelain & Tiles',
+    subCount: 8,
+    fallbackImg: '/img/living-room.jpg',
+    descKey: 'col.c4.desc',
+    defaultDesc: 'Large-format rectified porcelain slabs, technical floor tiles & glazed wall ceramics'
+  },
+  {
+    name: 'Doors',
+    subCount: 7,
+    fallbackImg: '/img/architectural-design.jpg',
+    descKey: 'col.c5.desc',
+    defaultDesc: 'Solid-core architectural timber doors, acoustic-rated assemblies & flush concealed frames'
+  },
+  {
+    name: 'Stone & Slabs',
+    subCount: 6,
+    fallbackImg: '/img/story-2.jpg',
+    descKey: 'col.c6.desc',
+    defaultDesc: 'Book-matched Marble, Granite, Quartzite, Travertine, Limestone & Onyx slabs'
+  },
+  {
+    name: 'Sanitary Ware & Bathroom',
+    subCount: 9,
+    fallbackImg: '/img/living-room.jpg',
+    descKey: 'col.c7.desc',
+    defaultDesc: 'Architectural basins, concealed cistern systems, freestanding tubs & PVD brassware'
+  },
+  {
+    name: 'Furniture',
+    subCount: 21,
+    fallbackImg: '/img/story-1.jpg',
+    descKey: 'col.c8.desc',
+    defaultDesc: 'Residential and contract seating, dining tables, occasional pieces & outdoor collections'
+  },
+  {
+    name: 'Decorative Lighting',
+    subCount: 11,
+    fallbackImg: '/img/glass-architecture.jpg',
+    descKey: 'col.c9.desc',
+    defaultDesc: 'Sculptural pendants, architectural chandeliers, wall sconces & hospitality luminaires'
+  },
+  {
+    name: 'Artwork & Wall Decor',
+    subCount: 7,
+    fallbackImg: '/img/wood-joinery.jpg',
+    descKey: 'col.c10.desc',
+    defaultDesc: 'Curated large-scale canvases, sculptural reliefs & bespoke wall installations'
   }
-  if (kind === 'horizon') {
-    return '<svg viewBox="0 0 180 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="240" fill="#F3EFE6"/><rect x="16" y="18" width="148" height="108" fill="#D5C8B2"/><circle cx="90" cy="72" r="28" fill="#A65A3E"/><path d="M16 146 L164 146 M16 170 L132 170 M16 194 L104 194" stroke="#1A1918" stroke-width="2.6"/></svg>';
+];
+
+let currentViewMode = 'overview';
+
+function tr(key, fallback) {
+  const val = t(key);
+  return val && val !== key ? val : fallback;
+}
+
+function updateUrlParams(collection, query) {
+  try {
+    const url = new URL(window.location.href);
+    if (collection && collection !== 'All Collections') {
+      url.searchParams.set('collection', collection);
+    } else {
+      url.searchParams.delete('collection');
+    }
+    if (query && query.trim()) {
+      url.searchParams.set('q', query.trim());
+    } else {
+      url.searchParams.delete('q');
+    }
+    window.history.replaceState({}, '', url.pathname + url.search);
+  } catch {}
+}
+
+function setLibraryMode(mode, opts = {}) {
+  currentViewMode = mode === 'matrix' ? 'matrix' : 'overview';
+  const overviewEl = document.getElementById('collectionOverview');
+  const matrixEl = document.getElementById('specMatrix');
+  const modeOverviewBtn = document.getElementById('modeOverviewBtn');
+  const modeMatrixBtn = document.getElementById('modeMatrixBtn');
+
+  if (overviewEl) overviewEl.hidden = currentViewMode !== 'overview';
+  if (matrixEl) matrixEl.hidden = currentViewMode !== 'matrix';
+
+  if (modeOverviewBtn) {
+    const active = currentViewMode === 'overview';
+    modeOverviewBtn.classList.toggle('is-active', active);
+    modeOverviewBtn.setAttribute('aria-selected', active ? 'true' : 'false');
   }
-  if (kind === 'botanical') {
-    return '<svg viewBox="0 0 180 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="240" fill="#EAE6DC"/><path d="M90 218 L90 50" stroke="#2B3530" stroke-width="2.4"/><path d="M90 156 C52 146 38 112 52 88 C74 96 88 124 90 156 Z" fill="#30493D"/><path d="M90 124 C128 114 142 80 128 56 C106 64 92 92 90 124 Z" fill="#C29B61"/><circle cx="90" cy="40" r="10" fill="#2B3530"/></svg>';
+  if (modeMatrixBtn) {
+    const active = currentViewMode === 'matrix';
+    modeMatrixBtn.classList.toggle('is-active', active);
+    modeMatrixBtn.setAttribute('aria-selected', active ? 'true' : 'false');
   }
-  return '<svg viewBox="0 0 180 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="240" fill="#F6F3EC"/><rect x="26" y="24" width="60" height="86" fill="#2B3530"/><rect x="94" y="64" width="60" height="86" fill="#C29B61"/><rect x="44" y="130" width="76" height="86" fill="#30493D" opacity="0.88"/><circle cx="122" cy="48" r="16" fill="#1A1918"/></svg>';
+
+  if (currentViewMode === 'overview') {
+    if (!opts.keepParams) updateUrlParams('', '');
+    renderCollectionOverview();
+  } else {
+    renderCatalogueTabs();
+    renderActiveCatalogue();
+  }
+}
+
+function getCollectionSampleImage(collName, fallbackImg) {
+  if (!state.apiLoaded || !Array.isArray(state.apiCatalog)) return fallbackImg;
+  const match = state.apiCatalog.find((row) => row.collection === collName && row.image_url);
+  return (match && match.image_url) ? match.image_url : fallbackImg;
+}
+
+function getCollectionStats(collName, defaultSubCount) {
+  if (!state.apiLoaded) {
+    return { skuCount: null, subCount: defaultSubCount };
+  }
+  const found = state.apiCollections.find((c) => c.name === collName);
+  const items = state.apiCatalog.filter((r) => r.collection === collName);
+  const subSet = new Set(items.map((r) => r.category).filter(Boolean));
+  return {
+    skuCount: found ? found.count : items.length,
+    subCount: subSet.size > 0 ? subSet.size : defaultSubCount
+  };
+}
+
+function renderCollectionOverview() {
+  const grid = document.getElementById('collectionOverviewGrid');
+  if (!grid) return;
+
+  const inspectText = tr('col.inspectCollection', 'Inspect Collection Specifications →');
+  const subLabel = tr('col.subCategories', 'sub-categories');
+
+  grid.innerHTML = COLLECTION_META.map((meta, idx) => {
+    const stats = getCollectionStats(meta.name, meta.subCount);
+    const thumb = getCollectionSampleImage(meta.name, meta.fallbackImg);
+    const skuBadge = stats.skuCount !== null ? stats.skuCount.toLocaleString('en-KE') + ' SKUs' : '';
+
+    return (
+      '<article class="col-plate" data-open-collection="' + esc(meta.name) + '" tabindex="0" role="button" aria-label="' + esc(meta.name) + '">' +
+        '<div class="col-plate-media">' +
+          '<img src="' + esc(thumb) + '" alt="' + esc(meta.name) + '" loading="lazy" onerror="this.src=\'' + esc(meta.fallbackImg) + '\'; this.onerror=null;" />' +
+          '<span class="col-plate-index">' + String(idx + 1).padStart(2, '0') + ' / 10</span>' +
+        '</div>' +
+        '<div class="col-plate-body">' +
+          '<div class="col-plate-meta">' +
+            '<span>' + esc(stats.subCount + ' ' + subLabel) + '</span>' +
+            (skuBadge ? '<span>' + esc(skuBadge) + '</span>' : '') +
+          '</div>' +
+          '<h2 class="col-plate-title">' + esc(meta.name) + '</h2>' +
+          '<p class="col-plate-desc">' + esc(tr(meta.descKey, meta.defaultDesc)) + '</p>' +
+          '<span class="col-plate-action">' + esc(inspectText) + '</span>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join('');
 }
 
 function renderCatalogueTabs() {
@@ -29,73 +194,72 @@ function renderCatalogueTabs() {
   const collBar = document.getElementById('catCollectionsBar');
   if (!tabsEl) return;
 
-  if (state.apiLoaded) {
+  if (!state.apiLoaded) {
     if (collBar) {
-      const totalCount = state.apiCatalog.length;
       let barHtml =
         '<button type="button" class="cat-coll-btn ' + (state.activeCollection === 'All Collections' ? 'active' : '') + '" data-api-coll="All Collections">' +
           '<span>All Collections</span>' +
-          '<span class="cat-coll-count">' + totalCount.toLocaleString('en-KE') + '</span>' +
         '</button>';
-
-      state.apiCollections.forEach((coll) => {
-        const active = state.activeCollection === coll.name;
+      COLLECTION_ORDER.forEach((name) => {
         barHtml +=
-          '<button type="button" class="cat-coll-btn ' + (active ? 'active' : '') + '" data-api-coll="' + esc(coll.name) + '">' +
-            '<span>' + esc(coll.name) + '</span>' +
-            '<span class="cat-coll-count">' + coll.count.toLocaleString('en-KE') + '</span>' +
+          '<button type="button" class="cat-coll-btn ' + (state.activeCollection === name ? 'active' : '') + '" data-api-coll="' + esc(name) + '">' +
+            '<span>' + esc(name) + '</span>' +
           '</button>';
       });
       collBar.innerHTML = barHtml;
       collBar.hidden = false;
     }
-
-    const activeItems = state.activeCollection === 'All Collections'
-      ? state.apiCatalog
-      : state.apiCatalog.filter((r) => r.collection === state.activeCollection);
-
-    const catCounts = new Map();
-    activeItems.forEach((r) => {
-      const c = r.category || 'General';
-      catCounts.set(c, (catCounts.get(c) || 0) + 1);
-    });
-    const cats = Array.from(catCounts.entries());
-
-    if (state.activeCategory !== 'all' && !catCounts.has(state.activeCategory)) {
-      state.activeCategory = 'all';
-    }
-
-    let html =
-      '<button type="button" class="cat-tab ' + (state.activeCategory === 'all' ? 'active' : '') + '" data-cat-tab="all" role="tab">' +
-        '<div class="cat-tab-meta"><span class="cat-tab-num">ALL</span><span class="cat-tab-pg">' + activeItems.length.toLocaleString('en-KE') + ' SKUs</span></div>' +
-        '<strong>All ' + esc(state.activeCollection === 'All Collections' ? 'Catalog' : state.activeCollection) + '</strong>' +
-      '</button>';
-
-    cats.forEach(([catName, count], idx) => {
-      const active = state.activeCategory === catName;
-      html +=
-        '<button type="button" class="cat-tab ' + (active ? 'active' : '') + '" data-cat-tab="' + esc(catName) + '" role="tab">' +
-          '<div class="cat-tab-meta"><span class="cat-tab-num">' + String(idx + 1).padStart(2, '0') + '</span><span class="cat-tab-pg">' + count.toLocaleString('en-KE') + ' SKUs</span></div>' +
-          '<strong>' + esc(catName) + '</strong>' +
-        '</button>';
-    });
-    tabsEl.innerHTML = html;
+    tabsEl.innerHTML = '';
     return;
   }
 
-  if (collBar) collBar.hidden = true;
+  if (collBar) {
+    const totalCount = state.apiCatalog.length;
+    let barHtml =
+      '<button type="button" class="cat-coll-btn ' + (state.activeCollection === 'All Collections' ? 'active' : '') + '" data-api-coll="All Collections">' +
+        '<span>' + esc(tr('col.allCollections', 'All Collections')) + '</span>' +
+        '<span class="cat-coll-count">' + totalCount.toLocaleString('en-KE') + '</span>' +
+      '</button>';
+
+    state.apiCollections.forEach((coll) => {
+      const active = state.activeCollection === coll.name;
+      barHtml +=
+        '<button type="button" class="cat-coll-btn ' + (active ? 'active' : '') + '" data-api-coll="' + esc(coll.name) + '">' +
+          '<span>' + esc(coll.name) + '</span>' +
+          '<span class="cat-coll-count">' + coll.count.toLocaleString('en-KE') + '</span>' +
+        '</button>';
+    });
+    collBar.innerHTML = barHtml;
+    collBar.hidden = false;
+  }
+
+  const activeItems = state.activeCollection === 'All Collections'
+    ? state.apiCatalog
+    : state.apiCatalog.filter((r) => r.collection === state.activeCollection);
+
+  const catCounts = new Map();
+  activeItems.forEach((r) => {
+    const c = r.category || 'General';
+    catCounts.set(c, (catCounts.get(c) || 0) + 1);
+  });
+  const cats = Array.from(catCounts.entries());
+
+  if (state.activeCategory !== 'all' && !catCounts.has(state.activeCategory)) {
+    state.activeCategory = 'all';
+  }
+
   let html =
     '<button type="button" class="cat-tab ' + (state.activeCategory === 'all' ? 'active' : '') + '" data-cat-tab="all" role="tab">' +
-      '<div class="cat-tab-meta"><span class="cat-tab-num">00</span><span class="cat-tab-pg">685+ Pgs</span></div>' +
-      '<strong>All 9 Collections</strong>' +
+      '<div class="cat-tab-meta"><span class="cat-tab-num">ALL</span><span class="cat-tab-pg">' + activeItems.length.toLocaleString('en-KE') + '</span></div>' +
+      '<strong>' + esc(tr('col.allCategories', 'All Categories')) + '</strong>' +
     '</button>';
 
-  CATALOGUES.forEach((cat) => {
-    const active = state.activeCategory === cat.id;
+  cats.forEach(([catName, count], idx) => {
+    const active = state.activeCategory === catName;
     html +=
-      '<button type="button" class="cat-tab ' + (active ? 'active' : '') + '" data-cat-tab="' + esc(cat.id) + '" role="tab">' +
-        '<div class="cat-tab-meta"><span class="cat-tab-num">' + esc(cat.num) + '</span><span class="cat-tab-pg">' + esc(cat.pages) + '</span></div>' +
-        '<strong>' + esc(cat.shortTitle) + '</strong>' +
+      '<button type="button" class="cat-tab ' + (active ? 'active' : '') + '" data-cat-tab="' + esc(catName) + '" role="tab">' +
+        '<div class="cat-tab-meta"><span class="cat-tab-num">' + String(idx + 1).padStart(2, '0') + '</span><span class="cat-tab-pg">' + count.toLocaleString('en-KE') + '</span></div>' +
+        '<strong>' + esc(catName) + '</strong>' +
       '</button>';
   });
   tabsEl.innerHTML = html;
@@ -110,197 +274,91 @@ function renderActiveCatalogue() {
   if (clearBtn) clearBtn.style.display = state.searchQuery ? 'inline-flex' : 'none';
   const q = state.searchQuery.trim().toLowerCase();
 
-  if (state.apiLoaded) {
-    const filtered = state.apiCatalog.filter((row) => {
-      if (state.activeCollection !== 'All Collections' && row.collection !== state.activeCollection) return false;
-      if (state.activeCategory !== 'all' && row.category !== state.activeCategory) return false;
-      if (q) {
-        const hay = [row.sku_code, row.collection, row.category, row.name, row.description, row.badge].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    const totalPages = Math.max(1, Math.ceil(filtered.length / state.apiPageSize));
-    if (state.apiPage > totalPages) state.apiPage = totalPages;
-    if (state.apiPage < 1) state.apiPage = 1;
-
-    const start = (state.apiPage - 1) * state.apiPageSize;
-    const pageRows = filtered.slice(start, start + state.apiPageSize);
-
-    if (countEl) {
-      countEl.textContent = filtered.length === 0
-        ? 'Showing 0 items'
-        : 'Showing ' + (start + 1) + '–' + (start + pageRows.length) + ' of ' + filtered.length.toLocaleString('en-KE') + ' catalog SKUs';
-    }
-
-    if (filtered.length === 0) {
-      stage.innerHTML = '<div style="padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching products found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch collection to browse all 7,955+ factory SKUs.</p></div>';
-      return;
-    }
-
-    const cardsHtml = pageRows.map((row) => {
-      const idx = state.apiCatalog.indexOf(row);
-      const briefLabel = '[' + (row.sku_code || 'SKU') + '] ' + (row.name || '');
-      const added = isInBrief(briefLabel);
-      const rate = Number(row.unit_price_kes || 0);
-      const priceText = rate > 0
-        ? 'KES ' + rate.toLocaleString('en-KE') + ' / ' + (row.unit || 'Unit')
-        : 'Quote on Brief · ' + (row.unit || 'Unit');
-      let tags = [];
-      try {
-        const parsed = JSON.parse(row.tags_json || '[]');
-        if (Array.isArray(parsed)) tags = parsed;
-      } catch {}
-
-      return (
-        '<article class="prod-card">' +
-          '<div class="prod-media img-box">' +
-            (row.image_url ? '<img src="' + esc(row.image_url) + '" alt="' + esc(row.name) + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' : '') +
-            '<span class="prod-badge">' + esc(row.badge || row.collection || '') + '</span>' +
-            '<span class="prod-sku-pill">' + esc(row.sku_code || '') + '</span>' +
-          '</div>' +
-          '<div class="prod-body">' +
-            '<div class="prod-cat-label">' + esc(row.collection || '') + ' · ' + esc(row.category || '') + '</div>' +
-            '<h4>' + esc(row.name || '') + '</h4>' +
-            '<p>' + esc(row.description || '') + '</p>' +
-            '<div class="tag-row">' +
-              tags.slice(0, 3).map((t) => '<span class="mini-tag">' + esc(t) + '</span>').join('') +
-            '</div>' +
-            '<span class="rate-pill ' + (rate > 0 ? 'rate-pill-priced' : '') + '">' + esc(priceText) + '</span>' +
-          '</div>' +
-          '<div class="prod-actions">' +
-            '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-dark') + '" data-toggle-brief="' + esc(briefLabel) + '">' +
-              (added ? 'In Brief &#10003;' : '+ Add to Brief') +
-            '</button>' +
-            '<button type="button" class="btn btn-sm btn-outline" data-open-api-spec="' + idx + '">Spec &amp; Config</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    const pagHtml = totalPages <= 1
-      ? ''
-      : '<div class="cat-pagination">' +
-          '<button type="button" class="btn btn-outline btn-sm" id="catPrevPageBtn" ' + (state.apiPage <= 1 ? 'disabled' : '') + '>&larr; Previous</button>' +
-          '<span style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Page ' + state.apiPage + ' of ' + totalPages + '</span>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="catNextPageBtn" ' + (state.apiPage >= totalPages ? 'disabled' : '') + '>Next &rarr;</button>' +
-        '</div>';
-
-    stage.innerHTML = '<div class="catalog-grid catalog-grid-4">' + cardsHtml + '</div>' + pagHtml;
+  if (!state.apiLoaded) {
+    if (countEl) countEl.textContent = 'Loading architectural specifications...';
+    stage.innerHTML = '<div style="padding:48px; text-align:center; border:1px solid var(--border); background:#fff;">Loading specification library...</div>';
     return;
   }
 
-  // Fallback static CATALOGUES
-  const activeCat = CATALOGUES.find((c) => c.id === state.activeCategory);
-
-  let subBarHtml = '';
-  if (activeCat) {
-    const subs = ['ALL', ...Array.from(new Set(activeCat.items.map((i) => i.sub)))];
-    if (!subs.includes(state.activeSubCategory)) state.activeSubCategory = 'ALL';
-    subBarHtml = '<div class="cat-sub-bar" style="margin-bottom:18px;">' + subs.map((s) => (
-      '<button type="button" class="cat-sub-chip ' + (state.activeSubCategory === s ? 'active' : '') + '" data-sub-chip="' + esc(s) + '">' + esc(s === 'ALL' ? 'All ' + activeCat.shortTitle : s) + '</button>'
-    )).join('') + '</div>';
-  } else {
-    state.activeSubCategory = 'ALL';
-  }
-
-  let specMountHtml = '';
-  if (activeCat && activeCat.isArt) {
-    specMountHtml =
-      '<div class="frame-bar">' +
-        '<div>' +
-          '<span class="eyebrow">Live 3000K Aluminum Profile Switcher</span>' +
-          '<h3 style="font-size:1.08rem; text-transform:uppercase; margin-top:4px;">Preview Yao Gold, Dazzle Black &amp; Rose Gold Frames</h3>' +
-        '</div>' +
-        '<div class="frame-switchers">' +
-          '<button type="button" class="frame-btn ' + (state.activeFrame === 'yao-gold' ? 'active' : '') + '" data-frame="yao-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8CA8C,#9B7738);"></span><div><strong>Yao Gold</strong><small>Warm Brushed</small></div></button>' +
-          '<button type="button" class="frame-btn ' + (state.activeFrame === 'dazzle-black' ? 'active' : '') + '" data-frame="dazzle-black"><span class="swatch-dot" style="background:linear-gradient(135deg,#42403E,#0D0C0C);"></span><div><strong>Dazzle Black</strong><small>Matte Anodized</small></div></button>' +
-          '<button type="button" class="frame-btn ' + (state.activeFrame === 'rose-gold' ? 'active' : '') + '" data-frame="rose-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#ECC4B4,#965D4B);"></span><div><strong>Rose Gold</strong><small>Satin Champagne</small></div></button>' +
-        '</div>' +
-      '</div>';
-  } else if (activeCat && activeCat.specifier) {
-    specMountHtml =
-      '<div class="quick-spec-bar">' +
-        '<div class="quick-spec-title"><strong>' + esc(activeCat.specifier.label) + '</strong><span>Enter an exact code or select a series to add straight into your Project Brief.</span></div>' +
-        '<div class="quick-spec-fields">' +
-          '<input type="text" id="quickSkuInput" placeholder="' + esc(activeCat.specifier.skuPlaceholder) + '" aria-label="SKU Code" />' +
-          '<select id="quickSkuSeries" aria-label="Series Option">' +
-            activeCat.specifier.options.map((opt) => '<option value="' + esc(opt) + '">' + esc(opt) + '</option>').join('') +
-          '</select>' +
-          '<button type="button" class="btn btn-brass btn-sm" id="quickSkuAddBtn">+ Add SKU to Brief</button>' +
-        '</div>' +
-      '</div>';
-  }
-
-  const matched = [];
-  const catsToScan = activeCat ? [activeCat] : CATALOGUES;
-  catsToScan.forEach((cat) => {
-    cat.items.forEach((item, origIndex) => {
-      if (activeCat && state.activeSubCategory !== 'ALL' && item.sub !== state.activeSubCategory) return;
-      if (q) {
-        const haystack = [item.sku, item.title, item.badge, item.sub, item.desc, cat.shortTitle, ...(item.tags || [])].join(' ').toLowerCase();
-        if (!haystack.includes(q)) return;
-      }
-      matched.push({ cat, item, origIndex });
-    });
+  const filtered = state.apiCatalog.filter((row) => {
+    if (state.activeCollection !== 'All Collections' && row.collection !== state.activeCollection) return false;
+    if (state.activeCategory !== 'all' && row.category !== state.activeCategory) return false;
+    if (q) {
+      const hay = [row.sku_code, row.collection, row.category, row.name, row.description, row.badge].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
 
+  const batchSize = state.apiPageSize || 36;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / batchSize));
+  if (state.apiPage > totalPages) state.apiPage = totalPages;
+  if (state.apiPage < 1) state.apiPage = 1;
+
+  const end = state.apiPage * batchSize;
+  const pageRows = filtered.slice(0, end);
+
   if (countEl) {
-    countEl.textContent = 'Showing ' + matched.length + ' verified technical series';
+    countEl.textContent = filtered.length === 0
+      ? '0 specifications matched'
+      : 'Showing 1–' + pageRows.length + ' of ' + filtered.length.toLocaleString('en-KE') + ' specifications';
   }
 
-  if (matched.length === 0) {
-    stage.innerHTML = subBarHtml + specMountHtml + '<div style="padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching series found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch tabs to browse all collections.</p></div>';
+  if (filtered.length === 0) {
+    stage.innerHTML =
+      '<div style="padding:48px; text-align:center; background:#fff; border:1px solid var(--border);">' +
+        '<strong>No matching specifications found.</strong>' +
+        '<p style="font-size:0.86rem; color:var(--slate); margin-top:8px;">Clear your search query or switch collections to inspect all specifications.</p>' +
+      '</div>';
     return;
   }
 
-  const fallbackCards = matched.map(({ cat, item, origIndex }) => {
-    const label = cat.shortTitle + ' — ' + item.title + ' [' + item.sku + ']';
-    const added = isInBrief(label);
+  const rateOnReq = tr('col.rateOnRequest', 'Rate on Request');
+  const inspectLabel = tr('col.inspectSpec', 'Inspect Spec');
+  const addLabel = tr('col.addToSchedule', '+ Add to Schedule');
+  const addedLabel = tr('col.inSchedule', 'Scheduled ✓');
 
-    if (cat.isArt) {
-      return (
-        '<article class="prod-card">' +
-          '<div class="art-stage" data-open-art="' + esc(item.sku) + '">' +
-            '<div class="art-frame frame-' + esc(state.activeFrame) + '"><div class="art-inner">' + getArtworkSVG(item.artKind) + '</div></div>' +
-          '</div>' +
-          '<div class="prod-body">' +
-            '<div class="prod-cat-label">' + esc(cat.num + ' · ' + item.sub) + '</div>' +
-            '<h4>' + esc(item.title) + '</h4>' +
-            '<p>' + esc(item.desc) + '</p>' +
-            '<div class="tag-row"><span class="mini-tag">' + esc(item.sku) + '</span><span class="mini-tag">' + esc(item.badge) + '</span></div>' +
-          '</div>' +
-          '<div class="prod-actions">' +
-            '<button type="button" class="btn btn-sm btn-dark" data-open-art="' + esc(item.sku) + '">Configure + 3000K LED</button>' +
-            '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-outline') + '" data-toggle-brief="' + esc(label) + '">' + (added ? '&#10003;' : '+ Brief') + '</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }
+  const cardsHtml = pageRows.map((row) => {
+    const idx = state.apiCatalog.indexOf(row);
+    const briefLabel = '[' + (row.sku_code || 'SKU') + '] ' + (row.name || '');
+    const added = isInBrief(briefLabel);
+    const rate = Number(row.unit_price_kes || 0);
+    const priceText = rate > 0
+      ? 'KES ' + rate.toLocaleString('en-KE') + ' / ' + (row.unit || 'Unit')
+      : rateOnReq;
 
     return (
       '<article class="prod-card">' +
         '<div class="prod-media img-box">' +
-          '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' +
-          '<span class="prod-badge">' + esc(item.badge) + '</span>' +
-          '<span class="prod-sku-pill">' + esc(item.sku) + '</span>' +
+          (row.image_url ? '<img src="' + esc(row.image_url) + '" alt="' + esc(row.name) + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' : '') +
+          '<span class="prod-sku-pill">' + esc(row.sku_code || '') + '</span>' +
         '</div>' +
         '<div class="prod-body">' +
-          '<div class="prod-cat-label">' + esc(cat.num + ' · ' + cat.shortTitle + ' · ' + item.sub) + '</div>' +
-          '<h4>' + esc(item.title) + '</h4>' +
-          '<p>' + esc(item.desc) + '</p>' +
-          '<div class="tag-row">' + (item.tags || []).map((t) => '<span class="mini-tag">' + esc(t) + '</span>').join('') + '</div>' +
+          '<div class="prod-cat-label">' + esc(row.collection || '') + ' · ' + esc(row.category || '') + '</div>' +
+          '<h4>' + esc(row.name || '') + '</h4>' +
+          '<p>' + esc(row.description || '') + '</p>' +
+          '<div class="prod-rate">' + esc(priceText) + '</div>' +
         '</div>' +
         '<div class="prod-actions">' +
-          '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-dark') + '" data-toggle-brief="' + esc(label) + '">' + (added ? 'In Brief &#10003;' : '+ Add to Brief') + '</button>' +
-          '<button type="button" class="btn btn-sm btn-outline" data-open-spec="' + esc(cat.id) + ':' + origIndex + '">Spec &amp; Config</button>' +
+          '<button type="button" class="btn btn-sm btn-outline" data-open-api-spec="' + idx + '">' + esc(inspectLabel) + '</button>' +
+          '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-primary') + '" data-toggle-brief="' + esc(briefLabel) + '">' +
+            esc(added ? addedLabel : addLabel) +
+          '</button>' +
         '</div>' +
       '</article>'
     );
   }).join('');
 
-  stage.innerHTML = subBarHtml + specMountHtml + '<div class="catalog-grid catalog-grid-4">' + fallbackCards + '</div>';
+  const remaining = filtered.length - pageRows.length;
+  const loadMoreHtml = remaining > 0
+    ? '<div class="cat-pagination">' +
+        '<button type="button" class="btn btn-outline" id="catLoadMoreBtn">' +
+          esc(tr('col.loadMore', 'Load More Specifications')) + ' (' + Math.min(batchSize, remaining) + ' of ' + remaining.toLocaleString('en-KE') + ' remaining)' +
+        '</button>' +
+      '</div>'
+    : '';
+
+  stage.innerHTML = '<div class="catalog-grid-4">' + cardsHtml + '</div>' + loadMoreHtml;
 }
 
 function openApiSpecModal(idx) {
@@ -310,128 +368,98 @@ function openApiSpecModal(idx) {
   state.activeSpecItem = item;
   state.activeSpecLabel = '[' + (item.sku_code || 'SKU') + '] ' + (item.name || '');
 
-  const preview = document.getElementById('specModalPreview');
-  preview.classList.remove('dark-stage');
-  preview.innerHTML =
-    '<div class="img-box" style="width:100%; aspect-ratio:4/3; border-radius:var(--r-md);">' +
-      (item.image_url ? '<img src="' + esc(item.image_url) + '" alt="' + esc(item.name) + '" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' : '') +
-    '</div>' +
-    '<div style="width:100%; margin-top:14px; font-size:0.78rem; color:var(--slate);">' +
-      '<strong>SKU:</strong> ' + esc(item.sku_code) + ' &nbsp;|&nbsp; <strong>Collection:</strong> ' + esc(item.collection) +
-    '</div>';
+  const imgEl = document.getElementById('specModalImg');
+  if (imgEl) {
+    imgEl.style.opacity = '1';
+    imgEl.src = item.image_url || '/img/architectural-design.jpg';
+    imgEl.alt = item.name || 'Specification preview';
+  }
 
-  document.getElementById('specModalBadge').textContent = item.collection + ' · ' + item.category;
-  document.getElementById('specModalTitle').textContent = item.name;
-  document.getElementById('specModalDesc').textContent = item.description || '';
-  document.getElementById('specConfigControls').style.display = 'none';
+  const badgeEl = document.getElementById('specModalBadge');
+  const titleEl = document.getElementById('specModalTitle');
+  const descEl = document.getElementById('specModalDesc');
+  const tColl = document.getElementById('specTableCollection');
+  const tCat = document.getElementById('specTableCategory');
+  const tSku = document.getElementById('specTableSku');
+  const tRate = document.getElementById('specTableRate');
+  const qtyEl = document.getElementById('specModalQty');
+  const customEl = document.getElementById('specCustomSku');
+
+  if (badgeEl) badgeEl.textContent = tr('col.modal.kicker', 'Architectural Tear-Sheet');
+  if (titleEl) titleEl.textContent = item.name || '';
+  if (descEl) descEl.textContent = item.description || '';
+  if (tColl) tColl.textContent = item.collection || '-';
+  if (tCat) tCat.textContent = item.category || '-';
+  if (tSku) tSku.textContent = item.sku_code || '-';
 
   const rate = Number(item.unit_price_kes || 0);
-  const priceLine = rate > 0
-    ? 'Indicative Rate: KES ' + rate.toLocaleString('en-KE') + ' / ' + (item.unit || 'Unit')
-    : 'Quote on Brief (' + (item.unit || 'Unit') + ')';
-  document.getElementById('specModalSummary').textContent = 'Configured Spec: ' + state.activeSpecLabel + ' — ' + priceLine;
-  openModal('specModal');
-}
-
-function openSpecModal(catId, itemIdx) {
-  const cat = CATALOGUES.find((c) => c.id === catId);
-  const item = cat && cat.items[itemIdx];
-  if (!cat || !item) return;
-
-  state.activeSpecItem = item;
-  state.activeSpecLabel = cat.shortTitle + ' — ' + item.title + ' [' + item.sku + ']';
-
-  const preview = document.getElementById('specModalPreview');
-  preview.classList.remove('dark-stage');
-  preview.innerHTML =
-    '<div class="img-box" style="width:100%; aspect-ratio:4/3; border-radius:var(--r-md);">' +
-      '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' +
-    '</div>' +
-    '<div style="width:100%; margin-top:14px; font-size:0.78rem; color:var(--slate);">' +
-      '<strong>SKU:</strong> ' + esc(item.sku) + ' &nbsp;|&nbsp; <strong>Collection:</strong> ' + esc(cat.shortTitle) +
-    '</div>';
-
-  document.getElementById('specModalBadge').textContent = item.badge;
-  document.getElementById('specModalTitle').textContent = item.title;
-  document.getElementById('specModalDesc').textContent = item.desc;
-
-  const controls = document.getElementById('specConfigControls');
-  controls.style.display = item.configurable ? 'block' : 'none';
-  if (item.configurable) {
-    const updateCfg = () => {
-      const h = document.getElementById('cfgHeight').value;
-      const f = document.getElementById('cfgFinish').value;
-      const g = document.getElementById('cfgGlass').value;
-      state.activeSpecLabel = cat.shortTitle + ' — ' + item.title + ' [' + item.sku + '] (' + h + ', ' + f + ', ' + g + ')';
-      document.getElementById('specModalSummary').textContent = 'Configured Spec: ' + state.activeSpecLabel;
-    };
-    document.getElementById('cfgHeight').onchange = updateCfg;
-    document.getElementById('cfgFinish').onchange = updateCfg;
-    document.getElementById('cfgGlass').onchange = updateCfg;
-    updateCfg();
-  } else {
-    document.getElementById('specModalSummary').textContent = 'Configured Spec: ' + state.activeSpecLabel;
+  if (tRate) {
+    tRate.textContent = rate > 0
+      ? 'KES ' + rate.toLocaleString('en-KE') + ' / ' + (item.unit || 'Unit')
+      : tr('col.rateOnRequest', 'Rate on Request');
   }
+  if (qtyEl) qtyEl.value = '1';
+  if (customEl) customEl.value = '';
 
   openModal('specModal');
-}
-
-function updateArtModalPreview() {
-  if (!state.activeArtItem) return;
-  const preview = document.getElementById('artModalPreview');
-  const frameEl = document.getElementById('modalArtFrame');
-  if (preview) preview.classList.toggle('dark-stage', state.artLedOn);
-  if (frameEl) {
-    frameEl.className = 'art-frame frame-' + state.activeFrame + (state.artLedOn ? ' led-glow' : '');
-  }
-  const size = document.getElementById('artSizeSelect').value;
-  const fName = state.activeFrame === 'yao-gold' ? 'Yao Gold' : state.activeFrame === 'dazzle-black' ? 'Dazzle Black' : 'Rose Gold';
-  document.getElementById('artModalSummary').textContent =
-    state.activeArtItem.title + ' [' + state.activeArtItem.sku + '] — ' + fName + ', ' + size + ', ' + (state.artLedOn ? '3000K LED Backlight ON' : 'Standard Ambient');
-}
-
-function openArtModal(sku) {
-  const artCat = CATALOGUES.find((c) => c.isArt);
-  const item = artCat && artCat.items.find((a) => a.sku === sku);
-  if (!item) return;
-
-  state.activeArtItem = item;
-  state.artLedOn = false;
-
-  document.getElementById('artModalTitle').textContent = item.title;
-  document.getElementById('artModalDesc').textContent = item.desc;
-  document.getElementById('artModalInner').innerHTML = getArtworkSVG(item.artKind);
-  const led = document.getElementById('artLedToggle');
-  if (led) led.checked = false;
-  document.querySelectorAll('#artModalFrameBtns .frame-btn').forEach((b) => {
-    b.classList.toggle('active', b.getAttribute('data-modal-frame') === state.activeFrame);
-  });
-
-  updateArtModalPreview();
-  openModal('artModal');
 }
 
 export async function initCollectionsPage() {
+  let initialCollection = '';
+  let initialQuery = '';
   try {
-    const qColl = new URLSearchParams(window.location.search).get('collection');
-    if (qColl && qColl.trim()) {
-      state.activeCollection = qColl.trim();
-    }
+    const params = new URLSearchParams(window.location.search);
+    initialCollection = (params.get('collection') || '').trim();
+    initialQuery = (params.get('q') || '').trim();
   } catch {}
 
-  renderCatalogueTabs();
-  renderActiveCatalogue();
+  if (initialCollection) state.activeCollection = initialCollection;
+  if (initialQuery) state.searchQuery = initialQuery;
 
-  onBriefChange(() => renderActiveCatalogue());
+  const searchInput = document.getElementById('catSearchInput');
+  if (searchInput && initialQuery) {
+    searchInput.value = initialQuery;
+  }
+
+  const startInMatrix = Boolean(initialCollection || initialQuery);
+  setLibraryMode(startInMatrix ? 'matrix' : 'overview', { keepParams: true });
+
+  onBriefChange(() => {
+    if (currentViewMode === 'matrix') renderActiveCatalogue();
+  });
 
   document.addEventListener('click', (e) => {
     const target = e.target;
+
+    const plate = target.closest('[data-open-collection]');
+    if (plate) {
+      const collName = plate.getAttribute('data-open-collection');
+      state.activeCollection = collName;
+      state.activeCategory = 'all';
+      state.apiPage = 1;
+      updateUrlParams(collName, state.searchQuery);
+      setLibraryMode('matrix', { keepParams: true });
+      const rail = document.getElementById('specMatrix');
+      if (rail) rail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const modeBtn = target.closest('[data-col-mode]');
+    if (modeBtn) {
+      const mode = modeBtn.getAttribute('data-col-mode');
+      if (mode === 'matrix' && !state.activeCollection) {
+        state.activeCollection = 'All Collections';
+      }
+      setLibraryMode(mode);
+      return;
+    }
 
     const apiCollBtn = target.closest('[data-api-coll]');
     if (apiCollBtn) {
       state.activeCollection = apiCollBtn.getAttribute('data-api-coll');
       state.activeCategory = 'all';
       state.apiPage = 1;
+      updateUrlParams(state.activeCollection, state.searchQuery);
       renderCatalogueTabs();
       renderActiveCatalogue();
       return;
@@ -440,89 +468,52 @@ export async function initCollectionsPage() {
     const catTab = target.closest('[data-cat-tab]');
     if (catTab) {
       state.activeCategory = catTab.getAttribute('data-cat-tab');
-      state.activeSubCategory = 'ALL';
       state.apiPage = 1;
       renderCatalogueTabs();
       renderActiveCatalogue();
       return;
     }
 
-    const subChip = target.closest('[data-sub-chip]');
-    if (subChip) {
-      state.activeSubCategory = subChip.getAttribute('data-sub-chip');
-      renderActiveCatalogue();
-      return;
-    }
-
-    const frameBtn = target.closest('[data-frame]');
-    if (frameBtn) {
-      state.activeFrame = frameBtn.getAttribute('data-frame');
-      renderActiveCatalogue();
-      return;
-    }
-
-    const modalFrameBtn = target.closest('[data-modal-frame]');
-    if (modalFrameBtn) {
-      state.activeFrame = modalFrameBtn.getAttribute('data-modal-frame');
-      document.querySelectorAll('#artModalFrameBtns .frame-btn').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-modal-frame') === state.activeFrame);
-      });
-      updateArtModalPreview();
-      return;
-    }
-
-    const openApiSpecBtn = target.closest('[data-open-api-spec]');
-    if (openApiSpecBtn) {
-      openApiSpecModal(Number(openApiSpecBtn.getAttribute('data-open-api-spec')));
-      return;
-    }
-
-    const openSpecBtn = target.closest('[data-open-spec]');
-    if (openSpecBtn) {
-      const parts = openSpecBtn.getAttribute('data-open-spec').split(':');
-      openSpecModal(parts[0], Number(parts[1]));
-      return;
-    }
-
-    const openArtBtn = target.closest('[data-open-art]');
-    if (openArtBtn) {
-      openArtModal(openArtBtn.getAttribute('data-open-art'));
-      return;
-    }
-
-    if (target.id === 'quickSkuAddBtn') {
-      const sku = (document.getElementById('quickSkuInput').value || '').trim();
-      const series = document.getElementById('quickSkuSeries').value;
-      if (!sku) {
-        showToast('Enter a SKU / Page code first (e.g., 195-12 or H-406).');
-        document.getElementById('quickSkuInput').focus();
-        return;
-      }
-      addBriefItem(series + ' — SKU: ' + sku);
-      document.getElementById('quickSkuInput').value = '';
-      return;
-    }
-
-    if (target.id === 'catPrevPageBtn') {
-      state.apiPage = Math.max(1, state.apiPage - 1);
-      renderActiveCatalogue();
-      const hub = document.getElementById('catalog');
-      if (hub) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    if (target.id === 'catNextPageBtn') {
+    const loadMoreBtn = target.closest('#catLoadMoreBtn');
+    if (loadMoreBtn) {
       state.apiPage += 1;
       renderActiveCatalogue();
-      const hub = document.getElementById('catalog');
-      if (hub) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const apiSpecBtn = target.closest('[data-open-api-spec]');
+    if (apiSpecBtn) {
+      openApiSpecModal(Number(apiSpecBtn.getAttribute('data-open-api-spec')));
     }
   });
 
-  const searchInput = document.getElementById('catSearchInput');
+  const backBtn = document.getElementById('backToOverviewBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      state.activeCollection = 'All Collections';
+      state.activeCategory = 'all';
+      state.apiPage = 1;
+      setLibraryMode('overview');
+    });
+  }
+
+  const enterFullBtn = document.getElementById('enterFullMatrixBtn');
+  if (enterFullBtn) {
+    enterFullBtn.addEventListener('click', () => {
+      state.activeCollection = 'All Collections';
+      state.activeCategory = 'all';
+      state.apiPage = 1;
+      setLibraryMode('matrix');
+      const rail = document.getElementById('specMatrix');
+      if (rail) rail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       state.apiPage = 1;
+      updateUrlParams(state.activeCollection, state.searchQuery);
       renderActiveCatalogue();
     });
   }
@@ -531,27 +522,22 @@ export async function initCollectionsPage() {
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       state.searchQuery = '';
-      state.apiPage = 1;
       if (searchInput) searchInput.value = '';
+      state.apiPage = 1;
+      updateUrlParams(state.activeCollection, '');
       renderActiveCatalogue();
-    });
-  }
-
-  const catWaBtn = document.getElementById('catWaSpecBtn');
-  if (catWaBtn) {
-    catWaBtn.addEventListener('click', () => {
-      const activeCat = CATALOGUES.find((c) => c.id === state.activeCategory);
-      const colName = state.apiLoaded
-        ? state.activeCollection + (state.activeCategory !== 'all' ? ' — ' + state.activeCategory : '')
-        : (activeCat ? activeCat.shortTitle : 'All 10 Collections');
-      dispatchWhatsApp('Hello Firstline Interiors, please share your white-labeled technical spec sheet for: ' + colName + '.');
     });
   }
 
   const specAddBtn = document.getElementById('specModalAddBtn');
   if (specAddBtn) {
     specAddBtn.addEventListener('click', () => {
-      if (state.activeSpecLabel) addBriefItem(state.activeSpecLabel);
+      const qty = Math.max(1, Number((document.getElementById('specModalQty') && document.getElementById('specModalQty').value) || 1));
+      const customNote = (document.getElementById('specCustomSku') && document.getElementById('specCustomSku').value.trim()) || '';
+      const qtySuffix = qty > 1 ? ' × ' + qty : '';
+      const noteSuffix = customNote ? ' (' + customNote + ')' : '';
+      const label = (state.activeSpecLabel || 'Architectural Specification') + qtySuffix + noteSuffix;
+      addBriefItem(label);
       closeModal('specModal');
     });
   }
@@ -559,36 +545,34 @@ export async function initCollectionsPage() {
   const specWaBtn = document.getElementById('specModalWaBtn');
   if (specWaBtn) {
     specWaBtn.addEventListener('click', () => {
-      dispatchWhatsApp('Hello Firstline Interiors, please share the white-labeled spec sheet & quotation for:\n' + (state.activeSpecLabel || 'Selected Catalog Item'));
+      dispatchWhatsApp(
+        '*FIRSTLINE INTERIORS — SPECIFICATION TEAR-SHEET REQUEST*\nSpecification: ' +
+        (state.activeSpecLabel || 'Direct Factory Collection') +
+        '\nPlease provide trade availability and project pricing.'
+      );
     });
   }
 
-  const artLed = document.getElementById('artLedToggle');
-  if (artLed) {
-    artLed.addEventListener('change', (e) => {
-      state.artLedOn = e.target.checked;
-      updateArtModalPreview();
-    });
-  }
-  const artSize = document.getElementById('artSizeSelect');
-  if (artSize) artSize.addEventListener('change', updateArtModalPreview);
-
-  const artAddBtn = document.getElementById('artModalAddBtn');
-  if (artAddBtn) {
-    artAddBtn.addEventListener('click', () => {
-      if (!state.activeArtItem) return;
-      const size = document.getElementById('artSizeSelect').value;
-      const fName = state.activeFrame === 'yao-gold' ? 'Yao Gold' : state.activeFrame === 'dazzle-black' ? 'Dazzle Black' : 'Rose Gold';
-      const label = 'Modern Wall Art — ' + state.activeArtItem.title + ' [' + state.activeArtItem.sku + '] (' + fName + ', ' + size + ', ' + (state.artLedOn ? '3000K LED' : 'Standard') + ')';
-      addBriefItem(label);
-      closeModal('artModal');
+  const catWaBtn = document.getElementById('catWaSpecBtn');
+  if (catWaBtn) {
+    catWaBtn.addEventListener('click', () => {
+      dispatchWhatsApp(
+        '*FIRSTLINE INTERIORS — COLLECTION SPECIFICATION REQUEST*\nCollection: ' +
+        state.activeCollection +
+        '\nPlease share factory availability and BOQ pricing.'
+      );
     });
   }
 
-  await fetchCatalog();
-  if (state.apiLoaded) {
-    renderCatalogueTabs();
-    renderActiveCatalogue();
-    initElementisMotion();
+  const loaded = await fetchCatalog();
+  if (loaded) {
+    if (currentViewMode === 'overview') {
+      renderCollectionOverview();
+    } else {
+      renderCatalogueTabs();
+      renderActiveCatalogue();
+    }
+  } else {
+    showToast('Unable to load live specification catalog.');
   }
 }

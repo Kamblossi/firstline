@@ -1,262 +1,397 @@
     /* =========================================================================
-       8. 4-SECTOR TIMELINE & MIXED-CONTAINER ESTIMATOR (#estimator)
+       BRIEF: ARCHITECTURAL CONSULTATION & BOQ SCHEDULE WORKSPACE
        ========================================================================= */
-    .estimator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
-    .boq-rate-panel { margin-top: 24px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
-    .boq-rate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
-    .boq-rate-card { padding: 14px; border: 1px solid var(--border); border-radius: var(--r-sm); background: #fff; }
-    .boq-rate-card strong { display: block; color: var(--charcoal); font-size: .82rem; }
-    .boq-rate-card small { display: block; color: var(--slate); margin-top: 3px; }
-    .boq-rate-card .rate-price { color: var(--terracotta); font-weight: 700; margin: 8px 0; }
-    .est-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .est-output {
-      background: var(--charcoal);
+    .brf-hero {
+      background: #1E2521;
       color: var(--alabaster);
-      border-radius: var(--r-lg);
-      padding: 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-xl);
+      padding: 136px 0 72px;
+      border-bottom: 1px solid rgba(209, 204, 191, 0.14);
     }
-    .control-block { margin-bottom: 20px; }
-    .control-label { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-head); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 11px; }
-    .area-val { font-family: var(--font-head); font-size: 1.6rem; color: var(--terracotta); font-weight: 800; }
-    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .choice-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .choice-btn {
-      padding: 12px 10px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border);
+    .brf-hero-inner {
+      max-width: 820px;
+    }
+    .brf-hero-title {
+      margin-top: 16px;
+      font-size: clamp(2rem, 3.8vw, 3.3rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--alabaster);
+    }
+    .brf-hero-desc {
+      margin-top: 18px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(209, 204, 191, 0.84);
+      max-width: 640px;
+    }
+
+    .brf-workspace {
       background: var(--alabaster);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-align: center;
-      transition: all 0.2s ease;
+      padding: 84px 0 112px;
     }
-    .choice-btn small { display: block; font-size: 0.64rem; font-weight: 400; color: var(--slate); margin-top: 2px; }
-    .choice-btn.active { background: var(--charcoal); color: var(--alabaster); border-color: var(--charcoal); }
-    .choice-btn.active small { color: rgba(247, 245, 240, 0.75); }
-    .choice-btn.active-terra { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
-    .choice-btn.active-terra small { color: rgba(255, 255, 255, 0.86); }
-
-    input[type="range"] { width: 100%; height: 6px; accent-color: var(--terracotta); cursor: pointer; }
-    .preset-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 0.72rem; color: var(--slate); }
-    .preset-chip { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--sand); font-size: 0.7rem; font-weight: 600; }
-    .preset-chip:hover { border-color: var(--charcoal); }
-
-    .est-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
-    .est-kpi { padding: 15px; border-radius: var(--r-sm); background: rgba(247, 245, 240, 0.06); border: 1px solid rgba(247, 245, 240, 0.13); }
-    .est-kpi small { display: block; font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(247, 245, 240, 0.65); }
-    .est-kpi strong { display: block; font-family: var(--font-head); font-size: 1.32rem; color: var(--brass); margin-top: 4px; }
-    .t-bars { display: grid; gap: 13px; margin-bottom: 24px; }
-    .t-head { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 5px; color: rgba(247, 245, 240, 0.86); }
-    .t-track { height: 4px; border-radius: 0; background: rgba(209, 204, 191, 0.16); overflow: hidden; }
-    .t-fill { height: 100%; border-radius: 0; transition: width 0.4s var(--ease); }
-
-    /* =========================================================================
-       9. VIP CHINA SOURCING TOUR BANNER & BOQ INQUIRY DESK (#contact)
-       ========================================================================= */
-    .tour-card {
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      background: var(--charcoal);
-      color: var(--alabaster);
-      border: 1px solid rgba(194, 155, 97, 0.36);
+    .brf-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      box-shadow: var(--shadow-xl);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 44px;
+      align-items: start;
     }
-    .tour-body { padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-    .tour-body h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); text-transform: uppercase; letter-spacing: 0.02em; }
-    .tour-body p { font-size: 0.9rem; color: rgba(247, 245, 240, 0.82); }
-    .tour-note {
-      padding: 13px 16px;
-      border-radius: var(--r-sm);
-      background: rgba(247, 245, 240, 0.06);
-      border-left: 3px solid var(--brass);
-      font-size: 0.8rem;
-      color: rgba(247, 245, 240, 0.88);
-    }
-    .tour-media { min-height: 290px; }
 
-    .inquiry-grid { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 28px; align-items: start; }
-    .desk-card {
-      background: var(--charcoal);
-      color: var(--alabaster);
-      border-radius: var(--r-lg);
-      padding: 36px 32px;
+    /* Left Column: Form */
+    .brf-form-card,
+    .brf-receipt-card {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+      padding: 36px;
+    }
+    .brf-group {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brf-group-last {
+      border-bottom: none;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+    }
+    .brf-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brf-group-num {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--moss);
+    }
+    .brf-group-head h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .brf-row-2 {
       display: grid;
-      gap: 22px;
-      border: 1px solid rgba(194, 155, 97, 0.34);
-      box-shadow: var(--shadow-md);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
     }
-
-    /* Prominent Centered Stacked Executive Logo on Consultation Desk */
-    .stacked-logo {
+    .brf-field {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 26px 18px;
-      border-radius: var(--r-md);
-      background: var(--forest-deep);
-      border: 1px solid rgba(209, 204, 191, 0.25);
-    }
-    .stacked-logo-mark {
-      width: 92px; height: 92px;
-      border-radius: var(--r-md);
-      background: var(--forest);
-      padding: 7px;
-      display: grid;
-      place-items: center;
+      gap: 7px;
       margin-bottom: 16px;
-      overflow: hidden;
     }
-    .stacked-logo-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
-    .stacked-logo .sl-main {
-      font-family: var(--font-head);
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--alabaster);
-      line-height: 1.1;
-      margin-right: -0.26em;
+    .brf-row-2 .brf-field {
+      margin-bottom: 0;
     }
-    .stacked-logo .sl-sub {
+    .brf-field label {
       font-family: var(--font-head);
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.44em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brass);
-      margin-top: 7px;
-      margin-right: -0.44em;
+      color: var(--slate);
     }
-    .stacked-logo .sl-tagline {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(247, 245, 240, 0.11);
+    .brf-field input,
+    .brf-field select,
+    .brf-field textarea {
       width: 100%;
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(247, 245, 240, 0.68);
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+      background: var(--alabaster);
+      color: var(--forest);
+      font-size: 0.88rem;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .brf-field input:focus,
+    .brf-field select:focus,
+    .brf-field textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #fff;
     }
 
-    .desk-list { display: grid; gap: 15px; padding-top: 18px; border-top: 1px solid rgba(247, 245, 240, 0.14); }
-    .desk-item small { display: block; font-family: var(--font-head); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 3px; }
-    .desk-item strong { font-size: 0.91rem; font-weight: 500; }
-    .desk-phones { display: grid; gap: 6px; margin-top: 4px; }
-    .desk-phone-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      background: rgba(247, 245, 240, 0.05);
-      border: 1px solid rgba(247, 245, 240, 0.1);
-      font-size: 0.85rem;
+    /* Dropzone */
+    .brf-dropzone {
+      position: relative;
+      border: 1px dashed var(--border-strong);
+      border-radius: 0;
+      background: var(--alabaster);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
     }
-    .desk-phone-row a:hover { color: var(--brass); }
-    .wa-mini {
+    .brf-dropzone:hover,
+    .brf-dropzone.is-dragover {
+      border-color: var(--forest);
+      background: #EDEAE2;
+    }
+    .brf-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .brf-dropzone-inner strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .brf-dropzone-inner span {
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+    .brf-file-badge {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #EDEAE2;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--forest);
+    }
+    .brf-file-badge button {
       font-family: var(--font-head);
-      font-size: 0.6rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--moss);
+      font-weight: 600;
+    }
+
+    .form-error {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: #F4ECE8;
+      border: 1px solid #9E523B;
+      color: #6B2E1E;
+      font-size: 0.84rem;
+    }
+
+    /* Receipt State */
+    .brf-receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brf-receipt-head h2 {
+      margin-top: 8px;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--forest);
+    }
+    .brf-receipt-ref-box {
+      text-align: right;
+    }
+    .brf-receipt-ref-box small {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .brf-receipt-ref-box strong {
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+      color: var(--forest);
+    }
+    .receipt-pre {
+      margin: 20px 0;
+      padding: 18px;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--forest);
+    }
+    .brf-receipt-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brf-reset-link {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--slate);
+      text-decoration: underline;
+    }
+
+    /* Right Column (Sticky): Live BOQ Schedule */
+    .brf-schedule-col {
+      position: sticky;
+      top: 108px;
+    }
+    .brf-schedule-card {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+      padding: 28px;
+    }
+    .brf-schedule-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brf-schedule-head h2 {
+      margin-top: 6px;
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--forest);
+    }
+    .brf-add-more-link {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: var(--r-sm);
-      border: 1px solid rgba(209, 204, 191, 0.4);
-      background: transparent;
-      color: var(--stone);
+      color: var(--moss);
+      border-bottom: 1px solid var(--moss);
+      padding-bottom: 2px;
     }
-    .wa-mini:hover { background: var(--stone); color: var(--forest) !important; }
 
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 34px;
-      box-shadow: var(--shadow-sm);
-    }
-    .brief-box { padding: 14px 16px; border-radius: var(--r-sm); background: var(--sand); border: 1px solid var(--border); margin-bottom: 18px; }
-    .brief-box-head { display: flex; justify-content: space-between; font-family: var(--font-head); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .brief-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: var(--r-sm);
-      background: var(--charcoal);
-      color: var(--stone);
-      font-size: 0.71rem;
-      max-width: 100%;
-    }
-    .brief-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
-    .brief-chip button { color: var(--brass); font-size: 0.95rem; font-weight: 700; line-height: 1; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field { margin-bottom: 15px; }
-    .field label { display: block; font-family: var(--font-head); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 6px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--alabaster);
+    .brf-empty-schedule {
+      padding: 28px 0;
       font-size: 0.88rem;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--terracotta); background: #fff; }
-    .file-drop {
-      position: relative;
-      padding: 11px 14px;
-      border-radius: var(--r-sm);
-      border: 1px dashed var(--border-strong);
-      background: var(--alabaster);
-      font-size: 0.81rem;
+      line-height: 1.65;
       color: var(--slate);
-      cursor: pointer;
+      border-bottom: 1px solid var(--border);
     }
-    .file-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .form-error {
-      display: none;
-      padding: 12px 14px;
-      border-radius: var(--r-sm);
-      background: rgba(166, 90, 62, 0.12);
-      border: 1px solid rgba(166, 90, 62, 0.4);
-      color: var(--terracotta-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 15px;
+    .brf-sched-list {
+      display: flex;
+      flex-direction: column;
     }
-
-    .receipt-card { display: none; background: var(--surface); border: 2px solid var(--brass); border-radius: var(--r-lg); padding: 32px; box-shadow: var(--shadow-md); }
-    .receipt-pre {
-      background: var(--sand);
+    .brf-sched-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brf-sched-thumb {
+      width: 64px;
+      aspect-ratio: 4 / 3;
+      background: #F5F3EE;
       border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      white-space: pre-wrap;
-      line-height: 1.6;
-      max-height: 290px;
-      overflow-y: auto;
-      margin: 18px 0 20px;
+      overflow: hidden;
     }
-    .receipt-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .brf-sched-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+    .brf-sched-meta small {
+      display: block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.64rem;
+      color: var(--moss);
+    }
+    .brf-sched-meta strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--forest);
+      line-height: 1.35;
+      margin: 2px 0;
+    }
+    .brf-sched-meta span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--slate);
+    }
+    .brf-sched-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .brf-qty-stepper {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+    }
+    .brf-qty-stepper button {
+      width: 24px;
+      height: 24px;
+      font-size: 0.8rem;
+      color: var(--forest);
+      background: var(--alabaster);
+    }
+    .brf-qty-stepper span {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.76rem;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .brf-sched-remove {
+      font-size: 0.68rem;
+      color: var(--slate);
+      text-decoration: underline;
+    }
 
+    .brf-desk-footer {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .brf-desk-footer small {
+      font-family: var(--font-head);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--moss);
+    }
+    .brf-desk-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      color: var(--forest);
+    }
+
+    /* RTL Support */
+    [dir="rtl"] .brf-receipt-ref-box { text-align: left; }
+    [dir="rtl"] .brf-sched-controls { align-items: flex-start; }
+
+    @media (max-width: 980px) {
+      .brf-grid { grid-template-columns: 1fr; }
+      .brf-schedule-col { position: static; }
+    }
+    @media (max-width: 640px) {
+      .brf-form-card,
+      .brf-receipt-card,
+      .brf-schedule-card { padding: 22px 18px; }
+      .brf-row-2 { grid-template-columns: 1fr; }
+      .brf-sched-row { grid-template-columns: 52px minmax(0, 1fr); }
+      .brf-sched-controls { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; width: 100%; }
+    }
