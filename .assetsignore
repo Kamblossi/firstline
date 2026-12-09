@@ -1,10 +1,2 @@
-.git/
-.wrangler/
-.assetsignore
-.gitignore
-schema.sql
-worker.js
-wrangler.jsonc
-catalog/
-extracted_catalog/
-backups/
+.DS_Store
+*.map

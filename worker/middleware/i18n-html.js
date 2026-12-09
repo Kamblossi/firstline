@@ -1,0 +1,53 @@
+import { RTL_LANGS, resolveInitialLanguage } from '../config/locales.js';
+
+export async function serveLocalizedHtml(request, env, url) {
+  const detectedLang = resolveInitialLanguage(request, url);
+  const dir = RTL_LANGS.has(detectedLang) ? 'rtl' : 'ltr';
+
+  let assetRequest = request;
+  if (url.pathname === '/catalog' || url.pathname === '/catalog/' || url.pathname === '/catalog.html') {
+    const mappedUrl = new URL(request.url);
+    mappedUrl.pathname = '/collections.html';
+    assetRequest = new Request(mappedUrl.toString(), request);
+  }
+
+  const assetResponse = await env.ASSETS.fetch(assetRequest);
+  const headers = new Headers(assetResponse.headers);
+  headers.set('X-Detected-Lang', detectedLang);
+  headers.append('Vary', 'Cookie');
+  headers.append('Vary', 'CF-IPCountry');
+
+  const contentType = headers.get('content-type') || '';
+  if (request.method === 'HEAD' || assetResponse.status !== 200 || !contentType.includes('text/html')) {
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers
+    });
+  }
+
+  let html = await assetResponse.text();
+  html = html.replace(/<html\b([^>]*)>/i, (full, attrs) => {
+    let updated = attrs.replace(/\blang="[^"]*"/i, `lang="${detectedLang}"`);
+    if (!/\blang=/i.test(updated)) updated += ` lang="${detectedLang}"`;
+    if (/\bdir=/i.test(updated)) {
+      updated = updated.replace(/\bdir="[^"]*"/i, `dir="${dir}"`);
+    } else {
+      updated += ` dir="${dir}"`;
+    }
+    return `<html${updated}>`;
+  });
+
+  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `${injection}</head>`);
+  } else {
+    html = injection + html;
+  }
+  headers.delete('Content-Length');
+  return new Response(html, {
+    status: assetResponse.status,
+    statusText: assetResponse.statusText,
+    headers
+  });
+}

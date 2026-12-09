@@ -1,6 +1,6 @@
 {
   "name": "firstlineinteriors",
-  "main": "worker.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
@@ -8,18 +8,24 @@
     { "pattern": "www.firstlineinteriors.co.ke", "custom_domain": true }
   ],
   "assets": {
-    "directory": ".",
+    "directory": "./public",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
     "run_worker_first": [
       "/",
       "/index.html",
+      "/studio",
+      "/studio.html",
       "/catalog",
       "/catalog.html",
+      "/collections",
+      "/collections.html",
       "/services",
       "/services.html",
       "/brief",
-      "/brief.html"
+      "/brief.html",
+      "/media/*"
     ]
   },
   "kv_namespaces": [

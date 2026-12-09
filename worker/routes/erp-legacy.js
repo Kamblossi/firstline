@@ -1,223 +1,33 @@
-const LEAD_PREFIX = 'lead:';
-const SUPPORTED_LANGS = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
-const GEO_COUNTRY_LANG = {
-  FR: 'fr',
-  PT: 'pt',
-  IT: 'it',
-  ES: 'es',
-  AE: 'ar'
-};
+import { CATALOG_COLUMNS, COLLECTION_ORDER, collectionRank } from '../config/collections.js';
+import { readCookieValue } from '../config/locales.js';
+import {
+  adminCookieHeader,
+  constantTimeEqual,
+  getPortalSigningSecret,
+  isAdminAuthorized,
+  portalCookieHeader,
+  requireAdmin,
+  requireSameOrigin,
+  signPortalToken,
+  verifyPortalToken
+} from '../middleware/auth.js';
+import {
+  ALLOWED_MEDIA_TYPES,
+  MAX_MEDIA_BYTES,
+  jsonResponse,
+  methodNotAllowed,
+  sanitizeMediaFilename
+} from '../services/r2.js';
+import { LEAD_PREFIX } from '../services/notifications.js';
+
 const MAX_BODY_BYTES = 64 * 1024;
-const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
-const ALLOWED_MEDIA_TYPES = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'application/pdf'
-]);
 const LEAD_STATUSES = ['New', 'Quoted', 'Won'];
-const CATALOG_COLUMNS = [
-  'id',
-  'sku_code',
-  'collection',
-  'category',
-  'name',
-  'unit',
-  'unit_price_kes',
-  'description',
-  'image_url',
-  'active',
-  'created_at',
-  'badge',
-  'tags_json'
-];
-const COLLECTION_ORDER = [
-  'Hospitality & Commercial',
-  'Wall Cladding & Ceilings',
-  'Kitchens & Wardrobes',
-  'Porcelain & Tiles',
-  'Doors',
-  'Stone & Slabs',
-  'Sanitary Ware & Bathroom',
-  'Furniture',
-  'Decorative Lighting',
-  'Artwork & Wall Decor'
-];
-function collectionRank(name) {
-  const idx = COLLECTION_ORDER.indexOf(name);
-  return idx === -1 ? 999 : idx;
-}
 
 class HttpError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
   }
-}
-
-function jsonResponse(body, status = 200, headers = {}) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...headers
-    }
-  });
-}
-
-function escapeHtml(value) {
-  return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[character]);
-}
-
-function parseSelectedBriefItems(value) {
-  if (Array.isArray(value)) {
-    return value.map((item) => String(item).trim()).filter(Boolean);
-  }
-  if (typeof value !== 'string' || !value.trim()) return [];
-
-  const text = value.trim();
-  try {
-    const parsed = JSON.parse(text);
-    if (Array.isArray(parsed)) {
-      return parsed.map((item) => String(item).trim()).filter(Boolean);
-    }
-  } catch {
-    // Existing submissions store these items as a pipe-delimited string.
-  }
-
-  return text.split(/\s+\|\s+|\r?\n/).map((item) => item.trim()).filter(Boolean);
-}
-
-function buildBriefEmailHtml(inquiry, origin) {
-  const selectedItems = parseSelectedBriefItems(inquiry.selected_brief_items);
-  const attachmentUrl = inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')
-    ? `${origin}${inquiry.attachment_url}`
-    : '';
-  const itemList = selectedItems.length
-    ? selectedItems.map((item) => `<li style="padding:8px 0;border-bottom:1px solid #e8edf2;">${escapeHtml(item)}</li>`).join('')
-    : '<li style="padding:8px 0;">No items selected.</li>';
-
-  return `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:24px 12px;background:#f4f7fa;color:#182637;font:15px/1.5 Arial,sans-serif;">
-  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3eb;border-radius:12px;overflow:hidden;">
-    <header style="padding:22px 26px;background:#132238;color:#fff;">
-      <div style="font-size:12px;letter-spacing:2px;color:#d9c39d;">FIRSTLINE INTERIORS · PROJECT BRIEF</div>
-      <h1 style="margin:8px 0 2px;font-size:23px;">${escapeHtml(inquiry.ref)}</h1>
-      <div style="color:#dbe3ec;font-size:13px;">Submitted ${escapeHtml(inquiry.submitted_at)}</div>
-    </header>
-    <main style="padding:24px 26px;">
-      <h2 style="margin:0 0 12px;color:#132238;font-size:17px;">Client &amp; Site Details</h2>
-      <table role="presentation" style="width:100%;border-collapse:collapse;">
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;width:34%;">Client</td><td style="padding:7px 0;"><strong>${escapeHtml(inquiry.name)}</strong></td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Phone</td><td style="padding:7px 0;">${escapeHtml(inquiry.phone)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Email</td><td style="padding:7px 0;">${escapeHtml(inquiry.email)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Project location</td><td style="padding:7px 0;">${escapeHtml(inquiry.location)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Scope</td><td style="padding:7px 0;">${escapeHtml(inquiry.scope || 'Not specified')}</td></tr>
-      </table>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 10px;color:#132238;font-size:17px;">Estimator Summary</h2>
-        <div style="padding:14px 16px;background:#f4f7fa;border-left:3px solid #c49b58;border-radius:4px;white-space:pre-wrap;">${escapeHtml(inquiry.estimator_summary || 'No estimator summary provided.')}</div>
-      </section>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Selected Brief Items</h2>
-        <ul style="margin:0;padding-left:22px;">${itemList}</ul>
-      </section>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Project Notes</h2>
-        <div style="white-space:pre-wrap;">${escapeHtml(inquiry.notes || 'No additional notes.')}</div>
-      </section>
-      ${attachmentUrl ? `<p style="margin:22px 0 0;"><a href="${escapeHtml(attachmentUrl)}" style="display:inline-block;padding:10px 15px;background:#132238;color:#fff;text-decoration:none;border-radius:6px;">Open project attachment${inquiry.attachment_name ? `: ${escapeHtml(inquiry.attachment_name)}` : ''}</a></p>` : ''}
-    </main>
-  </div>
-</body>
-</html>`;
-}
-
-function arrayBufferToBase64(buffer) {
-  const bytes = new Uint8Array(buffer);
-  let binary = '';
-  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
-  }
-  return btoa(binary);
-}
-
-async function sendBriefNotification(inquiry, origin, env) {
-  if (!env.RESEND_API_KEY) {
-    console.warn('Inquiry email skipped because RESEND_API_KEY is not configured.');
-    return;
-  }
-
-  const payload = {
-    from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <onboarding@resend.dev>',
-    to: ['projects@firstlineinteriors.co.ke'],
-    subject: `New Firstline Interiors Project Brief: ${inquiry.ref}`,
-    html: buildBriefEmailHtml(inquiry, origin)
-  };
-
-  if (inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')) {
-    const match = inquiry.attachment_url.match(
-      /^\/media\/(briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119})$/
-    );
-    if (match && !env.MEDIA) {
-      console.error('Media storage is unavailable for inquiry email attachment.');
-    } else if (match) {
-      try {
-        const object = await env.MEDIA.get(match[1]);
-        if (object) {
-          if (object.size > MAX_MEDIA_BYTES) {
-            console.error('Inquiry attachment exceeds the email attachment size limit.');
-          } else {
-            payload.attachments = [{
-              filename: inquiry.attachment_name || match[1].split('/').pop(),
-              content: arrayBufferToBase64(await object.arrayBuffer()),
-              content_type: object.httpMetadata && object.httpMetadata.contentType
-                ? object.httpMetadata.contentType
-                : 'application/octet-stream'
-            }];
-          }
-        } else {
-          console.error('Inquiry attachment was not found in R2.');
-        }
-      } catch (error) {
-        console.error('Unable to retrieve inquiry attachment for email.', error);
-      }
-    }
-  }
-
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    if (!response.ok) {
-      const details = (await response.text()).slice(0, 1000);
-      console.error('Resend rejected the inquiry email.', response.status, details);
-    }
-  } catch (error) {
-    console.error('Unable to send inquiry email through Resend.', error);
-  }
-}
-
-function methodNotAllowed(allow) {
-  return jsonResponse(
-    { ok: false, error: 'Method not allowed.' },
-    405,
-    { Allow: allow }
-  );
 }
 
 async function readBody(request) {
@@ -270,263 +80,6 @@ async function parseJsonBody(request) {
     throw new HttpError(400, 'Request body must be an object.');
   }
   return data;
-}
-
-async function parseSubmission(request) {
-  const contentType = request.headers.get('content-type') || '';
-  const body = await readBody(request);
-
-  if (contentType.toLowerCase().startsWith('application/json')) {
-    let data;
-    try {
-      data = JSON.parse(new TextDecoder().decode(body));
-    } catch {
-      throw new HttpError(400, 'Request body must contain valid JSON.');
-    }
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-      throw new HttpError(400, 'Request body must be an object.');
-    }
-    return data;
-  }
-
-  if (
-    contentType.toLowerCase().startsWith('multipart/form-data') ||
-    contentType.toLowerCase().startsWith('application/x-www-form-urlencoded')
-  ) {
-    let form;
-    try {
-      const boundedRequest = new Request(request.url, {
-        method: 'POST',
-        headers: { 'Content-Type': contentType },
-        body
-      });
-      form = await boundedRequest.formData();
-    } catch {
-      throw new HttpError(400, 'Request body contains invalid form data.');
-    }
-
-    const data = {};
-    for (const field of [
-      'ref',
-      'name',
-      'phone',
-      'email',
-      'location',
-      'scope',
-      'selected_brief_items',
-      'estimator_summary',
-      'notes',
-      'attachment_name',
-      'attachment_url'
-    ]) {
-      const value = form.get(field);
-      if (typeof value === 'string') data[field] = value;
-    }
-
-    const uploadedFile = form.get('boq_file');
-    if (
-      !data.attachment_name &&
-      uploadedFile &&
-      typeof uploadedFile.name === 'string'
-    ) {
-      data.attachment_name = uploadedFile.name;
-    }
-    return data;
-  }
-
-  throw new HttpError(415, 'Use JSON or form data to submit an inquiry.');
-}
-
-function readText(data, field, maxLength, required = false) {
-  const value = data[field];
-  if (value == null && !required) return '';
-  if (typeof value !== 'string') {
-    throw new HttpError(400, `The ${field} field must be text.`);
-  }
-
-  const text = value.trim();
-  if (text.length > maxLength) {
-    throw new HttpError(400, `The ${field} field is too long.`);
-  }
-  if (required && !text) {
-    throw new HttpError(400, `The ${field} field is required.`);
-  }
-  return text;
-}
-
-function normalizeLead(data) {
-  const ref = readText(data, 'ref', 64, true);
-  if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(ref)) {
-    throw new HttpError(400, 'The ref field contains invalid characters.');
-  }
-
-  const lead = {
-    ref,
-    name: readText(data, 'name', 200, true),
-    phone: readText(data, 'phone', 60, true),
-    email: readText(data, 'email', 254, true),
-    location: readText(data, 'location', 200, true),
-    scope: readText(data, 'scope', 300),
-    selected_brief_items: readText(data, 'selected_brief_items', 8000),
-    estimator_summary: readText(data, 'estimator_summary', 1000),
-    notes: readText(data, 'notes', 5000),
-    attachment_name: readText(data, 'attachment_name', 255),
-    attachment_url: readText(data, 'attachment_url', 2048),
-    submitted_at: new Date().toISOString()
-  };
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
-    throw new HttpError(400, 'Enter a valid email address.');
-  }
-  lead.attachment_name = lead.attachment_name.replace(/[\\/\u0000-\u001f]/g, '');
-  if (lead.attachment_url && !/^\/media\/briefs\/[0-9]+-[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(lead.attachment_url)) {
-    throw new HttpError(400, 'The attachment_url field is invalid.');
-  }
-  return lead;
-}
-
-async function submitInquiry(request, env, ctx) {
-  if (!env.DB || !env.FIRSTLINE_LEADS) {
-    return jsonResponse(
-      { ok: false, error: 'Inquiry storage is unavailable.' },
-      503
-    );
-  }
-
-  let lead;
-  try {
-    lead = normalizeLead(await parseSubmission(request));
-  } catch (error) {
-    if (error instanceof HttpError) {
-      return jsonResponse({ ok: false, error: error.message }, error.status);
-    }
-    console.error('Unable to parse BOQ inquiry.', error);
-    return jsonResponse({ ok: false, error: 'Unable to process the inquiry.' }, 500);
-  }
-
-  const id = crypto.randomUUID();
-  try {
-    await env.DB.prepare(
-      `INSERT INTO inquiries (
-        id, ref, name, phone, email, location, scope, selected_brief_items,
-        estimator_summary, notes, attachment_name, attachment_url, submitted_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    )
-      .bind(
-        id,
-        lead.ref,
-        lead.name,
-        lead.phone,
-        lead.email,
-        lead.location,
-        lead.scope,
-        lead.selected_brief_items,
-        lead.estimator_summary,
-        lead.notes,
-        lead.attachment_name,
-        lead.attachment_url,
-        lead.submitted_at
-      )
-      .run();
-  } catch (error) {
-    if (String(error && error.message).includes('UNIQUE constraint failed')) {
-      return jsonResponse(
-        { ok: false, error: 'This inquiry reference has already been submitted.' },
-        409
-      );
-    }
-    console.error('Unable to insert BOQ inquiry into D1.', error);
-    return jsonResponse({ ok: false, error: 'Unable to save the inquiry.' }, 500);
-  }
-
-  try {
-    await env.FIRSTLINE_LEADS.put(
-      `${LEAD_PREFIX}${Date.now()}:${lead.ref}`,
-      JSON.stringify({
-        ...lead,
-        id,
-        status: 'New',
-        submittedAt: lead.submitted_at
-      })
-    );
-  } catch (error) {
-    console.error('D1 inquiry saved but KV redundancy write failed.', error);
-    return jsonResponse(
-      {
-        ok: false,
-        ref: lead.ref,
-        error: 'Inquiry was saved to the CRM, but the KV backup failed. Contact Firstline with this reference.'
-      },
-      503
-    );
-  }
-
-  ctx.waitUntil(sendBriefNotification(lead, new URL(request.url).origin, env));
-  return jsonResponse({ ok: true, ref: lead.ref });
-}
-
-function constantTimeEqual(left, right) {
-  const encoder = new TextEncoder();
-  const leftBytes = encoder.encode(left);
-  const rightBytes = encoder.encode(right);
-  let difference = leftBytes.length ^ rightBytes.length;
-  const length = Math.max(leftBytes.length, rightBytes.length);
-
-  for (let index = 0; index < length; index += 1) {
-    difference |= (leftBytes[index] || 0) ^ (rightBytes[index] || 0);
-  }
-  return difference === 0;
-}
-
-function isAuthorized(request, passcode) {
-  const match = (request.headers.get('authorization') || '').match(
-    /^Basic\s+([A-Za-z0-9+/]+={0,2})$/i
-  );
-  if (!match) return false;
-
-  try {
-    const binary = atob(match[1]);
-    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-    const credentials = new TextDecoder().decode(bytes);
-    const separator = credentials.indexOf(':');
-    if (separator < 0 || credentials.slice(0, separator) !== 'admin') return false;
-    return constantTimeEqual(credentials.slice(separator + 1), passcode);
-  } catch {
-    return false;
-  }
-}
-
-async function isAdminAuthorized(request, env) {
-  if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) return false;
-  if (isAuthorized(request, env.ADMIN_PASSCODE)) return true;
-  const token = readCookieValue(request.headers.get('cookie'), 'fl_admin_session');
-  if (!token) return false;
-  const session = await verifyPortalToken(token, env.ADMIN_PASSCODE);
-  return Boolean(session && session.role === 'admin');
-}
-
-async function requireAdmin(request, env) {
-  if (!env.ADMIN_PASSCODE || env.ADMIN_PASSCODE.length < 16) {
-    return jsonResponse(
-      { ok: false, error: 'Admin access is not configured. Set ADMIN_PASSCODE to at least 16 characters.' },
-      503
-    );
-  }
-  if (!(await isAdminAuthorized(request, env))) {
-    return jsonResponse(
-      { ok: false, error: 'Unauthorized' },
-      401,
-      { 'WWW-Authenticate': 'Basic realm="Firstline admin", charset="UTF-8"' }
-    );
-  }
-  return null;
-}
-
-function requireSameOrigin(request) {
-  if (request.headers.get('origin') !== new URL(request.url).origin) {
-    return jsonResponse({ ok: false, error: 'Cross-origin admin updates are not allowed.' }, 403);
-  }
-  return null;
 }
 
 function csvCell(value) {
@@ -603,40 +156,6 @@ async function handleKvLeads(request, env) {
   } catch (error) {
     console.error('Unable to read KV inquiries.', error);
     return jsonResponse({ ok: false, error: 'Unable to retrieve leads.' }, 500);
-  }
-}
-
-async function handlePublicCatalog(request, env) {
-  if (request.method !== 'GET') return methodNotAllowed('GET');
-  if (!env.DB) return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 503);
-  try {
-    const { results } = await env.DB.prepare(
-      `SELECT sku_code, collection, category, name, unit, unit_price_kes, description,
-        image_url, badge, tags_json
-       FROM catalog_skus
-       WHERE active = 1
-       ORDER BY collection, category, name`
-    ).all();
-    results.sort((a, b) => {
-      const ra = collectionRank(a.collection);
-      const rb = collectionRank(b.collection);
-      if (ra !== rb) return ra - rb;
-      const ca = String(a.category || '').localeCompare(String(b.category || ''));
-      if (ca !== 0) return ca;
-      return String(a.name || '').localeCompare(String(b.name || ''));
-    });
-    const collMap = new Map();
-    for (const row of results) {
-      const c = row.collection || 'General';
-      collMap.set(c, (collMap.get(c) || 0) + 1);
-    }
-    const collections = Array.from(collMap.entries())
-      .sort((a, b) => collectionRank(a[0]) - collectionRank(b[0]) || a[0].localeCompare(b[0]))
-      .map(([name, count]) => ({ name, count }));
-    return jsonResponse({ ok: true, collections, catalog: results });
-  } catch (error) {
-    console.error('Unable to read public catalog from D1.', error);
-    return jsonResponse({ ok: false, error: 'Catalog is unavailable.' }, 500);
   }
 }
 
@@ -915,15 +434,6 @@ async function deleteCatalogItem(request, env, id) {
   }
 }
 
-function sanitizeMediaFilename(filename) {
-  const basename = String(filename || '').split(/[\\/]/).pop() || 'upload';
-  return basename
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^A-Za-z0-9._-]+/g, '-')
-    .replace(/^[.-]+|[.-]+$/g, '')
-    .slice(0, 120) || 'upload';
-}
 
 async function uploadMedia(request, env, prefix) {
   const originError = requireSameOrigin(request);
@@ -970,37 +480,6 @@ async function uploadMedia(request, env, prefix) {
   } catch (error) {
     console.error('Unable to upload media to R2.', error);
     return jsonResponse({ ok: false, error: 'Unable to store the uploaded file.' }, 500);
-  }
-}
-
-async function serveMedia(request, env) {
-  if (request.method !== 'GET') return methodNotAllowed('GET');
-  if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
-
-  const match = new URL(request.url).pathname.match(
-    /^\/media\/(catalog|briefs)\/([A-Za-z0-9][A-Za-z0-9._\/-]{0,200})$/
-  );
-  if (!match || match[2].includes('..') || match[2].includes('//')) {
-    return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
-  }
-
-  const key = `${match[1]}/${match[2]}`;
-  try {
-    const object = await env.MEDIA.get(key);
-    if (!object) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
-
-    const headers = new Headers();
-    object.writeHttpMetadata(headers);
-    headers.set('Content-Type', object.httpMetadata && object.httpMetadata.contentType
-      ? object.httpMetadata.contentType
-      : 'application/octet-stream');
-    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-    headers.set('X-Content-Type-Options', 'nosniff');
-    headers.set('ETag', object.httpEtag);
-    return new Response(object.body, { headers });
-  } catch (error) {
-    console.error('Unable to read media from R2.', error);
-    return jsonResponse({ ok: false, error: 'Unable to retrieve the media object.' }, 500);
   }
 }
 
@@ -1327,59 +806,6 @@ async function adminUpdateProjectSubItem(request, env, referenceId, kind, itemId
   }
 }
 
-function getPortalSigningSecret(env) {
-  return env.ADMIN_PASSCODE || 'firstline-portal-dev-secret-2026';
-}
-
-function toBase64Url(bytes) {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-}
-
-function fromBase64Url(str) {
-  const padded = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
-  const binary = atob(padded);
-  return Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
-}
-
-async function signPortalToken(payloadObj, secret) {
-  const payloadStr = JSON.stringify(payloadObj);
-  const payloadB64 = toBase64Url(new TextEncoder().encode(payloadStr));
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payloadB64));
-  return payloadB64 + '.' + toBase64Url(new Uint8Array(sigBuf));
-}
-
-async function verifyPortalToken(token, secret) {
-  if (!token || !token.includes('.')) return null;
-  const parts = token.split('.');
-  if (parts.length !== 2) return null;
-  const [payloadB64, sigB64] = parts;
-  try {
-    const key = await crypto.subtle.importKey(
-      'raw',
-      new TextEncoder().encode(secret),
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['verify']
-    );
-    const sigBytes = fromBase64Url(sigB64);
-    const ok = await crypto.subtle.verify('HMAC', key, sigBytes, new TextEncoder().encode(payloadB64));
-    if (!ok) return null;
-    const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(payloadB64)));
-    if (!payload || (payload.exp && Date.now() > payload.exp)) return null;
-    return payload;
-  } catch {
-    return null;
-  }
-}
 
 async function requirePortalSession(request, env) {
   const token = readCookieValue(request.headers.get('cookie'), 'fl_portal_session');
@@ -1388,15 +814,6 @@ async function requirePortalSession(request, env) {
   return { session };
 }
 
-function portalCookieHeader(value, maxAgeSeconds, url) {
-  const secure = url.protocol === 'https:' ? '; Secure' : '';
-  return `fl_portal_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
-}
-
-function adminCookieHeader(value, maxAgeSeconds, url) {
-  const secure = url.protocol === 'https:' ? '; Secure' : '';
-  return `fl_admin_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
-}
 
 async function handleUnifiedLogin(request, env) {
   if (request.method !== 'POST') return methodNotAllowed('POST');
@@ -4694,139 +4111,11 @@ function portalHtmlResponse() {
   });
 }
 
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-
-    if (url.pathname === '/portal' || url.pathname === '/portal/' || url.pathname === '/login' || url.pathname === '/login/') {
-      if (request.method !== 'GET' && request.method !== 'HEAD') return methodNotAllowed('GET, HEAD');
-      return portalHtmlResponse();
-    }
-
-    if (url.pathname === '/api/auth/login') {
-      return handleUnifiedLogin(request, env);
-    }
-
-    if (url.pathname === '/api/admin/logout') {
-      if (request.method !== 'POST') return methodNotAllowed('POST');
-      return jsonResponse({ ok: true }, 200, { 'Set-Cookie': adminCookieHeader('', 0, url) });
-    }
-
-    if (url.pathname.startsWith('/api/portal/')) {
-      return handlePortalApi(request, env);
-    }
-
-    if (url.pathname === '/api/inquiry') {
-      if (request.method !== 'POST') return methodNotAllowed('POST');
-      return submitInquiry(request, env, ctx);
-    }
-
-    if (url.pathname === '/api/upload-brief') {
-      if (request.method !== 'POST') return methodNotAllowed('POST');
-      return uploadMedia(request, env, 'briefs');
-    }
-
-    if (url.pathname.startsWith('/media/')) {
-      return serveMedia(request, env);
-    }
-
-    if (url.pathname === '/api/catalog') {
-      return handlePublicCatalog(request, env);
-    }
-
-    if (url.pathname === '/api/leads') {
-      if (request.method !== 'GET') return methodNotAllowed('GET');
-      const authError = await requireAdmin(request, env);
-      return authError || handleKvLeads(request, env);
-    }
-
-    if (url.pathname === '/admin' || url.pathname.startsWith('/api/admin')) {
-      const authError = await requireAdmin(request, env);
-      if (authError) return authError;
-      if (url.pathname === '/admin') {
-        if (request.method !== 'GET') return methodNotAllowed('GET');
-        return adminHtmlResponse();
-      }
-      return handleAdminApi(request, env);
-    }
-
-    const htmlRoutes = new Set([
-      '/',
-      '/index.html',
-      '/catalog',
-      '/catalog.html',
-      '/services',
-      '/services.html',
-      '/brief',
-      '/brief.html'
-    ]);
-    if ((request.method === 'GET' || request.method === 'HEAD') && htmlRoutes.has(url.pathname)) {
-      return serveLocalizedIndex(request, env, url);
-    }
-
-    return env.ASSETS.fetch(request);
-  }
+export {
+  adminHtmlResponse,
+  handleAdminApi,
+  handleKvLeads,
+  handlePortalApi,
+  handleUnifiedLogin,
+  portalHtmlResponse
 };
-
-
-function readCookieValue(cookieHeader, name) {
-  if (!cookieHeader) return '';
-  const parts = String(cookieHeader).split(';');
-  for (const part of parts) {
-    const idx = part.indexOf('=');
-    if (idx === -1) continue;
-    if (part.slice(0, idx).trim() === name) {
-      try {
-        return decodeURIComponent(part.slice(idx + 1).trim());
-      } catch {
-        return part.slice(idx + 1).trim();
-      }
-    }
-  }
-  return '';
-}
-
-function resolveInitialLanguage(request, url) {
-  const queryLang = (url.searchParams.get('lang') || '').trim().toLowerCase();
-  if (SUPPORTED_LANGS.has(queryLang)) return queryLang;
-
-  const cookieLang = readCookieValue(request.headers.get('cookie'), 'fl_lang').trim().toLowerCase();
-  if (SUPPORTED_LANGS.has(cookieLang)) return cookieLang;
-
-  const country = request.cf && request.cf.country
-    ? String(request.cf.country).trim().toUpperCase()
-    : '';
-  return GEO_COUNTRY_LANG[country] || 'en';
-}
-
-async function serveLocalizedIndex(request, env, url) {
-  const detectedLang = resolveInitialLanguage(request, url);
-  const assetResponse = await env.ASSETS.fetch(request);
-  const headers = new Headers(assetResponse.headers);
-  headers.set('X-Detected-Lang', detectedLang);
-  headers.append('Vary', 'Cookie');
-  headers.append('Vary', 'CF-IPCountry');
-
-  const contentType = headers.get('content-type') || '';
-  if (request.method === 'HEAD' || assetResponse.status !== 200 || !contentType.includes('text/html')) {
-    return new Response(assetResponse.body, {
-      status: assetResponse.status,
-      statusText: assetResponse.statusText,
-      headers
-    });
-  }
-
-  let html = await assetResponse.text();
-  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
-  if (html.includes('</head>')) {
-    html = html.replace('</head>', `${injection}</head>`);
-  } else {
-    html = injection + html;
-  }
-  headers.delete('Content-Length');
-  return new Response(html, {
-    status: assetResponse.status,
-    statusText: assetResponse.statusText,
-    headers
-  });
-}

@@ -1,0 +1,95 @@
+/* =========================================================================
+   STUDIO PAGE ARCHITECTURE
+   ========================================================================= */
+.studio-mandate-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+.studio-mandate-media {
+  min-height: 380px;
+  border: 1px solid var(--border);
+}
+.studio-mandate-copy h2 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  text-transform: uppercase;
+  margin: 12px 0 18px;
+}
+.studio-mandate-copy p {
+  font-size: 0.95rem;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+.studio-standards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.studio-standard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studio-standard-num {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--moss);
+}
+.studio-standard-card h3 {
+  font-size: 1.12rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.studio-standard-card p {
+  font-size: 0.86rem;
+  color: var(--slate);
+}
+.studio-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.studio-sector-card {
+  background: rgba(247, 245, 240, 0.06);
+  border: 1px solid rgba(209, 204, 191, 0.22);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studio-sector-card small {
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.studio-sector-card h3 {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.studio-sector-card p {
+  font-size: 0.86rem;
+  color: rgba(209, 204, 191, 0.78);
+}
+.studio-cta-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .studio-mandate-grid,
+  .studio-standards-grid,
+  .studio-sectors-grid {
+    grid-template-columns: 1fr;
+  }
+}
