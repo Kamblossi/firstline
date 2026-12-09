@@ -3107,7 +3107,31 @@
         modalVideo.addEventListener('pause', syncModalControls);
       }
 
+      function initBrandIntroPreloader() {
+        const curtain = document.getElementById('elBrandIntro');
+        if (!curtain) return;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem('fl_intro_seen') === '1';
+        } catch (_) {}
+        if (prefersReduced || seen) {
+          curtain.classList.add('is-done');
+          return;
+        }
+        try {
+          sessionStorage.setItem('fl_intro_seen', '1');
+        } catch (_) {}
+        window.setTimeout(function () {
+          curtain.classList.add('is-leaving');
+          window.setTimeout(function () {
+            curtain.classList.add('is-done');
+          }, 620);
+        }, 950);
+      }
+
       function init() {
+        initBrandIntroPreloader();
         const yearEl = document.getElementById('yearNow');
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
         const emailEl = document.getElementById('displayEmail');
