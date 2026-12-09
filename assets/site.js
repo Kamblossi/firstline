@@ -15,7 +15,7 @@
         ],
         email: 'projects@firstlineinteriors.co.ke',
         region: 'Nairobi · Mombasa / Nyali · East Africa',
-        logoImageSrc: '' // Optional: set to './firstline-logo.jpg' to swap the vector monogram for a raster file
+        logoImageSrc: '/assets/img/firstline-logo-white.png'
       };
 
       /* -----------------------------------------------------------------------
@@ -2912,7 +2912,284 @@
         });
       }
 
+      function initVideoHeroControls() {
+        const heroSection = document.getElementById('top');
+        const ambient = document.getElementById('heroAmbientVideo');
+        const toggleAmbientBtn = document.getElementById('toggleAmbientVideoBtn');
+        const openReelBtn = document.getElementById('openVideoReelBtn');
+        const cursorEl = document.getElementById('videoHeroCursor');
+        const modal = document.getElementById('videoReelModal');
+        const backdrop = document.getElementById('videoReelBackdrop');
+        const closeReelBtn = document.getElementById('closeVideoReelBtn');
+        const modalVideo = document.getElementById('modalReelVideo');
+        const playPauseBtn = document.getElementById('reelPlayPauseBtn');
+        const muteBtn = document.getElementById('reelMuteBtn');
+        const seekBar = document.getElementById('reelSeekBar');
+        const timeDisplay = document.getElementById('reelTimeDisplay');
+        if (!heroSection || !ambient || !modal || !modalVideo) return;
+
+        let userPausedAmbient = false;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          ambient.pause();
+          if (toggleAmbientBtn) {
+            toggleAmbientBtn.textContent = 'Play Reel';
+            toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+            toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+          }
+        }
+
+        // Elementis-style smooth floating play cursor on desktop hover
+        if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          let targetX = -100;
+          let targetY = -100;
+          let curX = -100;
+          let curY = -100;
+          let active = false;
+          let rafId = null;
+
+          function renderCursor() {
+            curX += (targetX - curX) * 0.18;
+            curY += (targetY - curY) * 0.18;
+            cursorEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+            if (active || Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+              rafId = requestAnimationFrame(renderCursor);
+            } else {
+              rafId = null;
+            }
+          }
+
+          heroSection.addEventListener('mousemove', function (e) {
+            if (e.target.closest('.el-video-hero-bottom')) {
+              cursorEl.classList.remove('is-visible');
+              active = false;
+              return;
+            }
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!active) {
+              curX = targetX;
+              curY = targetY;
+              active = true;
+            }
+            cursorEl.classList.add('is-visible');
+            if (!rafId) rafId = requestAnimationFrame(renderCursor);
+          });
+
+          heroSection.addEventListener('mouseleave', function () {
+            active = false;
+            cursorEl.classList.remove('is-visible');
+            cursorEl.classList.remove('is-clicked');
+          });
+
+          heroSection.addEventListener('mousedown', function (e) {
+            if (!e.target.closest('.el-video-hero-bottom')) {
+              cursorEl.classList.add('is-clicked');
+            }
+          });
+          window.addEventListener('mouseup', function () {
+            cursorEl.classList.remove('is-clicked');
+          });
+        }
+
+        function fmtTime(sec) {
+          if (!Number.isFinite(sec) || sec < 0) return '00:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function syncModalControls() {
+          if (playPauseBtn) {
+            const playing = !modalVideo.paused && !modalVideo.ended;
+            playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+            playPauseBtn.setAttribute('aria-pressed', String(playing));
+            playPauseBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+          }
+          if (muteBtn) {
+            muteBtn.textContent = modalVideo.muted ? 'Muted' : 'Sound On';
+            muteBtn.setAttribute('aria-pressed', String(modalVideo.muted));
+            muteBtn.setAttribute('aria-label', modalVideo.muted ? 'Unmute video' : 'Mute video');
+          }
+          if (timeDisplay) {
+            timeDisplay.textContent = fmtTime(modalVideo.currentTime) + ' / ' + fmtTime(modalVideo.duration);
+          }
+          if (seekBar && Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+            seekBar.value = String((modalVideo.currentTime / modalVideo.duration) * 100);
+          }
+        }
+
+        function openModal() {
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          if (cursorEl) cursorEl.classList.remove('is-visible');
+          ambient.pause();
+          modalVideo.muted = true;
+          if (Number.isFinite(ambient.currentTime) && modalVideo.readyState >= 1) {
+            try { modalVideo.currentTime = ambient.currentTime; } catch (_) {}
+          }
+          const p = modalVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+          syncModalControls();
+          if (closeReelBtn) closeReelBtn.focus();
+        }
+
+        function closeModal() {
+          if (modal.hidden) return;
+          modalVideo.pause();
+          modal.hidden = true;
+          document.body.style.overflow = '';
+          if (!userPausedAmbient && !prefersReduced) {
+            const p = ambient.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+          if (openReelBtn) openReelBtn.focus();
+        }
+
+        heroSection.addEventListener('click', function (e) {
+          if (e.target.closest('.el-video-hero-bottom')) return;
+          openModal();
+        });
+
+        if (toggleAmbientBtn) {
+          toggleAmbientBtn.addEventListener('click', function () {
+            if (ambient.paused) {
+              userPausedAmbient = false;
+              const p = ambient.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+              toggleAmbientBtn.textContent = 'Pause Reel';
+              toggleAmbientBtn.setAttribute('aria-pressed', 'false');
+              toggleAmbientBtn.setAttribute('aria-label', 'Pause background video');
+            } else {
+              userPausedAmbient = true;
+              ambient.pause();
+              toggleAmbientBtn.textContent = 'Play Reel';
+              toggleAmbientBtn.setAttribute('aria-pressed', 'true');
+              toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
+            }
+          });
+        }
+
+        if (openReelBtn) openReelBtn.addEventListener('click', function (e) { e.stopPropagation(); openModal(); });
+        if (closeReelBtn) closeReelBtn.addEventListener('click', closeModal);
+        if (backdrop) backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener('click', function () {
+            if (modalVideo.paused || modalVideo.ended) {
+              const p = modalVideo.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            } else {
+              modalVideo.pause();
+            }
+            syncModalControls();
+          });
+        }
+        if (muteBtn) {
+          muteBtn.addEventListener('click', function () {
+            modalVideo.muted = !modalVideo.muted;
+            syncModalControls();
+          });
+        }
+        if (seekBar) {
+          seekBar.addEventListener('input', function () {
+            if (Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
+              modalVideo.currentTime = (parseFloat(seekBar.value) / 100) * modalVideo.duration;
+            }
+          });
+        }
+        modalVideo.addEventListener('timeupdate', syncModalControls);
+        modalVideo.addEventListener('loadedmetadata', syncModalControls);
+        modalVideo.addEventListener('play', syncModalControls);
+        modalVideo.addEventListener('pause', syncModalControls);
+      }
+
+      function initBrandIntroPreloader() {
+        const curtain = document.getElementById('elBrandIntro');
+        const subInner = document.getElementById('elBrandIntroSub');
+        const strokes = curtain ? Array.from(curtain.querySelectorAll('.el-wm-stroke')) : [];
+        if (!curtain) {
+          document.documentElement.classList.remove('el-intro-pending');
+          return;
+        }
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          curtain.classList.add('is-done');
+          document.documentElement.classList.remove('el-intro-pending');
+          return;
+        }
+
+        // Stage 2 (350ms - 1450ms): Left-to-right stroke-by-stroke reveal of FIRSTLINE
+        strokes.forEach(function (path, idx) {
+          const delay = 350 + idx * 42;
+          if (typeof path.animate === 'function') {
+            path.animate(
+              [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+              { duration: 340, delay: delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          } else {
+            path.style.strokeDashoffset = '0';
+          }
+        });
+
+        // Stage 2b (850ms - 1400ms): INTERIORS rises from overflow:hidden mask
+        if (subInner && typeof subInner.animate === 'function') {
+          subInner.animate(
+            [
+              { transform: 'translateY(115%)', opacity: 0 },
+              { transform: 'translateY(0)', opacity: 1 }
+            ],
+            { duration: 550, delay: 850, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+        } else if (subInner) {
+          subInner.style.transform = 'translateY(0)';
+          subInner.style.opacity = '1';
+        }
+
+        // Stage 3 (1550ms - 2150ms): Polarity inversion (#CED1BF -> #2B3530, text -> #F5F3EE)
+        window.setTimeout(function () {
+          curtain.classList.add('is-inverted');
+        }, 1550);
+
+        // Stage 4 (2250ms - 3050ms): Left-to-right stroke retraction + INTERIORS mask out
+        strokes.forEach(function (path, idx) {
+          const delay = 2250 + idx * 28;
+          if (typeof path.animate === 'function') {
+            path.animate(
+              [{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
+              { duration: 280, delay: delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          }
+        });
+        if (subInner && typeof subInner.animate === 'function') {
+          subInner.animate(
+            [
+              { transform: 'translateY(0)', opacity: 1 },
+              { transform: 'translateY(-115%)', opacity: 0 }
+            ],
+            { duration: 520, delay: 2250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+        }
+
+        // Stage 5 (3050ms - 3650ms): Curtain dissolve & masked hero entrance (3150ms - 3850ms)
+        window.setTimeout(function () {
+          curtain.classList.add('is-leaving');
+        }, 3050);
+
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('el-intro-pending');
+        }, 3150);
+
+        window.setTimeout(function () {
+          curtain.classList.add('is-done');
+        }, 3680);
+      }
+
       function init() {
+        initBrandIntroPreloader();
         const yearEl = document.getElementById('yearNow');
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
         const emailEl = document.getElementById('displayEmail');
@@ -2932,6 +3209,7 @@
         syncBriefUI();
         bindEvents();
         initElementisMotion();
+        initVideoHeroControls();
         hydrateCatalogFromApi();
       }
 
