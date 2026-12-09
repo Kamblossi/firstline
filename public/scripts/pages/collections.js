@@ -25,7 +25,7 @@ function getArtworkSVG(kind) {
 }
 
 function renderCatalogueTabs() {
-  const tabsEl = document.getElementById('catTabs');
+  const tabsEl = document.getElementById('catTabsScroll');
   const collBar = document.getElementById('catCollectionsBar');
   if (!tabsEl) return;
 
@@ -102,21 +102,15 @@ function renderCatalogueTabs() {
 }
 
 function renderActiveCatalogue() {
-  const subBar = document.getElementById('catSubFilters');
-  const specMount = document.getElementById('catSpecifierMount');
-  const grid = document.getElementById('catGrid');
-  const countEl = document.getElementById('catCountLabel');
+  const stage = document.getElementById('catalogStage');
+  const countEl = document.getElementById('catActiveMeta');
   const clearBtn = document.getElementById('catClearSearch');
-  const pagEl = document.getElementById('catPagination');
-  if (!grid) return;
+  if (!stage) return;
 
   if (clearBtn) clearBtn.style.display = state.searchQuery ? 'inline-flex' : 'none';
   const q = state.searchQuery.trim().toLowerCase();
 
   if (state.apiLoaded) {
-    if (subBar) subBar.innerHTML = '';
-    if (specMount) specMount.innerHTML = '';
-
     const filtered = state.apiCatalog.filter((row) => {
       if (state.activeCollection !== 'All Collections' && row.collection !== state.activeCollection) return false;
       if (state.activeCategory !== 'all' && row.category !== state.activeCategory) return false;
@@ -141,12 +135,11 @@ function renderActiveCatalogue() {
     }
 
     if (filtered.length === 0) {
-      grid.innerHTML = '<div style="grid-column:1/-1; padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching products found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch collection to browse all 7,955+ factory SKUs.</p></div>';
-      if (pagEl) pagEl.innerHTML = '';
+      stage.innerHTML = '<div style="padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching products found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch collection to browse all 7,955+ factory SKUs.</p></div>';
       return;
     }
 
-    grid.innerHTML = pageRows.map((row) => {
+    const cardsHtml = pageRows.map((row) => {
       const idx = state.apiCatalog.indexOf(row);
       const briefLabel = '[' + (row.sku_code || 'SKU') + '] ' + (row.name || '');
       const added = isInBrief(briefLabel);
@@ -186,65 +179,58 @@ function renderActiveCatalogue() {
       );
     }).join('');
 
-    if (pagEl) {
-      if (totalPages <= 1) {
-        pagEl.innerHTML = '';
-      } else {
-        pagEl.innerHTML =
+    const pagHtml = totalPages <= 1
+      ? ''
+      : '<div class="cat-pagination">' +
           '<button type="button" class="btn btn-outline btn-sm" id="catPrevPageBtn" ' + (state.apiPage <= 1 ? 'disabled' : '') + '>&larr; Previous</button>' +
           '<span style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Page ' + state.apiPage + ' of ' + totalPages + '</span>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="catNextPageBtn" ' + (state.apiPage >= totalPages ? 'disabled' : '') + '>Next &rarr;</button>';
-      }
-    }
+          '<button type="button" class="btn btn-outline btn-sm" id="catNextPageBtn" ' + (state.apiPage >= totalPages ? 'disabled' : '') + '>Next &rarr;</button>' +
+        '</div>';
+
+    stage.innerHTML = '<div class="catalog-grid catalog-grid-4">' + cardsHtml + '</div>' + pagHtml;
     return;
   }
 
   // Fallback static CATALOGUES
-  if (pagEl) pagEl.innerHTML = '';
   const activeCat = CATALOGUES.find((c) => c.id === state.activeCategory);
 
-  if (subBar) {
-    if (activeCat) {
-      const subs = ['ALL', ...Array.from(new Set(activeCat.items.map((i) => i.sub)))];
-      if (!subs.includes(state.activeSubCategory)) state.activeSubCategory = 'ALL';
-      subBar.innerHTML = subs.map((s) => (
-        '<button type="button" class="cat-sub-chip ' + (state.activeSubCategory === s ? 'active' : '') + '" data-sub-chip="' + esc(s) + '">' + esc(s === 'ALL' ? 'All ' + activeCat.shortTitle : s) + '</button>'
-      )).join('');
-    } else {
-      state.activeSubCategory = 'ALL';
-      subBar.innerHTML = '';
-    }
+  let subBarHtml = '';
+  if (activeCat) {
+    const subs = ['ALL', ...Array.from(new Set(activeCat.items.map((i) => i.sub)))];
+    if (!subs.includes(state.activeSubCategory)) state.activeSubCategory = 'ALL';
+    subBarHtml = '<div class="cat-sub-bar" style="margin-bottom:18px;">' + subs.map((s) => (
+      '<button type="button" class="cat-sub-chip ' + (state.activeSubCategory === s ? 'active' : '') + '" data-sub-chip="' + esc(s) + '">' + esc(s === 'ALL' ? 'All ' + activeCat.shortTitle : s) + '</button>'
+    )).join('') + '</div>';
+  } else {
+    state.activeSubCategory = 'ALL';
   }
 
-  if (specMount) {
-    if (activeCat && activeCat.isArt) {
-      specMount.innerHTML =
-        '<div class="frame-bar">' +
-          '<div>' +
-            '<span class="eyebrow">Live 3000K Aluminum Profile Switcher</span>' +
-            '<h3 style="font-size:1.08rem; text-transform:uppercase; margin-top:4px;">Preview Yao Gold, Dazzle Black &amp; Rose Gold Frames</h3>' +
-          '</div>' +
-          '<div class="frame-switchers">' +
-            '<button type="button" class="frame-btn ' + (state.activeFrame === 'yao-gold' ? 'active' : '') + '" data-frame="yao-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8CA8C,#9B7738);"></span><div><strong>Yao Gold</strong><small>Warm Brushed</small></div></button>' +
-            '<button type="button" class="frame-btn ' + (state.activeFrame === 'dazzle-black' ? 'active' : '') + '" data-frame="dazzle-black"><span class="swatch-dot" style="background:linear-gradient(135deg,#42403E,#0D0C0C);"></span><div><strong>Dazzle Black</strong><small>Matte Anodized</small></div></button>' +
-            '<button type="button" class="frame-btn ' + (state.activeFrame === 'rose-gold' ? 'active' : '') + '" data-frame="rose-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#ECC4B4,#965D4B);"></span><div><strong>Rose Gold</strong><small>Satin Champagne</small></div></button>' +
-          '</div>' +
-        '</div>';
-    } else if (activeCat && activeCat.specifier) {
-      specMount.innerHTML =
-        '<div class="quick-spec-bar">' +
-          '<div class="quick-spec-title"><strong>' + esc(activeCat.specifier.label) + '</strong><span>Enter an exact code or select a series to add straight into your Project Brief.</span></div>' +
-          '<div class="quick-spec-fields">' +
-            '<input type="text" id="quickSkuInput" placeholder="' + esc(activeCat.specifier.skuPlaceholder) + '" aria-label="SKU Code" />' +
-            '<select id="quickSkuSeries" aria-label="Series Option">' +
-              activeCat.specifier.options.map((opt) => '<option value="' + esc(opt) + '">' + esc(opt) + '</option>').join('') +
-            '</select>' +
-            '<button type="button" class="btn btn-brass btn-sm" id="quickSkuAddBtn">+ Add SKU to Brief</button>' +
-          '</div>' +
-        '</div>';
-    } else {
-      specMount.innerHTML = '';
-    }
+  let specMountHtml = '';
+  if (activeCat && activeCat.isArt) {
+    specMountHtml =
+      '<div class="frame-bar">' +
+        '<div>' +
+          '<span class="eyebrow">Live 3000K Aluminum Profile Switcher</span>' +
+          '<h3 style="font-size:1.08rem; text-transform:uppercase; margin-top:4px;">Preview Yao Gold, Dazzle Black &amp; Rose Gold Frames</h3>' +
+        '</div>' +
+        '<div class="frame-switchers">' +
+          '<button type="button" class="frame-btn ' + (state.activeFrame === 'yao-gold' ? 'active' : '') + '" data-frame="yao-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8CA8C,#9B7738);"></span><div><strong>Yao Gold</strong><small>Warm Brushed</small></div></button>' +
+          '<button type="button" class="frame-btn ' + (state.activeFrame === 'dazzle-black' ? 'active' : '') + '" data-frame="dazzle-black"><span class="swatch-dot" style="background:linear-gradient(135deg,#42403E,#0D0C0C);"></span><div><strong>Dazzle Black</strong><small>Matte Anodized</small></div></button>' +
+          '<button type="button" class="frame-btn ' + (state.activeFrame === 'rose-gold' ? 'active' : '') + '" data-frame="rose-gold"><span class="swatch-dot" style="background:linear-gradient(135deg,#ECC4B4,#965D4B);"></span><div><strong>Rose Gold</strong><small>Satin Champagne</small></div></button>' +
+        '</div>' +
+      '</div>';
+  } else if (activeCat && activeCat.specifier) {
+    specMountHtml =
+      '<div class="quick-spec-bar">' +
+        '<div class="quick-spec-title"><strong>' + esc(activeCat.specifier.label) + '</strong><span>Enter an exact code or select a series to add straight into your Project Brief.</span></div>' +
+        '<div class="quick-spec-fields">' +
+          '<input type="text" id="quickSkuInput" placeholder="' + esc(activeCat.specifier.skuPlaceholder) + '" aria-label="SKU Code" />' +
+          '<select id="quickSkuSeries" aria-label="Series Option">' +
+            activeCat.specifier.options.map((opt) => '<option value="' + esc(opt) + '">' + esc(opt) + '</option>').join('') +
+          '</select>' +
+          '<button type="button" class="btn btn-brass btn-sm" id="quickSkuAddBtn">+ Add SKU to Brief</button>' +
+        '</div>' +
+      '</div>';
   }
 
   const matched = [];
@@ -261,15 +247,15 @@ function renderActiveCatalogue() {
   });
 
   if (countEl) {
-    countEl.textContent = 'Showing ' + matched.length + (matched.length === 1 ? ' verified technical series' : ' verified technical series');
+    countEl.textContent = 'Showing ' + matched.length + ' verified technical series';
   }
 
   if (matched.length === 0) {
-    grid.innerHTML = '<div style="grid-column:1/-1; padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching series found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch tabs to browse all 9 collections.</p></div>';
+    stage.innerHTML = subBarHtml + specMountHtml + '<div style="padding:42px; text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);"><strong>No matching series found.</strong><p style="font-size:0.86rem; color:var(--slate); margin-top:6px;">Clear your search term or switch tabs to browse all collections.</p></div>';
     return;
   }
 
-  grid.innerHTML = matched.map(({ cat, item, origIndex }) => {
+  const fallbackCards = matched.map(({ cat, item, origIndex }) => {
     const label = cat.shortTitle + ' — ' + item.title + ' [' + item.sku + ']';
     const added = isInBrief(label);
 
@@ -313,6 +299,8 @@ function renderActiveCatalogue() {
       '</article>'
     );
   }).join('');
+
+  stage.innerHTML = subBarHtml + specMountHtml + '<div class="catalog-grid catalog-grid-4">' + fallbackCards + '</div>';
 }
 
 function openApiSpecModal(idx) {

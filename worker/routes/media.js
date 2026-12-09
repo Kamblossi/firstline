@@ -5,12 +5,9 @@ export async function serveMedia(request, env, url) {
     return methodNotAllowed('GET, HEAD');
   }
 
-  // Serve bundled static media assets (such as /media/intro.mp4) from ASSETS first
+  // Always serve bundled static media assets (/media/intro.mp4) directly from ASSETS
   if (url.pathname === '/media/intro.mp4' && env.ASSETS) {
-    const assetRes = await env.ASSETS.fetch(request);
-    if (assetRes.status === 200 || assetRes.status === 206) {
-      return assetRes;
-    }
+    return env.ASSETS.fetch(request);
   }
 
   return streamR2Object(request, env);

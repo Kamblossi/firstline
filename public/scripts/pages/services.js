@@ -56,7 +56,7 @@ function renderHealthcareGrid() {
             '<h4>' + esc(pkg.title) + '</h4>' +
             '<p>' + esc(pkg.desc) + '</p>' +
             '<div class="tag-row">' +
-              pkg.tags.map((t) => '<span class="mini-tag mini-tag-clinical">' + esc(t) + '</span>').join('') +
+              (pkg.tags || pkg.points || []).slice(0, 3).map((t) => '<span class="mini-tag mini-tag-clinical">' + esc(t) + '</span>').join('') +
             '</div>' +
           '</div>' +
         '</div>' +

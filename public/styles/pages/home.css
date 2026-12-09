@@ -625,6 +625,12 @@
       overflow: hidden;
       padding: 138px 0 68px;
       background: var(--forest);
+      color: var(--alabaster);
+    }
+    .page-hero p {
+      color: rgba(209, 204, 191, 0.86);
+      max-width: 680px;
+      margin-top: 14px;
     }
     .page-hero-bg {
       position: absolute;
