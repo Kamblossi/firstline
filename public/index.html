@@ -370,60 +370,84 @@
     </div>
   </section>
 
-  <!-- Section 4: Curated Material Worlds (Asymmetric Editorial Lookbook) -->
+  <!-- Section 4: Curated Material Worlds (Pinned Elementis Venetian-Blind Showcase) -->
   <section class="ed-materials" id="materials">
     <div class="container">
       <div class="ed-section-intro">
         <span class="ed-kicker" data-i18n="home.mat.kicker">Material Worlds</span>
         <h2 class="ed-display-h2" data-i18n="home.mat.title">Curated architectural surfaces, custom joinery, and contract furnishings sourced at factory origin.</h2>
       </div>
+    </div>
 
-      <div class="ed-lookbook-asymmetric">
-        <a href="/collections?collection=Stone%20%26%20Slabs" class="ed-plate ed-plate-tall">
-          <div class="ed-plate-media img-box">
-            <img src="/img/glass-architecture.jpg" alt="Architectural Stone and Slabs" loading="lazy" />
+    <div class="mw-pinned-track" id="mwPinnedTrack">
+      <div class="mw-sticky-stage" id="mwStickyStage">
+        <!-- Full-bleed background stack with 14-slat Venetian-blind louver wipe -->
+        <div class="mw-bg-stack" id="mwBgStack" aria-hidden="true">
+          <div class="mw-bg-slide is-base" data-mw-bg="0">
+            <img src="/img/material-worlds/stone-slabs.jpg" alt="" />
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">01 &middot; Stone &amp; Slabs</span>
-            <h3 data-i18n="home.mat.p1.title">Architectural Stone &amp; Slabs</h3>
-            <p data-i18n="home.mat.p1.desc">Marble, granite, quartzite, travertine, limestone, and book-matched onyx slabs.</p>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="1">
+            <img src="/img/material-worlds/kitchens-wardrobes.jpg" alt="" />
           </div>
-        </a>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="2">
+            <img src="/img/material-worlds/furniture-lighting.jpg" alt="" />
+          </div>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="3">
+            <img src="/img/material-worlds/porcelain-sanitary.jpg" alt="" />
+          </div>
+          <div class="mw-bg-vignette"></div>
+        </div>
 
-        <a href="/collections?collection=Kitchens%20%26%20Wardrobes" class="ed-plate ed-plate-wide">
-          <div class="ed-plate-media img-box">
-            <img src="/img/wood-joinery.jpg" alt="Bespoke Kitchens and Wardrobes" loading="lazy" />
+        <!-- Flanking viewport edge labels -->
+        <div class="mw-edge-label mw-edge-left" id="mwEdgeLeft">
+          <span class="mw-eq-icon" aria-hidden="true"><span></span><span></span></span>
+          <span class="mw-edge-text" data-i18n="home.mat.kicker">Material Worlds</span>
+          <div class="mw-step-dots" role="tablist" aria-label="Material Worlds slides">
+            <button type="button" class="mw-step-dot is-active" data-mw-jump="0" aria-label="01 Architectural Stone &amp; Slabs"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="1" aria-label="02 Bespoke Kitchens &amp; Wardrobes"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="2" aria-label="03 Furniture &amp; Decorative Lighting"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="3" aria-label="04 Porcelain, Sanitary Ware &amp; Architectural Surfaces"></button>
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">02 &middot; Joinery Systems</span>
-            <h3 data-i18n="home.mat.p2.title">Bespoke Kitchens &amp; Wardrobes</h3>
-            <p data-i18n="home.mat.p2.desc">Custom cabinetry, European architectural hardware, and integrated millwork.</p>
-          </div>
-        </a>
+        </div>
 
-        <a href="/collections?collection=Furniture" class="ed-plate ed-plate-wide">
-          <div class="ed-plate-media img-box">
-            <img src="/img/living-room.jpg" alt="Furniture and Decorative Lighting" loading="lazy" />
-          </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">03 &middot; FF&amp;E &amp; Luminaires</span>
-            <h3 data-i18n="home.mat.p3.title">Furniture &amp; Decorative Lighting</h3>
-            <p data-i18n="home.mat.p3.desc">Contract and residential seating, dining tables, and sculptural luminaires.</p>
-          </div>
-        </a>
+        <div class="mw-edge-label mw-edge-right" id="mwEdgeRight">
+          <span class="mw-scroll-cue" id="mwScrollCue">( Keep Scrolling )</span>
+        </div>
 
-        <a href="/collections?collection=Porcelain%20%26%20Tiles" class="ed-plate ed-plate-tall">
-          <div class="ed-plate-media img-box">
-            <img src="/img/story-1.jpg" alt="Porcelain, Sanitary Ware and Architectural Surfaces" loading="lazy" />
+        <!-- Centered Sage-Stone Floating Card -->
+        <a href="/collections?collection=Stone%20%26%20Slabs" class="mw-center-card" id="mwCenterCard" aria-label="Inspect active material world collection">
+          <div class="mw-card-counter" aria-live="polite">
+            <span class="mw-counter-mask"><span class="mw-counter-current" id="mwCounterCurrent">01</span></span>
+            <span class="mw-counter-sep">&mdash;</span>
+            <span class="mw-counter-total">04</span>
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">04 &middot; Surfaces &amp; Sanitary</span>
-            <h3 data-i18n="home.mat.p4.title">Porcelain, Sanitary Ware &amp; Architectural Surfaces</h3>
-            <p data-i18n="home.mat.p4.desc">Large-format porcelain slabs, PVD brassware, and acoustic wall cladding.</p>
+
+          <div class="mw-card-titles">
+            <h3 class="mw-slide-title is-active" data-mw-slide="0" data-i18n="home.mat.p1.title">Architectural Stone &amp; Slabs</h3>
+            <h3 class="mw-slide-title" data-mw-slide="1" data-i18n="home.mat.p2.title">Bespoke Kitchens &amp; Wardrobes</h3>
+            <h3 class="mw-slide-title" data-mw-slide="2" data-i18n="home.mat.p3.title">Furniture &amp; Decorative Lighting</h3>
+            <h3 class="mw-slide-title" data-mw-slide="3" data-i18n="home.mat.p4.title">Porcelain, Sanitary Ware &amp; Architectural Surfaces</h3>
+          </div>
+
+          <div class="mw-inset-frame" id="mwInsetFrame">
+            <img class="mw-inset-img is-base" data-mw-inset="0" src="/img/material-worlds/stone-slabs.jpg" alt="Architectural Stone and Slabs" />
+            <img class="mw-inset-img" data-mw-inset="1" src="/img/material-worlds/kitchens-wardrobes.jpg" alt="Bespoke Kitchens and Wardrobes" />
+            <img class="mw-inset-img" data-mw-inset="2" src="/img/material-worlds/furniture-lighting.jpg" alt="Furniture and Decorative Lighting" />
+            <img class="mw-inset-img" data-mw-inset="3" src="/img/material-worlds/porcelain-sanitary.jpg" alt="Porcelain, Sanitary Ware and Architectural Surfaces" />
+            <span class="mw-discover-badge" id="mwDiscoverBadge">Discover More &#8599;</span>
+          </div>
+
+          <div class="mw-card-descs">
+            <p class="mw-slide-desc is-active" data-mw-slide="0" data-i18n="home.mat.p1.desc">Marble, granite, quartzite, travertine, limestone, and book-matched onyx slabs.</p>
+            <p class="mw-slide-desc" data-mw-slide="1" data-i18n="home.mat.p2.desc">Custom cabinetry, European architectural hardware, and integrated millwork.</p>
+            <p class="mw-slide-desc" data-mw-slide="2" data-i18n="home.mat.p3.desc">Contract and residential seating, dining tables, and sculptural luminaires.</p>
+            <p class="mw-slide-desc" data-mw-slide="3" data-i18n="home.mat.p4.desc">Large-format porcelain slabs, PVD brassware, and acoustic wall cladding.</p>
           </div>
         </a>
       </div>
+    </div>
 
+    <div class="container">
       <div class="ed-materials-cta">
         <a href="/collections" class="btn btn-outline" data-i18n="home.mat.cta">Enter the 10-Collection Specification Library &rarr;</a>
       </div>

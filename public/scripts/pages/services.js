@@ -9,7 +9,7 @@ const DIVISIONS = {
     defaultTitle: 'Hospitality FF&E, OS&E & Public-Area Millwork',
     descKey: 'srv.div.d1.desc',
     defaultDesc: 'Turnkey guestroom furniture packages, acoustic corridor wall treatments, fire-rated entry doors, lobby joinery, and UV-resistant outdoor contract collections engineered for urban business hotels and coastal resorts.',
-    img: '/img/glass-architecture.jpg',
+    img: '/img/divisions/hospitality-ffe.jpg',
     standards: [
       'FR-rated contract upholstery & timber cores',
       'Marine-grade 316 hardware for coastal resorts',
@@ -24,7 +24,7 @@ const DIVISIONS = {
     defaultTitle: 'Healthcare & Clean-Environment Surfaces',
     descKey: 'srv.div.d2.desc',
     defaultDesc: 'Non-porous antimicrobial wall cladding, seamless welded vinyl flooring, hermetically sealed theatre doors, touchless infrared sanitary systems, and medical ward furniture unified under one procurement schedule.',
-    img: '/img/architectural-design.jpg',
+    img: '/img/divisions/healthcare-surfaces.jpg',
     standards: [
       'Antimicrobial B1 E0 WPC & HPL wall systems',
       'Seamless anti-static / welded vinyl floors',
@@ -39,7 +39,7 @@ const DIVISIONS = {
     defaultTitle: 'Corporate & Acoustic Interiors',
     descKey: 'srv.div.d3.desc',
     defaultDesc: 'Executive boardroom joinery, double-glazed demountable acoustic partitions, modular workstation systems, and architectural linear lighting delivered to tight commercial handover milestones.',
-    img: '/img/story-1.jpg',
+    img: '/img/divisions/corporate-acoustic.jpg',
     standards: [
       'Double-glazed acoustic partition assemblies',
       'PET-G & timber slat acoustic ceiling baffles',
@@ -54,7 +54,7 @@ const DIVISIONS = {
     defaultTitle: 'Bespoke Residential Millwork & Architectural Stone',
     descKey: 'srv.div.d4.desc',
     defaultDesc: 'Custom Italian-style modular kitchens, walk-in wardrobes with integrated 3000K lighting, book-matched marble and quartzite slabs, flush solid-core doors, and curated signature lighting.',
-    img: '/img/living-room.jpg',
+    img: '/img/divisions/residential-millwork.jpg',
     standards: [
       'Dry-laid book-matched natural stone slabs',
       'European soft-close architectural hardware',

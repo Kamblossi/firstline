@@ -392,9 +392,167 @@ function renderHomeFeaturedCatalog() {
   initElementisMotion();
 }
 
+const MATERIAL_WORLDS_HREFS = [
+  '/collections?collection=Stone%20%26%20Slabs',
+  '/collections?collection=Kitchens%20%26%20Wardrobes',
+  '/collections?collection=Furniture',
+  '/collections?collection=Porcelain%20%26%20Tiles'
+];
+
+function initMaterialWorldsShowcase() {
+  const track = document.getElementById('mwPinnedTrack');
+  const stage = document.getElementById('mwStickyStage');
+  const centerCard = document.getElementById('mwCenterCard');
+  const counterEl = document.getElementById('mwCounterCurrent');
+  const scrollCueEl = document.getElementById('mwScrollCue');
+  const badgeEl = document.getElementById('mwDiscoverBadge');
+  const bgLayers = Array.from(document.querySelectorAll('[data-mw-bg]'));
+  const insetImgs = Array.from(document.querySelectorAll('[data-mw-inset]'));
+  const titles = Array.from(document.querySelectorAll('.mw-slide-title'));
+  const descs = Array.from(document.querySelectorAll('.mw-slide-desc'));
+  const stepDots = Array.from(document.querySelectorAll('[data-mw-jump]'));
+
+  if (!track || !stage || !centerCard || bgLayers.length < 4) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeIndex = 0;
+
+  function applySlideState(idx, progressAlongTransitions) {
+    const safeIdx = Math.max(0, Math.min(3, idx));
+    if (safeIdx !== activeIndex) {
+      activeIndex = safeIdx;
+    }
+
+    if (counterEl) {
+      counterEl.textContent = String(safeIdx + 1).padStart(2, '0');
+    }
+    centerCard.setAttribute('href', MATERIAL_WORLDS_HREFS[safeIdx]);
+
+    if (scrollCueEl) {
+      scrollCueEl.textContent = safeIdx === 3 ? '( Continue )' : '( Keep Scrolling )';
+    }
+
+    titles.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
+    descs.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
+    stepDots.forEach((btn, i) => btn.classList.toggle('is-active', i === safeIdx));
+
+    // Three transitions (0->1, 1->2, 2->3) mapped cleanly across normalized progress [0..3]
+    const totalPhase = Math.max(0, Math.min(3, progressAlongTransitions));
+    for (let m = 1; m <= 3; m++) {
+      const localP = Math.max(0, Math.min(1, totalPhase - (m - 1)));
+      const bgLayer = bgLayers[m];
+      const insetImg = insetImgs[m];
+      if (bgLayer) {
+        if (localP >= 0.995) {
+          bgLayer.classList.add('is-complete');
+          bgLayer.style.setProperty('--mw-open', '101%');
+        } else {
+          bgLayer.classList.remove('is-complete');
+          bgLayer.style.setProperty('--mw-open', (localP * 101).toFixed(2) + '%');
+        }
+      }
+      if (insetImg) {
+        const topPct = Math.max(0, (1 - localP) * 100);
+        insetImg.style.clipPath = 'inset(' + topPct.toFixed(2) + '% 0 0 0)';
+      }
+    }
+  }
+
+  let rafPending = false;
+  function updateOnScroll() {
+    rafPending = false;
+    if (prefersReduced) return;
+    const rect = track.getBoundingClientRect();
+    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+    const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
+    const norm = scrolled / maxScroll; // 0 .. 1
+
+    // Map 0..1 across the 3 transitions (with crisp dwell zones at start & end)
+    const phase = Math.max(0, Math.min(3, norm * 3.15));
+    const idx = Math.max(0, Math.min(3, Math.round(phase)));
+    applySlideState(idx, phase);
+  }
+
+  if (!prefersReduced) {
+    window.addEventListener('scroll', () => {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      window.requestAnimationFrame(updateOnScroll);
+    }, { passive: true });
+    updateOnScroll();
+  } else {
+    applySlideState(0, 0);
+  }
+
+  stepDots.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetIdx = Number(btn.getAttribute('data-mw-jump')) || 0;
+      if (prefersReduced) {
+        applySlideState(targetIdx, targetIdx);
+        return;
+      }
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const targetNorm = targetIdx / 3.15;
+      window.scrollTo({
+        top: Math.round(trackTop + maxScroll * targetNorm + 4),
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Magnetic Discover More badge cursor tracking over #mwCenterCard
+  if (badgeEl && !prefersReduced) {
+    let targetX = 0;
+    let targetY = 0;
+    let currX = 0;
+    let currY = 0;
+    let magRaf = null;
+
+    const tickMagnetic = () => {
+      currX += (targetX - currX) * 0.16;
+      currY += (targetY - currY) * 0.16;
+      badgeEl.style.transform = 'translate(calc(-50% + ' + currX.toFixed(2) + 'px), calc(-50% + ' + currY.toFixed(2) + 'px))';
+      if (Math.abs(targetX - currX) > 0.25 || Math.abs(targetY - currY) > 0.25) {
+        magRaf = window.requestAnimationFrame(tickMagnetic);
+      } else {
+        magRaf = null;
+      }
+    };
+
+    const kickMagnetic = () => {
+      if (!magRaf) magRaf = window.requestAnimationFrame(tickMagnetic);
+    };
+
+    centerCard.addEventListener('mousemove', (e) => {
+      const insetRect = (document.getElementById('mwInsetFrame') || centerCard).getBoundingClientRect();
+      const relX = e.clientX - (insetRect.left + insetRect.width / 2);
+      const relY = e.clientY - (insetRect.top + insetRect.height / 2);
+      const maxX = insetRect.width * 0.28;
+      const maxY = insetRect.height * 0.28;
+      targetX = Math.max(-maxX, Math.min(maxX, relX * 0.45));
+      targetY = Math.max(-maxY, Math.min(maxY, relY * 0.45));
+      kickMagnetic();
+    });
+
+    centerCard.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      kickMagnetic();
+    });
+  }
+}
+
 export async function initHomePage() {
   initBrandIntroPreloader();
   initVideoHeroControls();
+  initMaterialWorldsShowcase();
   renderLookbook();
 
   document.addEventListener('click', (e) => {
