@@ -2913,9 +2913,11 @@
       }
 
       function initVideoHeroControls() {
+        const heroSection = document.getElementById('top');
         const ambient = document.getElementById('heroAmbientVideo');
         const toggleAmbientBtn = document.getElementById('toggleAmbientVideoBtn');
         const openReelBtn = document.getElementById('openVideoReelBtn');
+        const cursorEl = document.getElementById('videoHeroCursor');
         const modal = document.getElementById('videoReelModal');
         const backdrop = document.getElementById('videoReelBackdrop');
         const closeReelBtn = document.getElementById('closeVideoReelBtn');
@@ -2924,7 +2926,7 @@
         const muteBtn = document.getElementById('reelMuteBtn');
         const seekBar = document.getElementById('reelSeekBar');
         const timeDisplay = document.getElementById('reelTimeDisplay');
-        if (!ambient || !modal || !modalVideo) return;
+        if (!heroSection || !ambient || !modal || !modalVideo) return;
 
         let userPausedAmbient = false;
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2935,6 +2937,59 @@
             toggleAmbientBtn.setAttribute('aria-pressed', 'true');
             toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
           }
+        }
+
+        // Elementis-style smooth floating play cursor on desktop hover
+        if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          let targetX = -100;
+          let targetY = -100;
+          let curX = -100;
+          let curY = -100;
+          let active = false;
+          let rafId = null;
+
+          function renderCursor() {
+            curX += (targetX - curX) * 0.18;
+            curY += (targetY - curY) * 0.18;
+            cursorEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+            if (active || Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+              rafId = requestAnimationFrame(renderCursor);
+            } else {
+              rafId = null;
+            }
+          }
+
+          heroSection.addEventListener('mousemove', function (e) {
+            if (e.target.closest('.el-video-hero-bottom')) {
+              cursorEl.classList.remove('is-visible');
+              active = false;
+              return;
+            }
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!active) {
+              curX = targetX;
+              curY = targetY;
+              active = true;
+            }
+            cursorEl.classList.add('is-visible');
+            if (!rafId) rafId = requestAnimationFrame(renderCursor);
+          });
+
+          heroSection.addEventListener('mouseleave', function () {
+            active = false;
+            cursorEl.classList.remove('is-visible');
+            cursorEl.classList.remove('is-clicked');
+          });
+
+          heroSection.addEventListener('mousedown', function (e) {
+            if (!e.target.closest('.el-video-hero-bottom')) {
+              cursorEl.classList.add('is-clicked');
+            }
+          });
+          window.addEventListener('mouseup', function () {
+            cursorEl.classList.remove('is-clicked');
+          });
         }
 
         function fmtTime(sec) {
@@ -2967,8 +3022,12 @@
         function openModal() {
           modal.hidden = false;
           document.body.style.overflow = 'hidden';
+          if (cursorEl) cursorEl.classList.remove('is-visible');
           ambient.pause();
           modalVideo.muted = true;
+          if (Number.isFinite(ambient.currentTime) && modalVideo.readyState >= 1) {
+            try { modalVideo.currentTime = ambient.currentTime; } catch (_) {}
+          }
           const p = modalVideo.play();
           if (p && typeof p.catch === 'function') p.catch(function () {});
           syncModalControls();
@@ -2986,6 +3045,11 @@
           }
           if (openReelBtn) openReelBtn.focus();
         }
+
+        heroSection.addEventListener('click', function (e) {
+          if (e.target.closest('.el-video-hero-bottom')) return;
+          openModal();
+        });
 
         if (toggleAmbientBtn) {
           toggleAmbientBtn.addEventListener('click', function () {
@@ -3006,7 +3070,7 @@
           });
         }
 
-        if (openReelBtn) openReelBtn.addEventListener('click', openModal);
+        if (openReelBtn) openReelBtn.addEventListener('click', function (e) { e.stopPropagation(); openModal(); });
         if (closeReelBtn) closeReelBtn.addEventListener('click', closeModal);
         if (backdrop) backdrop.addEventListener('click', closeModal);
         document.addEventListener('keydown', function (e) {

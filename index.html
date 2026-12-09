@@ -95,7 +95,7 @@
   <section class="el-video-hero" id="top" aria-label="Firstline Interiors Introduction">
     <div class="el-motion-mask" aria-hidden="true"></div>
     <div class="el-video-hero-media">
-      <video id="heroAmbientVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/img/living-room.jpg">
+      <video id="heroAmbientVideo" autoplay muted loop playsinline preload="auto" poster="/assets/img/living-room.jpg">
         <source src="/public/intro.mp4" type="video/mp4" />
       </video>
     </div>
@@ -103,13 +103,18 @@
     <div class="el-video-hero-scrim-bottom" aria-hidden="true"></div>
 
     <button type="button" class="el-hero-play-btn" id="openVideoReelBtn" aria-label="Play Firstline Interiors introduction film">
-      <span class="el-hero-play-icon" aria-hidden="true">
-        <svg width="14" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M13.125 6.91747C13.9583 7.39859 13.9583 8.60141 13.125 9.08253L3.375 14.7117C2.54167 15.1928 1.5 14.5914 1.5 13.6292L1.5 2.37084C1.5 1.40858 2.54167 0.807178 3.375 1.2883L13.125 6.91747Z" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+
+    <div class="el-video-cursor" id="videoHeroCursor" aria-hidden="true">
+      <div class="el-video-cursor-play">
+        <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M13.125 6.91747C13.9583 7.39859 13.9583 8.60141 13.125 9.08253L3.375 14.7117C2.54167 15.1928 1.5 14.5914 1.5 13.6292L1.5 2.37084C1.5 1.40858 2.54167 0.807178 3.375 1.2883L13.125 6.91747Z" stroke="currentColor" stroke-width="1.5"/>
         </svg>
-      </span>
-      <span class="el-hero-play-label">Play Film</span>
-    </button>
+      </div>
+    </div>
 
     <div class="el-video-hero-marquee" aria-label="Core Sectors">
       <h1 class="sr-only">Residentials, Hospitality &amp; Hotels, Healthcare &amp; Hospitals, Commercial &amp; Corporate</h1>
@@ -618,7 +623,7 @@
     <div class="el-video-modal-backdrop" id="videoReelBackdrop"></div>
     <button type="button" class="el-video-modal-close" id="closeVideoReelBtn" aria-label="Close video player">&times;</button>
     <div class="el-video-modal-frame">
-      <video id="modalReelVideo" playsinline preload="metadata" poster="/assets/img/living-room.jpg">
+      <video id="modalReelVideo" playsinline preload="auto">
         <source src="/public/intro.mp4" type="video/mp4" />
       </video>
       <div class="el-video-controls" aria-label="Video player controls">

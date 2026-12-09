@@ -486,6 +486,16 @@
       overflow: hidden;
       background: var(--forest-deep);
       color: #fff;
+      cursor: pointer;
+    }
+    .el-video-hero-bottom,
+    .el-video-hero-bottom a,
+    .el-video-hero-bottom button {
+      cursor: auto;
+    }
+    .el-video-hero-bottom a,
+    .el-video-hero-bottom button {
+      cursor: pointer;
     }
     .el-video-hero-media {
       position: absolute;
@@ -559,38 +569,80 @@
     }
     .el-hero-play-btn {
       position: absolute;
-      top: 42%;
+      top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) scale(0);
       z-index: 4;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 24px;
-      border-radius: 0;
-      border: 1px solid rgba(209, 204, 191, 0.55);
-      background: rgba(30, 37, 33, 0.52);
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: #fff;
-      font-family: var(--font-head);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.28s var(--ease);
+      pointer-events: none;
+      transition: transform 0.4s var(--ease), background-color 0.28s var(--ease);
     }
-    .el-hero-play-btn:hover {
-      background: var(--forest);
-      border-color: var(--stone);
-      transform: translate(-50%, -50%) scale(1.03);
+    .el-hero-play-btn:focus-visible {
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+      outline: 2px solid #fff;
+      outline-offset: 4px;
     }
-    .el-hero-play-icon {
-      display: inline-flex;
+    .el-hero-play-btn svg {
+      width: 14px;
+      height: auto;
+      display: block;
+      margin-left: 2px;
+    }
+    .el-video-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(-100px, -100px, 0);
+    }
+    .el-video-cursor-play {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.35s var(--ease), opacity 0.25s ease;
+    }
+    .el-video-cursor-play svg {
+      width: 14px;
+      height: auto;
+      display: block;
+      margin-left: 2px;
+    }
+    .el-video-cursor.is-visible .el-video-cursor-play {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    .el-video-cursor.is-clicked .el-video-cursor-play {
+      transform: translate(-50%, -50%) scale(0.88);
+    }
+    @media (max-width: 767.98px), (hover: none) {
+      .el-video-cursor { display: none; }
+      .el-hero-play-btn {
+        transform: translate(-50%, -50%) scale(1);
+        pointer-events: auto;
+      }
     }
     .el-video-hero-bar {
       display: grid;
