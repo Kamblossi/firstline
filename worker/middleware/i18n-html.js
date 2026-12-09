@@ -7,7 +7,7 @@ export async function serveLocalizedHtml(request, env, url) {
   let assetRequest = request;
   if (url.pathname === '/catalog' || url.pathname === '/catalog/' || url.pathname === '/catalog.html') {
     const mappedUrl = new URL(request.url);
-    mappedUrl.pathname = '/collections.html';
+    mappedUrl.pathname = '/collections';
     assetRequest = new Request(mappedUrl.toString(), request);
   }
 
