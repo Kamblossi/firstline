@@ -38,41 +38,44 @@
     }
 
     /* =========================================================================
-       1. DESIGN SYSTEM TOKENS — EXECUTIVE LUXURY ARCHITECTURAL PALETTE
+       1. DESIGN SYSTEM TOKENS — ELEMENTIS ARCHITECTURAL EDITORIAL PALETTE
        ========================================================================= */
     :root {
       --forest: #2B3530;
       --forest-deep: #1E2521;
+      --moss: #30493D;
       --sage: #CED1BF;
       --stone: #D1CCBF;
+      --olive-stone: #C4C7B3;
+      --muted-sage: #9A9D86;
       --charcoal: #2B3530;
       --charcoal-soft: #36423C;
       --brass: #C29B61;
       --brass-dark: #A68049;
-      --brass-glow: rgba(194, 155, 97, 0.25);
+      --brass-glow: rgba(194, 155, 97, 0.18);
       --alabaster: #F7F5F0;
       --sand: #EAE7DF;
       --surface: #FFFFFF;
-      --terracotta: #A65A3E;
-      --terracotta-dark: #87462E;
-      --clinical: #2E574D;
-      --clinical-dark: #214038;
-      --clinical-soft: rgba(46, 87, 77, 0.11);
-      --whatsapp: #1F6F4A;
-      --whatsapp-dark: #175438;
+      --terracotta: #2B3530;
+      --terracotta-dark: #1E2521;
+      --clinical: #30493D;
+      --clinical-dark: #21342B;
+      --clinical-soft: rgba(48, 73, 61, 0.09);
+      --whatsapp: #2B3530;
+      --whatsapp-dark: #1E2521;
       --slate: #535954;
-      --border: rgba(43, 53, 48, 0.12);
-      --border-strong: rgba(43, 53, 48, 0.24);
-      --shadow-sm: 0 4px 18px rgba(30, 37, 33, 0.05);
-      --shadow-md: 0 14px 36px rgba(30, 37, 33, 0.10);
-      --shadow-xl: 0 26px 64px rgba(30, 37, 33, 0.24);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 18px;
-      --font-head: 'Basis Grotesque', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Basis Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --border: rgba(43, 53, 48, 0.14);
+      --border-strong: rgba(43, 53, 48, 0.28);
+      --shadow-sm: 0 2px 12px rgba(30, 37, 33, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 37, 33, 0.08);
+      --shadow-xl: 0 24px 56px rgba(30, 37, 33, 0.18);
+      --r-sm: 2px;
+      --r-md: 3px;
+      --r-lg: 4px;
+      --font-head: 'Basis Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Basis Grotesque', Georgia, serif;
+      --font-body: 'Basis Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.24, 0.43, 0.15, 0.97);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,39 +162,90 @@
       transition: transform 0.6s var(--ease);
     }
 
-    /* Buttons */
+    /* Unified Architectural Button Grammar (Elementis-inspired) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       min-height: 44px;
       padding: 12px 22px;
-      border-radius: var(--r-sm);
+      border-radius: 0;
+      border: 1px solid transparent;
       font-family: var(--font-head);
       font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      transition: all 0.24s var(--ease);
+      transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease), opacity 0.24s var(--ease);
       white-space: nowrap;
     }
-    .btn-primary { background: var(--terracotta); color: #fff; }
-    .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-1px); }
-    .btn-brass { background: var(--brass); color: var(--charcoal); }
-    .btn-brass:hover { background: var(--brass-dark); color: #fff; transform: translateY(-1px); }
-    .btn-dark { background: var(--charcoal); color: var(--alabaster); }
-    .btn-dark:hover { background: var(--terracotta); transform: translateY(-1px); }
-    .btn-clinical { background: var(--clinical); color: #fff; }
-    .btn-clinical:hover { background: var(--clinical-dark); transform: translateY(-1px); }
-    .btn-outline { border: 1px solid var(--border-strong); color: var(--charcoal); background: transparent; }
-    .btn-outline:hover { border-color: var(--charcoal); background: rgba(26, 25, 24, 0.05); }
-    .btn-outline-light { border: 1px solid rgba(247, 245, 240, 0.42); color: var(--alabaster); background: rgba(247, 245, 240, 0.06); }
-    .btn-outline-light:hover { background: var(--alabaster); color: var(--charcoal); }
-    .btn-wa { background: var(--whatsapp); color: #fff; }
-    .btn-wa:hover { background: var(--whatsapp-dark); transform: translateY(-1px); }
-    .btn-sm { min-height: 38px; padding: 8px 13px; font-size: 0.65rem; letter-spacing: 0.1em; }
-    .btn-added { background: var(--whatsapp) !important; color: #fff !important; border-color: var(--whatsapp) !important; }
+    .btn-primary,
+    .btn-dark {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--stone);
+    }
+    .btn-primary:hover,
+    .btn-dark:hover {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #fff;
+    }
+    .btn-brass,
+    .btn-clinical,
+    .btn-wa {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--forest);
+    }
+    .btn-brass:hover,
+    .btn-clinical:hover,
+    .btn-wa:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--stone);
+    }
+    .hero .btn-primary {
+      background: var(--stone);
+      border-color: var(--stone);
+      color: var(--forest);
+    }
+    .hero .btn-primary:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--forest-deep);
+    }
+    .section-dark .btn-brass,
+    .section-dark .btn-clinical,
+    .section-dark .btn-wa,
+    .hero .btn-brass,
+    .hero .btn-wa,
+    .hc-banner .btn-clinical,
+    .est-output .btn-wa,
+    .desk-card .btn-wa {
+      border-color: rgba(209, 204, 191, 0.45);
+      color: var(--stone);
+      background: transparent;
+    }
+    .section-dark .btn-brass:hover,
+    .section-dark .btn-clinical:hover,
+    .section-dark .btn-wa:hover,
+    .hero .btn-brass:hover,
+    .hero .btn-wa:hover,
+    .hc-banner .btn-clinical:hover,
+    .est-output .btn-wa:hover,
+    .desk-card .btn-wa:hover {
+      background: var(--stone);
+      border-color: var(--stone);
+      color: var(--forest);
+    }
+    .btn-outline { border: 1px solid var(--border-strong); color: var(--forest); background: transparent; }
+    .btn-outline:hover { border-color: var(--forest); background: rgba(43, 53, 48, 0.06); }
+    .btn-outline-light { border: 1px solid rgba(209, 204, 191, 0.45); color: var(--stone); background: transparent; }
+    .btn-outline-light:hover { background: var(--stone); border-color: var(--stone); color: var(--forest); }
+    .btn-sm { min-height: 36px; padding: 8px 14px; font-size: 0.65rem; letter-spacing: 0.12em; }
+    .btn-added { background: var(--moss) !important; color: var(--alabaster) !important; border-color: var(--moss) !important; }
 
     /* =========================================================================
        2. FIRSTLINE INTERIORS LOGO LOCKUP & STICKY NAVBAR
@@ -269,13 +323,18 @@
     .nav-links a:hover { color: var(--brass); }
     .nav-pill {
       padding: 2px 7px;
-      border-radius: 99px;
-      background: var(--terracotta);
-      color: #fff;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(209, 204, 191, 0.35);
+      background: transparent;
+      color: var(--stone);
       font-size: 0.56rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
     }
-    .nav-pill-clinical { background: var(--clinical); }
+    .navbar.scrolled .nav-pill {
+      border-color: var(--border-strong);
+      color: var(--forest);
+    }
+    .nav-pill-clinical { border-color: rgba(209, 204, 191, 0.35); }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .brief-trigger {
@@ -297,13 +356,17 @@
     .brief-badge {
       min-width: 20px; height: 20px;
       padding: 0 6px;
-      border-radius: 99px;
-      background: var(--terracotta);
-      color: #fff;
+      border-radius: var(--r-sm);
+      background: var(--stone);
+      color: var(--forest);
       font-size: 0.68rem;
       display: inline-grid;
       place-items: center;
       font-weight: 700;
+    }
+    .navbar.scrolled .brief-badge {
+      background: var(--forest);
+      color: var(--stone);
     }
     .lang-switcher {
       height: 40px;
@@ -335,20 +398,20 @@
       gap: 6px;
       min-height: 40px;
       padding: 6px 12px;
-      border-radius: var(--r-sm);
-      background: var(--brass);
-      color: #1A1918;
+      border-radius: 0;
+      background: var(--stone);
+      color: var(--forest);
       font-family: var(--font-head);
       font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      border: 1px solid var(--brass);
+      border: 1px solid var(--stone);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
-    .revert-en-btn:hover { background: #d4ad73; border-color: #d4ad73; }
+    .revert-en-btn:hover { background: var(--sage); border-color: var(--sage); }
     .revert-en-btn[hidden] { display: none !important; }
     .menu-btn {
       display: none;
@@ -401,16 +464,16 @@
       gap: 14px;
       padding: 8px 18px 8px 9px;
       border-radius: var(--r-md);
-      background: rgba(26, 25, 24, 0.84);
-      border: 1px solid rgba(194, 155, 97, 0.52);
+      background: rgba(30, 37, 33, 0.82);
+      border: 1px solid rgba(209, 204, 191, 0.32);
       backdrop-filter: blur(10px);
       margin-bottom: 22px;
     }
     .hero-crest-icon {
       width: 38px; height: 38px;
-      border-radius: 6px;
-      background: #121110;
-      border: 1px solid rgba(194, 155, 97, 0.35);
+      border-radius: var(--r-sm);
+      background: var(--forest-deep);
+      border: 1px solid rgba(209, 204, 191, 0.28);
       padding: 4px;
       display: grid;
       place-items: center;
@@ -532,7 +595,7 @@
     .pillar-tab:hover { border-color: var(--charcoal); }
     .pillar-tab-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .pillar-num { font-family: var(--font-head); font-size: 1.15rem; color: var(--terracotta); font-weight: 800; }
-    .pillar-chip { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--slate); font-weight: 700; }
+    .pillar-chip { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-sm); border: 1px solid var(--border); color: var(--slate); font-weight: 600; }
     .pillar-tab h3 { font-size: 1.18rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .pillar-tab p { font-size: 0.83rem; color: var(--slate); }
     .pillar-tab.active { background: var(--charcoal); color: var(--alabaster); border-color: var(--charcoal); box-shadow: var(--shadow-md); }
@@ -597,13 +660,13 @@
       align-items: center;
       width: fit-content;
       padding: 6px 13px;
-      border-radius: 99px;
-      background: rgba(46, 87, 77, 0.38);
-      border: 1px solid rgba(141, 204, 187, 0.45);
-      color: #B4E6D8;
+      border-radius: var(--r-sm);
+      background: rgba(209, 204, 191, 0.1);
+      border: 1px solid rgba(209, 204, 191, 0.35);
+      color: var(--stone);
       font-family: var(--font-head);
       font-size: 0.64rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
@@ -612,11 +675,11 @@
     .hc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .hc-pill {
       padding: 5px 11px;
-      border-radius: 99px;
-      background: rgba(247, 245, 240, 0.08);
-      border: 1px solid rgba(247, 245, 240, 0.16);
+      border-radius: var(--r-sm);
+      background: rgba(247, 245, 240, 0.06);
+      border: 1px solid rgba(209, 204, 191, 0.25);
       font-size: 0.72rem;
-      color: #ECE7DD;
+      color: var(--stone);
     }
     .hc-banner-media { min-height: 300px; }
 
@@ -639,12 +702,12 @@
     .hc-card-tag {
       display: inline-block;
       padding: 4px 10px;
-      border-radius: 99px;
+      border-radius: var(--r-sm);
       background: var(--clinical-soft);
       color: var(--clinical);
       font-family: var(--font-head);
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 10px;
@@ -668,14 +731,14 @@
       align-items: center;
       gap: 8px;
       padding: 9px 16px;
-      border-radius: 99px;
+      border-radius: 0;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--charcoal);
       font-family: var(--font-head);
       font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       transition: all 0.2s var(--ease);
       cursor: pointer;
@@ -683,19 +746,19 @@
     .cat-coll-btn:hover { border-color: var(--charcoal); }
     .cat-coll-btn.active {
       background: var(--charcoal);
-      color: var(--alabaster);
+      color: var(--stone);
       border-color: var(--charcoal);
     }
     .cat-coll-count {
       font-size: 0.64rem;
       padding: 2px 7px;
-      border-radius: 99px;
+      border-radius: var(--r-sm);
       background: var(--sand);
       color: var(--charcoal);
     }
     .cat-coll-btn.active .cat-coll-count {
-      background: rgba(194, 155, 97, 0.25);
-      color: var(--brass);
+      background: rgba(209, 204, 191, 0.18);
+      color: var(--stone);
     }
     .cat-tabs-scroll {
       display: flex;
@@ -725,7 +788,7 @@
     .cat-tab-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
     .cat-tab-num { font-family: var(--font-head); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta); }
     .cat-tab.active .cat-tab-num { color: var(--brass); }
-    .cat-tab-pg { font-size: 0.6rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--sand); color: var(--charcoal); }
+    .cat-tab-pg { font-size: 0.6rem; font-weight: 600; padding: 2px 8px; border-radius: var(--r-sm); background: var(--sand); color: var(--charcoal); }
     .cat-tab.active .cat-tab-pg { background: rgba(194, 155, 97, 0.22); color: var(--brass); }
     .cat-tab strong { display: block; font-family: var(--font-head); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.25; }
 
@@ -824,20 +887,20 @@
       display: inline-block;
       margin-top: 8px;
       padding: 3px 9px;
-      border-radius: 99px;
+      border-radius: var(--r-sm);
       font-family: var(--font-head);
       font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       background: var(--sand);
       color: var(--charcoal);
       border: 1px solid var(--border);
     }
     .rate-pill-priced {
-      background: rgba(166, 90, 62, 0.1);
-      color: var(--terracotta);
-      border-color: rgba(166, 90, 62, 0.28);
+      background: rgba(48, 73, 61, 0.1);
+      color: var(--moss);
+      border-color: rgba(48, 73, 61, 0.28);
     }
     .cat-pagination {
       display: flex;
@@ -972,15 +1035,15 @@
       font-size: 0.62rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: var(--stone);
       padding: 5px 11px;
-      border-radius: 99px;
-      background: rgba(26, 25, 24, 0.82);
-      border: 1px solid rgba(247, 245, 240, 0.22);
-      font-weight: 700;
+      border-radius: var(--r-sm);
+      background: rgba(30, 37, 33, 0.85);
+      border: 1px solid rgba(209, 204, 191, 0.28);
+      font-weight: 600;
     }
-    .look-cat-clinical { color: #B4E6D8; border-color: rgba(141, 204, 187, 0.5); background: rgba(33, 64, 56, 0.88); }
-    .look-specified { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 99px; background: var(--whatsapp); color: #fff; font-weight: 700; }
+    .look-cat-clinical { color: var(--stone); border-color: rgba(209, 204, 191, 0.45); background: rgba(48, 73, 61, 0.9); }
+    .look-specified { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 4px 10px; border-radius: var(--r-sm); background: var(--moss); color: var(--alabaster); font-weight: 600; }
     .look-overlay h3 { font-size: 1.28rem; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 5px; }
     .look-overlay p { font-size: 0.82rem; color: rgba(247, 245, 240, 0.82); max-width: 560px; }
 
@@ -1046,8 +1109,8 @@
     .est-kpi strong { display: block; font-family: var(--font-head); font-size: 1.32rem; color: var(--brass); margin-top: 4px; }
     .t-bars { display: grid; gap: 13px; margin-bottom: 24px; }
     .t-head { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 5px; color: rgba(247, 245, 240, 0.86); }
-    .t-track { height: 6px; border-radius: 99px; background: rgba(247, 245, 240, 0.12); overflow: hidden; }
-    .t-fill { height: 100%; border-radius: 99px; transition: width 0.4s var(--ease); }
+    .t-track { height: 4px; border-radius: 0; background: rgba(209, 204, 191, 0.16); overflow: hidden; }
+    .t-fill { height: 100%; border-radius: 0; transition: width 0.4s var(--ease); }
 
     /* =========================================================================
        9. VIP CHINA SOURCING TOUR BANNER & BOQ INQUIRY DESK (#contact)
@@ -1095,13 +1158,13 @@
       text-align: center;
       padding: 26px 18px;
       border-radius: var(--r-md);
-      background: #131211;
-      border: 1px solid rgba(194, 155, 97, 0.3);
+      background: var(--forest-deep);
+      border: 1px solid rgba(209, 204, 191, 0.25);
     }
     .stacked-logo-mark {
       width: 92px; height: 92px;
       border-radius: var(--r-md);
-      background: #1A1918;
+      background: var(--forest);
       padding: 7px;
       display: grid;
       place-items: center;
@@ -1159,15 +1222,16 @@
     .wa-mini {
       font-family: var(--font-head);
       font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 3px 8px;
-      border-radius: 99px;
-      background: var(--whatsapp);
-      color: #fff;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(209, 204, 191, 0.4);
+      background: transparent;
+      color: var(--stone);
     }
-    .wa-mini:hover { background: var(--whatsapp-dark); color: #fff !important; }
+    .wa-mini:hover { background: var(--stone); color: var(--forest) !important; }
 
     .form-card {
       background: var(--surface);
@@ -1184,9 +1248,9 @@
       align-items: center;
       gap: 7px;
       padding: 5px 11px;
-      border-radius: 99px;
+      border-radius: var(--r-sm);
       background: var(--charcoal);
-      color: var(--alabaster);
+      color: var(--stone);
       font-size: 0.71rem;
       max-width: 100%;
     }
@@ -1249,10 +1313,10 @@
        10. FOOTER, MODALS, DRAWERS, FLOATING WHATSAPP & TOAST
        ========================================================================= */
     footer {
-      background: #121110;
-      color: rgba(247, 245, 240, 0.74);
+      background: var(--forest-deep);
+      color: rgba(209, 204, 191, 0.82);
       padding: 58px 0 34px;
-      border-top: 1px solid rgba(194, 155, 97, 0.32);
+      border-top: 1px solid rgba(209, 204, 191, 0.22);
       font-size: 0.82rem;
     }
     .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(247, 245, 240, 0.12); }
@@ -1291,14 +1355,14 @@
       top: 14px; right: 14px;
       z-index: 10;
       width: 38px; height: 38px;
-      border-radius: 50%;
-      background: rgba(26, 25, 24, 0.88);
-      color: #fff;
+      border-radius: 0;
+      background: rgba(30, 37, 33, 0.88);
+      color: var(--stone);
       font-size: 1.25rem;
       display: grid;
       place-items: center;
     }
-    .modal-close:hover { background: var(--terracotta); }
+    .modal-close:hover { background: var(--moss); color: #fff; }
     .modal-preview {
       padding: 34px;
       background: var(--sand);
@@ -1335,15 +1399,15 @@
       top: 50%;
       transform: translateY(-50%);
       width: 44px; height: 44px;
-      border-radius: 50%;
-      background: rgba(26, 25, 24, 0.8);
-      border: 1px solid rgba(247, 245, 240, 0.25);
-      color: #fff;
+      border-radius: 0;
+      background: rgba(30, 37, 33, 0.84);
+      border: 1px solid rgba(209, 204, 191, 0.28);
+      color: var(--stone);
       font-size: 1.4rem;
       display: grid;
       place-items: center;
     }
-    .lb-nav:hover { background: var(--terracotta); }
+    .lb-nav:hover { background: var(--moss); color: #fff; }
     .lb-prev { left: 16px; }
     .lb-next { right: 16px; }
     .lb-counter { position: absolute; bottom: 14px; left: 16px; padding: 4px 10px; border-radius: 6px; background: rgba(26, 25, 24, 0.82); font-size: 0.72rem; font-family: ui-monospace, monospace; }
@@ -1385,7 +1449,7 @@
     }
     .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--border); background: var(--sand); display: grid; gap: 10px; }
 
-    /* Floating WhatsApp Consultation Button */
+    /* Floating Direct Advisory Button */
     .floating-wa {
       position: fixed;
       bottom: 22px; right: 22px;
@@ -1394,19 +1458,19 @@
       align-items: center;
       gap: 10px;
       padding: 12px 18px;
-      border-radius: 99px;
-      background: var(--whatsapp);
-      color: #fff;
+      border-radius: 0;
+      background: var(--forest);
+      color: var(--stone);
       font-family: var(--font-head);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 14px 32px rgba(23, 84, 56, 0.42);
-      transition: transform 0.24s var(--ease), background 0.24s ease;
+      border: 1px solid rgba(209, 204, 191, 0.35);
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease);
     }
-    .floating-wa:hover { background: var(--whatsapp-dark); transform: translateY(-2px); }
+    .floating-wa:hover { background: var(--moss); color: #fff; border-color: var(--stone); }
     .floating-wa svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
 
     /* Non-blocking Toast Notification */
