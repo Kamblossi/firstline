@@ -461,7 +461,162 @@
     }
 
     /* =========================================================================
-       3. EXECUTIVE HERO SECTION
+       3A. ELEMENTIS-INSPIRED VIDEO HERO (SECTION 1)
+       ========================================================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .el-video-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: var(--forest-deep);
+      color: #fff;
+    }
+    .el-video-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .el-video-hero-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .el-video-hero-scrim-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 220px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(18, 22, 20, 0.58) 0%, rgba(18, 22, 20, 0) 100%);
+    }
+    .el-video-hero-scrim-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(0deg, rgba(43, 53, 48, 0.94) 0%, rgba(43, 53, 48, 0.46) 52%, rgba(43, 53, 48, 0) 100%);
+    }
+    .el-video-hero-marquee {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: clamp(114px, 15vh, 156px);
+      z-index: 3;
+      overflow: hidden;
+      user-select: none;
+    }
+    .el-marquee-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: elMarqueeScroll 34s linear infinite;
+      will-change: transform;
+    }
+    .el-marquee-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      padding-right: 0.35em;
+      font-family: var(--font-head);
+      font-weight: 300;
+      font-size: clamp(2.4rem, 5.8vw, 5.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .el-marquee-dot {
+      color: var(--stone);
+      opacity: 0.72;
+      font-weight: 300;
+    }
+    @keyframes elMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .el-video-hero-bottom {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: clamp(26px, 4.5vh, 42px);
+      z-index: 3;
+    }
+    .el-video-hero-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(209, 204, 191, 0.48);
+    }
+    .el-hero-scroll-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stone);
+      transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .el-hero-scroll-link:hover {
+      transform: translateY(3px);
+      color: #fff;
+    }
+    .el-video-hero-tagline {
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+      font-weight: 400;
+      color: var(--stone);
+      letter-spacing: 0.01em;
+    }
+    .el-hero-scroll-cue {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+      transition: color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .el-hero-scroll-cue:hover { color: #fff; }
+
+    @media (max-width: 767.98px) {
+      .el-video-hero-marquee { bottom: 112px; }
+      .el-video-hero-bar {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 10px;
+      }
+      .el-hero-scroll-link,
+      .el-hero-scroll-cue { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-marquee-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+      }
+      .el-marquee-group:nth-child(2) { display: none; }
+      .el-marquee-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: clamp(1.6rem, 4vw, 2.8rem);
+      }
+    }
+
+    /* =========================================================================
+       3. EXECUTIVE HERO SECTION (SECTION 2)
        ========================================================================= */
     .hero {
       position: relative;
