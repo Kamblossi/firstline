@@ -61,6 +61,15 @@ export function applyLanguage(lang, persist) {
     if (val) el.setAttribute('aria-label', val);
   });
 
+  const codeEl = document.getElementById('langCurrentCode');
+  if (codeEl) codeEl.textContent = targetLang.toUpperCase();
+
+  document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+    const active = btn.getAttribute('data-lang-choice') === targetLang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
   const switcher = document.getElementById('langSwitcher');
   if (switcher && switcher.value !== targetLang) switcher.value = targetLang;
 
@@ -102,6 +111,38 @@ export function initI18n() {
       applyLanguage(e.target.value, true);
     });
   }
+
+  const langTrigger = document.getElementById('langTrigger');
+  const langMenu = document.getElementById('langMenu');
+  function closeLangMenu() {
+    if (langMenu) langMenu.hidden = true;
+    if (langTrigger) langTrigger.setAttribute('aria-expanded', 'false');
+  }
+  if (langTrigger && langMenu) {
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = langMenu.hidden;
+      langMenu.hidden = !willOpen;
+      langTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#langDropdown')) closeLangMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !langMenu.hidden) {
+        closeLangMenu();
+        langTrigger.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang-choice');
+      if (lang) applyLanguage(lang, true);
+      closeLangMenu();
+    });
+  });
 
   ['revertEnglishBtn', 'mobileRevertEnglishBtn'].forEach((id) => {
     const btn = document.getElementById(id);

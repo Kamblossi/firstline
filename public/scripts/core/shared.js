@@ -191,11 +191,13 @@ export function highlightActiveNavLink() {
 let elRevealObserver = null;
 export function initElementisMotion() {
   const targets = document.querySelectorAll(
+    '.ed-manifesto-copy, .ed-manifesto-media, .ed-discipline-row, .ed-plate, ' +
+    '.ed-sector-item, .ed-closing-inner, .studio-hero-head, .studio-philosophy-left, ' +
+    '.studio-philosophy-right, .studio-qa-card, .studio-sector-row, ' +
     '.el-story-label, .el-statement, .el-story-copy, .el-media-card, ' +
     '.el-half-copy, .el-pillars-lead, .el-pillar-row, .el-pillars-visuals .img-box, ' +
     '.el-inquiry-media, .el-inquiry-body, .section-head, .hc-card, .prod-card, ' +
-    '.sku-card, .look-card, .est-panel, .est-output, .desk-card, .form-card, ' +
-    '.studio-mandate-media, .studio-mandate-copy, .studio-standard-card, .studio-sector-card'
+    '.sku-card, .look-card, .est-panel, .est-output, .desk-card, .form-card'
   );
   if (!targets.length) return;
 

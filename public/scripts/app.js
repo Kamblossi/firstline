@@ -55,6 +55,7 @@ function bindGlobalEvents() {
   };
 
   bindClick('openBriefBtn', () => openModal('briefDrawer'));
+  bindClick('navScheduleBtn', () => openModal('briefDrawer'));
   bindClick('closeBriefBtn', () => closeModal('briefDrawer'));
   bindClick('openMobileBtn', () => openModal('mobileDrawer'));
   bindClick('closeMobileBtn', () => closeModal('mobileDrawer'));

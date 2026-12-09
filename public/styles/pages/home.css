@@ -1012,3 +1012,279 @@
       }
     }
 
+
+/* =========================================================================
+   AWWWARDS EDITORIAL FLAGSHIP SECTIONS (SECTIONS 2 - 6)
+   ========================================================================= */
+.ed-kicker {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-sage);
+  margin-bottom: 18px;
+}
+.ed-kicker-light { color: var(--stone); opacity: 0.78; }
+.ed-display-h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.3vw, 2.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.ed-display-light { color: #F5F3EE; }
+.ed-hairline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--forest);
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--forest);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), gap 0.25s var(--ease);
+}
+.ed-hairline-link:hover { color: var(--moss); border-color: var(--moss); gap: 16px; }
+.ed-hairline-light { color: var(--stone); border-color: rgba(209, 204, 191, 0.5); }
+.ed-hairline-light:hover { color: #F5F3EE; border-color: #F5F3EE; }
+
+/* Section 2: Editorial Manifesto */
+.ed-manifesto {
+  padding: clamp(96px, 11vw, 156px) 0;
+  background: #F5F3EE;
+  border-bottom: 1px solid var(--border);
+}
+.ed-manifesto-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+.ed-manifesto-copy .el-statement {
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+.ed-narrative {
+  display: grid;
+  gap: 16px;
+  max-width: 580px;
+  margin-bottom: 34px;
+}
+.ed-narrative p {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.ed-frame-4x5 {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+}
+.ed-caption {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-sage);
+}
+
+/* Section 3: Single-Roof Governance */
+.ed-governance {
+  padding: clamp(96px, 11vw, 152px) 0;
+  background: #EDEAE2;
+  border-bottom: 1px solid var(--border);
+}
+.ed-governance-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: start;
+}
+.ed-governance-rail {
+  position: sticky;
+  top: 112px;
+}
+.ed-rail-copy {
+  margin-top: 22px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--slate);
+  max-width: 440px;
+}
+.ed-governance-list {
+  border-top: 1px solid var(--border-strong);
+}
+.ed-discipline-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.ed-discipline-num {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--moss);
+  padding-top: 3px;
+}
+.ed-discipline-row h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.24rem;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+.ed-discipline-row p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--slate);
+}
+.ed-discipline-cta {
+  padding-top: 34px;
+}
+
+/* Section 4: Curated Material Worlds */
+.ed-materials {
+  padding: clamp(96px, 11vw, 152px) 0;
+  background: #F5F3EE;
+  border-bottom: 1px solid var(--border);
+}
+.ed-section-intro {
+  max-width: 780px;
+  margin-bottom: 56px;
+}
+.ed-lookbook-asymmetric {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+}
+.ed-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ed-plate-tall { grid-column: span 5; }
+.ed-plate-wide { grid-column: span 7; }
+.ed-plate-tall .ed-plate-media { aspect-ratio: 4 / 5; }
+.ed-plate-wide .ed-plate-media { aspect-ratio: 16 / 10; }
+.ed-plate:hover .ed-plate-media img { transform: scale(1.04); }
+.ed-plate-cat {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 6px;
+}
+.ed-plate-meta h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+.ed-plate-meta p {
+  font-size: 0.88rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+.ed-materials-cta {
+  margin-top: 56px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Section 5: Sector Delivery Authority (Dark Forest #1E2521) */
+.ed-sectors-dark {
+  padding: clamp(96px, 11vw, 148px) 0;
+  background: var(--forest-deep);
+  color: #F5F3EE;
+}
+.ed-sectors-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.ed-sectors-head .ed-display-h2 { max-width: 680px; }
+.ed-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(209, 204, 191, 0.18);
+}
+.ed-sector-item {
+  padding: 32px 24px 32px 0;
+  border-bottom: 1px solid rgba(209, 204, 191, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+[dir="rtl"] .ed-sector-item { padding: 32px 0 32px 24px; }
+.ed-sector-item small {
+  font-family: var(--font-head);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-sage);
+}
+.ed-sector-item h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: #F5F3EE;
+}
+.ed-sector-item p {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: rgba(209, 204, 191, 0.78);
+}
+
+/* Section 6: Quiet Closing Invitation (#CED1BF) */
+.ed-closing {
+  padding: clamp(92px, 10vw, 136px) 0;
+  background: var(--sage);
+  color: var(--forest);
+}
+.ed-closing-inner {
+  max-width: 720px;
+}
+.ed-closing-title {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+  margin-bottom: 18px;
+}
+.ed-closing-desc {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--forest-deep);
+  margin-bottom: 30px;
+  max-width: 580px;
+}
+
+@media (max-width: 960px) {
+  .ed-manifesto-grid,
+  .ed-governance-grid,
+  .ed-lookbook-asymmetric,
+  .ed-sectors-grid {
+    grid-template-columns: 1fr;
+  }
+  .ed-plate-tall,
+  .ed-plate-wide { grid-column: span 1; }
+  .ed-governance-rail { position: static; }
+}

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body data-page="collections">
-  <header class="navbar" id="navbar">
+    <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Firstline Interiors Home">
         <div class="brand-logo-frame" data-logo-slot="navbar">
@@ -38,27 +38,31 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="/">Home</a>
-        <a href="/studio">Studio</a>
-        <a href="/collections"><span data-i18n="nav.catalog">Factory Catalogues</span> <span class="nav-pill">65 SKUs</span></a>
-        <a href="/services" data-i18n="nav.process">Design &middot; Supply &middot; Fix</a>
-        <a href="/brief" data-i18n="nav.inquiry">BOQ Inquiry</a>
+        <a href="/studio" data-i18n="nav_studio">Studio</a>
+        <a href="/services" data-i18n="nav_turnkey">Turnkey</a>
+        <a href="/collections" data-i18n="nav_collections">Collections</a>
+        <a href="/brief" data-i18n="nav_brief">Brief</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="revert-en-btn" id="revertEnglishBtn" hidden data-i18n="nav.revertEn">Revert to English</button>
-        <select id="langSwitcher" class="lang-switcher" aria-label="Select Language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="pt">PT</option>
-          <option value="it">IT</option>
-          <option value="es">ES</option>
-          <option value="ar">AR</option>
-        </select>
-        <button type="button" class="brief-trigger" id="openBriefBtn" aria-label="Open Project Brief">
-          <span data-i18n="nav.brief">Project Brief</span>
-          <span class="brief-badge" id="navBriefCount">0</span>
+        <button type="button" class="revert-en-btn" id="revertEnglishBtn" hidden data-i18n="nav.revertEn">EN</button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <span id="langCurrentCode">EN</span> <span class="lang-caret">&#9662;</span>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" hidden>
+            <li><button type="button" class="lang-option is-active" role="option" aria-selected="true" data-lang-choice="en">EN</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="fr">FR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="pt">PT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+          </ul>
+        </div>
+        <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
+          <span data-i18n="nav_schedule">Schedule</span> (<span id="navBriefCount">0</span>)
         </button>
+        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">Inquire</a>
         <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
       </div>
     </div>
@@ -75,21 +79,29 @@
         <button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button>
       </div>
       <div class="drawer-body">
-        <a href="/" class="drawer-item mobile-nav-link"><span>01 &middot; Home &amp; Brand Showcase</span><span>&rarr;</span></a>
-        <a href="/studio" class="drawer-item mobile-nav-link"><span>02 &middot; Studio &amp; Architectural Mandate</span><span>&rarr;</span></a>
-        <a href="/collections" class="drawer-item mobile-nav-link"><span>02 &middot; Direct Factory Collection &amp; BOQ</span><span>&rarr;</span></a>
-        <a href="/services" class="drawer-item mobile-nav-link"><span>03 &middot; Turnkey Fit-Out &amp; Hospital Division</span><span>&rarr;</span></a>
-        <a href="/brief" class="drawer-item mobile-nav-link"><span>04 &middot; Estimator &amp; Project Brief</span><span>&rarr;</span></a>
-        <div style="margin-top:8px; padding:14px; border-radius:var(--r-sm); background:var(--charcoal); color:var(--alabaster); font-size:0.8rem;">
-          <small style="display:block; color:var(--brass); text-transform:uppercase; letter-spacing:0.14em; margin-bottom:6px;">Direct Advisory Lines</small>
+        <a href="/" class="mobile-editorial-link mobile-nav-link"><span>Home</span><span>&rarr;</span></a>
+        <a href="/studio" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_studio">Studio</span><span>&rarr;</span></a>
+        <a href="/services" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_turnkey">Turnkey</span><span>&rarr;</span></a>
+        <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
+        <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
+        <div class="mobile-lang-row" aria-label="Select Language">
+          <button type="button" class="mobile-lang-btn is-active" data-lang-choice="en">EN</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="fr">FR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="pt">PT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+        </div>
+        <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(209,204,191,0.14); font-size:0.82rem; color:#D1CCBF;">
+          <small style="display:block; color:#9A9D86; text-transform:uppercase; letter-spacing:0.16em; margin-bottom:8px;">Nairobi Studio</small>
           <a href="tel:+254725366284" style="display:block; padding:3px 0;">+254 725 366 284</a>
           <a href="tel:+254711647056" style="display:block; padding:3px 0;">+254 711 647 056</a>
-          <a href="tel:+254714000692" style="display:block; padding:3px 0;">+254 714 000 692</a>
+          <a href="mailto:projects@firstlineinteriors.co.ke" style="display:block; padding:3px 0;">projects@firstlineinteriors.co.ke</a>
         </div>
       </div>
       <div class="drawer-foot">
         <button type="button" class="revert-en-btn" id="mobileRevertEnglishBtn" hidden style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="nav.revertEn">Revert to English</button>
-        <a href="/brief" class="btn btn-primary mobile-nav-link" data-i18n="hero.ctaBoq">Submit Your BOQ / Floor Plan</a>
+        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">Inquire</a>
       </div>
     </div>
   </div>
@@ -127,47 +139,51 @@
     </div>
   </section>
 
-  <footer>
+    <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand" style="margin-bottom:14px;">
-            <div class="brand-icon-wrap" data-logo-slot="footer"></div>
-            <div class="brand-wordmark">
-              <span class="wm-main" style="color:var(--alabaster);">FIRSTLINE</span>
-              <span class="wm-sub">INTERIORS</span>
+          <a href="/" class="brand" aria-label="Firstline Interiors Home">
+            <div class="brand-logo-frame" data-logo-slot="footer">
+              <img src="/img/firstline-logo-white.png" alt="Firstline Interiors" width="137" height="64" />
             </div>
-          </div>
-          <p style="font-size:0.8rem; color:rgba(247,245,240,0.68); max-width:390px;">
-            Design &middot; Supply &middot; Fix &mdash; Turnkey architectural interiors and direct factory procurement across Residential, Hospitality, Healthcare/Hospitals, and Commercial projects in Nairobi, Mombasa &amp; East Africa.
+          </a>
+          <p class="footer-mandate" data-i18n="footer.mandate">
+            Architectural interior specification, direct-factory procurement, and turnkey fit-out across East Africa.
           </p>
         </div>
-
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h4 data-i18n="footer.practice">Practice</h4>
           <div class="footer-links">
-            <a href="/">Home &amp; Showcase</a>
-            <a href="/collections">Direct Factory Collection &amp; BOQ</a>
-            <a href="/services">Turnkey Services &amp; Hospital Division</a>
-            <a href="/brief">Estimator &amp; BOQ Inquiry Desk</a>
+            <a href="/studio" data-i18n="nav_studio">Studio</a>
+            <a href="/services" data-i18n="footer.turnkey">Turnkey Delivery</a>
+            <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+            <a href="/brief" data-i18n="footer.brief">Project Brief</a>
           </div>
         </div>
-
         <div class="footer-col">
-          <h4>Direct Advisory Contacts</h4>
+          <h4 data-i18n="footer.sectors">Sectors</h4>
           <div class="footer-links">
-            <a href="tel:+254725366284">+254 725 366 284 (Primary WhatsApp)</a>
+            <a href="/studio#sectors" data-i18n="sector.hospitality">Hospitality &amp; Resorts</a>
+            <a href="/studio#sectors" data-i18n="sector.commercial">Commercial &amp; Corporate</a>
+            <a href="/studio#sectors" data-i18n="sector.healthcare">Healthcare &amp; Institutional</a>
+            <a href="/studio#sectors" data-i18n="sector.residential">Private Residences</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.hq">Nairobi Headquarters</h4>
+          <p class="footer-hq-city">Nairobi, Kenya &middot; East Africa</p>
+          <div class="footer-links">
+            <a href="tel:+254725366284">+254 725 366 284</a>
             <a href="tel:+254711647056">+254 711 647 056</a>
-            <a href="tel:+254714000692">+254 714 000 692</a>
-            <a href="mailto:projects@firstlineinteriors.co.ke">projects@firstlineinteriors.co.ke</a>
-            <span style="opacity:0.7; font-size:0.76rem; margin-top:4px;">Nairobi &middot; Mombasa / Nyali &middot; East Africa</span>
+            <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
+            <a href="https://wa.me/254725366284" target="_blank" rel="noopener">WhatsApp Project Desk</a>
           </div>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <span>&copy; <span id="yearNow">2026</span> Firstline Interiors. All rights reserved.</span>
-        <span>Design &middot; Supply &middot; Fix &nbsp;|&nbsp; Turnkey Architectural Interiors &amp; Direct Factory Procurement</span>
+        <span>&copy; <span id="yearNow"></span> Firstline Interiors Ltd. All rights reserved.</span>
+        <span>Nairobi &middot; Mombasa &middot; East Africa</span>
       </div>
     </div>
   </footer>

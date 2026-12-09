@@ -1,95 +1,196 @@
 /* =========================================================================
-   STUDIO PAGE ARCHITECTURE
+   INSTITUTIONAL STUDIO PAGE ARCHITECTURE
    ========================================================================= */
-.studio-mandate-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 36px;
-  align-items: center;
+.studio-hero {
+  background: var(--forest-deep);
+  color: #F5F3EE;
+  padding: clamp(132px, 14vw, 176px) 0 0;
 }
-.studio-mandate-media {
-  min-height: 380px;
-  border: 1px solid var(--border);
+.studio-hero-head {
+  max-width: 920px;
+  padding-bottom: clamp(44px, 6vw, 72px);
 }
-.studio-mandate-copy h2 {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  text-transform: uppercase;
-  margin: 12px 0 18px;
-}
-.studio-mandate-copy p {
-  font-size: 0.95rem;
-  color: var(--slate);
-  margin-bottom: 16px;
-}
-.studio-standards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.studio-standard-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.studio-standard-num {
+.studio-hero-title {
   font-family: var(--font-head);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--moss);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+  color: #F5F3EE;
 }
-.studio-standard-card h3 {
-  font-size: 1.12rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+.studio-hero-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 620px;
+  border-top: 1px solid rgba(209, 204, 191, 0.16);
 }
-.studio-standard-card p {
-  font-size: 0.86rem;
+.studio-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Section 1: Practice Philosophy */
+.studio-philosophy {
+  padding: clamp(96px, 11vw, 152px) 0;
+  background: #F5F3EE;
+  border-bottom: 1px solid var(--border);
+}
+.studio-philosophy-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: start;
+}
+.studio-philosophy-right {
+  display: grid;
+  gap: 18px;
+}
+.studio-philosophy-right p {
+  font-size: 0.96rem;
+  line-height: 1.78;
   color: var(--slate);
 }
-.studio-sectors-grid {
+.studio-dual-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
 }
-.studio-sector-card {
-  background: rgba(247, 245, 240, 0.06);
-  border: 1px solid rgba(209, 204, 191, 0.22);
-  padding: 28px 26px;
+.studio-dual-metrics strong {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.55rem;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+.studio-dual-metrics span {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-sage);
+}
+
+/* Section 2: QA/QC Governance */
+.studio-qaqc {
+  padding: clamp(96px, 11vw, 148px) 0;
+  background: #EDEAE2;
+  border-bottom: 1px solid var(--border);
+}
+.studio-qaqc-head {
+  max-width: 760px;
+  margin-bottom: 52px;
+}
+.studio-qaqc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+}
+.studio-qa-card {
+  padding: 32px 24px 32px 0;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
-.studio-sector-card small {
+[dir="rtl"] .studio-qa-card { padding: 32px 0 32px 24px; }
+.studio-qa-card small {
   font-family: var(--font-head);
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--brass);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--moss);
 }
-.studio-sector-card h3 {
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  color: var(--stone);
+.studio-qa-card h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.14rem;
+  color: var(--forest);
 }
-.studio-sector-card p {
-  font-size: 0.86rem;
-  color: rgba(209, 204, 191, 0.78);
+.studio-qa-card p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--slate);
 }
-.studio-cta-band {
+
+/* Section 3: Sector Matrix (#1E2521) */
+.studio-sectors-dark {
+  padding: clamp(96px, 11vw, 148px) 0;
+  background: var(--forest-deep);
+  color: #F5F3EE;
+}
+.studio-sectors-head {
+  max-width: 780px;
+  margin-bottom: 52px;
+}
+.studio-sector-matrix {
+  border-top: 1px solid rgba(209, 204, 191, 0.2);
+}
+.studio-sector-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(209, 204, 191, 0.16);
+  align-items: start;
+}
+.studio-sector-name {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.studio-sector-name small {
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-sage);
+}
+.studio-sector-name h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: #F5F3EE;
+}
+.studio-sector-row p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(209, 204, 191, 0.8);
+}
+
+/* Section 4: Trade Collaboration */
+.studio-trade {
+  padding: clamp(92px, 10vw, 136px) 0;
+  background: #F5F3EE;
+}
+.studio-trade-grid {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 28px;
+  align-items: flex-end;
+  gap: 36px;
   flex-wrap: wrap;
 }
-@media (max-width: 900px) {
-  .studio-mandate-grid,
-  .studio-standards-grid,
-  .studio-sectors-grid {
+.studio-trade-grid > div:first-child {
+  max-width: 680px;
+}
+.studio-trade-copy {
+  margin-top: 18px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.studio-trade-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .studio-philosophy-grid,
+  .studio-qaqc-grid,
+  .studio-sector-row,
+  .studio-dual-metrics {
     grid-template-columns: 1fr;
   }
 }

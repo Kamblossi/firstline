@@ -412,6 +412,13 @@ function openArtModal(sku) {
 }
 
 export async function initCollectionsPage() {
+  try {
+    const qColl = new URLSearchParams(window.location.search).get('collection');
+    if (qColl && qColl.trim()) {
+      state.activeCollection = qColl.trim();
+    }
+  } catch {}
+
   renderCatalogueTabs();
   renderActiveCatalogue();
 

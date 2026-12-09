@@ -80,16 +80,19 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-head);
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--terracotta);
+      color: var(--moss);
     }
-    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--brass); }
-    .eyebrow-light { color: var(--brass); }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--stone); }
+    .eyebrow-light { color: var(--stone); }
     .eyebrow-clinical { color: var(--clinical); }
     .eyebrow-clinical::before { background: var(--clinical); }
+
+    [dir="rtl"] body { direction: rtl; text-align: right; }
+    [dir="rtl"] .eyebrow { flex-direction: row-reverse; }
 
     .section-head {
       display: flex;

@@ -66,8 +66,10 @@ export function onBriefChange(fn) {
 export function syncBriefUI() {
   const count = state.briefItems.length;
   const navCount = document.getElementById('navBriefCount');
+  const navScheduleBtn = document.getElementById('navScheduleBtn');
   const formCount = document.getElementById('formBriefCount');
   if (navCount) navCount.textContent = count;
+  if (navScheduleBtn) navScheduleBtn.hidden = count === 0;
   if (formCount) formCount.textContent = count + (count === 1 ? ' item' : ' items');
 
   const formChips = document.getElementById('formBriefChips');
