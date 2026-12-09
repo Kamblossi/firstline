@@ -1,4 +1,5 @@
 import { t } from '../core/i18n.js';
+import { EASE_ARCH, animate, hover, prefersReducedMotion, scroll } from '../core/motion.js';
 import { esc } from '../core/shared.js';
 
 const DIVISIONS = {
@@ -9,7 +10,7 @@ const DIVISIONS = {
     defaultTitle: 'Hospitality FF&E, OS&E & Public-Area Millwork',
     descKey: 'srv.div.d1.desc',
     defaultDesc: 'Turnkey guestroom furniture packages, acoustic corridor wall treatments, fire-rated entry doors, lobby joinery, and UV-resistant outdoor contract collections engineered for urban business hotels and coastal resorts.',
-    img: '/img/glass-architecture.jpg',
+    img: '/img/divisions/hospitality-ffe.jpg',
     standards: [
       'FR-rated contract upholstery & timber cores',
       'Marine-grade 316 hardware for coastal resorts',
@@ -24,7 +25,7 @@ const DIVISIONS = {
     defaultTitle: 'Healthcare & Clean-Environment Surfaces',
     descKey: 'srv.div.d2.desc',
     defaultDesc: 'Non-porous antimicrobial wall cladding, seamless welded vinyl flooring, hermetically sealed theatre doors, touchless infrared sanitary systems, and medical ward furniture unified under one procurement schedule.',
-    img: '/img/architectural-design.jpg',
+    img: '/img/divisions/healthcare-surfaces.jpg',
     standards: [
       'Antimicrobial B1 E0 WPC & HPL wall systems',
       'Seamless anti-static / welded vinyl floors',
@@ -39,7 +40,7 @@ const DIVISIONS = {
     defaultTitle: 'Corporate & Acoustic Interiors',
     descKey: 'srv.div.d3.desc',
     defaultDesc: 'Executive boardroom joinery, double-glazed demountable acoustic partitions, modular workstation systems, and architectural linear lighting delivered to tight commercial handover milestones.',
-    img: '/img/story-1.jpg',
+    img: '/img/divisions/corporate-acoustic.jpg',
     standards: [
       'Double-glazed acoustic partition assemblies',
       'PET-G & timber slat acoustic ceiling baffles',
@@ -54,7 +55,7 @@ const DIVISIONS = {
     defaultTitle: 'Bespoke Residential Millwork & Architectural Stone',
     descKey: 'srv.div.d4.desc',
     defaultDesc: 'Custom Italian-style modular kitchens, walk-in wardrobes with integrated 3000K lighting, book-matched marble and quartzite slabs, flush solid-core doors, and curated signature lighting.',
-    img: '/img/living-room.jpg',
+    img: '/img/divisions/residential-millwork.jpg',
     standards: [
       'Dry-laid book-matched natural stone slabs',
       'European soft-close architectural hardware',
@@ -95,10 +96,50 @@ function renderDivision(key) {
         '<a href="/brief?scope=turnkey" class="btn btn-outline-light btn-sm">' + esc(tr('srv.div.cta', 'Discuss This Division →')) + '</a>' +
       '</div>' +
     '</div>';
+
+  if (!prefersReducedMotion()) {
+    const img = panel.querySelector('.srv-div-panel-media img');
+    if (img) {
+      animate(img, { opacity: [0, 1], scale: [1.03, 1] }, { duration: 0.45, ease: EASE_ARCH });
+    }
+  }
 }
 
 export function initServicesPage() {
   renderDivision('hospitality');
+
+  if (!prefersReducedMotion()) {
+    // 4-Stage Delivery Timeline vertical progress rule
+    const stagesList = document.querySelector('.srv-stages-list');
+    if (stagesList) {
+      stagesList.style.position = 'relative';
+      let rule = document.getElementById('timelineProgressRule');
+      if (!rule) {
+        rule = document.createElement('span');
+        rule.id = 'timelineProgressRule';
+        rule.className = 'srv-timeline-progress';
+        rule.setAttribute('aria-hidden', 'true');
+        stagesList.prepend(rule);
+      }
+      scroll(
+        animate(rule, { scaleY: [0, 1] }, { ease: 'linear' }),
+        { target: stagesList, offset: ['start center', 'end center'] }
+      );
+    }
+
+    // 3 Engagement Models: hover border emphasis & arrow nudge
+    document.querySelectorAll('.srv-model-card').forEach((card) => {
+      const link = card.querySelector('.srv-model-link');
+      hover(card, () => {
+        animate(card, { borderColor: '#2B3530' }, { duration: 0.22, ease: EASE_ARCH });
+        if (link) animate(link, { x: 5 }, { duration: 0.22, ease: EASE_ARCH });
+        return () => {
+          animate(card, { borderColor: 'rgba(43, 53, 48, 0.22)' }, { duration: 0.22, ease: EASE_ARCH });
+          if (link) animate(link, { x: 0 }, { duration: 0.22, ease: EASE_ARCH });
+        };
+      });
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-division]');

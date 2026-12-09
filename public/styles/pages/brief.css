@@ -132,7 +132,22 @@
     .brf-dropzone:hover,
     .brf-dropzone.is-dragover {
       border-color: var(--forest);
-      background: #EDEAE2;
+      background: #CED1BF;
+    }
+    .brf-upload-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--forest);
+      transform-origin: left;
+      transform: scaleX(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    [dir="rtl"] .brf-upload-progress {
+      transform-origin: right;
     }
     .brf-dropzone input[type="file"] {
       position: absolute;

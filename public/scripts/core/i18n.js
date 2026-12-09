@@ -4,10 +4,12 @@ import pt from './locales/pt.js';
 import it from './locales/it.js';
 import es from './locales/es.js';
 import ar from './locales/ar.js';
+import zh from './locales/zh.js';
+import hi from './locales/hi.js';
 import { state } from './shared.js';
 
-export const I18N_SUPPORTED = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
-const DICTIONARIES = { en, fr, pt, it, es, ar };
+export const I18N_SUPPORTED = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar', 'zh', 'hi']);
+const DICTIONARIES = { en, fr, pt, it, es, ar, zh, hi };
 
 function readCookie(name) {
   const parts = (document.cookie || '').split(';');
@@ -80,6 +82,7 @@ export function applyLanguage(lang, persist) {
   });
 
   if (persist) persistLanguage(targetLang);
+  document.dispatchEvent(new CustomEvent('fl:langchange', { detail: { lang: targetLang } }));
 }
 
 export function initI18n() {

@@ -53,12 +53,32 @@
       display: flex;
       align-items: center;
       gap: 24px;
+      position: relative;
       font-family: var(--font-head);
       font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #F5F3EE;
+    }
+    .nav-active-rule {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: #CED1BF;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width;
+    }
+    .nav-count-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      line-height: 1.1;
+    }
+    .nav-count-mask > span {
+      display: inline-block;
     }
     .nav-links a {
       padding: 6px 0;
@@ -281,13 +301,30 @@
     /* =========================================================================
        10. FOOTER, MODALS, DRAWERS, FLOATING WHATSAPP & TOAST
        ========================================================================= */
-    /* Museum-Grade 4-Column Architectural Footer */
-    footer {
-      background: var(--forest-deep);
+    .site-curtain {
+      position: relative;
+      z-index: 2;
+      background-color: var(--alabaster, #F5F3EE);
+      box-shadow: 0 24px 56px rgba(18, 24, 21, 0.24);
+    }
+
+    /* Museum-Grade 4-Column Architectural Footer (Sticky Curtain Reveal) */
+    footer, .site-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      background: #1E2521;
       color: #D1CCBF;
       padding: 84px 0 40px;
       border-top: 1px solid rgba(209, 204, 191, 0.16);
       font-size: 0.84rem;
+    }
+    .site-footer.is-static {
+      position: relative;
+      bottom: auto;
+    }
+    .site-footer-inner {
+      will-change: transform, opacity;
     }
     .footer-grid {
       display: grid;
@@ -351,10 +388,12 @@
       .modal-preview { border-right: none; border-bottom: 1px solid var(--border); padding: 26px; }
     }
     @media (max-width: 640px) {
-      .navbar .container { width: calc(100% - 32px); }
-      .nav-inner { gap: 8px; }
-      .nav-actions { gap: 8px; }
+      .navbar .container { width: calc(100% - 32px); max-width: calc(100% - 32px); }
+      .nav-inner { gap: 8px; min-width: 0; }
+      .nav-actions { gap: 8px; min-width: 0; flex-shrink: 1; }
+      .brand-logo-frame { width: 96px; height: 45px; }
       .nav-schedule-btn { gap: 4px; padding: 0 8px; font-size: 0.6rem; letter-spacing: 0.08em; }
+      .menu-btn { flex-shrink: 0; }
       .section { padding: 64px 0; }
       .hc-grid, .catalog-grid, .catalog-grid-4, .form-row, .choice-row-2, .choice-row-3, .receipt-actions, .specifier-bar { grid-template-columns: 1fr; }
       .look-card, .look-card.span-7, .look-card.span-5, .look-card.span-12 { grid-column: span 12; min-height: 270px; }

@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Firstline Interiors Ltd | End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project.</title>
   <meta name="description" content="End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project." />
@@ -186,6 +187,8 @@
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="zh">ZH</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="hi">HI</button></li>
           </ul>
         </div>
         <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
@@ -220,6 +223,8 @@
           <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="zh">ZH</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="hi">HI</button>
         </div>
         <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(209,204,191,0.14); font-size:0.82rem; color:#D1CCBF;">
           <small style="display:block; color:#9A9D86; text-transform:uppercase; letter-spacing:0.16em; margin-bottom:8px;">Nairobi Studio</small>
@@ -235,6 +240,7 @@
     </div>
   </div>
 
+  <main class="site-curtain">
   <section class="el-video-hero" id="top" aria-label="Firstline Interiors Introduction">
     <div class="el-motion-mask" aria-hidden="true"></div>
     <div class="el-video-hero-media">
@@ -334,28 +340,28 @@
           </p>
         </div>
         <div class="ed-governance-list">
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">I.</span>
             <div>
               <h3 data-i18n="home.gov.d1.title">Spatial Concept &amp; Technical Shop Drawings</h3>
               <p data-i18n="home.gov.d1.desc">Architectural layouts, finish schedules, reflected ceiling plans, and factory-ready CAD elevations engineered before procurement begins.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">II.</span>
             <div>
               <h3 data-i18n="home.gov.d2.title">Direct-Factory Mill, Quarry &amp; Joinery Sourcing</h3>
               <p data-i18n="home.gov.d2.desc">Direct allocation from vetted European and Asian mills, stone quarries, and custom joinery lines with documented pre-shipment QC.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">III.</span>
             <div>
               <h3 data-i18n="home.gov.d3.title">Consolidated International Freight &amp; Bonded Logistics</h3>
               <p data-i18n="home.gov.d3.desc">Mixed-SKU 20ft and 40ft container optimization, Mombasa port clearance, Nairobi warehousing, and sequenced site delivery.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">IV.</span>
             <div>
               <h3 data-i18n="home.gov.d4.title">On-Site Fit-Out, MEP Coordination &amp; Snag-Free Handover</h3>
@@ -370,60 +376,84 @@
     </div>
   </section>
 
-  <!-- Section 4: Curated Material Worlds (Asymmetric Editorial Lookbook) -->
+  <!-- Section 4: Curated Material Worlds (Pinned Elementis Venetian-Blind Showcase) -->
   <section class="ed-materials" id="materials">
     <div class="container">
       <div class="ed-section-intro">
         <span class="ed-kicker" data-i18n="home.mat.kicker">Material Worlds</span>
         <h2 class="ed-display-h2" data-i18n="home.mat.title">Curated architectural surfaces, custom joinery, and contract furnishings sourced at factory origin.</h2>
       </div>
+    </div>
 
-      <div class="ed-lookbook-asymmetric">
-        <a href="/collections?collection=Stone%20%26%20Slabs" class="ed-plate ed-plate-tall">
-          <div class="ed-plate-media img-box">
-            <img src="/img/glass-architecture.jpg" alt="Architectural Stone and Slabs" loading="lazy" />
+    <div class="mw-pinned-track" id="mwPinnedTrack">
+      <div class="mw-sticky-stage" id="mwStickyStage">
+        <!-- Full-bleed background stack with 14-slat Venetian-blind louver wipe -->
+        <div class="mw-bg-stack" id="mwBgStack" aria-hidden="true">
+          <div class="mw-bg-slide is-base" data-mw-bg="0">
+            <img src="/img/material-worlds/stone-slabs.jpg" alt="" />
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">01 &middot; Stone &amp; Slabs</span>
-            <h3 data-i18n="home.mat.p1.title">Architectural Stone &amp; Slabs</h3>
-            <p data-i18n="home.mat.p1.desc">Marble, granite, quartzite, travertine, limestone, and book-matched onyx slabs.</p>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="1">
+            <img src="/img/material-worlds/kitchens-wardrobes.jpg" alt="" />
           </div>
-        </a>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="2">
+            <img src="/img/material-worlds/furniture-lighting.jpg" alt="" />
+          </div>
+          <div class="mw-bg-slide mw-louver-layer" data-mw-bg="3">
+            <img src="/img/material-worlds/porcelain-sanitary.jpg" alt="" />
+          </div>
+          <div class="mw-bg-vignette"></div>
+        </div>
 
-        <a href="/collections?collection=Kitchens%20%26%20Wardrobes" class="ed-plate ed-plate-wide">
-          <div class="ed-plate-media img-box">
-            <img src="/img/wood-joinery.jpg" alt="Bespoke Kitchens and Wardrobes" loading="lazy" />
+        <!-- Flanking viewport edge labels -->
+        <div class="mw-edge-label mw-edge-left" id="mwEdgeLeft">
+          <span class="mw-eq-icon" aria-hidden="true"><span></span><span></span></span>
+          <span class="mw-edge-text" data-i18n="home.mat.kicker">Material Worlds</span>
+          <div class="mw-step-dots" role="tablist" aria-label="Material Worlds slides">
+            <button type="button" class="mw-step-dot is-active" data-mw-jump="0" aria-label="01 Architectural Stone &amp; Slabs"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="1" aria-label="02 Bespoke Kitchens &amp; Wardrobes"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="2" aria-label="03 Furniture &amp; Decorative Lighting"></button>
+            <button type="button" class="mw-step-dot" data-mw-jump="3" aria-label="04 Porcelain, Sanitary Ware &amp; Architectural Surfaces"></button>
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">02 &middot; Joinery Systems</span>
-            <h3 data-i18n="home.mat.p2.title">Bespoke Kitchens &amp; Wardrobes</h3>
-            <p data-i18n="home.mat.p2.desc">Custom cabinetry, European architectural hardware, and integrated millwork.</p>
-          </div>
-        </a>
+        </div>
 
-        <a href="/collections?collection=Furniture" class="ed-plate ed-plate-wide">
-          <div class="ed-plate-media img-box">
-            <img src="/img/living-room.jpg" alt="Furniture and Decorative Lighting" loading="lazy" />
-          </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">03 &middot; FF&amp;E &amp; Luminaires</span>
-            <h3 data-i18n="home.mat.p3.title">Furniture &amp; Decorative Lighting</h3>
-            <p data-i18n="home.mat.p3.desc">Contract and residential seating, dining tables, and sculptural luminaires.</p>
-          </div>
-        </a>
+        <div class="mw-edge-label mw-edge-right" id="mwEdgeRight">
+          <span class="mw-scroll-cue" id="mwScrollCue">( Keep Scrolling )</span>
+        </div>
 
-        <a href="/collections?collection=Porcelain%20%26%20Tiles" class="ed-plate ed-plate-tall">
-          <div class="ed-plate-media img-box">
-            <img src="/img/story-1.jpg" alt="Porcelain, Sanitary Ware and Architectural Surfaces" loading="lazy" />
+        <!-- Centered Sage-Stone Floating Card -->
+        <a href="/collections?collection=Stone%20%26%20Slabs" class="mw-center-card" id="mwCenterCard" aria-label="Inspect active material world collection">
+          <div class="mw-card-counter" aria-live="polite">
+            <span class="mw-counter-mask"><span class="mw-counter-current" id="mwCounterCurrent">01</span></span>
+            <span class="mw-counter-sep">&mdash;</span>
+            <span class="mw-counter-total">04</span>
           </div>
-          <div class="ed-plate-meta">
-            <span class="ed-plate-cat">04 &middot; Surfaces &amp; Sanitary</span>
-            <h3 data-i18n="home.mat.p4.title">Porcelain, Sanitary Ware &amp; Architectural Surfaces</h3>
-            <p data-i18n="home.mat.p4.desc">Large-format porcelain slabs, PVD brassware, and acoustic wall cladding.</p>
+
+          <div class="mw-card-titles">
+            <h3 class="mw-slide-title is-active" data-mw-slide="0" data-i18n="home.mat.p1.title">Architectural Stone &amp; Slabs</h3>
+            <h3 class="mw-slide-title" data-mw-slide="1" data-i18n="home.mat.p2.title">Bespoke Kitchens &amp; Wardrobes</h3>
+            <h3 class="mw-slide-title" data-mw-slide="2" data-i18n="home.mat.p3.title">Furniture &amp; Decorative Lighting</h3>
+            <h3 class="mw-slide-title" data-mw-slide="3" data-i18n="home.mat.p4.title">Porcelain, Sanitary Ware &amp; Architectural Surfaces</h3>
+          </div>
+
+          <div class="mw-inset-frame" id="mwInsetFrame">
+            <img class="mw-inset-img is-base" data-mw-inset="0" src="/img/material-worlds/stone-slabs.jpg" alt="Architectural Stone and Slabs" />
+            <img class="mw-inset-img" data-mw-inset="1" src="/img/material-worlds/kitchens-wardrobes.jpg" alt="Bespoke Kitchens and Wardrobes" />
+            <img class="mw-inset-img" data-mw-inset="2" src="/img/material-worlds/furniture-lighting.jpg" alt="Furniture and Decorative Lighting" />
+            <img class="mw-inset-img" data-mw-inset="3" src="/img/material-worlds/porcelain-sanitary.jpg" alt="Porcelain, Sanitary Ware and Architectural Surfaces" />
+            <span class="mw-discover-badge" id="mwDiscoverBadge">Discover More &#8599;</span>
+          </div>
+
+          <div class="mw-card-descs">
+            <p class="mw-slide-desc is-active" data-mw-slide="0" data-i18n="home.mat.p1.desc">Marble, granite, quartzite, travertine, limestone, and book-matched onyx slabs.</p>
+            <p class="mw-slide-desc" data-mw-slide="1" data-i18n="home.mat.p2.desc">Custom cabinetry, European architectural hardware, and integrated millwork.</p>
+            <p class="mw-slide-desc" data-mw-slide="2" data-i18n="home.mat.p3.desc">Contract and residential seating, dining tables, and sculptural luminaires.</p>
+            <p class="mw-slide-desc" data-mw-slide="3" data-i18n="home.mat.p4.desc">Large-format porcelain slabs, PVD brassware, and acoustic wall cladding.</p>
           </div>
         </a>
       </div>
+    </div>
 
+    <div class="container">
       <div class="ed-materials-cta">
         <a href="/collections" class="btn btn-outline" data-i18n="home.mat.cta">Enter the 10-Collection Specification Library &rarr;</a>
       </div>
@@ -442,22 +472,22 @@
       </div>
 
       <div class="ed-sectors-grid">
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>01</small>
           <h3 data-i18n="sector.hospitality">Hospitality &amp; Resorts</h3>
           <p data-i18n="home.sec.s1">Guestroom FF&amp;E/OS&amp;E, acoustic corridor systems, lobby architectural millwork, and contract outdoor furniture.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>02</small>
           <h3 data-i18n="sector.commercial">Commercial &amp; Corporate</h3>
           <p data-i18n="home.sec.s2">Executive suites, double-glazed acoustic partitions, modular workstations, and architectural lighting systems.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>03</small>
           <h3 data-i18n="sector.healthcare">Healthcare &amp; Institutional</h3>
           <p data-i18n="home.sec.s3">Hygienic non-porous wall cladding, clinical cabinetry, hermetic doors, and compliant medical furniture.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>04</small>
           <h3 data-i18n="sector.residential">Private Residences</h3>
           <p data-i18n="home.sec.s4">Bespoke kitchens and walk-in wardrobes, book-matched stone slabs, custom doors, and curated lighting.</p>
@@ -477,8 +507,10 @@
       </div>
     </div>
   </section>
+  </main>
 
-    <footer>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -524,6 +556,7 @@
         <span>&copy; <span id="yearNow"></span> Firstline Interiors Ltd. All rights reserved.</span>
         <span>Nairobi &middot; Mombasa &middot; East Africa</span>
       </div>
+    </div>
     </div>
   </footer>
 

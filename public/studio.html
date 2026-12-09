@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Firstline Interiors Ltd | End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project.</title>
   <meta name="description" content="End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project." />
@@ -58,6 +59,8 @@
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="zh">ZH</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="hi">HI</button></li>
           </ul>
         </div>
         <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
@@ -92,6 +95,8 @@
           <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="zh">ZH</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="hi">HI</button>
         </div>
         <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(209,204,191,0.14); font-size:0.82rem; color:#D1CCBF;">
           <small style="display:block; color:#9A9D86; text-transform:uppercase; letter-spacing:0.16em; margin-bottom:8px;">Nairobi Studio</small>
@@ -109,6 +114,7 @@
 
 
   <!-- Editorial Studio Hero (#1E2521) -->
+  <main class="site-curtain">
   <section class="studio-hero">
     <div class="container">
       <div class="studio-hero-head">
@@ -161,22 +167,22 @@
         <h2 class="ed-display-h2" data-i18n="studio.qa.title">Four-stage technical governance before any crate reaches your site.</h2>
       </div>
       <div class="studio-qaqc-grid">
-        <article class="studio-qa-card">
+        <article class="studio-qa-card" data-motion-reveal>
           <small>01</small>
           <h3 data-i18n="studio.qa.s1.title">Factory &amp; Quarry Vetting</h3>
           <p data-i18n="studio.qa.s1.desc">Direct tier-one manufacturing partners across Europe and Asia, eliminating multi-tier distributor markups while locking mill-level accountability.</p>
         </article>
-        <article class="studio-qa-card">
+        <article class="studio-qa-card" data-motion-reveal>
           <small>02</small>
           <h3 data-i18n="studio.qa.s2.title">Technical Shop Drawings &amp; Sample Sign-Off</h3>
           <p data-i18n="studio.qa.s2.desc">Physical finish boards, stone dry-lays, hardware schedules, and CAD shop drawings formally approved prior to fabrication.</p>
         </article>
-        <article class="studio-qa-card">
+        <article class="studio-qa-card" data-motion-reveal>
           <small>03</small>
           <h3 data-i18n="studio.qa.s3.title">Pre-Shipment Factory Inspection</h3>
           <p data-i18n="studio.qa.s3.desc">Dimensional tolerance, moisture-content, finish consistency, and protective crating verified on the factory floor before container loading.</p>
         </article>
-        <article class="studio-qa-card">
+        <article class="studio-qa-card" data-motion-reveal>
           <small>04</small>
           <h3 data-i18n="studio.qa.s4.title">Consolidated Logistics &amp; Site Warehousing</h3>
           <p data-i18n="studio.qa.s4.desc">End-to-end sea and air freight, Mombasa/Nairobi customs clearance, bonded storage, and sequenced room-by-room site delivery.</p>
@@ -193,28 +199,28 @@
         <h2 class="ed-display-h2 ed-display-light" data-i18n="studio.sec.title">Architectural deliverables calibrated for four institutional and private typologies.</h2>
       </div>
       <div class="studio-sector-matrix">
-        <article class="studio-sector-row">
+        <article class="studio-sector-row" data-motion-reveal>
           <div class="studio-sector-name">
             <small>01</small>
             <h3 data-i18n="sector.hospitality">Hospitality &amp; Resorts</h3>
           </div>
           <p data-i18n="studio.sec.s1">Guestroom FF&amp;E/OS&amp;E packages, lobby architectural millwork, fire-rated corridor doors, acoustic wall treatments, and outdoor contract furniture engineered for coastal and safari climates.</p>
         </article>
-        <article class="studio-sector-row">
+        <article class="studio-sector-row" data-motion-reveal>
           <div class="studio-sector-name">
             <small>02</small>
             <h3 data-i18n="sector.commercial">Commercial &amp; Corporate</h3>
           </div>
           <p data-i18n="studio.sec.s2">Executive suites, double-glazed demountable acoustic partitions, ergonomic workstations, boardroom joinery, and architectural lighting systems delivered to tight corporate fit-out schedules.</p>
         </article>
-        <article class="studio-sector-row">
+        <article class="studio-sector-row" data-motion-reveal>
           <div class="studio-sector-name">
             <small>03</small>
             <h3 data-i18n="sector.healthcare">Healthcare &amp; Institutional</h3>
           </div>
           <p data-i18n="studio.sec.s3">Hygienic non-porous wall cladding, clinical cabinetry, hermetically sealed theatre doors, high-traffic commercial flooring, and compliant sanitary ware for hospitals and diagnostic centers.</p>
         </article>
-        <article class="studio-sector-row">
+        <article class="studio-sector-row" data-motion-reveal>
           <div class="studio-sector-name">
             <small>04</small>
             <h3 data-i18n="sector.residential">Private Residences</h3>
@@ -231,8 +237,8 @@
       <div class="studio-trade-grid">
         <div>
           <span class="ed-kicker" data-i18n="studio.trade.kicker">Trade &amp; Specification Collaboration</span>
-          <h2 class="ed-display-h2" data-i18n="studio.trade.title">Partnering with architects, quantity surveyors, and property developers.</h2>
-          <p class="studio-trade-copy" data-i18n="studio.trade.desc">
+          <h2 class="ed-display-h2" data-i18n="studio.trade.title" data-word-reveal>Partnering with architects, quantity surveyors, and property developers.</h2>
+          <p class="studio-trade-copy" data-i18n="studio.trade.desc" data-word-reveal>
             Engage Firstline for supply-only BOQ pricing against your existing architectural drawings, or retain us for full turnkey design, supply, and site installation. Every inquiry is reviewed by our Nairobi specification desk within 48 hours.
           </p>
         </div>
@@ -243,8 +249,10 @@
       </div>
     </div>
   </section>
+  </main>
 
-    <footer>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -290,6 +298,7 @@
         <span>&copy; <span id="yearNow"></span> Firstline Interiors Ltd. All rights reserved.</span>
         <span>Nairobi &middot; Mombasa &middot; East Africa</span>
       </div>
+    </div>
     </div>
   </footer>
 

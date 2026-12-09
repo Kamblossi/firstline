@@ -1,5 +1,6 @@
 import { applyLanguage, initI18n } from './core/i18n.js';
 import { clearBriefItems, loadSavedBrief, removeBriefIndex, syncBriefUI, toggleBriefItem } from './core/brief-store.js';
+import { EASE_ARCH, animate, prefersReducedMotion, scroll, stagger } from './core/motion.js';
 import {
   CONFIG,
   closeAllOverlays,
@@ -12,13 +13,104 @@ import {
   state
 } from './core/shared.js';
 
-function bindGlobalEvents() {
-  const navbar = document.getElementById('navbar');
+function initNavMotion(navbar) {
+  const reduced = prefersReducedMotion();
+
   if (navbar) {
+    let lastScrollY = window.scrollY || 0;
+    let navHidden = false;
+    navbar.classList.toggle('scrolled', lastScrollY > 24);
+
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 36);
+      const y = window.scrollY || 0;
+      navbar.classList.toggle('scrolled', y > 24);
+      if (reduced) {
+        lastScrollY = y;
+        return;
+      }
+      const delta = y - lastScrollY;
+      lastScrollY = y;
+
+      const drawerOpen = document.getElementById('mobileDrawer')?.classList.contains('open');
+      const langMenuEl = document.getElementById('langMenu');
+      const langOpen = Boolean(langMenuEl && !langMenuEl.hidden);
+
+      if (y <= 180 || drawerOpen || langOpen) {
+        if (navHidden) {
+          navHidden = false;
+          animate(navbar, { y: '0%' }, { duration: 0.32, ease: EASE_ARCH });
+        }
+        return;
+      }
+
+      if (delta > 6 && !navHidden) {
+        navHidden = true;
+        animate(navbar, { y: '-100%' }, { duration: 0.32, ease: EASE_ARCH });
+      } else if (delta < -4 && navHidden) {
+        navHidden = false;
+        animate(navbar, { y: '0%' }, { duration: 0.32, ease: EASE_ARCH });
+      }
     }, { passive: true });
   }
+
+  // Sliding hairline nav underline (#navActiveRule)
+  const navLinksWrap = document.querySelector('.nav-links');
+  if (navLinksWrap && !reduced) {
+    let rule = document.getElementById('navActiveRule');
+    if (!rule) {
+      rule = document.createElement('span');
+      rule.id = 'navActiveRule';
+      rule.className = 'nav-active-rule';
+      rule.setAttribute('aria-hidden', 'true');
+      navLinksWrap.appendChild(rule);
+    }
+
+    const links = Array.from(navLinksWrap.querySelectorAll('a'));
+    const getActiveLink = () =>
+      navLinksWrap.querySelector('a[aria-current="page"], a.is-active') || null;
+
+    const moveRuleTo = (linkEl, immediate = false) => {
+      if (!linkEl) {
+        animate(rule, { opacity: 0 }, { duration: immediate ? 0 : 0.2 });
+        return;
+      }
+      const wrapRect = navLinksWrap.getBoundingClientRect();
+      const linkRect = linkEl.getBoundingClientRect();
+      const x = linkRect.left - wrapRect.left;
+      const w = linkRect.width;
+      animate(
+        rule,
+        { x, width: w, opacity: 1 },
+        { duration: immediate ? 0 : 0.25, ease: EASE_ARCH }
+      );
+    };
+
+    links.forEach((a) => {
+      a.addEventListener('mouseenter', () => moveRuleTo(a));
+      a.addEventListener('focus', () => moveRuleTo(a));
+    });
+    navLinksWrap.addEventListener('mouseleave', () => moveRuleTo(getActiveLink()));
+    window.addEventListener('resize', () => moveRuleTo(getActiveLink(), true), { passive: true });
+    requestAnimationFrame(() => moveRuleTo(getActiveLink(), true));
+  }
+}
+
+function openMobileDrawerWithMotion() {
+  openModal('mobileDrawer');
+  if (prefersReducedMotion()) return;
+  const panel = document.querySelector('#mobileDrawer .drawer-panel');
+  const items = Array.from(document.querySelectorAll('#mobileDrawer .mobile-editorial-link'));
+  if (panel) {
+    animate(panel, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { duration: 0.42, ease: EASE_ARCH });
+  }
+  if (items.length > 0) {
+    animate(items, { y: [16, 0], opacity: [0, 1] }, { delay: stagger(0.05, { startDelay: 0.12 }), duration: 0.38, ease: EASE_ARCH });
+  }
+}
+
+function bindGlobalEvents() {
+  const navbar = document.getElementById('navbar');
+  initNavMotion(navbar);
 
   document.addEventListener('click', (e) => {
     const target = e.target;
@@ -57,7 +149,7 @@ function bindGlobalEvents() {
   bindClick('openBriefBtn', () => openModal('briefDrawer'));
   bindClick('navScheduleBtn', () => openModal('briefDrawer'));
   bindClick('closeBriefBtn', () => closeModal('briefDrawer'));
-  bindClick('openMobileBtn', () => openModal('mobileDrawer'));
+  bindClick('openMobileBtn', openMobileDrawerWithMotion);
   bindClick('closeMobileBtn', () => closeModal('mobileDrawer'));
   bindClick('closeSpecModalBtn', () => closeModal('specModal'));
   bindClick('closeArtModalBtn', () => closeModal('artModal'));
@@ -82,6 +174,40 @@ function bindGlobalEvents() {
     }
     dispatchWhatsApp(lines.join('\n'));
   });
+}
+
+function initFooterReveal() {
+  const curtain = document.querySelector('.site-curtain');
+  const footer = document.querySelector('.site-footer');
+  const footerInner = document.querySelector('.site-footer-inner');
+  if (!curtain || !footer || !footerInner) return;
+
+  const reduced = prefersReducedMotion();
+  let scrollBound = false;
+
+  const updateStickyMode = () => {
+    const tooTall = footer.offsetHeight > window.innerHeight * 0.88;
+    footer.classList.toggle('is-static', tooTall);
+    if (tooTall || reduced) {
+      footerInner.style.transform = '';
+      footerInner.style.opacity = '';
+      return;
+    }
+    if (!scrollBound) {
+      scrollBound = true;
+      scroll(
+        animate(footerInner, { y: ['-18%', '0%'], opacity: [0.65, 1] }, { ease: 'linear' }),
+        { target: curtain, offset: ['end end', 'end start'] }
+      );
+    }
+  };
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(updateStickyMode);
+    ro.observe(footer);
+  }
+  window.addEventListener('resize', updateStickyMode, { passive: true });
+  updateStickyMode();
 }
 
 async function init() {
@@ -116,6 +242,7 @@ async function init() {
   }
 
   initElementisMotion();
+  initFooterReveal();
   applyLanguage(state.currentLang, false);
 }
 

@@ -40,7 +40,7 @@
 
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; font-size: 16px; overflow-x: clip; }
     body {
       font-family: var(--font-body);
       background: var(--alabaster);
@@ -48,7 +48,15 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html.js-motion [data-motion-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        will-change: opacity, transform;
+      }
     }
 
     img { display: block; max-width: 100%; }

@@ -1,5 +1,6 @@
 import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief } from '../core/brief-store.js';
+import { EASE_ARCH, animate, inView, prefersReducedMotion, scroll, splitLinesForMask, stagger } from '../core/motion.js';
 import { esc, initElementisMotion, openModal, state } from '../core/shared.js';
 import { LOOKBOOK } from './lookbook-data.js';
 
@@ -392,9 +393,290 @@ function renderHomeFeaturedCatalog() {
   initElementisMotion();
 }
 
+const MATERIAL_WORLDS_HREFS = [
+  '/collections?collection=Stone%20%26%20Slabs',
+  '/collections?collection=Kitchens%20%26%20Wardrobes',
+  '/collections?collection=Furniture',
+  '/collections?collection=Porcelain%20%26%20Tiles'
+];
+
+function initMaterialWorldsShowcase() {
+  const track = document.getElementById('mwPinnedTrack');
+  const stage = document.getElementById('mwStickyStage');
+  const centerCard = document.getElementById('mwCenterCard');
+  const counterEl = document.getElementById('mwCounterCurrent');
+  const scrollCueEl = document.getElementById('mwScrollCue');
+  const badgeEl = document.getElementById('mwDiscoverBadge');
+  const bgLayers = Array.from(document.querySelectorAll('[data-mw-bg]'));
+  const insetImgs = Array.from(document.querySelectorAll('[data-mw-inset]'));
+  const titles = Array.from(document.querySelectorAll('.mw-slide-title'));
+  const descs = Array.from(document.querySelectorAll('.mw-slide-desc'));
+  const stepDots = Array.from(document.querySelectorAll('[data-mw-jump]'));
+
+  if (!track || !stage || !centerCard || bgLayers.length < 4) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeIndex = 0;
+
+  function applySlideState(idx, progressAlongTransitions) {
+    const safeIdx = Math.max(0, Math.min(3, idx));
+    if (safeIdx !== activeIndex) {
+      activeIndex = safeIdx;
+    }
+
+    if (counterEl) {
+      counterEl.textContent = String(safeIdx + 1).padStart(2, '0');
+    }
+    centerCard.setAttribute('href', MATERIAL_WORLDS_HREFS[safeIdx]);
+
+    if (scrollCueEl) {
+      scrollCueEl.textContent = safeIdx === 3 ? '( Continue )' : '( Keep Scrolling )';
+    }
+
+    titles.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
+    descs.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
+    stepDots.forEach((btn, i) => btn.classList.toggle('is-active', i === safeIdx));
+
+    // Three transitions (0->1, 1->2, 2->3) mapped cleanly across normalized progress [0..3]
+    const totalPhase = Math.max(0, Math.min(3, progressAlongTransitions));
+    for (let m = 1; m <= 3; m++) {
+      const localP = Math.max(0, Math.min(1, totalPhase - (m - 1)));
+      const bgLayer = bgLayers[m];
+      const insetImg = insetImgs[m];
+      if (bgLayer) {
+        const bgScale = (1.07 - 0.07 * localP).toFixed(4);
+        bgLayer.style.setProperty('--mw-bg-scale', bgScale);
+        if (localP >= 0.995) {
+          bgLayer.classList.add('is-complete');
+          bgLayer.style.setProperty('--mw-open', '101%');
+        } else {
+          bgLayer.classList.remove('is-complete');
+          bgLayer.style.setProperty('--mw-open', (localP * 101).toFixed(2) + '%');
+        }
+      }
+      if (insetImg) {
+        const topPct = Math.max(0, (1 - localP) * 100);
+        const insetScale = (1.08 - 0.08 * localP).toFixed(4);
+        insetImg.style.clipPath = 'inset(' + topPct.toFixed(2) + '% 0 0 0)';
+        insetImg.style.setProperty('--mw-inset-scale', insetScale);
+      }
+    }
+  }
+
+  let targetProgress = 0;
+  let smoothProgress = 0;
+  let louverRaf = null;
+
+  function computeTargetProgress() {
+    const rect = track.getBoundingClientRect();
+    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+    const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
+    return scrolled / maxScroll;
+  }
+
+  function renderNorm(norm) {
+    // Piecewise segment curve:
+    // Segments 0, 1, 2 each span 0.27 of progress (0.00-0.27, 0.27-0.54, 0.54-0.81).
+    // Within each segment: first 42% dwells cleanly at rest (wipe = 0), remaining 58% eases smoothly.
+    // Segment 3 (0.81-1.00) holds Slide 04 cleanly before releasing into the CTA below.
+    let segIndex = 3;
+    let wipe = 0;
+    if (norm < 0.81) {
+      segIndex = Math.min(2, Math.floor(norm / 0.27));
+      const segStart = segIndex * 0.27;
+      const u = Math.max(0, Math.min(1, (norm - segStart) / 0.27));
+      if (u > 0.42) {
+        const t = (u - 0.42) / 0.58;
+        wipe = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+    }
+
+    const phase = segIndex + wipe;
+    const idx = Math.max(0, Math.min(3, segIndex + (wipe >= 0.5 ? 1 : 0)));
+    applySlideState(idx, phase);
+  }
+
+  function tickLouver() {
+    if (prefersReduced) {
+      louverRaf = null;
+      return;
+    }
+    const diff = targetProgress - smoothProgress;
+    if (Math.abs(diff) < 0.0001) {
+      smoothProgress = targetProgress;
+      renderNorm(smoothProgress);
+      louverRaf = null;
+      return;
+    }
+    smoothProgress += diff * 0.08;
+    renderNorm(smoothProgress);
+    louverRaf = window.requestAnimationFrame(tickLouver);
+  }
+
+  function kickLouver() {
+    targetProgress = computeTargetProgress();
+    if (!louverRaf && !prefersReduced) {
+      louverRaf = window.requestAnimationFrame(tickLouver);
+    }
+  }
+
+  if (!prefersReduced) {
+    targetProgress = computeTargetProgress();
+    smoothProgress = targetProgress;
+    renderNorm(smoothProgress);
+    window.addEventListener('scroll', kickLouver, { passive: true });
+    window.addEventListener('resize', kickLouver, { passive: true });
+  } else {
+    applySlideState(0, 0);
+  }
+
+  stepDots.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetIdx = Number(btn.getAttribute('data-mw-jump')) || 0;
+      if (prefersReduced) {
+        applySlideState(targetIdx, targetIdx);
+        return;
+      }
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const targetNorm = Math.min(0.98, targetIdx * 0.27 + 0.02);
+      window.scrollTo({
+        top: Math.round(trackTop + maxScroll * targetNorm + 4),
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Magnetic Discover More badge cursor tracking over #mwCenterCard
+  if (badgeEl && !prefersReduced) {
+    let targetX = 0;
+    let targetY = 0;
+    let currX = 0;
+    let currY = 0;
+    let magRaf = null;
+
+    const tickMagnetic = () => {
+      currX += (targetX - currX) * 0.16;
+      currY += (targetY - currY) * 0.16;
+      badgeEl.style.transform = 'translate(calc(-50% + ' + currX.toFixed(2) + 'px), calc(-50% + ' + currY.toFixed(2) + 'px))';
+      if (Math.abs(targetX - currX) > 0.25 || Math.abs(targetY - currY) > 0.25) {
+        magRaf = window.requestAnimationFrame(tickMagnetic);
+      } else {
+        magRaf = null;
+      }
+    };
+
+    const kickMagnetic = () => {
+      if (!magRaf) magRaf = window.requestAnimationFrame(tickMagnetic);
+    };
+
+    centerCard.addEventListener('mousemove', (e) => {
+      const insetRect = (document.getElementById('mwInsetFrame') || centerCard).getBoundingClientRect();
+      const relX = e.clientX - (insetRect.left + insetRect.width / 2);
+      const relY = e.clientY - (insetRect.top + insetRect.height / 2);
+      const maxX = insetRect.width * 0.28;
+      const maxY = insetRect.height * 0.28;
+      targetX = Math.max(-maxX, Math.min(maxX, relX * 0.45));
+      targetY = Math.max(-maxY, Math.min(maxY, relY * 0.45));
+      kickMagnetic();
+    });
+
+    centerCard.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      kickMagnetic();
+    });
+  }
+}
+
+function initHomeMotionChoreography() {
+  if (prefersReducedMotion()) return;
+
+  // Section 2 Editorial Manifesto: split-text line-mask reveal
+  const statementEl = document.querySelector('#overview .el-statement');
+  if (statementEl) {
+    requestAnimationFrame(() => {
+      const lines = splitLinesForMask(statementEl);
+      if (lines.length > 0) {
+        lines.forEach((line) => {
+          line.style.transform = 'translateY(105%)';
+        });
+        inView(statementEl, () => {
+          animate(
+            lines,
+            { y: ['105%', '0%'] },
+            { delay: stagger(0.065), duration: 0.72, ease: EASE_ARCH }
+          );
+        }, { margin: '-10% 0px' });
+      }
+    });
+  }
+
+  // Section 2 4:5 Architectural Photo: subtle scroll parallax
+  const manifestoFrame = document.querySelector('#overview .ed-frame-4x5');
+  const manifestoImg = manifestoFrame && manifestoFrame.querySelector('img');
+  if (manifestoFrame && manifestoImg) {
+    scroll(
+      animate(manifestoImg, { y: ['-6%', '6%'], scale: [1.08, 1.08] }, { ease: 'linear' }),
+      { target: manifestoFrame, offset: ['start end', 'end start'] }
+    );
+  }
+
+  // Section 3 Single-Roof Architecture: single-fire reveal across 4 disciplines (pre-paint hidden via data-motion-reveal)
+  const govList = document.querySelector('#governance .ed-governance-list');
+  const disciplineRows = govList ? Array.from(govList.querySelectorAll('.ed-discipline-row')) : [];
+  if (govList && disciplineRows.length > 0) {
+    const rules = disciplineRows.map((row) => {
+      let rule = row.querySelector('.ed-discipline-rule');
+      if (!rule) {
+        rule = document.createElement('span');
+        rule.className = 'ed-discipline-rule';
+        rule.setAttribute('aria-hidden', 'true');
+        row.prepend(rule);
+      }
+      return rule;
+    });
+    inView(govList, () => {
+      animate(rules, { scaleX: [0, 1] }, { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH });
+      const anim = animate(
+        disciplineRows,
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
+      );
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          disciplineRows.forEach((row) => { row.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
+  }
+
+  // Section 5 Sector Delivery Authority: single-fire staggered 4-column entrance (pre-paint hidden via data-motion-reveal)
+  const sectorsGrid = document.querySelector('#sectors .ed-sectors-grid');
+  const sectorItems = sectorsGrid ? Array.from(sectorsGrid.querySelectorAll('.ed-sector-item')) : [];
+  if (sectorsGrid && sectorItems.length > 0) {
+    inView(sectorsGrid, () => {
+      const anim = animate(
+        sectorItems,
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
+      );
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          sectorItems.forEach((item) => { item.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
+  }
+}
+
 export async function initHomePage() {
   initBrandIntroPreloader();
   initVideoHeroControls();
+  initMaterialWorldsShowcase();
+  initHomeMotionChoreography();
   renderLookbook();
 
   document.addEventListener('click', (e) => {
