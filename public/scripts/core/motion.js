@@ -128,3 +128,50 @@ export function splitLinesForMask(element) {
 
   return inners;
 }
+
+/**
+ * Splits a text block into `.mw-scroll-word` spans and scrubs each word's
+ * opacity from 0.2 -> 1.0 sequentially as the container scrolls through view.
+ */
+export function initScrollWordReveal(container) {
+  if (!container) return;
+  const reduced = prefersReducedMotion();
+
+  if (!container.dataset.rawWordText) {
+    container.dataset.rawWordText = (container.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  const text = container.dataset.rawWordText;
+  if (!text) return;
+
+  const parts = text.split(/(\s+)/);
+  const words = [];
+  container.textContent = '';
+
+  parts.forEach((part) => {
+    if (!part) return;
+    if (/^\s+$/.test(part)) {
+      container.appendChild(document.createTextNode(' '));
+      return;
+    }
+    const span = document.createElement('span');
+    span.className = 'mw-scroll-word';
+    span.textContent = part;
+    span.style.opacity = reduced ? '1' : '0.2';
+    span.style.transition = 'none';
+    container.appendChild(span);
+    words.push(span);
+  });
+
+  if (reduced || words.length === 0) return;
+
+  const totalWords = words.length;
+  scroll(
+    (progress) => {
+      for (let i = 0; i < totalWords; i++) {
+        const wordProgress = Math.max(0, Math.min(1, (progress * totalWords - i) * 1.6));
+        words[i].style.opacity = (0.2 + 0.8 * wordProgress).toFixed(3);
+      }
+    },
+    { target: container, offset: ['start 82%', 'end 45%'] }
+  );
+}

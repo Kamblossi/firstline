@@ -1,6 +1,6 @@
 import { applyLanguage, initI18n } from './core/i18n.js';
 import { clearBriefItems, loadSavedBrief, removeBriefIndex, syncBriefUI, toggleBriefItem } from './core/brief-store.js';
-import { EASE_ARCH, animate, prefersReducedMotion, stagger } from './core/motion.js';
+import { EASE_ARCH, animate, prefersReducedMotion, scroll, stagger } from './core/motion.js';
 import {
   CONFIG,
   closeAllOverlays,
@@ -176,6 +176,40 @@ function bindGlobalEvents() {
   });
 }
 
+function initFooterReveal() {
+  const curtain = document.querySelector('.site-curtain');
+  const footer = document.querySelector('.site-footer');
+  const footerInner = document.querySelector('.site-footer-inner');
+  if (!curtain || !footer || !footerInner) return;
+
+  const reduced = prefersReducedMotion();
+  let scrollBound = false;
+
+  const updateStickyMode = () => {
+    const tooTall = footer.offsetHeight > window.innerHeight * 0.88;
+    footer.classList.toggle('is-static', tooTall);
+    if (tooTall || reduced) {
+      footerInner.style.transform = '';
+      footerInner.style.opacity = '';
+      return;
+    }
+    if (!scrollBound) {
+      scrollBound = true;
+      scroll(
+        animate(footerInner, { y: ['-18%', '0%'], opacity: [0.65, 1] }, { ease: 'linear' }),
+        { target: curtain, offset: ['end end', 'end start'] }
+      );
+    }
+  };
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(updateStickyMode);
+    ro.observe(footer);
+  }
+  window.addEventListener('resize', updateStickyMode, { passive: true });
+  updateStickyMode();
+}
+
 async function init() {
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -208,6 +242,7 @@ async function init() {
   }
 
   initElementisMotion();
+  initFooterReveal();
   applyLanguage(state.currentLang, false);
 }
 

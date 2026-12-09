@@ -191,9 +191,9 @@ export function highlightActiveNavLink() {
 let elRevealObserver = null;
 export function initElementisMotion() {
   const targets = document.querySelectorAll(
-    '.ed-manifesto-copy, .ed-manifesto-media, .ed-discipline-row, .ed-plate, ' +
-    '.ed-sector-item, .ed-closing-inner, .studio-philosophy-left, ' +
-    '.studio-philosophy-right, .studio-qa-card, .studio-sector-row, ' +
+    '.ed-manifesto-copy, .ed-manifesto-media, .ed-plate, ' +
+    '.ed-closing-inner, .studio-philosophy-left, ' +
+    '.studio-philosophy-right, ' +
     '.el-story-label, .el-statement, .el-story-copy, .el-media-card, ' +
     '.el-half-copy, .el-pillars-lead, .el-pillar-row, .el-pillars-visuals .img-box, ' +
     '.el-inquiry-media, .el-inquiry-body, .section-head, .hc-card, .prod-card, ' +
@@ -221,7 +221,7 @@ export function initElementisMotion() {
   }
 
   targets.forEach((el, idx) => {
-    if (el.classList.contains('el-reveal')) return;
+    if (el.hasAttribute('data-motion-reveal') || el.classList.contains('el-reveal')) return;
     el.classList.add('el-reveal');
     if (el.matches('.el-media-card, .el-pillars-visuals .img-box, .look-card')) {
       el.classList.add('el-reveal-media');

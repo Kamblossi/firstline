@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Firstline Interiors Ltd | End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project.</title>
   <meta name="description" content="End-to-end architectural interior finishes, bespoke fit-out materials, and turnkey space packages—specified, quoted, and delivered to your project." />
@@ -186,6 +187,8 @@
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
             <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="zh">ZH</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="hi">HI</button></li>
           </ul>
         </div>
         <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
@@ -220,6 +223,8 @@
           <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="zh">ZH</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="hi">HI</button>
         </div>
         <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(209,204,191,0.14); font-size:0.82rem; color:#D1CCBF;">
           <small style="display:block; color:#9A9D86; text-transform:uppercase; letter-spacing:0.16em; margin-bottom:8px;">Nairobi Studio</small>
@@ -235,6 +240,7 @@
     </div>
   </div>
 
+  <main class="site-curtain">
   <section class="el-video-hero" id="top" aria-label="Firstline Interiors Introduction">
     <div class="el-motion-mask" aria-hidden="true"></div>
     <div class="el-video-hero-media">
@@ -334,28 +340,28 @@
           </p>
         </div>
         <div class="ed-governance-list">
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">I.</span>
             <div>
               <h3 data-i18n="home.gov.d1.title">Spatial Concept &amp; Technical Shop Drawings</h3>
               <p data-i18n="home.gov.d1.desc">Architectural layouts, finish schedules, reflected ceiling plans, and factory-ready CAD elevations engineered before procurement begins.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">II.</span>
             <div>
               <h3 data-i18n="home.gov.d2.title">Direct-Factory Mill, Quarry &amp; Joinery Sourcing</h3>
               <p data-i18n="home.gov.d2.desc">Direct allocation from vetted European and Asian mills, stone quarries, and custom joinery lines with documented pre-shipment QC.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">III.</span>
             <div>
               <h3 data-i18n="home.gov.d3.title">Consolidated International Freight &amp; Bonded Logistics</h3>
               <p data-i18n="home.gov.d3.desc">Mixed-SKU 20ft and 40ft container optimization, Mombasa port clearance, Nairobi warehousing, and sequenced site delivery.</p>
             </div>
           </article>
-          <article class="ed-discipline-row">
+          <article class="ed-discipline-row" data-motion-reveal>
             <span class="ed-discipline-num">IV.</span>
             <div>
               <h3 data-i18n="home.gov.d4.title">On-Site Fit-Out, MEP Coordination &amp; Snag-Free Handover</h3>
@@ -466,22 +472,22 @@
       </div>
 
       <div class="ed-sectors-grid">
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>01</small>
           <h3 data-i18n="sector.hospitality">Hospitality &amp; Resorts</h3>
           <p data-i18n="home.sec.s1">Guestroom FF&amp;E/OS&amp;E, acoustic corridor systems, lobby architectural millwork, and contract outdoor furniture.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>02</small>
           <h3 data-i18n="sector.commercial">Commercial &amp; Corporate</h3>
           <p data-i18n="home.sec.s2">Executive suites, double-glazed acoustic partitions, modular workstations, and architectural lighting systems.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>03</small>
           <h3 data-i18n="sector.healthcare">Healthcare &amp; Institutional</h3>
           <p data-i18n="home.sec.s3">Hygienic non-porous wall cladding, clinical cabinetry, hermetic doors, and compliant medical furniture.</p>
         </article>
-        <article class="ed-sector-item">
+        <article class="ed-sector-item" data-motion-reveal>
           <small>04</small>
           <h3 data-i18n="sector.residential">Private Residences</h3>
           <p data-i18n="home.sec.s4">Bespoke kitchens and walk-in wardrobes, book-matched stone slabs, custom doors, and curated lighting.</p>
@@ -501,8 +507,10 @@
       </div>
     </div>
   </section>
+  </main>
 
-    <footer>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -548,6 +556,7 @@
         <span>&copy; <span id="yearNow"></span> Firstline Interiors Ltd. All rights reserved.</span>
         <span>Nairobi &middot; Mombasa &middot; East Africa</span>
       </div>
+    </div>
     </div>
   </footer>
 

@@ -1,4 +1,4 @@
-import { EASE_ARCH, animate, inView, prefersReducedMotion, scroll, stagger } from '../core/motion.js';
+import { EASE_ARCH, animate, inView, initScrollWordReveal, prefersReducedMotion, scroll, stagger } from '../core/motion.js';
 import { initElementisMotion } from '../core/shared.js';
 
 export function initStudioPage() {
@@ -15,12 +15,11 @@ export function initStudioPage() {
     );
   }
 
-  // 4-Stage QA/QC Governance: hairline rule draw + header rise
+  // 4-Stage QA/QC Governance: hairline rule draw + single-fire card reveal
   const qaGrid = document.querySelector('.studio-qaqc-grid');
   const qaCards = qaGrid ? Array.from(qaGrid.querySelectorAll('.studio-qa-card')) : [];
   if (qaGrid && qaCards.length > 0) {
     const rules = [];
-    const heads = [];
     qaCards.forEach((card) => {
       card.style.position = 'relative';
       const rule = document.createElement('span');
@@ -28,31 +27,49 @@ export function initStudioPage() {
       if (document.documentElement.dir === 'rtl') rule.style.transformOrigin = 'right';
       card.prepend(rule);
       rules.push(rule);
-
-      const numAndTitle = Array.from(card.querySelectorAll('small, h3'));
-      numAndTitle.forEach((el) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(14px)';
-        heads.push(el);
-      });
     });
 
     inView(qaGrid, () => {
-      animate(rules, { scaleX: [0, 1] }, { delay: stagger(0.09), duration: 0.55, ease: EASE_ARCH });
-      animate(heads, { y: [14, 0], opacity: [0, 1] }, { delay: stagger(0.05, { startDelay: 0.08 }), duration: 0.45, ease: EASE_ARCH });
-    }, { margin: '-12% 0px' });
+      animate(rules, { scaleX: [0, 1] }, { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH });
+      const anim = animate(
+        qaCards,
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
+      );
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          qaCards.forEach((card) => { card.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
   }
 
-  // Sector Benchmarks (#sectors): staggered reveal
+  // Sector Benchmarks (#sectors): single-fire staggered reveal (pre-paint hidden via data-motion-reveal)
   const sectorMatrix = document.querySelector('#sectors .studio-sector-matrix');
   const sectorRows = sectorMatrix ? Array.from(sectorMatrix.querySelectorAll('.studio-sector-row')) : [];
   if (sectorMatrix && sectorRows.length > 0) {
-    sectorRows.forEach((row) => {
-      row.style.opacity = '0';
-      row.style.transform = 'translateY(18px)';
-    });
     inView(sectorMatrix, () => {
-      animate(sectorRows, { y: [18, 0], opacity: [0, 1] }, { delay: stagger(0.07), duration: 0.5, ease: EASE_ARCH });
-    }, { margin: '-12% 0px' });
+      const anim = animate(
+        sectorRows,
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
+      );
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          sectorRows.forEach((row) => { row.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
   }
+
+  // Trade & Specification Collaboration: Motion scroll word reveal
+  const wordTargets = Array.from(document.querySelectorAll('.studio-trade [data-word-reveal]'));
+  const applyWordReveal = () => {
+    wordTargets.forEach((el) => {
+      delete el.dataset.rawWordText;
+      initScrollWordReveal(el);
+    });
+  };
+  applyWordReveal();
+  document.addEventListener('fl:langchange', applyWordReveal);
 }

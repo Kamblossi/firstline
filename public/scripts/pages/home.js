@@ -444,6 +444,8 @@ function initMaterialWorldsShowcase() {
       const bgLayer = bgLayers[m];
       const insetImg = insetImgs[m];
       if (bgLayer) {
+        const bgScale = (1.07 - 0.07 * localP).toFixed(4);
+        bgLayer.style.setProperty('--mw-bg-scale', bgScale);
         if (localP >= 0.995) {
           bgLayer.classList.add('is-complete');
           bgLayer.style.setProperty('--mw-open', '101%');
@@ -454,23 +456,28 @@ function initMaterialWorldsShowcase() {
       }
       if (insetImg) {
         const topPct = Math.max(0, (1 - localP) * 100);
+        const insetScale = (1.08 - 0.08 * localP).toFixed(4);
         insetImg.style.clipPath = 'inset(' + topPct.toFixed(2) + '% 0 0 0)';
+        insetImg.style.setProperty('--mw-inset-scale', insetScale);
       }
     }
   }
 
-  let rafPending = false;
-  function updateOnScroll() {
-    rafPending = false;
-    if (prefersReduced) return;
+  let targetProgress = 0;
+  let smoothProgress = 0;
+  let louverRaf = null;
+
+  function computeTargetProgress() {
     const rect = track.getBoundingClientRect();
     const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
     const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
-    const norm = scrolled / maxScroll; // 0 .. 1
+    return scrolled / maxScroll;
+  }
 
+  function renderNorm(norm) {
     // Piecewise segment curve:
     // Segments 0, 1, 2 each span 0.27 of progress (0.00-0.27, 0.27-0.54, 0.54-0.81).
-    // Within each segment: first 45% dwells cleanly at rest (wipe = 0), remaining 55% eases smoothly.
+    // Within each segment: first 42% dwells cleanly at rest (wipe = 0), remaining 58% eases smoothly.
     // Segment 3 (0.81-1.00) holds Slide 04 cleanly before releasing into the CTA below.
     let segIndex = 3;
     let wipe = 0;
@@ -478,8 +485,8 @@ function initMaterialWorldsShowcase() {
       segIndex = Math.min(2, Math.floor(norm / 0.27));
       const segStart = segIndex * 0.27;
       const u = Math.max(0, Math.min(1, (norm - segStart) / 0.27));
-      if (u > 0.45) {
-        const t = (u - 0.45) / 0.55;
+      if (u > 0.42) {
+        const t = (u - 0.42) / 0.58;
         wipe = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
     }
@@ -489,17 +496,36 @@ function initMaterialWorldsShowcase() {
     applySlideState(idx, phase);
   }
 
+  function tickLouver() {
+    if (prefersReduced) {
+      louverRaf = null;
+      return;
+    }
+    const diff = targetProgress - smoothProgress;
+    if (Math.abs(diff) < 0.0001) {
+      smoothProgress = targetProgress;
+      renderNorm(smoothProgress);
+      louverRaf = null;
+      return;
+    }
+    smoothProgress += diff * 0.08;
+    renderNorm(smoothProgress);
+    louverRaf = window.requestAnimationFrame(tickLouver);
+  }
+
+  function kickLouver() {
+    targetProgress = computeTargetProgress();
+    if (!louverRaf && !prefersReduced) {
+      louverRaf = window.requestAnimationFrame(tickLouver);
+    }
+  }
+
   if (!prefersReduced) {
-    window.addEventListener('scroll', () => {
-      if (!rafPending) {
-        rafPending = true;
-        window.requestAnimationFrame(updateOnScroll);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', () => {
-      window.requestAnimationFrame(updateOnScroll);
-    }, { passive: true });
-    updateOnScroll();
+    targetProgress = computeTargetProgress();
+    smoothProgress = targetProgress;
+    renderNorm(smoothProgress);
+    window.addEventListener('scroll', kickLouver, { passive: true });
+    window.addEventListener('resize', kickLouver, { passive: true });
   } else {
     applySlideState(0, 0);
   }
@@ -598,41 +624,51 @@ function initHomeMotionChoreography() {
     );
   }
 
-  // Section 3 Single-Roof Architecture: scroll highlight across 4 disciplines
-  const disciplineRows = Array.from(document.querySelectorAll('#governance .ed-discipline-row'));
-  disciplineRows.forEach((row) => {
-    let rule = row.querySelector('.ed-discipline-rule');
-    if (!rule) {
-      rule = document.createElement('span');
-      rule.className = 'ed-discipline-rule';
-      rule.setAttribute('aria-hidden', 'true');
-      row.prepend(rule);
-    }
-    row.style.opacity = '0.35';
-    inView(row, () => {
-      animate(row, { opacity: 1 }, { duration: 0.45, ease: EASE_ARCH });
-      animate(rule, { scaleX: [0, 1] }, { duration: 0.55, ease: EASE_ARCH });
-      return () => {
-        animate(row, { opacity: 0.45 }, { duration: 0.35, ease: EASE_ARCH });
-      };
-    }, { margin: '-28% 0px -28% 0px' });
-  });
+  // Section 3 Single-Roof Architecture: single-fire reveal across 4 disciplines (pre-paint hidden via data-motion-reveal)
+  const govList = document.querySelector('#governance .ed-governance-list');
+  const disciplineRows = govList ? Array.from(govList.querySelectorAll('.ed-discipline-row')) : [];
+  if (govList && disciplineRows.length > 0) {
+    const rules = disciplineRows.map((row) => {
+      let rule = row.querySelector('.ed-discipline-rule');
+      if (!rule) {
+        rule = document.createElement('span');
+        rule.className = 'ed-discipline-rule';
+        rule.setAttribute('aria-hidden', 'true');
+        row.prepend(rule);
+      }
+      return rule;
+    });
+    inView(govList, () => {
+      animate(rules, { scaleX: [0, 1] }, { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH });
+      const anim = animate(
+        disciplineRows,
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
+      );
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          disciplineRows.forEach((row) => { row.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
+  }
 
-  // Section 5 Sector Delivery Authority: staggered 4-column entrance
+  // Section 5 Sector Delivery Authority: single-fire staggered 4-column entrance (pre-paint hidden via data-motion-reveal)
   const sectorsGrid = document.querySelector('#sectors .ed-sectors-grid');
   const sectorItems = sectorsGrid ? Array.from(sectorsGrid.querySelectorAll('.ed-sector-item')) : [];
   if (sectorsGrid && sectorItems.length > 0) {
-    sectorItems.forEach((item) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(22px)';
-    });
     inView(sectorsGrid, () => {
-      animate(
+      const anim = animate(
         sectorItems,
-        { y: [22, 0], opacity: [0, 1] },
-        { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH }
+        { opacity: 1, y: 0 },
+        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
       );
-    }, { margin: '-12% 0px' });
+      if (anim && anim.finished) {
+        anim.finished.then(() => {
+          sectorItems.forEach((item) => { item.style.willChange = 'auto'; });
+        });
+      }
+    }, { amount: 0.12 });
   }
 }
 

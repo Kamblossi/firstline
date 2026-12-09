@@ -301,13 +301,30 @@
     /* =========================================================================
        10. FOOTER, MODALS, DRAWERS, FLOATING WHATSAPP & TOAST
        ========================================================================= */
-    /* Museum-Grade 4-Column Architectural Footer */
-    footer {
-      background: var(--forest-deep);
+    .site-curtain {
+      position: relative;
+      z-index: 2;
+      background-color: var(--alabaster, #F5F3EE);
+      box-shadow: 0 24px 56px rgba(18, 24, 21, 0.24);
+    }
+
+    /* Museum-Grade 4-Column Architectural Footer (Sticky Curtain Reveal) */
+    footer, .site-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      background: #1E2521;
       color: #D1CCBF;
       padding: 84px 0 40px;
       border-top: 1px solid rgba(209, 204, 191, 0.16);
       font-size: 0.84rem;
+    }
+    .site-footer.is-static {
+      position: relative;
+      bottom: auto;
+    }
+    .site-footer-inner {
+      will-change: transform, opacity;
     }
     .footer-grid {
       display: grid;
