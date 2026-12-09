@@ -15,7 +15,7 @@
         ],
         email: 'projects@firstlineinteriors.co.ke',
         region: 'Nairobi · Mombasa / Nyali · East Africa',
-        logoImageSrc: '' // Optional: set to './firstline-logo.jpg' to swap the vector monogram for a raster file
+        logoImageSrc: '/assets/img/firstline-logo-white.png'
       };
 
       /* -----------------------------------------------------------------------
