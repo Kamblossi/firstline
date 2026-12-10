@@ -6,8 +6,6 @@
       top: 0; left: 0; right: 0;
       z-index: 800;
       padding: 14px 0;
-      min-height: 68px;
-      overflow: visible;
       color: #F5F3EE;
       background: transparent;
       border-bottom: 1px solid transparent;
@@ -19,11 +17,9 @@
       -webkit-backdrop-filter: blur(12px);
       color: #F5F3EE;
       padding: 10px 0;
-      min-height: 60px;
-      overflow: visible;
       border-bottom-color: rgba(209, 204, 191, 0.16);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
     .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
     .brand-logo-frame {
@@ -46,48 +42,11 @@
     [dir="rtl"] .brand-logo-frame img {
       object-position: right center;
     }
-    .navbar .brand {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      width: 240px;
-      height: 44px;
-      flex-shrink: 0;
-      overflow: visible;
-      z-index: 830;
-    }
-    .navbar .brand-logo-frame {
-      position: absolute;
-      top: -8px;
-      left: 0;
-      width: 411px;
-      height: 192px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      background: transparent;
-      padding: 0;
-      pointer-events: auto;
-      transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), padding 0.35s var(--ease);
-    }
-    .navbar.scrolled .brand-logo-frame {
-      background: linear-gradient(180deg, rgba(30, 37, 33, 0.96) 0%, rgba(30, 37, 33, 0.88) 72%, rgba(30, 37, 33, 0) 100%);
-      padding: 6px 14px 18px 0;
-    }
-    .navbar .brand-logo-frame img {
-      object-position: left top;
-      filter: drop-shadow(0 6px 18px rgba(18, 24, 21, 0.45));
-    }
-    [dir="rtl"] .navbar .brand-logo-frame { left: auto; right: 0; }
-    [dir="rtl"] .navbar .brand-logo-frame img { object-position: right top; }
-    @media (max-width: 1279.98px) {
-      .navbar .brand { width: 190px; }
-      .navbar .brand-logo-frame { width: 315px; height: 147px; }
-    }
     @media (max-width: 767.98px) {
-      .navbar .brand { width: 150px; height: 40px; }
-      .navbar .brand-logo-frame { top: -4px; width: 222px; height: 104px; }
-      .brand-logo-frame { width: 111px; height: 52px; }
+      .brand-logo-frame {
+        width: 111px;
+        height: 52px;
+      }
     }
 
     .nav-links {
