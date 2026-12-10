@@ -93,7 +93,7 @@ export default {
   "nav_collections": "Collections",
   "nav_brief": "Brief",
   "nav_schedule": "Schedule",
-  "nav_inquire": "Inquire",
+  "nav_inquire": "BOQ Inquiry",
   "footer.mandate": "Architectural interior specification, direct-factory procurement, and turnkey fit-out across East Africa.",
   "footer.practice": "Practice",
   "footer.turnkey": "Turnkey Delivery",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "5-Stage Turnkey Execution Methodology",
   "corp.del.title": "From laser site survey to snag-free handover under one contract.",
   "corp.terms.kicker": "Commercial & Milestone Payment Structure",
-  "corp.terms.title": "Clear institutional billing aligned to verified delivery checkpoints."
+  "corp.terms.title": "Clear institutional billing aligned to verified delivery checkpoints.",
+  "nav_home": "Home",
+  "nav_about": "About Us",
+  "nav_about_overview": "About Firstline",
+  "nav_about_factory": "Factory & Manufacturing",
+  "nav_about_showroom": "Showroom & Experience",
+  "nav_about_vr": "VR Tours",
+  "nav_about_videos": "Videos",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · EAST AFRICA",
+  "about.hero.title": "One Partner. Your Whole Space.",
+  "about.hero.lead": "Firstline Interiors (FirstLine Limited) unifies architectural interior design, vetted Foshan & Guangzhou factory procurement, Port of Mombasa logistics, and Kenyan site installation into one accountable turnkey contract."
 };

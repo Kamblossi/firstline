@@ -28,137 +28,10 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
-  <style id="elIntroCritical">
-    .el-preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #CED1BF;
-      color: #2B3530;
-      pointer-events: auto;
-      will-change: opacity, background-color;
-    }
-    .el-preloader.is-done { display: none !important; pointer-events: none; }
-    .el-preloader-inner {
-      width: min(760px, 86vw);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    .el-preloader-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-    .el-wm-stroke {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-    }
-    .el-preloader-sub-mask {
-      width: min(360px, 52vw);
-      overflow: hidden;
-    }
-    .el-preloader-sub-inner {
-      display: block;
-      transform: translateY(115%);
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-    html.el-intro-pending .el-video-hero-marquee,
-    html.el-intro-pending .el-video-hero-bottom {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .el-preloader { display: none !important; }
-      html.el-intro-pending .el-video-hero-marquee,
-      html.el-intro-pending .el-video-hero-bottom {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
-  <script>
-    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('el-intro-pending');
-      window.setTimeout(function () {
-        document.documentElement.classList.remove('el-intro-pending');
-        var el = document.getElementById('elBrandIntro');
-        if (el) el.classList.add('is-done');
-      }, 4500);
-    }
-  </script>
   <link rel="stylesheet" href="/styles/main.css" />
   <link rel="stylesheet" href="/styles/pages/showroom.css" />
 </head>
 <body data-page="showroom">
-  <div class="el-preloader" id="elBrandIntro" aria-hidden="true">
-    <div class="el-preloader-inner">
-      <svg class="el-preloader-svg el-preloader-primary" viewBox="0 0 920 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIRSTLINE">
-        <g stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter">
-          <!-- F -->
-          <path class="el-wm-stroke" pathLength="1" d="M22 78 L22 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M22 14 L64 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M22 45 L56 45" />
-          <!-- I -->
-          <path class="el-wm-stroke" pathLength="1" d="M132 14 L132 78" />
-          <!-- R -->
-          <path class="el-wm-stroke" pathLength="1" d="M204 78 L204 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M204 14 L236 14 C252 14 252 44 236 44 L204 44" />
-          <path class="el-wm-stroke" pathLength="1" d="M228 44 L252 78" />
-          <!-- S -->
-          <path class="el-wm-stroke" pathLength="1" d="M362 24 C356 12 322 12 318 26 C314 40 364 42 364 62 C364 78 324 80 316 68" />
-          <!-- T -->
-          <path class="el-wm-stroke" pathLength="1" d="M426 14 L480 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M453 14 L453 78" />
-          <!-- L -->
-          <path class="el-wm-stroke" pathLength="1" d="M548 14 L548 78" />
-          <path class="el-wm-stroke" pathLength="1" d="M548 78 L592 78" />
-          <!-- I -->
-          <path class="el-wm-stroke" pathLength="1" d="M660 14 L660 78" />
-          <!-- N -->
-          <path class="el-wm-stroke" pathLength="1" d="M728 78 L728 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M728 14 L778 78" />
-          <path class="el-wm-stroke" pathLength="1" d="M778 78 L778 14" />
-          <!-- E (Signature Elementis Three-Bar E, NO left vertical stem) -->
-          <path class="el-wm-stroke" pathLength="1" d="M846 14 L900 14" />
-          <path class="el-wm-stroke" pathLength="1" d="M846 46 L900 46" />
-          <path class="el-wm-stroke" pathLength="1" d="M846 78 L900 78" />
-        </g>
-      </svg>
-      <div class="el-preloader-sub-mask">
-        <div class="el-preloader-sub-inner" id="elBrandIntroSub">
-          <svg class="el-preloader-svg el-preloader-sub" viewBox="0 0 460 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INTERIORS">
-            <g stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
-              <!-- I -->
-              <path d="M12 5 L12 27" />
-              <!-- N -->
-              <path d="M48 27 L48 5 L68 27 L68 5" />
-              <!-- T -->
-              <path d="M102 5 L124 5 M113 5 L113 27" />
-              <!-- E (Signature Three-Bar E, NO left vertical stem) -->
-              <path d="M158 5 L178 5 M158 16 L178 16 M158 27 L178 27" />
-              <!-- R -->
-              <path d="M214 27 L214 5 L227 5 C234 5 234 16 227 16 L214 16 M224 16 L234 27" />
-              <!-- I -->
-              <path d="M270 5 L270 27" />
-              <!-- O -->
-              <ellipse cx="316" cy="16" rx="11" ry="11" />
-              <!-- R -->
-              <path d="M362 27 L362 5 L375 5 C382 5 382 16 375 16 L362 16 M372 16 L382 27" />
-              <!-- S -->
-              <path d="M438 9 C435 4 422 4 420 10 C418 15 440 16 440 22 C440 27 424 28 419 24" />
-            </g>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </div>
 
     <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -169,7 +42,20 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" data-i18n="nav_home">Home</a>
         <a href="/showroom" data-i18n="nav_showroom">Showroom</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span> &#9662;
+          </button>
+          <ul class="nav-submenu" role="menu">
+            <li role="none"><a role="menuitem" href="/about" data-i18n="nav_about_overview">About Firstline</a></li>
+            <li role="none"><a role="menuitem" href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a></li>
+            <li role="none"><a role="menuitem" href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a></li>
+            <li role="none"><a role="menuitem" href="/about/vr" data-i18n="nav_about_vr">VR Tours</a></li>
+            <li role="none"><a role="menuitem" href="/about/videos" data-i18n="nav_about_videos">Videos</a></li>
+          </ul>
+        </div>
         <a href="/studio" data-i18n="nav_studio">Studio</a>
         <a href="/services" data-i18n="nav_turnkey">Turnkey</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
@@ -196,7 +82,7 @@
         <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
           <span data-i18n="nav_schedule">Schedule</span> (<span id="navBriefCount">0</span>)
         </button>
-        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">Inquire</a>
+        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">BOQ Inquiry</a>
         <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
       </div>
     </div>
@@ -213,8 +99,20 @@
         <button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button>
       </div>
       <div class="drawer-body">
-        <a href="/" class="mobile-editorial-link mobile-nav-link"><span>Home</span><span>&rarr;</span></a>
+        <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
         <a href="/showroom" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_showroom">Showroom</span><span>&rarr;</span></a>
+        <div class="mobile-about-group">
+          <button type="button" class="mobile-about-toggle" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
+          </button>
+          <div class="mobile-about-sub" hidden>
+            <a href="/about" class="mobile-nav-link" data-i18n="nav_about_overview">About Firstline</a>
+            <a href="/about/factory" class="mobile-nav-link" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+            <a href="/about/showroom" class="mobile-nav-link" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+            <a href="/about/vr" class="mobile-nav-link" data-i18n="nav_about_vr">VR Tours</a>
+            <a href="/about/videos" class="mobile-nav-link" data-i18n="nav_about_videos">Videos</a>
+          </div>
+        </div>
         <a href="/studio" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_studio">Studio</span><span>&rarr;</span></a>
         <a href="/services" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_turnkey">Turnkey</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
@@ -238,7 +136,7 @@
       </div>
       <div class="drawer-foot">
         <button type="button" class="revert-en-btn" id="mobileRevertEnglishBtn" hidden style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="nav.revertEn">Revert to English</button>
-        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">Inquire</a>
+        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">BOQ Inquiry</a>
       </div>
     </div>
   </div>
@@ -529,8 +427,10 @@
         <div class="footer-col">
           <h4 data-i18n="footer.practice">Practice</h4>
           <div class="footer-links">
-            <a href="/showroom" data-i18n="nav_showroom">Showroom</a>
-            <a href="/studio" data-i18n="nav_studio">Studio</a>
+            <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/showroom" data-i18n="nav_showroom">Showroom</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/studio" data-i18n="nav_studio">Studio</a>
             <a href="/services" data-i18n="footer.turnkey">Turnkey Delivery</a>
             <a href="/collections" data-i18n="footer.collections">Material Collections</a>
             <a href="/brief" data-i18n="footer.brief">Project Brief</a>

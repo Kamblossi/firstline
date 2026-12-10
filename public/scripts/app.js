@@ -132,13 +132,52 @@ function bindGlobalEvents() {
       return;
     }
 
+    const mobAboutToggle = target.closest('.mobile-about-toggle');
+    if (mobAboutToggle) {
+      const sub = mobAboutToggle.parentElement && mobAboutToggle.parentElement.querySelector('.mobile-about-sub');
+      if (sub) {
+        const willOpen = sub.hidden;
+        sub.hidden = !willOpen;
+        mobAboutToggle.setAttribute('aria-expanded', String(willOpen));
+      }
+      return;
+    }
+
+    const navDropTrigger = target.closest('.nav-dropdown-trigger');
+    if (navDropTrigger) {
+      const dd = navDropTrigger.closest('.nav-dropdown');
+      if (dd) {
+        const willOpen = !dd.classList.contains('is-open');
+        document.querySelectorAll('.nav-dropdown.is-open').forEach((el) => {
+          el.classList.remove('is-open');
+          el.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        dd.classList.toggle('is-open', willOpen);
+        navDropTrigger.setAttribute('aria-expanded', String(willOpen));
+      }
+      return;
+    }
+
+    if (!target.closest('.nav-dropdown')) {
+      document.querySelectorAll('.nav-dropdown.is-open').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+
     if (target.classList.contains('modal-backdrop') || target.classList.contains('drawer-backdrop')) {
       closeAllOverlays();
     }
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllOverlays();
+    if (e.key === 'Escape') {
+      closeAllOverlays();
+      document.querySelectorAll('.nav-dropdown.is-open').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    }
   });
 
   const bindClick = (id, fn) => {
@@ -242,6 +281,9 @@ async function init() {
   } else if (page === 'brief') {
     const mod = await import('./pages/brief.js');
     mod.initBriefPage();
+  } else if (page.startsWith('about')) {
+    const mod = await import('./pages/about.js');
+    mod.initAboutPage();
   }
 
   initElementisMotion();

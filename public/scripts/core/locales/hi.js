@@ -93,7 +93,7 @@ export default {
   "nav_collections": "कलेक्शंस",
   "nav_brief": "ब्रीफ",
   "nav_schedule": "शेड्यूल",
-  "nav_inquire": "पूछताछ",
+  "nav_inquire": "BOQ पूछताछ",
   "footer.mandate": "पूर्वी अफ्रीका में आर्किटेक्चरल इंटीरियर स्पेसिफिकेशन, डायरेक्ट-फ़ैक्टरी प्रोक्योरमेंट और टर्नकी फ़िट-आउट।",
   "footer.practice": "कार्यक्षेत्र",
   "footer.turnkey": "टर्नकी डिलीवरी",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "5-चरणीय टर्नकी निष्पादन पद्धति",
   "corp.del.title": "लेज़र साइट सर्वे से लेकर स्नैग-फ़्री हैंडओवर तक एक ही अनुबंध के तहत।",
   "corp.terms.kicker": "व्यावसायिक और माइलस्टोन भुगतान संरचना",
-  "corp.terms.title": "सत्यापित डिलीवरी चेकपॉइंट्स से जुड़ी स्पष्ट संस्थागत बिलिंग।"
+  "corp.terms.title": "सत्यापित डिलीवरी चेकपॉइंट्स से जुड़ी स्पष्ट संस्थागत बिलिंग।",
+  "nav_home": "होम",
+  "nav_about": "हमारे बारे में",
+  "nav_about_overview": "Firstline के बारे में",
+  "nav_about_factory": "फ़ैक्टरी और विनिर्माण",
+  "nav_about_showroom": "शोरूम और अनुभव",
+  "nav_about_vr": "VR टूर्स",
+  "nav_about_videos": "वीडियो",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · पूर्वी अफ्रीका",
+  "about.hero.title": "एक साझेदार। आपका संपूर्ण स्पेस।",
+  "about.hero.lead": "Firstline Interiors (FirstLine Limited) इंटीरियर आर्किटेक्चर, फ़ोशान व ग्वांगझू फ़ैक्टरी प्रोक्योरमेंट, मोम्बासा पोर्ट लॉजिस्टिक्स और केन्या में साइट इंस्टॉलेशन को एक ही टर्नकी अनुबंध में जोड़ता है।"
 };

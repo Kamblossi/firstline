@@ -93,7 +93,7 @@ export default {
   "nav_collections": "Collezioni",
   "nav_brief": "Progetto",
   "nav_schedule": "Lista",
-  "nav_inquire": "Richiedi",
+  "nav_inquire": "Richiesta BOQ",
   "footer.mandate": "Specifica architettonica, approvvigionamento diretto in fabbrica e realizzazione chiavi in mano in Africa Orientale.",
   "footer.practice": "Studio",
   "footer.turnkey": "Consegna Chiavi in Mano",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "Metodologia Chiavi in Mano in 5 Fasi",
   "corp.del.title": "Dal rilievo laser in cantiere alla consegna senza difetti con un unico contratto.",
   "corp.terms.kicker": "Struttura Commerciale & Pagamenti a Stati Avanzamento",
-  "corp.terms.title": "Fatturazione istituzionale chiara legata a verifiche di consegna certificate."
+  "corp.terms.title": "Fatturazione istituzionale chiara legata a verifiche di consegna certificate.",
+  "nav_home": "Home",
+  "nav_about": "Chi Siamo",
+  "nav_about_overview": "Chi è Firstline",
+  "nav_about_factory": "Fabbrica & Produzione",
+  "nav_about_showroom": "Showroom & Esperienza",
+  "nav_about_vr": "Tour VR",
+  "nav_about_videos": "Video",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · AFRICA ORIENTALE",
+  "about.hero.title": "Un Partner. Tutto il Tuo Spazio.",
+  "about.hero.lead": "Firstline Interiors (FirstLine Limited) unisce design d'interni, approvvigionamento diretto a Foshan e Guangzhou, logistica a Mombasa e posa locale in Kenya sotto un unico contratto."
 };

@@ -673,7 +673,7 @@ function initHomeMotionChoreography() {
 }
 
 export async function initHomePage() {
-  initBrandIntroPreloader();
+  document.documentElement.classList.remove('el-intro-pending');
   initVideoHeroControls();
   initMaterialWorldsShowcase();
   initHomeMotionChoreography();

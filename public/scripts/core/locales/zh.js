@@ -93,7 +93,7 @@ export default {
   "nav_collections": "材料系列",
   "nav_brief": "项目简报",
   "nav_schedule": "清单日程",
-  "nav_inquire": "立即咨询",
+  "nav_inquire": "BOQ 询价",
   "footer.mandate": "立足东非的建筑室内材料选型、工厂直采供应链与交钥匙精装工程交付。",
   "footer.practice": "业务板块",
   "footer.turnkey": "交钥匙交付",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "五阶段交钥匙工程实施方法论",
   "corp.del.title": "从现场激光测绘到零缺陷移交，单一合同全程护航。",
   "corp.terms.kicker": "商务条款与里程碑付款结构",
-  "corp.terms.title": "与核验交付节点严格挂钩的清晰机构结算体系。"
+  "corp.terms.title": "与核验交付节点严格挂钩的清晰机构结算体系。",
+  "nav_home": "首页",
+  "nav_about": "关于我们",
+  "nav_about_overview": "关于 Firstline",
+  "nav_about_factory": "工厂与制造",
+  "nav_about_showroom": "展厅与体验",
+  "nav_about_vr": "VR 全景漫游",
+  "nav_about_videos": "视频中心",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · 东非",
+  "about.hero.title": "一位伙伴，全案空间交付。",
+  "about.hero.lead": "Firstline Interiors（FirstLine Limited）将室内建筑设计、佛山与广州直采供应链、蒙巴萨港物流清关及肯尼亚现场安装整合于单一交钥匙合同。"
 };

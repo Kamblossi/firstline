@@ -5,9 +5,20 @@ export async function serveLocalizedHtml(request, env, url) {
   const dir = RTL_LANGS.has(detectedLang) ? 'rtl' : 'ltr';
 
   let assetRequest = request;
-  if (url.pathname === '/catalog' || url.pathname === '/catalog/' || url.pathname === '/catalog.html') {
+  const p = url.pathname.replace(/\/+$/, '') || '/';
+  const ROUTE_ALIAS = {
+    '/catalog': '/collections',
+    '/catalog.html': '/collections',
+    '/about/factory': '/about-factory',
+    '/about/showroom': '/about-showroom',
+    '/about/vr': '/about-vr',
+    '/vr': '/about-vr',
+    '/about/videos': '/about-videos',
+    '/videos': '/about-videos'
+  };
+  if (ROUTE_ALIAS[p]) {
     const mappedUrl = new URL(request.url);
-    mappedUrl.pathname = '/collections';
+    mappedUrl.pathname = ROUTE_ALIAS[p];
     assetRequest = new Request(mappedUrl.toString(), request);
   }
 

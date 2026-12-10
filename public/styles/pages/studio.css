@@ -4,7 +4,7 @@
 .studio-hero {
   background: var(--forest-deep);
   color: #F5F3EE;
-  padding: clamp(132px, 14vw, 176px) 0 0;
+  padding: clamp(132px, 14vw, 196px) 0 0;
 }
 .studio-hero-head {
   max-width: 920px;

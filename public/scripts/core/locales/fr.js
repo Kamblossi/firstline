@@ -93,7 +93,7 @@ export default {
   "nav_collections": "Collections",
   "nav_brief": "Projet",
   "nav_schedule": "Sélection",
-  "nav_inquire": "Demander",
+  "nav_inquire": "Demande DQE",
   "footer.mandate": "Prescription architecturale, approvisionnement direct usine et aménagement clé en main en Afrique de l’Est.",
   "footer.practice": "Pratique",
   "footer.turnkey": "Exécution Clé en Main",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "Méthodologie Clé en Main en 5 Étapes",
   "corp.del.title": "Du relevé laser sur site à la livraison sans réserve sous un contrat unique.",
   "corp.terms.kicker": "Structure Commerciale & Paiements par Jalons",
-  "corp.terms.title": "Facturation institutionnelle claire alignée sur des points de contrôle vérifiés."
+  "corp.terms.title": "Facturation institutionnelle claire alignée sur des points de contrôle vérifiés.",
+  "nav_home": "Accueil",
+  "nav_about": "À Propos",
+  "nav_about_overview": "À Propos de Firstline",
+  "nav_about_factory": "Usine & Fabrication",
+  "nav_about_showroom": "Showroom & Expérience",
+  "nav_about_vr": "Visites VR",
+  "nav_about_videos": "Vidéos",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · AFRIQUE DE L'EST",
+  "about.hero.title": "Un Partenaire. Tout Votre Espace.",
+  "about.hero.lead": "Firstline Interiors (FirstLine Limited) réunit architecture intérieure, achats directs d'usine à Foshan & Guangzhou, logistique au port de Mombasa et pose sur site au Kenya sous un contrat unique."
 };

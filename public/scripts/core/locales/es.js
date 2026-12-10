@@ -93,7 +93,7 @@ export default {
   "nav_collections": "Colecciones",
   "nav_brief": "Proyecto",
   "nav_schedule": "Lista",
-  "nav_inquire": "Consultar",
+  "nav_inquire": "Consulta BOQ",
   "footer.mandate": "Especificación arquitectónica, suministro directo de fábrica y ejecución llave en mano en África Oriental.",
   "footer.practice": "Estudio",
   "footer.turnkey": "Ejecución Llave en Mano",
@@ -348,5 +348,15 @@ export default {
   "corp.del.kicker": "Metodología Llave en Mano en 5 Etapas",
   "corp.del.title": "Del levantamiento láser en obra a la entrega sin reparos bajo un único contrato.",
   "corp.terms.kicker": "Estructura Comercial y Pagos por Hitos",
-  "corp.terms.title": "Facturación institucional clara vinculada a puntos de control verificados."
+  "corp.terms.title": "Facturación institucional clara vinculada a puntos de control verificados.",
+  "nav_home": "Inicio",
+  "nav_about": "Nosotros",
+  "nav_about_overview": "Sobre Firstline",
+  "nav_about_factory": "Fábrica y Manufactura",
+  "nav_about_showroom": "Showroom y Experiencia",
+  "nav_about_vr": "Tours VR",
+  "nav_about_videos": "Videos",
+  "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · ÁFRICA ORIENTAL",
+  "about.hero.title": "Un Socio. Todo Su Espacio.",
+  "about.hero.lead": "Firstline Interiors (FirstLine Limited) unifica diseño interior arquitectónico, compras directas en Foshan y Guangzhou, logística en Mombasa e instalación en Kenia bajo un solo contrato."
 };
