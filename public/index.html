@@ -474,8 +474,15 @@
           <button type="button" class="btn btn-outline" id="canvasCatWaBtn" data-i18n="cat.waSpecBtn">Request White-Label Spec Sheet on WhatsApp</button>
         </div>
 
-        <!-- Collection Stage (renders active collection cards, Door Configurator on 05, or SVG Artworks on 07) -->
-        <div id="canvasCatStage"></div>
+        <!-- Carousel Controls & Collection Stage -->
+        <div class="corp-carousel-controls" id="canvasCarouselControls">
+          <span class="corp-carousel-status" id="canvasCarouselStatus">Showing 1&ndash;3</span>
+          <div class="corp-carousel-nav">
+            <button type="button" class="btn btn-outline btn-sm" id="canvasPrevBtn" aria-label="Previous collection items">&larr; Prev</button>
+            <button type="button" class="btn btn-outline btn-sm" id="canvasNextBtn" aria-label="Next collection items">Next &rarr;</button>
+          </div>
+        </div>
+        <div id="canvasCatStage" tabindex="0" aria-label="Collection Specification Carousel"></div>
 
         <!-- Quick SKU & Specifier Desk -->
         <div class="corp-sku-strip" id="quickSkuStrip" aria-label="Quick SKU and Specifier Tool">
