@@ -19,9 +19,6 @@ import { jsonResponse, methodNotAllowed } from './services/r2.js';
 const HTML_ROUTES = new Set([
   '/',
   '/index.html',
-  '/showroom',
-  '/showroom/',
-  '/showroom.html',
   '/about',
   '/about/',
   '/about.html',
@@ -41,9 +38,6 @@ const HTML_ROUTES = new Set([
   '/videos',
   '/videos/',
   '/about-videos.html',
-  '/studio',
-  '/studio/',
-  '/studio.html',
   '/services',
   '/services/',
   '/services.html',
@@ -122,6 +116,19 @@ export default {
     // Media streaming (static /media/intro.mp4 via ASSETS + /media/catalog/* & /media/briefs/* via R2)
     if (url.pathname.startsWith('/media/')) {
       return serveMedia(request, env, url);
+    }
+
+    // Legacy route consolidation: /showroom & /studio -> /about (301)
+    if (
+      url.pathname === '/showroom' ||
+      url.pathname === '/showroom/' ||
+      url.pathname === '/showroom.html' ||
+      url.pathname === '/studio' ||
+      url.pathname === '/studio/' ||
+      url.pathname === '/studio.html'
+    ) {
+      const target = new URL('/about', url.origin);
+      return Response.redirect(target.toString(), 301);
     }
 
     // Public localized HTML pages
