@@ -1,8 +1,8 @@
 import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief } from '../core/brief-store.js';
-import { EASE_ARCH, animate, inView, prefersReducedMotion, scroll, splitLinesForMask, stagger } from '../core/motion.js';
-import { esc, initElementisMotion, openModal, state } from '../core/shared.js';
-import { LOOKBOOK } from './lookbook-data.js';
+import { EASE_ARCH, animate, inView, prefersReducedMotion, stagger } from '../core/motion.js';
+import { COLLECTION_ORDER, closeModal, dispatchWhatsApp, esc, initElementisMotion, openModal, showToast, state } from '../core/shared.js';
+import { CANVAS_ARTWORKS, CANVAS_COLLECTIONS, CANVAS_LOOKBOOK, CANVAS_PILLARS } from './canvas-catalog-data.js';
 
 function initBrandIntroPreloader() {
   const curtain = document.getElementById('elBrandIntro');
@@ -80,625 +80,572 @@ function initBrandIntroPreloader() {
   }, 3680);
 }
 
-function initVideoHeroControls() {
-  const heroSection = document.getElementById('top');
-  const ambient = document.getElementById('heroAmbientVideo');
-  const toggleAmbientBtn = document.getElementById('toggleAmbientVideoBtn');
-  const openReelBtn = document.getElementById('openVideoReelBtn');
-  const cursorEl = document.getElementById('videoHeroCursor');
-  const modal = document.getElementById('videoReelModal');
-  const backdrop = document.getElementById('videoReelBackdrop');
-  const closeReelBtn = document.getElementById('closeVideoReelBtn');
-  const modalVideo = document.getElementById('modalReelVideo');
-  const playPauseBtn = document.getElementById('reelPlayPauseBtn');
-  const muteBtn = document.getElementById('reelMuteBtn');
-  const seekBar = document.getElementById('reelSeekBar');
-  const timeDisplay = document.getElementById('reelTimeDisplay');
-  if (!heroSection || !ambient || !modal || !modalVideo) return;
+function initPillarStage() {
+  const tabsEl = document.getElementById('pillarTabs');
+  const panelEl = document.getElementById('pillarStagePanel');
+  if (!tabsEl || !panelEl) return;
 
-  let userPausedAmbient = false;
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    ambient.pause();
-    if (toggleAmbientBtn) {
-      toggleAmbientBtn.textContent = 'Play Reel';
-      toggleAmbientBtn.setAttribute('aria-pressed', 'true');
-      toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
-    }
-  }
+  function renderPillar(key) {
+    const p = CANVAS_PILLARS[key] || CANVAS_PILLARS.design;
+    state.activePillar = key;
 
-  if (cursorEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let targetX = -100;
-    let targetY = -100;
-    let curX = -100;
-    let curY = -100;
-    let active = false;
-    let rafId = null;
-
-    function renderCursor() {
-      curX += (targetX - curX) * 0.18;
-      curY += (targetY - curY) * 0.18;
-      cursorEl.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
-      if (active || Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
-        rafId = requestAnimationFrame(renderCursor);
-      } else {
-        rafId = null;
-      }
-    }
-
-    heroSection.addEventListener('mousemove', (e) => {
-      if (e.target.closest('.el-video-hero-bottom')) {
-        cursorEl.classList.remove('is-visible');
-        active = false;
-        return;
-      }
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!active) {
-        curX = targetX;
-        curY = targetY;
-        active = true;
-      }
-      cursorEl.classList.add('is-visible');
-      if (!rafId) rafId = requestAnimationFrame(renderCursor);
+    tabsEl.querySelectorAll('[data-pillar]').forEach((btn) => {
+      const active = btn.getAttribute('data-pillar') === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    heroSection.addEventListener('mouseleave', () => {
-      active = false;
-      cursorEl.classList.remove('is-visible');
-      cursorEl.classList.remove('is-clicked');
-    });
-
-    heroSection.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('.el-video-hero-bottom')) {
-        cursorEl.classList.add('is-clicked');
-      }
-    });
-    window.addEventListener('mouseup', () => {
-      cursorEl.classList.remove('is-clicked');
-    });
+    panelEl.innerHTML =
+      '<div class="corp-pillar-stage-media img-box">' +
+        '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" onerror="this.onerror=null; this.src=\'' + esc(p.fallback) + '\';" />' +
+      '</div>' +
+      '<div class="corp-pillar-stage-body">' +
+        '<span class="ed-kicker">' + esc(p.chip) + ' &middot; ' + esc(p.meta) + '</span>' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<p>' + esc(p.desc) + '</p>' +
+        '<div class="corp-pillar-points">' +
+          p.points.map((pt) => '<span>&#8212; ' + esc(pt) + '</span>').join('') +
+        '</div>' +
+        '<div style="margin-top:8px;">' +
+          '<a href="/services" class="btn btn-primary btn-sm">Inspect Turnkey Workflow &rarr;</a>' +
+        '</div>' +
+      '</div>';
   }
 
-  function fmtTime(sec) {
-    if (!Number.isFinite(sec) || sec < 0) return '00:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  }
-
-  function syncModalControls() {
-    if (playPauseBtn) {
-      const playing = !modalVideo.paused && !modalVideo.ended;
-      playPauseBtn.textContent = playing ? 'Pause' : 'Play';
-      playPauseBtn.setAttribute('aria-pressed', String(playing));
-      playPauseBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
-    }
-    if (muteBtn) {
-      muteBtn.textContent = modalVideo.muted ? 'Muted' : 'Sound On';
-      muteBtn.setAttribute('aria-pressed', String(modalVideo.muted));
-      muteBtn.setAttribute('aria-label', modalVideo.muted ? 'Unmute video' : 'Mute video');
-    }
-    if (timeDisplay) {
-      timeDisplay.textContent = fmtTime(modalVideo.currentTime) + ' / ' + fmtTime(modalVideo.duration);
-    }
-    if (seekBar && Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
-      seekBar.value = String((modalVideo.currentTime / modalVideo.duration) * 100);
-    }
-  }
-
-  function openReelModal() {
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (cursorEl) cursorEl.classList.remove('is-visible');
-    ambient.pause();
-    modalVideo.muted = true;
-    if (Number.isFinite(ambient.currentTime) && modalVideo.readyState >= 1) {
-      try { modalVideo.currentTime = ambient.currentTime; } catch {}
-    }
-    const p = modalVideo.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-    syncModalControls();
-    if (closeReelBtn) closeReelBtn.focus();
-  }
-
-  function closeReelModal() {
-    if (modal.hidden) return;
-    modalVideo.pause();
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (!userPausedAmbient && !prefersReduced) {
-      const p = ambient.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    }
-    if (openReelBtn) openReelBtn.focus();
-  }
-
-  heroSection.addEventListener('click', (e) => {
-    if (e.target.closest('.el-video-hero-bottom')) return;
-    openReelModal();
+  tabsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pillar]');
+    if (!btn) return;
+    renderPillar(btn.getAttribute('data-pillar'));
   });
 
-  if (toggleAmbientBtn) {
-    toggleAmbientBtn.addEventListener('click', () => {
-      if (ambient.paused) {
-        userPausedAmbient = false;
-        const p = ambient.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-        toggleAmbientBtn.textContent = 'Pause Reel';
-        toggleAmbientBtn.setAttribute('aria-pressed', 'false');
-        toggleAmbientBtn.setAttribute('aria-label', 'Pause background video');
-      } else {
-        userPausedAmbient = true;
-        ambient.pause();
-        toggleAmbientBtn.textContent = 'Play Reel';
-        toggleAmbientBtn.setAttribute('aria-pressed', 'true');
-        toggleAmbientBtn.setAttribute('aria-label', 'Play background video');
-      }
-    });
-  }
-
-  if (openReelBtn) openReelBtn.addEventListener('click', (e) => { e.stopPropagation(); openReelModal(); });
-  if (closeReelBtn) closeReelBtn.addEventListener('click', closeReelModal);
-  if (backdrop) backdrop.addEventListener('click', closeReelModal);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeReelModal();
-  });
-
-  if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', () => {
-      if (modalVideo.paused || modalVideo.ended) {
-        const p = modalVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      } else {
-        modalVideo.pause();
-      }
-      syncModalControls();
-    });
-  }
-  if (muteBtn) {
-    muteBtn.addEventListener('click', () => {
-      modalVideo.muted = !modalVideo.muted;
-      syncModalControls();
-    });
-  }
-  if (seekBar) {
-    seekBar.addEventListener('input', () => {
-      if (Number.isFinite(modalVideo.duration) && modalVideo.duration > 0) {
-        modalVideo.currentTime = (parseFloat(seekBar.value) / 100) * modalVideo.duration;
-      }
-    });
-  }
-  modalVideo.addEventListener('timeupdate', syncModalControls);
-  modalVideo.addEventListener('loadedmetadata', syncModalControls);
-  modalVideo.addEventListener('play', syncModalControls);
-  modalVideo.addEventListener('pause', syncModalControls);
+  renderPillar('design');
 }
 
-function renderLookbook() {
+function initCanvasCatalog() {
+  const tabsEl = document.getElementById('canvasCatTabs');
+  const stageEl = document.getElementById('canvasCatStage');
+  const searchEl = document.getElementById('canvasCatSearch');
+  const waBtn = document.getElementById('canvasCatWaBtn');
+  if (!tabsEl || !stageEl) return;
+
+  let activeColId = CANVAS_COLLECTIONS[0].id;
+  let searchQuery = '';
+  let activeArtFrame = 'yao-gold';
+  let activeSpecItem = null;
+  let activeArtwork = null;
+  let artLedOn = false;
+
+  function renderTabs() {
+    tabsEl.innerHTML = CANVAS_COLLECTIONS.map((col) =>
+      '<button type="button" class="corp-cat-tab ' + (col.id === activeColId ? 'is-active' : '') + '" role="tab" aria-selected="' + (col.id === activeColId ? 'true' : 'false') + '" data-canvas-col="' + esc(col.id) + '">' +
+        esc(col.num + ' · ' + col.title + ' (' + col.pages + ')') +
+      '</button>'
+    ).join('');
+  }
+
+  function renderStage() {
+    const col = CANVAS_COLLECTIONS.find((c) => c.id === activeColId) || CANVAS_COLLECTIONS[0];
+    const q = searchQuery.trim().toLowerCase();
+
+    if (col.isSvgArtGallery) {
+      const filteredArt = CANVAS_ARTWORKS.filter((a) =>
+        !q || (a.sku + ' ' + a.title + ' ' + a.desc).toLowerCase().includes(q)
+      );
+      stageEl.innerHTML =
+        '<div class="corp-art-bar">' +
+          '<div>' +
+            '<strong>Anodized Aluminum Profiles (0.8 &times; 3.5 cm)</strong>' +
+            '<span style="display:block; font-size:0.82rem; color:var(--slate);">Switch frame finish live or inspect 3000K indirect LED backlight in modal.</span>' +
+          '</div>' +
+          '<div class="corp-chip-row" id="inlineArtFrameGroup">' +
+            '<button type="button" class="corp-chip ' + (activeArtFrame === 'yao-gold' ? 'is-active' : '') + '" data-inline-frame="yao-gold">Yao Gold (#C8A258)</button>' +
+            '<button type="button" class="corp-chip ' + (activeArtFrame === 'dazzle-black' ? 'is-active' : '') + '" data-inline-frame="dazzle-black">Dazzle Black (#1E1E1E)</button>' +
+            '<button type="button" class="corp-chip ' + (activeArtFrame === 'rose-gold' ? 'is-active' : '') + '" data-inline-frame="rose-gold">Rose Gold (#C58F7D)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="corp-canvas-grid">' +
+          filteredArt.map((art) => {
+            const label = '[' + art.sku + '] ' + art.title + ' [Frame: ' + activeArtFrame + ']';
+            const added = isInBrief(label);
+            return (
+              '<article class="corp-canvas-card">' +
+                '<div style="padding:20px; display:flex; justify-content:center; background:var(--alabaster-alt);">' +
+                  '<div class="art-frame-box frame-' + esc(activeArtFrame) + '" style="width:180px;">' + art.svg + '</div>' +
+                '</div>' +
+                '<div class="corp-canvas-body">' +
+                  '<span class="corp-canvas-sku">' + esc(art.sku) + '</span>' +
+                  '<h3>' + esc(art.title) + '</h3>' +
+                  '<p>' + esc(art.desc) + '<br><small style="color:var(--moss);">' + esc(art.dims) + '</small></p>' +
+                  '<div class="corp-canvas-actions">' +
+                    '<button type="button" class="btn btn-outline btn-sm" data-open-art="' + esc(art.sku) + '">3000K LED Preview</button>' +
+                    '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-primary') + '" data-toggle-brief="' + esc(label) + '">' + (added ? 'In Brief ✓' : '+ Add to Brief') + '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('') +
+        '</div>';
+      initGalleryTiltCards(stageEl);
+      return;
+    }
+
+    let doorHtml = '';
+    if (col.hasDoorConfigurator) {
+      doorHtml =
+        '<div class="corp-door-config">' +
+          '<div><label for="doorSeriesInput">Door Series</label><select id="doorSeriesInput">' +
+            col.items.map((it) => '<option value="' + esc(it.sku + ' ' + it.name) + '">' + esc(it.sku + ' — ' + it.name) + '</option>').join('') +
+          '</select></div>' +
+          '<div><label for="doorWidthInput">Opening Width (mm)</label><input id="doorWidthInput" type="number" value="900" min="600" max="2400" step="10" /></div>' +
+          '<div><label for="doorHeightInput">Opening Height (mm)</label><input id="doorHeightInput" type="number" value="2400" min="1800" max="3200" step="10" /></div>' +
+          '<div><label for="doorQtyInput">Qty &amp; Action</label><div style="display:flex; gap:8px;"><input id="doorQtyInput" type="number" value="12" min="1" style="width:72px;" /><button type="button" class="btn btn-primary btn-sm" id="addDoorConfigBtn" style="flex:1;">+ Add Doors</button></div></div>' +
+        '</div>';
+    }
+
+    const filtered = col.items.filter((item) =>
+      !q || (item.sku + ' ' + item.name + ' ' + item.spec).toLowerCase().includes(q)
+    );
+
+    stageEl.innerHTML =
+      doorHtml +
+      '<div class="corp-canvas-grid">' +
+        (filtered.length === 0
+          ? '<p style="grid-column:1/-1; padding:24px; background:#fff; border:1px solid var(--border);">No series matched your search in this collection.</p>'
+          : filtered.map((item) => {
+              const label = '[' + item.sku + '] ' + item.name;
+              const added = isInBrief(label);
+              return (
+                '<article class="corp-canvas-card">' +
+                  '<div class="corp-canvas-media img-box">' +
+                    '<img src="' + esc(item.img) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.onerror=null; this.src=\'' + esc(item.fallback) + '\';" />' +
+                  '</div>' +
+                  '<div class="corp-canvas-body">' +
+                    '<span class="corp-canvas-sku">' + esc(item.sku) + '</span>' +
+                    '<h3>' + esc(item.name) + '</h3>' +
+                    '<p>' + esc(item.spec) + '</p>' +
+                    '<div class="corp-canvas-actions">' +
+                      '<button type="button" class="btn btn-outline btn-sm" data-open-spec="' + esc(item.sku) + '">Inspect Spec</button>' +
+                      '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-primary') + '" data-toggle-brief="' + esc(label) + '">' + (added ? 'In Brief ✓' : '+ Add to Brief') + '</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('')) +
+      '</div>';
+    initGalleryTiltCards(stageEl);
+  }
+
+  tabsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-canvas-col]');
+    if (!btn) return;
+    activeColId = btn.getAttribute('data-canvas-col');
+    renderTabs();
+    renderStage();
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener('input', () => {
+      searchQuery = searchEl.value || '';
+      renderStage();
+    });
+  }
+
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      const col = CANVAS_COLLECTIONS.find((c) => c.id === activeColId) || CANVAS_COLLECTIONS[0];
+      dispatchWhatsApp('*FIRSTLINE INTERIORS — WHITE-LABEL SPEC SHEET REQUEST*\nCollection: ' + col.num + ' · ' + col.title + ' (' + col.pages + ')');
+    });
+  }
+
+  stageEl.addEventListener('click', (e) => {
+    const inlineFrameBtn = e.target.closest('[data-inline-frame]');
+    if (inlineFrameBtn) {
+      activeArtFrame = inlineFrameBtn.getAttribute('data-inline-frame');
+      renderStage();
+      return;
+    }
+
+    if (e.target.closest('#addDoorConfigBtn')) {
+      const series = document.getElementById('doorSeriesInput')?.value || 'Door Series';
+      const w = document.getElementById('doorWidthInput')?.value || '900';
+      const h = document.getElementById('doorHeightInput')?.value || '2400';
+      const qty = document.getElementById('doorQtyInput')?.value || '1';
+      addBriefItem(series + ' [' + w + '×' + h + 'mm] × ' + qty);
+      return;
+    }
+
+    const specBtn = e.target.closest('[data-open-spec]');
+    if (specBtn) {
+      const sku = specBtn.getAttribute('data-open-spec');
+      const col = CANVAS_COLLECTIONS.find((c) => c.id === activeColId);
+      const item = col && col.items.find((it) => it.sku === sku);
+      if (!item) return;
+      activeSpecItem = item;
+      const imgEl = document.getElementById('specModalImg');
+      if (imgEl) {
+        imgEl.src = item.img;
+        imgEl.alt = item.name;
+        imgEl.onerror = () => { imgEl.src = item.fallback; imgEl.onerror = null; };
+      }
+      const badgeEl = document.getElementById('specModalBadge');
+      const titleEl = document.getElementById('specModalTitle');
+      const descEl = document.getElementById('specModalDesc');
+      const noteEl = document.getElementById('specCustomSku');
+      if (badgeEl) badgeEl.textContent = col.num + ' · ' + col.title + ' · ' + item.sku;
+      if (titleEl) titleEl.textContent = item.name;
+      if (descEl) descEl.textContent = item.spec;
+      if (noteEl) noteEl.value = '';
+      openModal('specModal');
+      return;
+    }
+
+    const artBtn = e.target.closest('[data-open-art]');
+    if (artBtn) {
+      const sku = artBtn.getAttribute('data-open-art');
+      const art = CANVAS_ARTWORKS.find((a) => a.sku === sku);
+      if (!art) return;
+      activeArtwork = art;
+      const preview = document.getElementById('artFramePreview');
+      const titleEl = document.getElementById('artModalTitle');
+      const descEl = document.getElementById('artModalDesc');
+      const dimsEl = document.getElementById('artModalDims');
+      const ledToggle = document.getElementById('artModalLedToggle');
+      if (preview) {
+        preview.innerHTML = art.svg;
+        preview.className = 'art-frame-box frame-' + activeArtFrame;
+      }
+      if (titleEl) titleEl.textContent = art.sku + ' — ' + art.title;
+      if (descEl) descEl.textContent = art.desc;
+      if (dimsEl) dimsEl.textContent = art.dims;
+      artLedOn = false;
+      if (ledToggle) ledToggle.checked = false;
+      document.querySelectorAll('#artModalFrameGroup [data-art-frame]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-art-frame') === activeArtFrame);
+      });
+      openModal('artModal');
+    }
+  });
+
+  document.getElementById('specModalAddBtn')?.addEventListener('click', () => {
+    if (!activeSpecItem) return;
+    const note = document.getElementById('specCustomSku')?.value.trim() || '';
+    addBriefItem('[' + activeSpecItem.sku + '] ' + activeSpecItem.name + (note ? ' (' + note + ')' : ''));
+    closeModal('specModal');
+    renderStage();
+  });
+
+  document.getElementById('specModalWaBtn')?.addEventListener('click', () => {
+    if (!activeSpecItem) return;
+    dispatchWhatsApp('*FIRSTLINE INTERIORS — SPEC SHEET REQUEST*\nSeries: [' + activeSpecItem.sku + '] ' + activeSpecItem.name + '\nSpec: ' + activeSpecItem.spec);
+  });
+
+  document.getElementById('artModalFrameGroup')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-art-frame]');
+    if (!btn) return;
+    activeArtFrame = btn.getAttribute('data-art-frame');
+    document.querySelectorAll('#artModalFrameGroup [data-art-frame]').forEach((b) => b.classList.toggle('is-active', b === btn));
+    const preview = document.getElementById('artFramePreview');
+    if (preview) {
+      preview.classList.remove('frame-yao-gold', 'frame-dazzle-black', 'frame-rose-gold');
+      preview.classList.add('frame-' + activeArtFrame);
+    }
+  });
+
+  document.getElementById('artModalLedToggle')?.addEventListener('change', (e) => {
+    artLedOn = Boolean(e.target.checked);
+    document.getElementById('artFramePreview')?.classList.toggle('has-led-3000k', artLedOn);
+  });
+
+  document.getElementById('artModalAddBtn')?.addEventListener('click', () => {
+    if (!activeArtwork) return;
+    addBriefItem('[' + activeArtwork.sku + '] ' + activeArtwork.title + ' [Frame: ' + activeArtFrame + (artLedOn ? ' + 3000K LED' : '') + ']');
+    closeModal('artModal');
+    renderStage();
+  });
+
+  renderTabs();
+  renderStage();
+}
+
+function initGalleryTiltCards(container) {
+  if (!container || prefersReducedMotion()) return;
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+  const cards = Array.from(container.querySelectorAll('.corp-canvas-card'));
+  cards.forEach((card) => {
+    if (card.dataset.tiltBound === '1') return;
+    card.dataset.tiltBound = '1';
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetScale = 1;
+    let curRx = 0;
+    let curRy = 0;
+    let curScale = 1;
+    let rafId = 0;
+
+    const tick = () => {
+      const lerp = 0.16;
+      curRx += (targetRx - curRx) * lerp;
+      curRy += (targetRy - curRy) * lerp;
+      curScale += (targetScale - curScale) * lerp;
+
+      card.style.transform =
+        'perspective(1000px) rotateX(' + curRx.toFixed(2) + 'deg) rotateY(' + curRy.toFixed(2) + 'deg) scale3d(' + curScale.toFixed(4) + ', ' + curScale.toFixed(4) + ', 1)';
+
+      const settled =
+        Math.abs(targetRx - curRx) < 0.02 &&
+        Math.abs(targetRy - curRy) < 0.02 &&
+        Math.abs(targetScale - curScale) < 0.0005;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        if (targetRx === 0 && targetRy === 0 && targetScale === 1) {
+          card.style.transform = '';
+        }
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetRx = -ny * 12;
+      targetRy = nx * 12;
+      targetScale = 1.015;
+      card.style.setProperty('--glare-x', ((nx + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--glare-y', ((ny + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--glare-opacity', '1');
+      schedule();
+    });
+
+    const resetTilt = () => {
+      targetRx = 0;
+      targetRy = 0;
+      targetScale = 1;
+      card.style.setProperty('--glare-opacity', '0');
+      schedule();
+    };
+
+    card.addEventListener('pointerleave', resetTilt);
+    card.addEventListener('pointercancel', resetTilt);
+  });
+}
+
+function initQuickSkuDesk() {
+  const form = document.getElementById('quickSkuForm');
+  const codeInput = document.getElementById('quickSkuCode');
+  const catSelect = document.getElementById('quickSkuCategory');
+  const dimInput = document.getElementById('quickSkuDim');
+  const waBtn = document.getElementById('quickSkuWaBtn');
+  if (!form || !codeInput || !catSelect || !dimInput) return;
+
+  const populateCategories = (catalogItems) => {
+    const prevValue = catSelect.value;
+    const subCatsByCol = new Map();
+    COLLECTION_ORDER.forEach((c) => subCatsByCol.set(c, new Set()));
+
+    if (Array.isArray(catalogItems)) {
+      catalogItems.forEach((item) => {
+        const colName = item && item.collection ? String(item.collection).trim() : '';
+        const catName = item && item.category ? String(item.category).trim() : '';
+        if (!colName) return;
+        if (!subCatsByCol.has(colName)) subCatsByCol.set(colName, new Set());
+        if (catName && catName.toLowerCase() !== colName.toLowerCase()) {
+          subCatsByCol.get(colName).add(catName);
+        }
+      });
+    }
+
+    const orderedCollections = Array.from(subCatsByCol.keys());
+    const hasSubCategories = orderedCollections.some((c) => subCatsByCol.get(c).size > 0);
+
+    if (!hasSubCategories) {
+      catSelect.innerHTML = orderedCollections
+        .map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>')
+        .join('');
+    } else {
+      catSelect.innerHTML = orderedCollections
+        .map((col) => {
+          const subs = Array.from(subCatsByCol.get(col)).sort((a, b) => a.localeCompare(b));
+          const opts = ['<option value="' + esc(col) + '">' + esc(col + ' (All)') + '</option>']
+            .concat(subs.map((sub) => '<option value="' + esc(col + ' — ' + sub) + '">' + esc(sub) + '</option>'));
+          return '<optgroup label="' + esc(col) + '">' + opts.join('') + '</optgroup>';
+        })
+        .join('');
+    }
+
+    if (prevValue && Array.from(catSelect.options).some((o) => o.value === prevValue)) {
+      catSelect.value = prevValue;
+    }
+  };
+
+  populateCategories(state.apiCatalog);
+  fetchCatalog().then((res) => {
+    if (res && Array.isArray(res.catalog) && res.catalog.length) {
+      populateCategories(res.catalog);
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = codeInput.value.trim();
+    if (!code) {
+      showToast('Enter an SKU or series code first.');
+      codeInput.focus();
+      return;
+    }
+    const cat = catSelect.value || 'General';
+    const dim = dimInput.value.trim();
+    addBriefItem('[' + code + '] ' + cat + (dim ? ' (' + dim + ')' : ''));
+    codeInput.value = '';
+    dimInput.value = '';
+  });
+
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      const code = codeInput.value.trim() || 'General Series';
+      const cat = catSelect.value || 'Architectural Specification';
+      const dim = dimInput.value.trim() || 'Standard Dimensions';
+      dispatchWhatsApp([
+        '*FIRSTLINE INTERIORS — WHITE-LABEL SPEC SHEET REQUEST*',
+        'Series / SKU: ' + code,
+        'Category: ' + cat,
+        'Dimensions / Finish: ' + dim
+      ].join('\n'));
+    });
+  }
+}
+
+function initLookbook() {
   const grid = document.getElementById('lookbookGrid');
   if (!grid) return;
 
-  grid.innerHTML = LOOKBOOK.map((item, idx) => {
-    const briefLabel = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
-    const specified = isInBrief(briefLabel);
-    const catCls = item.clinical ? 'look-cat look-cat-clinical' : 'look-cat';
-
-    return (
-      '<button type="button" class="look-card img-box ' + item.span + '" data-open-lb="' + idx + '">' +
-        '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />' +
-        '<div class="look-overlay">' +
-          '<div class="look-top">' +
-            '<span class="' + catCls + '">' + esc(item.cat) + '</span>' +
-            (specified ? '<span class="look-specified">In Brief &#10003;</span>' : '') +
+  function render() {
+    grid.innerHTML = CANVAS_LOOKBOOK.map((item, idx) => {
+      const briefLabel = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
+      const specified = isInBrief(briefLabel);
+      const catCls = item.clinical ? 'look-cat look-cat-clinical' : 'look-cat';
+      return (
+        '<button type="button" class="look-card img-box ' + item.span + '" data-open-lb="' + idx + '">' +
+          '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'' + esc(item.fallback) + '\';" />' +
+          '<div class="look-overlay">' +
+            '<div class="look-top">' +
+              '<span class="' + catCls + '">' + esc(item.cat) + '</span>' +
+              (specified ? '<span class="look-specified">In Brief &#10003;</span>' : '') +
+            '</div>' +
+            '<div>' +
+              '<h3>' + esc(item.title) + '</h3>' +
+              '<p>' + esc(item.desc) + '</p>' +
+            '</div>' +
           '</div>' +
-          '<div>' +
-            '<h3>' + esc(item.title) + '</h3>' +
-            '<p>' + esc(item.desc) + '</p>' +
-          '</div>' +
-        '</div>' +
-      '</button>'
-    );
-  }).join('');
-}
-
-function updateLightboxContent() {
-  const item = LOOKBOOK[state.lightboxIndex];
-  if (!item) return;
-
-  const img = document.getElementById('lbImg');
-  if (img) {
-    img.style.opacity = '1';
-    img.src = item.img;
-    img.alt = item.title;
+        '</button>'
+      );
+    }).join('');
   }
 
-  const counterEl = document.getElementById('lbCounter');
-  const catEl = document.getElementById('lbCat');
-  const titleEl = document.getElementById('lbTitle');
-  const descEl = document.getElementById('lbDesc');
-  const specEl = document.getElementById('lbSpec');
-  if (counterEl) counterEl.textContent = String(state.lightboxIndex + 1).padStart(2, '0') + ' / ' + String(LOOKBOOK.length).padStart(2, '0');
-  if (catEl) catEl.textContent = item.cat;
-  if (titleEl) titleEl.textContent = item.title;
-  if (descEl) descEl.textContent = item.desc;
-  if (specEl) specEl.textContent = item.spec;
-
-  const label = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
-  const btn = document.getElementById('lbAddBtn');
-  if (btn) {
-    const added = isInBrief(label);
-    btn.className = 'btn ' + (added ? 'btn-added' : 'btn-primary');
-    btn.textContent = added ? 'Specified in Brief ✓' : '+ Specify This Look in Brief';
-  }
-}
-
-function openLightbox(idx) {
-  state.lightboxIndex = (idx + LOOKBOOK.length) % LOOKBOOK.length;
-  updateLightboxContent();
-  openModal('lightboxModal');
-}
-
-function renderHomeFeaturedCatalog() {
-  const container = document.getElementById('homeFeaturedGrid');
-  if (!container || !state.apiLoaded) return;
-
-  const seen = new Set();
-  const featured = [];
-  for (const row of state.apiCatalog) {
-    if (!row.image_url) continue;
-    const coll = row.collection || row.category;
-    if (seen.has(coll)) continue;
-    seen.add(coll);
-    featured.push(row);
-    if (featured.length >= 6) break;
-  }
-  if (featured.length === 0) return;
-
-  container.innerHTML = featured.map((row) => {
-    const briefLabel = '[' + (row.sku_code || 'SKU') + '] ' + (row.name || '');
-    const added = isInBrief(briefLabel);
-    const rate = Number(row.unit_price_kes || 0);
-    const priceText = rate > 0
-      ? 'KES ' + rate.toLocaleString('en-KE') + ' / ' + (row.unit || 'Unit')
-      : 'Quote on Brief · ' + (row.unit || 'Unit');
-    const imgHtml = row.image_url
-      ? '<img src="' + esc(row.image_url) + '" alt="' + esc(row.name || '') + '" loading="lazy" onerror="this.style.opacity=\'0\'; this.onerror=null;" />'
-      : '';
-
-    return (
-      '<article class="sku-card">' +
-        '<div class="sku-media img-box">' +
-          imgHtml +
-          '<div class="sku-media-badges">' +
-            '<span class="sku-badge">' + esc(row.collection || row.category || '') + '</span>' +
-            '<span class="sku-code">' + esc(row.sku_code || '') + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sku-body">' +
-          '<small>' + esc(row.category || '') + '</small>' +
-          '<h4>' + esc(row.name || '') + '</h4>' +
-          '<p>' + esc((row.description || '').slice(0, 110)) + ((row.description || '').length > 110 ? '...' : '') + '</p>' +
-          '<span class="rate-pill ' + (rate > 0 ? 'rate-pill-priced' : '') + '">' + esc(priceText) + '</span>' +
-        '</div>' +
-        '<div class="sku-actions">' +
-          '<a href="/collections" class="btn btn-outline btn-sm">View in Catalog</a>' +
-          '<button type="button" class="btn btn-sm ' + (added ? 'btn-added' : 'btn-primary') + '" data-toggle-brief="' + esc(briefLabel) + '">' +
-            (added ? 'In Brief ✓' : '+ Add to Brief') +
-          '</button>' +
-        '</div>' +
-      '</article>'
-    );
-  }).join('');
-
-  initElementisMotion();
-}
-
-const MATERIAL_WORLDS_HREFS = [
-  '/collections?collection=Stone%20%26%20Slabs',
-  '/collections?collection=Kitchens%20%26%20Wardrobes',
-  '/collections?collection=Furniture',
-  '/collections?collection=Porcelain%20%26%20Tiles'
-];
-
-function initMaterialWorldsShowcase() {
-  const track = document.getElementById('mwPinnedTrack');
-  const stage = document.getElementById('mwStickyStage');
-  const centerCard = document.getElementById('mwCenterCard');
-  const counterEl = document.getElementById('mwCounterCurrent');
-  const scrollCueEl = document.getElementById('mwScrollCue');
-  const badgeEl = document.getElementById('mwDiscoverBadge');
-  const bgLayers = Array.from(document.querySelectorAll('[data-mw-bg]'));
-  const insetImgs = Array.from(document.querySelectorAll('[data-mw-inset]'));
-  const titles = Array.from(document.querySelectorAll('.mw-slide-title'));
-  const descs = Array.from(document.querySelectorAll('.mw-slide-desc'));
-  const stepDots = Array.from(document.querySelectorAll('[data-mw-jump]'));
-
-  if (!track || !stage || !centerCard || bgLayers.length < 4) return;
-
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let activeIndex = 0;
-
-  function applySlideState(idx, progressAlongTransitions) {
-    const safeIdx = Math.max(0, Math.min(3, idx));
-    if (safeIdx !== activeIndex) {
-      activeIndex = safeIdx;
+  function updateLightbox() {
+    const item = CANVAS_LOOKBOOK[state.lightboxIndex];
+    if (!item) return;
+    const img = document.getElementById('lbImg');
+    if (img) {
+      img.src = item.img;
+      img.alt = item.title;
+      img.onerror = () => { img.src = item.fallback; img.onerror = null; };
     }
+    const counterEl = document.getElementById('lbCounter');
+    const catEl = document.getElementById('lbCat');
+    const titleEl = document.getElementById('lbTitle');
+    const descEl = document.getElementById('lbDesc');
+    const specEl = document.getElementById('lbSpec');
+    if (counterEl) counterEl.textContent = String(state.lightboxIndex + 1).padStart(2, '0') + ' / ' + String(CANVAS_LOOKBOOK.length).padStart(2, '0');
+    if (catEl) catEl.textContent = item.cat;
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+    if (specEl) specEl.textContent = item.spec;
 
-    if (counterEl) {
-      counterEl.textContent = String(safeIdx + 1).padStart(2, '0');
-    }
-    centerCard.setAttribute('href', MATERIAL_WORLDS_HREFS[safeIdx]);
-
-    if (scrollCueEl) {
-      scrollCueEl.textContent = safeIdx === 3 ? '( Continue )' : '( Keep Scrolling )';
-    }
-
-    titles.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
-    descs.forEach((el, i) => el.classList.toggle('is-active', i === safeIdx));
-    stepDots.forEach((btn, i) => btn.classList.toggle('is-active', i === safeIdx));
-
-    // Three transitions (0->1, 1->2, 2->3) mapped cleanly across normalized progress [0..3]
-    const totalPhase = Math.max(0, Math.min(3, progressAlongTransitions));
-    for (let m = 1; m <= 3; m++) {
-      const localP = Math.max(0, Math.min(1, totalPhase - (m - 1)));
-      const bgLayer = bgLayers[m];
-      const insetImg = insetImgs[m];
-      if (bgLayer) {
-        const bgScale = (1.07 - 0.07 * localP).toFixed(4);
-        bgLayer.style.setProperty('--mw-bg-scale', bgScale);
-        if (localP >= 0.995) {
-          bgLayer.classList.add('is-complete');
-          bgLayer.style.setProperty('--mw-open', '101%');
-        } else {
-          bgLayer.classList.remove('is-complete');
-          bgLayer.style.setProperty('--mw-open', (localP * 101).toFixed(2) + '%');
-        }
-      }
-      if (insetImg) {
-        const topPct = Math.max(0, (1 - localP) * 100);
-        const insetScale = (1.08 - 0.08 * localP).toFixed(4);
-        insetImg.style.clipPath = 'inset(' + topPct.toFixed(2) + '% 0 0 0)';
-        insetImg.style.setProperty('--mw-inset-scale', insetScale);
-      }
+    const label = 'Lookbook — ' + item.title + ' [' + item.skuRef + ']';
+    const btn = document.getElementById('lbAddBtn');
+    if (btn) {
+      const added = isInBrief(label);
+      btn.className = 'btn ' + (added ? 'btn-added' : 'btn-primary');
+      btn.textContent = added ? 'Specified in Brief ✓' : '+ Specify This Look in Brief';
     }
   }
 
-  let targetProgress = 0;
-  let smoothProgress = 0;
-  let louverRaf = null;
-
-  function computeTargetProgress() {
-    const rect = track.getBoundingClientRect();
-    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-    const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
-    return scrolled / maxScroll;
-  }
-
-  function renderNorm(norm) {
-    // Piecewise segment curve:
-    // Segments 0, 1, 2 each span 0.27 of progress (0.00-0.27, 0.27-0.54, 0.54-0.81).
-    // Within each segment: first 42% dwells cleanly at rest (wipe = 0), remaining 58% eases smoothly.
-    // Segment 3 (0.81-1.00) holds Slide 04 cleanly before releasing into the CTA below.
-    let segIndex = 3;
-    let wipe = 0;
-    if (norm < 0.81) {
-      segIndex = Math.min(2, Math.floor(norm / 0.27));
-      const segStart = segIndex * 0.27;
-      const u = Math.max(0, Math.min(1, (norm - segStart) / 0.27));
-      if (u > 0.42) {
-        const t = (u - 0.42) / 0.58;
-        wipe = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-    }
-
-    const phase = segIndex + wipe;
-    const idx = Math.max(0, Math.min(3, segIndex + (wipe >= 0.5 ? 1 : 0)));
-    applySlideState(idx, phase);
-  }
-
-  function tickLouver() {
-    if (prefersReduced) {
-      louverRaf = null;
-      return;
-    }
-    const diff = targetProgress - smoothProgress;
-    if (Math.abs(diff) < 0.0001) {
-      smoothProgress = targetProgress;
-      renderNorm(smoothProgress);
-      louverRaf = null;
-      return;
-    }
-    smoothProgress += diff * 0.08;
-    renderNorm(smoothProgress);
-    louverRaf = window.requestAnimationFrame(tickLouver);
-  }
-
-  function kickLouver() {
-    targetProgress = computeTargetProgress();
-    if (!louverRaf && !prefersReduced) {
-      louverRaf = window.requestAnimationFrame(tickLouver);
-    }
-  }
-
-  if (!prefersReduced) {
-    targetProgress = computeTargetProgress();
-    smoothProgress = targetProgress;
-    renderNorm(smoothProgress);
-    window.addEventListener('scroll', kickLouver, { passive: true });
-    window.addEventListener('resize', kickLouver, { passive: true });
-  } else {
-    applySlideState(0, 0);
-  }
-
-  stepDots.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const targetIdx = Number(btn.getAttribute('data-mw-jump')) || 0;
-      if (prefersReduced) {
-        applySlideState(targetIdx, targetIdx);
-        return;
-      }
-      const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      const targetNorm = Math.min(0.98, targetIdx * 0.27 + 0.02);
-      window.scrollTo({
-        top: Math.round(trackTop + maxScroll * targetNorm + 4),
-        behavior: 'smooth'
-      });
-    });
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-open-lb]');
+    if (!btn) return;
+    state.lightboxIndex = Number(btn.getAttribute('data-open-lb')) || 0;
+    updateLightbox();
+    openModal('lightboxModal');
   });
 
-  // Magnetic Discover More badge cursor tracking over #mwCenterCard
-  if (badgeEl && !prefersReduced) {
-    let targetX = 0;
-    let targetY = 0;
-    let currX = 0;
-    let currY = 0;
-    let magRaf = null;
+  document.getElementById('lbPrevBtn')?.addEventListener('click', () => {
+    state.lightboxIndex = (state.lightboxIndex - 1 + CANVAS_LOOKBOOK.length) % CANVAS_LOOKBOOK.length;
+    updateLightbox();
+  });
+  document.getElementById('lbNextBtn')?.addEventListener('click', () => {
+    state.lightboxIndex = (state.lightboxIndex + 1) % CANVAS_LOOKBOOK.length;
+    updateLightbox();
+  });
+  document.getElementById('lbAddBtn')?.addEventListener('click', () => {
+    const item = CANVAS_LOOKBOOK[state.lightboxIndex];
+    if (!item) return;
+    addBriefItem('Lookbook — ' + item.title + ' [' + item.skuRef + ']');
+    updateLightbox();
+    render();
+  });
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightboxModal');
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') {
+      state.lightboxIndex = (state.lightboxIndex - 1 + CANVAS_LOOKBOOK.length) % CANVAS_LOOKBOOK.length;
+      updateLightbox();
+    } else if (e.key === 'ArrowRight') {
+      state.lightboxIndex = (state.lightboxIndex + 1) % CANVAS_LOOKBOOK.length;
+      updateLightbox();
+    }
+  });
 
-    const tickMagnetic = () => {
-      currX += (targetX - currX) * 0.16;
-      currY += (targetY - currY) * 0.16;
-      badgeEl.style.transform = 'translate(calc(-50% + ' + currX.toFixed(2) + 'px), calc(-50% + ' + currY.toFixed(2) + 'px))';
-      if (Math.abs(targetX - currX) > 0.25 || Math.abs(targetY - currY) > 0.25) {
-        magRaf = window.requestAnimationFrame(tickMagnetic);
-      } else {
-        magRaf = null;
-      }
-    };
-
-    const kickMagnetic = () => {
-      if (!magRaf) magRaf = window.requestAnimationFrame(tickMagnetic);
-    };
-
-    centerCard.addEventListener('mousemove', (e) => {
-      const insetRect = (document.getElementById('mwInsetFrame') || centerCard).getBoundingClientRect();
-      const relX = e.clientX - (insetRect.left + insetRect.width / 2);
-      const relY = e.clientY - (insetRect.top + insetRect.height / 2);
-      const maxX = insetRect.width * 0.28;
-      const maxY = insetRect.height * 0.28;
-      targetX = Math.max(-maxX, Math.min(maxX, relX * 0.45));
-      targetY = Math.max(-maxY, Math.min(maxY, relY * 0.45));
-      kickMagnetic();
-    });
-
-    centerCard.addEventListener('mouseleave', () => {
-      targetX = 0;
-      targetY = 0;
-      kickMagnetic();
-    });
-  }
+  render();
 }
 
-function initHomeMotionChoreography() {
+function initCorporateMotion() {
   if (prefersReducedMotion()) return;
 
-  // Section 2 Editorial Manifesto: split-text line-mask reveal
-  const statementEl = document.querySelector('#overview .el-statement');
-  if (statementEl) {
-    requestAnimationFrame(() => {
-      const lines = splitLinesForMask(statementEl);
-      if (lines.length > 0) {
-        lines.forEach((line) => {
-          line.style.transform = 'translateY(105%)';
-        });
-        inView(statementEl, () => {
-          animate(
-            lines,
-            { y: ['105%', '0%'] },
-            { delay: stagger(0.065), duration: 0.72, ease: EASE_ARCH }
-          );
-        }, { margin: '-10% 0px' });
-      }
-    });
-  }
+  [
+    '#process .corp-vm-grid',
+    '#process .corp-pillars-grid',
+    '#healthcare .corp-hosp-pillars-cards'
+  ].forEach((sel) => {
+    const container = document.querySelector(sel);
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll('[data-motion-reveal]'));
+    if (!items.length) return;
 
-  // Section 2 4:5 Architectural Photo: subtle scroll parallax
-  const manifestoFrame = document.querySelector('#overview .ed-frame-4x5');
-  const manifestoImg = manifestoFrame && manifestoFrame.querySelector('img');
-  if (manifestoFrame && manifestoImg) {
-    scroll(
-      animate(manifestoImg, { y: ['-6%', '6%'], scale: [1.08, 1.08] }, { ease: 'linear' }),
-      { target: manifestoFrame, offset: ['start end', 'end start'] }
-    );
-  }
-
-  // Section 3 Single-Roof Architecture: single-fire reveal across 4 disciplines (pre-paint hidden via data-motion-reveal)
-  const govList = document.querySelector('#governance .ed-governance-list');
-  const disciplineRows = govList ? Array.from(govList.querySelectorAll('.ed-discipline-row')) : [];
-  if (govList && disciplineRows.length > 0) {
-    const rules = disciplineRows.map((row) => {
-      let rule = row.querySelector('.ed-discipline-rule');
-      if (!rule) {
-        rule = document.createElement('span');
-        rule.className = 'ed-discipline-rule';
-        rule.setAttribute('aria-hidden', 'true');
-        row.prepend(rule);
-      }
-      return rule;
-    });
-    inView(govList, () => {
-      animate(rules, { scaleX: [0, 1] }, { delay: stagger(0.08), duration: 0.55, ease: EASE_ARCH });
-      const anim = animate(
-        disciplineRows,
-        { opacity: 1, y: 0 },
-        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
-      );
+    inView(container, () => {
+      const anim = animate(items, { opacity: 1, y: 0 }, { delay: stagger(0.06), duration: 0.6, ease: EASE_ARCH });
       if (anim && anim.finished) {
-        anim.finished.then(() => {
-          disciplineRows.forEach((row) => { row.style.willChange = 'auto'; });
-        });
+        anim.finished.then(() => { items.forEach((el) => { el.style.willChange = 'auto'; }); });
       }
-    }, { amount: 0.12 });
-  }
-
-  // Section 5 Sector Delivery Authority: single-fire staggered 4-column entrance (pre-paint hidden via data-motion-reveal)
-  const sectorsGrid = document.querySelector('#sectors .ed-sectors-grid');
-  const sectorItems = sectorsGrid ? Array.from(sectorsGrid.querySelectorAll('.ed-sector-item')) : [];
-  if (sectorsGrid && sectorItems.length > 0) {
-    inView(sectorsGrid, () => {
-      const anim = animate(
-        sectorItems,
-        { opacity: 1, y: 0 },
-        { delay: stagger(0.08), duration: 0.65, ease: EASE_ARCH }
-      );
-      if (anim && anim.finished) {
-        anim.finished.then(() => {
-          sectorItems.forEach((item) => { item.style.willChange = 'auto'; });
-        });
-      }
-    }, { amount: 0.12 });
-  }
+    }, { amount: 0.08 });
+  });
 }
 
 export async function initHomePage() {
   initBrandIntroPreloader();
-  initVideoHeroControls();
-  initMaterialWorldsShowcase();
-  initHomeMotionChoreography();
-  renderLookbook();
-
-  document.addEventListener('click', (e) => {
-    const lbBtn = e.target.closest('[data-open-lb]');
-    if (lbBtn) openLightbox(Number(lbBtn.getAttribute('data-open-lb')) || 0);
-  });
-
-  const lbPrev = document.getElementById('lbPrevBtn');
-  const lbNext = document.getElementById('lbNextBtn');
-  const lbAdd = document.getElementById('lbAddBtn');
-  if (lbPrev) lbPrev.addEventListener('click', () => { state.lightboxIndex = (state.lightboxIndex - 1 + LOOKBOOK.length) % LOOKBOOK.length; updateLightboxContent(); });
-  if (lbNext) lbNext.addEventListener('click', () => { state.lightboxIndex = (state.lightboxIndex + 1) % LOOKBOOK.length; updateLightboxContent(); });
-  if (lbAdd) {
-    lbAdd.addEventListener('click', () => {
-      const item = LOOKBOOK[state.lightboxIndex];
-      if (!item) return;
-      addBriefItem('Lookbook — ' + item.title + ' [' + item.skuRef + ']');
-      updateLightboxContent();
-      renderLookbook();
-    });
-  }
-
-  await fetchCatalog();
-  renderHomeFeaturedCatalog();
+  initElementisMotion();
+  initPillarStage();
+  initCanvasCatalog();
+  initQuickSkuDesk();
+  initLookbook();
+  initCorporateMotion();
 }

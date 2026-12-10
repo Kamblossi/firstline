@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Firstline Interiors (FirstLine Limited) | One Partner. Your Whole Space.</title>
+  <meta name="description" content="Firstline Interiors (FirstLine Limited) — Unified architectural interior design, Foshan &amp; Guangzhou factory-direct procurement, Port of Mombasa logistics, and Kenyan site execution." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Firstline Interiors Ltd" />
+  <meta property="og:title" content="About Firstline Interiors (FirstLine Limited) | One Partner. Your Whole Space." />
+  <meta property="og:description" content="Design, direct-factory supply, and turnkey site execution under one accountable contract." />
+  <meta property="og:image" content="/img/architectural-design.jpg" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <meta name="theme-color" content="#2b3530" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Light.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/pages/showroom.css" />
+</head>
+<body data-page="about">
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Firstline Interiors Home">
+        <div class="brand-logo-frame" data-logo-slot="navbar">
+          <img src="/img/firstline-logo-white.png" alt="Firstline Interiors" width="137" height="64" />
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" data-i18n="nav_home">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span> &#9662;
+          </button>
+          <ul class="nav-submenu" role="menu">
+            <li role="none"><a role="menuitem" href="/about" data-i18n="nav_about_overview">About Firstline</a></li>
+            <li role="none"><a role="menuitem" href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a></li>
+            <li role="none"><a role="menuitem" href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a></li>
+            <li role="none"><a role="menuitem" href="/about/vr" data-i18n="nav_about_vr">VR Tours</a></li>
+            <li role="none"><a role="menuitem" href="/about/videos" data-i18n="nav_about_videos">Videos</a></li>
+            <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
+          </ul>
+        </div>
+        <a href="/services" data-i18n="nav_turnkey">Turnkey</a>
+        <a href="/collections" data-i18n="nav_collections">Collections</a>
+        <a href="/brief" data-i18n="nav_brief">Brief</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <span id="langCurrentCode">EN</span> &#9662;
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" hidden>
+            <li><button type="button" class="lang-option is-active" role="option" aria-selected="true" data-lang-choice="en">EN</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="fr">FR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="pt">PT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="zh">ZH</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="hi">HI</button></li>
+          </ul>
+        </div>
+        <button type="button" class="nav-schedule-btn" id="navScheduleBtn">
+          <span data-i18n="nav_schedule">Schedule</span> (<span id="navBriefCount">0</span>)
+        </button>
+        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">BOQ Inquiry</a>
+        <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div class="brand">
+          <div class="brand-logo-frame" data-logo-slot="mobile">
+            <img src="/img/firstline-logo-white.png" alt="Firstline Interiors" width="111" height="52" />
+          </div>
+        </div>
+        <button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
+        <div class="mobile-about-group">
+          <button type="button" class="mobile-about-toggle" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
+          </button>
+          <div class="mobile-about-sub" hidden>
+            <a href="/about" class="mobile-nav-link" data-i18n="nav_about_overview">About Firstline</a>
+            <a href="/about/factory" class="mobile-nav-link" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+            <a href="/about/showroom" class="mobile-nav-link" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+            <a href="/about/vr" class="mobile-nav-link" data-i18n="nav_about_vr">VR Tours</a>
+            <a href="/about/videos" class="mobile-nav-link" data-i18n="nav_about_videos">Videos</a>
+            <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
+          </div>
+        </div>
+        <a href="/services" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_turnkey">Turnkey</span><span>&rarr;</span></a>
+        <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
+        <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
+        <div class="mobile-lang-row" aria-label="Language Selector">
+          <button type="button" class="mobile-lang-btn is-active" data-lang-choice="en">EN</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="fr">FR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="pt">PT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="zh">ZH</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="hi">HI</button>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">BOQ Inquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="site-curtain">
+    <!-- Full-Bleed Opening Video Hero (/media/intro.mp4) -->
+    <section class="about-video-hero" id="top" aria-label="Firstline Interiors Introduction Film">
+      <div class="el-video-hero-media">
+        <video id="heroAmbientVideo" autoplay muted loop playsinline preload="auto" poster="/img/living-room.jpg">
+          <source src="/media/intro.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="about-video-scrim" aria-hidden="true"></div>
+
+      <div class="about-video-lockup">
+        <span class="ed-kicker ed-kicker-light" data-i18n="about.hero.kicker">Firstline Interiors &middot; FirstLine Limited &middot; Kenya &amp; East Africa</span>
+        <h1 class="about-video-title">
+          One Partner. <span class="serif-accent">Your Whole Space.</span>
+        </h1>
+        <p class="about-video-lead" data-i18n="about.hero.lead">
+          Firstline Interiors (FirstLine Limited) unifies architectural interior design, vetted Foshan &amp; Guangzhou factory procurement, Port of Mombasa logistics, and Kenyan site installation into one accountable contract.
+        </p>
+        <div class="about-video-ctas">
+          <a href="#materials" class="btn btn-sage">Explore Material Worlds</a>
+          <a href="/brief" class="about-video-hairline">Discuss Your Project</a>
+        </div>
+      </div>
+
+      <div class="about-video-controls">
+        <button type="button" class="el-reel-btn" id="openVideoReelBtn" aria-label="Open full-screen introduction film">Watch Film</button>
+        <button type="button" class="el-reel-btn" id="toggleAmbientVideoBtn" aria-pressed="false" aria-label="Pause background video">Pause Reel</button>
+      </div>
+    </section>
+
+    <!-- About Us Sub-Navigation Strip -->
+    <nav class="about-subnav" aria-label="About Us Sections">
+      <div class="container about-subnav-inner">
+        <a href="/about" class="is-active" data-i18n="nav_about_overview">About Firstline</a>
+        <a href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+        <a href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+        <a href="/about/vr" data-i18n="nav_about_vr">VR Tours</a>
+        <a href="/about/videos" data-i18n="nav_about_videos">Videos</a>
+        <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+      </div>
+    </nav>
+
+    <!-- Section 01: Executive Summary & Practice Philosophy (FirstLine Limited) -->
+    <section class="about-band" id="overview">
+      <div class="container">
+        <div class="about-phil-grid">
+          <div>
+            <span class="ed-kicker">Practice Philosophy &amp; Corporate Identity</span>
+            <h2 class="ed-display-h2" style="margin:10px 0 24px;">
+              Dual capability: global factory specification depth paired with local Kenyan site accountability.
+            </h2>
+            <div class="about-metrics-pair">
+              <div class="about-metric-box">
+                <strong>10 Collections &middot; 7,955 SKUs</strong>
+                <span>685+ Verified Factory Spec Pages</span>
+              </div>
+              <div class="about-metric-box">
+                <strong>1 Accountable Contract</strong>
+                <span>Unified Design, Supply &amp; Site Fix</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:0.96rem; line-height:1.72; color:var(--slate); margin-bottom:14px;">
+              <strong>Firstline Interiors (operated by FirstLine Limited)</strong> is an independent Kenyan interior architecture, direct-factory procurement, and turnkey fit-out contracting firm headquartered at <strong>48 East, Athi River, Mombasa Road</strong>, serving private homeowners, real estate developers, hoteliers, healthcare institutions, and corporate organizations across <strong>Nairobi, Mombasa, Kisumu, and the wider East African region</strong>.
+            </p>
+            <p style="font-size:0.96rem; line-height:1.72; color:var(--slate); margin-bottom:14px;">
+              Across East Africa, ambitious developments routinely lose budget, schedule, and material fidelity in the gap between architectural intent, fragmented overseas brokers, and uncoordinated site contractors.
+            </p>
+            <p style="font-size:0.96rem; line-height:1.72; color:var(--slate); margin-bottom:24px;">
+              Through our vetted manufacturing network in <strong>Foshan and Guangzhou</strong> alongside <strong>specialized medical-grade furniture factories</strong>, our architects, quantity surveyors, and site engineers govern the entire continuum&mdash;from spatial design and line-by-line BOQ auditing to multi-stage pre-shipment quality control, mixed-container sea freight, <strong>Port of Mombasa</strong> clearance, and local Kenyan installation under one contract.
+            </p>
+            <figure>
+              <div class="img-box" style="aspect-ratio:4/5; max-width:420px; border:1px solid var(--border);">
+                <img src="/img/architectural-design.jpg" alt="FirstLine Limited Architectural Specification" loading="lazy" />
+              </div>
+              <figcaption style="margin-top:10px; font-size:0.78rem; color:var(--moss); letter-spacing:0.06em;">
+                FirstLine Limited &middot; 48 East, Athi River, Mombasa Road &middot; Nairobi, Mombasa, Kisumu &amp; East Africa
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Vision, Mission & Four Core Values (Dark Forest #1E2521) -->
+    <section class="about-band about-band-dark" id="values">
+      <div class="container">
+        <span class="ed-kicker ed-kicker-light">Corporate Purpose &middot; FirstLine Limited</span>
+        <h2 class="ed-display-h2 ed-display-light" style="margin:10px 0 32px;">Vision, Mission &amp; Four Core Values</h2>
+
+        <div class="about-grid-2" style="margin-bottom:24px;">
+          <article class="about-card">
+            <small>OUR VISION</small>
+            <p>
+              To be East Africa&rsquo;s benchmark turnkey interior architecture and direct-procurement partner, recognized for modern design precision, transparent costing, and dependable delivery across residential, hospitality, healthcare, and commercial environments.
+            </p>
+          </article>
+          <article class="about-card">
+            <small>OUR MISSION</small>
+            <p>
+              To eliminate the cost overruns, fragmented subcontractors, and import risks of modern construction by delivering end-to-end spatial design, vetted factory-direct supply, and disciplined site execution under one accountable roof.
+            </p>
+          </article>
+        </div>
+
+        <div class="about-values-grid">
+          <article class="about-card">
+            <small>01</small>
+            <h3>Single-Point Accountability</h3>
+            <p>One dedicated team owns the architectural drawings, Bills of Quantities (BOQs), manufacturing tolerances, international freight, and final commissioning.</p>
+          </article>
+          <article class="about-card">
+            <small>02</small>
+            <h3>Commercial Transparency</h3>
+            <p>Line-by-line BOQ auditing, reconciled factory-tier rates, and clear milestone billing with zero hidden markups.</p>
+          </article>
+          <article class="about-card">
+            <small>03</small>
+            <h3>Architectural Precision</h3>
+            <p>Contemporary minimalist detailing, commercial-grade surface durability, and strict site finishing standards.</p>
+          </article>
+          <article class="about-card">
+            <small>04</small>
+            <h3>End-to-End Reliability</h3>
+            <p>Multi-stage factory inspection prior to container loading, streamlined Port of Mombasa clearance, and experienced local installation crews.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Four-Stage Turnkey Governance & QA/QC Protocol -->
+    <section class="ed-governance" id="governance">
+      <div class="container">
+        <div class="ed-governance-grid">
+          <div class="ed-governance-rail">
+            <span class="ed-kicker">Turnkey Governance &amp; QA/QC</span>
+            <h2 class="ed-display-h2">One contract. Four integrated governance stages before any crate reaches your site.</h2>
+            <p class="ed-rail-copy">
+              Every project moves through formal engineering checkpoints&mdash;from laser site survey and factory-floor tolerance checks to Port of Mombasa clearing and snag-free handover.
+            </p>
+          </div>
+          <div class="ed-governance-list">
+            <article class="ed-discipline-row" data-motion-reveal>
+              <span class="ed-discipline-num">I.</span>
+              <div>
+                <h3>Consultation, Site Survey, BOQ Audit &amp; Technical Shop Drawings</h3>
+                <p>On-site laser measurements, architectural drawing reviews, line-by-line BOQ auditing against local wholesale rates, photorealistic 3D visuals, reflected ceiling/lighting plans, physical finish boards, stone dry-lays, and factory-ready CAD shop drawings signed off prior to fabrication.</p>
+              </div>
+            </article>
+            <article class="ed-discipline-row" data-motion-reveal>
+              <span class="ed-discipline-num">II.</span>
+              <div>
+                <h3>Vetted Direct-Factory Mill, Quarry &amp; Joinery Sourcing</h3>
+                <p>Direct allocation from vetted partner factories in Foshan, Guangzhou, European stone/hardware mills, and specialized medical-grade furniture plants, eliminating multi-tier distributor markups while locking mill-level tolerances.</p>
+              </div>
+            </article>
+            <article class="ed-discipline-row" data-motion-reveal>
+              <span class="ed-discipline-num">III.</span>
+              <div>
+                <h3>Multi-Stage Pre-Shipment Factory QC &amp; Voltage Verification</h3>
+                <p>Dimensional tolerance, moisture-content, finish consistency, 220&ndash;240V / 50Hz electrical compliance, and export-grade protective crating verified on the factory floor before container loading.</p>
+              </div>
+            </article>
+            <article class="ed-discipline-row" data-motion-reveal>
+              <span class="ed-discipline-num">IV.</span>
+              <div>
+                <h3>Mixed-Container Freight, Port of Mombasa Clearance &amp; Site Execution</h3>
+                <p>Consolidated 20ft/40ft container loading optimization, ocean freight to the Port of Mombasa, customs clearance, inland haulage, and full on-site execution (wet works, large-format slab laying, WPC cladding, clinical finishing, joinery, doors, sanitary fitting, FF&amp;E placement, and formal snag-free handover with post-handover support).</p>
+              </div>
+            </article>
+            <div class="ed-discipline-cta">
+              <a href="/services" class="btn btn-primary">Inspect Full 5-Stage Turnkey Delivery Timeline &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Behind Every Finished Space: Manufacturing Strength -->
+    <section class="about-band about-band-sand">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:28px;">
+          <div>
+            <span class="ed-kicker">Behind Every Finished Space</span>
+            <h2 class="ed-display-h2">Manufacturing Strength &amp; Direct Factory Allocation</h2>
+          </div>
+          <a href="/about/factory" class="btn btn-outline">Explore Our Factory &amp; Manufacturing Network &rarr;</a>
+        </div>
+        <div class="img-box" style="aspect-ratio:21/8; border:1px solid var(--border); margin-bottom:28px;">
+          <img src="/img/about/factory-banner.webp" alt="Firstline Partner Manufacturing Network" loading="lazy" onerror="this.onerror=null; this.src='/img/glass-architecture.jpg';" />
+        </div>
+        <div class="about-grid-3">
+          <article class="about-card">
+            <small>01</small>
+            <h3>Multi-Category Manufacturing</h3>
+            <p>Integrated production and customization across 9 core product categories and 685+ verified specification pages.</p>
+          </article>
+          <article class="about-card">
+            <small>02</small>
+            <h3>Project-Based Quality Control</h3>
+            <p>Materials, dimensions, finishes, hardware, and clinical/commercial performance inspected against confirmed shop drawings prior to dispatch.</p>
+          </article>
+          <article class="about-card">
+            <small>03</small>
+            <h3>Coordinated Production &amp; Delivery</h3>
+            <p>One project team synchronizes factory schedules, third-party inspections, warehousing, and mixed-container loading for consolidated East African shipping.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Curated Material Worlds (Pinned 30-Band Venetian-Blind Louver Showcase) -->
+    <section class="ed-materials" id="materials">
+      <div class="container">
+        <div class="ed-materials-head">
+          <span class="ed-kicker" data-i18n="home.mat.kicker">Material Worlds</span>
+          <h2 class="ed-display-h2" data-i18n="home.mat.title">Curated architectural surfaces, custom joinery, and contract furnishings sourced at factory origin.</h2>
+        </div>
+      </div>
+
+      <div class="mw-pinned-track" id="mwPinnedTrack">
+        <div class="mw-sticky-stage" id="mwStickyStage">
+          <div class="mw-bg-stack" aria-hidden="true">
+            <div class="mw-bg-slide" data-mw-bg="0"><img src="/img/material-worlds/stone-slabs.jpg" alt="" /></div>
+            <div class="mw-bg-slide mw-louver-layer" data-mw-bg="1"><img src="/img/material-worlds/kitchens-wardrobes.jpg" alt="" /></div>
+            <div class="mw-bg-slide mw-louver-layer" data-mw-bg="2"><img src="/img/material-worlds/furniture-lighting.jpg" alt="" /></div>
+            <div class="mw-bg-slide mw-louver-layer" data-mw-bg="3"><img src="/img/material-worlds/porcelain-sanitary.jpg" alt="" /></div>
+            <div class="mw-bg-vignette"></div>
+          </div>
+
+          <div class="mw-edge-label mw-edge-left">
+            <span class="mw-eq-icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="mw-edge-text" data-i18n="home.mat.kicker">Material Worlds</span>
+            <div class="mw-step-dots" role="tablist" aria-label="Material World Slides">
+              <button type="button" class="mw-step-dot is-active" data-mw-jump="0" aria-label="Slide 1: Architectural Stone"></button>
+              <button type="button" class="mw-step-dot" data-mw-jump="1" aria-label="Slide 2: Bespoke Kitchens"></button>
+              <button type="button" class="mw-step-dot" data-mw-jump="2" aria-label="Slide 3: Furniture and Lighting"></button>
+              <button type="button" class="mw-step-dot" data-mw-jump="3" aria-label="Slide 4: Porcelain and Sanitary"></button>
+            </div>
+          </div>
+
+          <div class="mw-edge-label mw-edge-right" aria-hidden="true">
+            <span id="mwScrollCue">( Keep Scrolling )</span>
+          </div>
+
+          <a href="/collections?collection=Stone%20%26%20Slabs" class="mw-center-card" id="mwCenterCard">
+            <div class="mw-card-counter" aria-live="polite">
+              <span class="mw-counter-mask"><span class="mw-counter-current" id="mwCounterCurrent">01</span></span>
+              <span class="mw-counter-sep">&mdash;</span>
+              <span class="mw-counter-total">04</span>
+            </div>
+
+            <div class="mw-card-titles">
+              <h3 class="mw-slide-title is-active" data-mw-title="0" data-i18n="home.mat.p1.title">Architectural Stone &amp; Slabs</h3>
+              <h3 class="mw-slide-title" data-mw-title="1" data-i18n="home.mat.p2.title">Bespoke Kitchens &amp; Wardrobes</h3>
+              <h3 class="mw-slide-title" data-mw-title="2" data-i18n="home.mat.p3.title">Furniture &amp; Decorative Lighting</h3>
+              <h3 class="mw-slide-title" data-mw-title="3" data-i18n="home.mat.p4.title">Porcelain, Sanitary Ware &amp; Architectural Surfaces</h3>
+            </div>
+
+            <div class="mw-inset-frame" id="mwInsetFrame">
+              <img class="mw-inset-img is-base" data-mw-inset="0" src="/img/material-worlds/stone-slabs.jpg" alt="Architectural Stone &amp; Slabs" />
+              <img class="mw-inset-img" data-mw-inset="1" src="/img/material-worlds/kitchens-wardrobes.jpg" alt="Bespoke Kitchens &amp; Wardrobes" />
+              <img class="mw-inset-img" data-mw-inset="2" src="/img/material-worlds/furniture-lighting.jpg" alt="Furniture &amp; Decorative Lighting" />
+              <img class="mw-inset-img" data-mw-inset="3" src="/img/material-worlds/porcelain-sanitary.jpg" alt="Porcelain, Sanitary Ware &amp; Architectural Surfaces" />
+              <span class="mw-discover-badge" id="mwDiscoverBadge">Discover More &#8599;</span>
+            </div>
+
+            <div class="mw-card-descs">
+              <p class="mw-slide-desc is-active" data-mw-desc="0" data-i18n="home.mat.p1.desc">Marble, granite, quartzite, travertine, limestone, and book-matched onyx slabs.</p>
+              <p class="mw-slide-desc" data-mw-desc="1" data-i18n="home.mat.p2.desc">Custom cabinetry, European architectural hardware, and integrated millwork.</p>
+              <p class="mw-slide-desc" data-mw-desc="2" data-i18n="home.mat.p3.desc">Contract and residential seating, dining tables, and sculptural luminaires.</p>
+              <p class="mw-slide-desc" data-mw-desc="3" data-i18n="home.mat.p4.desc">Large-format porcelain slabs, PVD brassware, and acoustic wall cladding.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="ed-materials-cta">
+          <a href="/collections" class="btn btn-primary" data-i18n="home.mat.cta">Enter the 10-Collection / 7,955-SKU Specification Library &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Four Core Sectors & Turnkey Capabilities (#sectors, Dark Forest #1E2521) -->
+    <section class="about-band about-band-dark" id="sectors">
+      <div class="container">
+        <span class="ed-kicker ed-kicker-light">Four Core Sectors &amp; Turnkey Capabilities</span>
+        <h2 class="ed-display-h2 ed-display-light" style="margin:10px 0 32px;">Architectural deliverables calibrated for four institutional and private typologies.</h2>
+        <div class="about-grid-2">
+          <article class="about-card" data-motion-reveal>
+            <small>01 &middot; RESIDENTIAL INTERIORS</small>
+            <h3 data-i18n="sector.residential">Private Residences</h3>
+            <p>Bespoke turnkey fit-outs for luxury apartments, duplex penthouses, private villas, and developer showhouses &mdash; spatial layout, gypsum ceilings &amp; concealed LED architecture, handleless Italian-style kitchens &amp; walk-in wardrobes, large-format bookmatched Calacatta/Travertino porcelain slabs, vertical fluted smoked walnut WPC wall cladding with brushed brass inlays, heavy-duty pivot &amp; armored security doors, spa bathrooms, and curated soft furnishings.</p>
+          </article>
+          <article class="about-card" data-motion-reveal>
+            <small>02 &middot; HOSPITALITY &amp; HOTELS</small>
+            <h3 data-i18n="sector.hospitality">Hospitality &amp; Resorts</h3>
+            <p>End-to-end FF&amp;E and OS&amp;E procurement and fit-out execution for boutique hotels, coastal resorts, lodges, and serviced residences &mdash; coordinated guestroom suites, reception lobbies, dining venues, commercial kitchen support, sanitary ware, 300&ndash;600TC hotel textiles, architectural lighting, RFID smart locks, and custom decorative wall art engineered for high-occupancy longevity.</p>
+          </article>
+          <article class="about-card" data-motion-reveal>
+            <small>03 &middot; HEALTHCARE &amp; HOSPITALS</small>
+            <h3 data-i18n="sector.healthcare">Healthcare &amp; Institutional</h3>
+            <p><strong>Clinical Architectural Interiors:</strong> Seamless antibacterial vinyl &amp; epoxy flooring, B1/E0 wall cladding, flush &amp; hermetic clinical doors, IR sensor taps, SUS 304 grab bars.<br><strong>Medical Furniture &amp; Ward Systems:</strong> Electric ICU &amp; ward beds, ABS bedside lockers, overbed tables, SUS 304 crash trolleys, exam couches, solid-surface nurse stations.<br><strong>Non-Medical Public Spaces:</strong> Executive reception desks, outpatient waiting beam seating, doctors&rsquo; offices, VIP maternity lounges &amp; cafeterias.</p>
+          </article>
+          <article class="about-card" data-motion-reveal>
+            <small>04 &middot; COMMERCIAL &amp; CORPORATE</small>
+            <h3 data-i18n="sector.commercial">Commercial &amp; Corporate</h3>
+            <p>High-impact fit-outs for corporate headquarters, executive boardrooms, banking halls, galleries, and commercial atriums &mdash; dark basalt &amp; travertine porcelain slab flooring, vertical fluted architectural wall panels with brushed metallic inlays, monumental smoked-oak pivot &amp; frameless hidden doors, acoustic ceiling baffles, and custom reception joinery.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Considered Approach, Commercial Terms & Whole-House Gallery -->
+    <section class="about-band">
+      <div class="container">
+        <span class="ed-kicker">A Considered Approach &amp; Commercial Terms</span>
+        <h2 class="ed-display-h2" style="margin:10px 0 28px;">Six operational pillars and transparent institutional billing.</h2>
+
+        <div class="about-grid-3" style="margin-bottom:44px;">
+          <article class="about-card"><small>01</small><h3>Personalized Interior Design</h3><p>Tailored spatial layouts, reflected ceiling plans, 3D visuals, and 360&deg; virtual walkthroughs.</p></article>
+          <article class="about-card"><small>02</small><h3>Materials Matched to Budget</h3><p>Direct factory-tier pricing across 685+ verified spec pages delivering 25%&ndash;40% capital savings.</p></article>
+          <article class="about-card"><small>03</small><h3>Transparent Quality Control</h3><p>Physical finish sample sign-offs, dry-laid stone approvals, and documented factory inspection reports.</p></article>
+          <article class="about-card"><small>04</small><h3>Coordinated Delivery</h3><p>Consolidated mixed-SKU container loading and streamlined Port of Mombasa customs clearing.</p></article>
+          <article class="about-card"><small>05</small><h3>Installation Support</h3><p>Dedicated Kenyan site engineers, joiners, and stone masons executing to architectural tolerances.</p></article>
+          <article class="about-card"><small>06</small><h3>After-Sales Support</h3><p>Formal snag clearance, operation manuals, and responsive Nairobi &amp; Mombasa post-handover support.</p></article>
+        </div>
+
+        <div class="about-grid-2" style="margin-bottom:56px;">
+          <article class="about-card" style="background:var(--sand);">
+            <small>01 &middot; ADVISORY &amp; DESIGN</small>
+            <h3>Site Visits, 3D Design Retainers &amp; Sample Kits</h3>
+            <p>Settled via secure online payment channels (<strong>M-Pesa STK Push</strong>, <strong>PesaLink</strong>, <strong>Visa/Mastercard</strong>) or official corporate <strong>M-Pesa Paybill</strong>.</p>
+          </article>
+          <article class="about-card" style="background:var(--sand);">
+            <small>02 &middot; PROCUREMENT &amp; SITE EXECUTION</small>
+            <h3>Procurement Mobilization &amp; Turnkey Fit-Out Milestones</h3>
+            <p>Structured against signed BOQs and formal proforma invoices via <strong>Corporate Bank Transfer / RTGS (KES or USD)</strong>, tied strictly to production, pre-shipment inspection, arrival, and installation sign-offs.</p>
+          </article>
+        </div>
+
+        <div class="about-gallery-head">
+          <div>
+            <span class="ed-kicker">Whole-House Design Inspiration</span>
+            <h2 class="ed-display-h2">Curated Typologies Across East Africa</h2>
+          </div>
+          <div class="about-gallery-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="aboutGalPrev" aria-label="Scroll gallery left">&larr;</button>
+            <button type="button" class="btn btn-outline btn-sm" id="aboutGalNext" aria-label="Scroll gallery right">&rarr;</button>
+          </div>
+        </div>
+        <div class="about-gallery-track" id="aboutGalleryTrack" tabindex="0" aria-label="Whole-House Design Inspiration Gallery">
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/villa-feature.webp" alt="Private Villas" loading="lazy" /></div><div class="about-gallery-caption"><small>01 &middot; RESIDENTIAL</small><h3>Private Villas</h3></div></article>
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/hotels.webp" alt="Boutique Hotels" loading="lazy" /></div><div class="about-gallery-caption"><small>02 &middot; HOSPITALITY</small><h3>Boutique Hotels</h3></div></article>
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/apartments.webp" alt="Luxury Apartments" loading="lazy" /></div><div class="about-gallery-caption"><small>03 &middot; MULTI-UNIT</small><h3>Luxury Apartments</h3></div></article>
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/resorts.webp" alt="Coastal Resorts" loading="lazy" /></div><div class="about-gallery-caption"><small>04 &middot; RESORTS</small><h3>Coastal Resorts</h3></div></article>
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/offices.webp" alt="Corporate Offices" loading="lazy" /></div><div class="about-gallery-caption"><small>05 &middot; COMMERCIAL</small><h3>Corporate Offices</h3></div></article>
+          <article class="about-gallery-item"><div class="about-gallery-media img-box"><img src="/img/about/single-house.webp" alt="Custom Residences" loading="lazy" /></div><div class="about-gallery-caption"><small>06 &middot; TURNKEY HOMES</small><h3>Custom Residences</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Trade Collaboration (Word Reveal) -->
+    <section class="about-band about-band-sand studio-trade" id="trade">
+      <div class="container">
+        <div class="about-split">
+          <div>
+            <span class="ed-kicker" data-i18n="studio.trade.kicker">Trade &amp; Specification Collaboration</span>
+            <h2 class="ed-display-h2" data-i18n="studio.trade.title" data-word-reveal>Partnering with architects, quantity surveyors, and property developers.</h2>
+            <p class="studio-trade-copy" data-i18n="studio.trade.desc" data-word-reveal style="margin-top:14px; font-size:0.96rem; line-height:1.7; color:var(--slate);">
+              Engage Firstline for supply-only BOQ pricing against your existing architectural drawings, or retain us for full turnkey design, supply, and site installation. Every inquiry is reviewed by our advisory desk at 48 East, Athi River, Mombasa Road within 48 hours.
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="/brief" class="btn btn-primary" data-i18n="studio.trade.cta1">Submit a Project Brief &rarr;</a>
+            <a href="/collections" class="btn btn-outline" data-i18n="studio.trade.cta2">Browse Material Collections</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" aria-label="Firstline Interiors Home">
+              <div class="brand-logo-frame" data-logo-slot="footer">
+                <img src="/img/firstline-logo-white.png" alt="Firstline Interiors" width="137" height="64" />
+              </div>
+            </a>
+            <p class="footer-mandate" data-i18n="footer.mandate">Firstline Interiors (FirstLine Limited) &mdash; Architectural interior specification, direct-factory procurement, and turnkey fit-out across East Africa.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.practice">Practice</h4>
+            <div class="footer-links">
+              <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+              <a href="/services" data-i18n="footer.turnkey">Turnkey Delivery</a>
+              <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+              <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.sectors">Sectors</h4>
+            <div class="footer-links">
+              <a href="/about#sectors" data-i18n="sector.hospitality">Hospitality &amp; Resorts</a>
+              <a href="/about#sectors" data-i18n="sector.commercial">Commercial &amp; Corporate</a>
+              <a href="/about#sectors" data-i18n="sector.healthcare">Healthcare &amp; Institutional</a>
+              <a href="/about#sectors" data-i18n="sector.residential">Private Residences</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.hq">Headquarters</h4>
+            <p class="footer-hq-city">48 East, Athi River, Mombasa Road</p>
+            <p class="footer-hq-city">Nairobi &middot; Mombasa / Nyali &middot; Kisumu &amp; East Africa</p>
+            <div class="footer-links">
+              <a href="tel:+254725366284">+254 725 366 284</a>
+              <a href="tel:+254711647056">+254 711 647 056</a>
+              <a href="tel:+254714000692">+254 714 000 692</a>
+              <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span>
+          <span>48 East, Athi River &middot; Nairobi &middot; Mombasa &middot; Kisumu</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Film Modal -->
+  <div class="el-video-modal" id="videoReelModal" role="dialog" aria-modal="true" aria-label="Firstline Interiors Introduction Film" hidden>
+    <div class="el-video-modal-backdrop" id="videoReelBackdrop"></div>
+    <button type="button" class="el-video-modal-close" id="closeVideoReelBtn" aria-label="Close video player">&times;</button>
+    <div class="el-video-modal-frame">
+      <video id="modalReelVideo" playsinline preload="auto"><source src="/media/intro.mp4" type="video/mp4" /></video>
+      <div class="el-video-controls" aria-label="Video player controls">
+        <button type="button" class="el-vc-btn" id="reelPlayPauseBtn" aria-label="Pause video" aria-pressed="true">Pause</button>
+        <input type="range" class="el-video-seek" id="reelSeekBar" min="0" max="100" value="0" step="0.1" aria-label="Seek video timeline" />
+        <span class="el-vc-time" id="reelTimeDisplay">00:00 / 00:00</span>
+        <button type="button" class="el-vc-btn" id="reelMuteBtn" aria-label="Unmute video" aria-pressed="true">Muted</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Brief Tray"><div class="drawer-panel"><div class="drawer-head"><div><span class="ed-kicker" style="margin-bottom:4px;">Firstline Interiors</span><h3 style="font-size:1.25rem;" data-i18n="drawer.title">BOQ Specification Schedule</h3></div><button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 10px;" aria-label="Close Brief Tray">&times;</button></div><div class="drawer-body" id="briefDrawerBody"></div><div class="drawer-foot"><button type="button" class="btn btn-primary" id="drawerProceedBtn" style="width:100%;" data-i18n="col.proceedBrief">Proceed to Project Brief &rarr;</button><button type="button" class="btn btn-outline" id="drawerWaBtn" style="width:100%;" data-i18n="drawer.waBtn">Send Schedule via WhatsApp</button><button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn" style="width:100%;" data-i18n="drawer.clearBtn">Clear Schedule</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toastMsg">Updated Project Brief</span></div>
+  <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

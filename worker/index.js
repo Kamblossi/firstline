@@ -19,9 +19,32 @@ import { jsonResponse, methodNotAllowed } from './services/r2.js';
 const HTML_ROUTES = new Set([
   '/',
   '/index.html',
-  '/studio',
-  '/studio/',
-  '/studio.html',
+  '/about',
+  '/about/',
+  '/about.html',
+  '/about/factory',
+  '/about/factory/',
+  '/about-factory.html',
+  '/about/showroom',
+  '/about/showroom/',
+  '/about-showroom.html',
+  '/about/vr',
+  '/about/vr/',
+  '/vr',
+  '/vr/',
+  '/about-vr.html',
+  '/about/videos',
+  '/about/videos/',
+  '/videos',
+  '/videos/',
+  '/about-videos.html',
+  '/faq',
+  '/faq/',
+  '/faq.html',
+  '/about/faq',
+  '/about/faq/',
+  '/about-faq.html',
+  '/about/faq.html',
   '/services',
   '/services/',
   '/services.html',
@@ -100,6 +123,19 @@ export default {
     // Media streaming (static /media/intro.mp4 via ASSETS + /media/catalog/* & /media/briefs/* via R2)
     if (url.pathname.startsWith('/media/')) {
       return serveMedia(request, env, url);
+    }
+
+    // Legacy route consolidation: /showroom & /studio -> /about (301)
+    if (
+      url.pathname === '/showroom' ||
+      url.pathname === '/showroom/' ||
+      url.pathname === '/showroom.html' ||
+      url.pathname === '/studio' ||
+      url.pathname === '/studio/' ||
+      url.pathname === '/studio.html'
+    ) {
+      const target = new URL('/about', url.origin);
+      return Response.redirect(target.toString(), 301);
     }
 
     // Public localized HTML pages

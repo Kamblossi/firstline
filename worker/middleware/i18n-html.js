@@ -1,13 +1,27 @@
-import { RTL_LANGS, resolveInitialLanguage } from '../config/locales.js';
+import { RTL_LANGS, SUPPORTED_LANGS, resolveInitialLanguage } from '../config/locales.js';
 
 export async function serveLocalizedHtml(request, env, url) {
   const detectedLang = resolveInitialLanguage(request, url);
   const dir = RTL_LANGS.has(detectedLang) ? 'rtl' : 'ltr';
 
   let assetRequest = request;
-  if (url.pathname === '/catalog' || url.pathname === '/catalog/' || url.pathname === '/catalog.html') {
+  const p = url.pathname.replace(/\/+$/, '') || '/';
+  const ROUTE_ALIAS = {
+    '/catalog': '/collections',
+    '/catalog.html': '/collections',
+    '/about/factory': '/about-factory',
+    '/about/showroom': '/about-showroom',
+    '/about/vr': '/about-vr',
+    '/vr': '/about-vr',
+    '/about/videos': '/about-videos',
+    '/videos': '/about-videos',
+    '/about/faq': '/faq',
+    '/about/faq.html': '/faq',
+    '/about-faq.html': '/faq'
+  };
+  if (ROUTE_ALIAS[p]) {
     const mappedUrl = new URL(request.url);
-    mappedUrl.pathname = '/collections';
+    mappedUrl.pathname = ROUTE_ALIAS[p];
     assetRequest = new Request(mappedUrl.toString(), request);
   }
 
@@ -38,7 +52,12 @@ export async function serveLocalizedHtml(request, env, url) {
     return `<html${updated}>`;
   });
 
-  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
+  const origin = `${url.protocol}//${url.host}`;
+  const cleanPath = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, '');
+  const hreflangs = Array.from(SUPPORTED_LANGS)
+    .map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}${cleanPath}?lang=${l}">`)
+    .join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${origin}${cleanPath}">`;
+  const injection = `${hreflangs}\n  <meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
   if (html.includes('</head>')) {
     html = html.replace('</head>', `${injection}</head>`);
   } else {

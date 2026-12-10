@@ -39,7 +39,20 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="/studio" data-i18n="nav_studio">Studio</a>
+        <a href="/" data-i18n="nav_home">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span> &#9662;
+          </button>
+          <ul class="nav-submenu" role="menu">
+            <li role="none"><a role="menuitem" href="/about" data-i18n="nav_about_overview">About Firstline</a></li>
+            <li role="none"><a role="menuitem" href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a></li>
+            <li role="none"><a role="menuitem" href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a></li>
+            <li role="none"><a role="menuitem" href="/about/vr" data-i18n="nav_about_vr">VR Tours</a></li>
+            <li role="none"><a role="menuitem" href="/about/videos" data-i18n="nav_about_videos">Videos</a></li>
+            <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
+          </ul>
+        </div>
         <a href="/services" data-i18n="nav_turnkey">Turnkey</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
         <a href="/brief" data-i18n="nav_brief">Brief</a>
@@ -65,7 +78,7 @@
         <button type="button" class="nav-schedule-btn" id="navScheduleBtn" hidden aria-label="Open Project Schedule">
           <span data-i18n="nav_schedule">Schedule</span> (<span id="navBriefCount">0</span>)
         </button>
-        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">Inquire</a>
+        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">BOQ Inquiry</a>
         <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
       </div>
     </div>
@@ -82,8 +95,20 @@
         <button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button>
       </div>
       <div class="drawer-body">
-        <a href="/" class="mobile-editorial-link mobile-nav-link"><span>Home</span><span>&rarr;</span></a>
-        <a href="/studio" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_studio">Studio</span><span>&rarr;</span></a>
+        <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
+        <div class="mobile-about-group">
+          <button type="button" class="mobile-about-toggle" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
+          </button>
+          <div class="mobile-about-sub" hidden>
+            <a href="/about" class="mobile-nav-link" data-i18n="nav_about_overview">About Firstline</a>
+            <a href="/about/factory" class="mobile-nav-link" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+            <a href="/about/showroom" class="mobile-nav-link" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+            <a href="/about/vr" class="mobile-nav-link" data-i18n="nav_about_vr">VR Tours</a>
+            <a href="/about/videos" class="mobile-nav-link" data-i18n="nav_about_videos">Videos</a>
+            <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
+          </div>
+        </div>
         <a href="/services" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_turnkey">Turnkey</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
         <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
@@ -106,7 +131,7 @@
       </div>
       <div class="drawer-foot">
         <button type="button" class="revert-en-btn" id="mobileRevertEnglishBtn" hidden style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="nav.revertEn">Revert to English</button>
-        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">Inquire</a>
+        <a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">BOQ Inquiry</a>
       </div>
     </div>
   </div>
@@ -310,8 +335,10 @@
         <div class="footer-col">
           <h4 data-i18n="footer.practice">Practice</h4>
           <div class="footer-links">
-            <a href="/studio" data-i18n="nav_studio">Studio</a>
-            <a href="/services" data-i18n="footer.turnkey">Turnkey Delivery</a>
+            <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+              <a href="/services" data-i18n="footer.turnkey">Turnkey Delivery</a>
             <a href="/collections" data-i18n="footer.collections">Material Collections</a>
             <a href="/brief" data-i18n="footer.brief">Project Brief</a>
           </div>
@@ -326,19 +353,21 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.hq">Nairobi Headquarters</h4>
-          <p class="footer-hq-city">Nairobi, Kenya &middot; East Africa</p>
+          <h4 data-i18n="footer.hq">Headquarters</h4>
+          <p class="footer-hq-city">48 East, Athi River, Mombasa Road</p>
+          <p class="footer-hq-city">Nairobi &middot; Mombasa / Nyali &middot; Kisumu &amp; East Africa</p>
           <div class="footer-links">
             <a href="tel:+254725366284">+254 725 366 284</a>
             <a href="tel:+254711647056">+254 711 647 056</a>
+            <a href="tel:+254714000692">+254 714 000 692</a>
             <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
-            <a href="https://wa.me/254725366284" target="_blank" rel="noopener">WhatsApp Project Desk</a>
+            <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span id="yearNow"></span> Firstline Interiors Ltd. All rights reserved.</span>
-        <span>Nairobi &middot; Mombasa &middot; East Africa</span>
+        <span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span>
+        <span>48 East, Athi River &middot; Nairobi &middot; Mombasa &middot; Kisumu</span>
       </div>
     </div>
     </div>
