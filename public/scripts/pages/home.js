@@ -678,6 +678,85 @@ function initLookbook() {
   });
 
   render();
+  initMobileSectorsCarousel(grid);
+}
+
+function initMobileSectorsCarousel(grid) {
+  const prevBtn = document.getElementById('lookbookPrevBtn');
+  const nextBtn = document.getElementById('lookbookNextBtn');
+  const statusEl = document.getElementById('lookbookCarouselStatus');
+  if (!grid || !prevBtn || !nextBtn || !statusEl) return;
+
+  let scrollRaf = 0;
+
+  const updateState = () => {
+    scrollRaf = 0;
+    const cards = Array.from(grid.querySelectorAll('.look-card'));
+    const total = cards.length;
+    if (!total) return;
+
+    if (window.innerWidth > 1024) {
+      cards.forEach((c) => {
+        c.style.transform = '';
+        c.style.setProperty('--glare-opacity', '0');
+      });
+      return;
+    }
+
+    const firstCard = cards[0];
+    const step = (firstCard ? firstCard.offsetWidth : 300) + 18;
+    const idx = Math.min(total - 1, Math.max(0, Math.round(grid.scrollLeft / step)));
+    const cat = CANVAS_LOOKBOOK[idx] ? CANVAS_LOOKBOOK[idx].cat : '';
+    statusEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + (cat ? ' · ' + cat : '');
+    prevBtn.disabled = grid.scrollLeft <= 2;
+    nextBtn.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+  };
+
+  grid.addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateState);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateState);
+  }, { passive: true });
+
+  const stepBy = (dir) => {
+    const firstCard = grid.querySelector('.look-card');
+    const step = (firstCard ? firstCard.offsetWidth : 300) + 18;
+    grid.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  prevBtn.addEventListener('click', () => stepBy(-1));
+  nextBtn.addEventListener('click', () => stepBy(1));
+
+  if (!prefersReducedMotion()) {
+    grid.querySelectorAll('.look-card').forEach((card) => {
+      if (card.dataset.sectorTilt === '1') return;
+      card.dataset.sectorTilt = '1';
+
+      card.addEventListener('pointermove', (e) => {
+        if (window.innerWidth > 1024 || e.pointerType === 'touch') return;
+        const r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          'perspective(1000px) rotateX(' + (-ny * 10).toFixed(2) + 'deg) rotateY(' + (nx * 10).toFixed(2) + 'deg) scale3d(1.015, 1.015, 1)';
+        card.style.setProperty('--glare-x', ((nx + 0.5) * 100).toFixed(1) + '%');
+        card.style.setProperty('--glare-y', ((ny + 0.5) * 100).toFixed(1) + '%');
+        card.style.setProperty('--glare-opacity', '1');
+      });
+
+      const reset = () => {
+        card.style.transform = '';
+        card.style.setProperty('--glare-opacity', '0');
+      };
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointercancel', reset);
+    });
+  }
+
+  updateState();
 }
 
 function initCorporateMotion() {
