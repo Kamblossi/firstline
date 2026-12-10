@@ -186,6 +186,7 @@ function initCanvasCatalog() {
           }).join('') +
         '</div>';
       initGalleryTiltCards(stageEl);
+      syncCarouselState(true);
       return;
     }
 
@@ -233,7 +234,68 @@ function initCanvasCatalog() {
             }).join('')) +
       '</div>';
     initGalleryTiltCards(stageEl);
+    syncCarouselState(true);
   }
+
+  function getTrack() {
+    return stageEl.querySelector('.corp-canvas-grid');
+  }
+
+  function syncCarouselState(resetScroll = false) {
+    const track = getTrack();
+    const statusEl = document.getElementById('canvasCarouselStatus');
+    const prevBtn = document.getElementById('canvasPrevBtn');
+    const nextBtn = document.getElementById('canvasNextBtn');
+    if (!track) {
+      if (statusEl) statusEl.textContent = 'Showing 0 of 0';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+    if (resetScroll) track.scrollLeft = 0;
+
+    const cards = Array.from(track.querySelectorAll('.corp-canvas-card'));
+    const total = cards.length;
+    if (!total) {
+      if (statusEl) statusEl.textContent = 'Showing 0 of 0';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+
+    const firstCard = cards[0];
+    const step = (firstCard ? firstCard.offsetWidth : 340) + 24;
+    const visibleCount = Math.max(1, Math.min(total, Math.round(track.clientWidth / step) || 1));
+    const startIdx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+    const endIdx = Math.min(total, startIdx + visibleCount);
+
+    if (statusEl) {
+      statusEl.textContent = 'Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + total;
+    }
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 2;
+    if (nextBtn) nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+
+    if (track.dataset.scrollBound !== '1') {
+      track.dataset.scrollBound = '1';
+      track.addEventListener('scroll', () => syncCarouselState(false), { passive: true });
+    }
+  }
+
+  function scrollCarousel(dir) {
+    const track = getTrack();
+    if (!track) return;
+    const firstCard = track.querySelector('.corp-canvas-card');
+    const step = (firstCard ? firstCard.offsetWidth : 340) + 24;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+
+  document.getElementById('canvasPrevBtn')?.addEventListener('click', () => scrollCarousel(-1));
+  document.getElementById('canvasNextBtn')?.addEventListener('click', () => scrollCarousel(1));
+  stageEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollCarousel(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); scrollCarousel(1); }
+  });
+  window.addEventListener('resize', () => syncCarouselState(false), { passive: true });
 
   tabsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-canvas-col]');
@@ -417,9 +479,9 @@ function initGalleryTiltCards(container) {
       if (!rect.width || !rect.height) return;
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetRx = -ny * 12;
-      targetRy = nx * 12;
-      targetScale = 1.015;
+      targetRx = -ny * 17;
+      targetRy = nx * 17;
+      targetScale = 1.02;
       card.style.setProperty('--glare-x', ((nx + 0.5) * 100).toFixed(1) + '%');
       card.style.setProperty('--glare-y', ((ny + 0.5) * 100).toFixed(1) + '%');
       card.style.setProperty('--glare-opacity', '1');

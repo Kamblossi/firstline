@@ -2417,14 +2417,56 @@
   background: #FFFFFF;
   font-size: 0.9rem;
 }
+.corp-carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.corp-carousel-status {
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.corp-carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+.corp-carousel-nav button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
 .corp-canvas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 28px;
-  perspective: 1100px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 12px 4px 20px;
+  margin-bottom: 24px;
+  perspective: 1200px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 53, 48, 0.35) transparent;
+}
+.corp-canvas-grid::-webkit-scrollbar {
+  height: 6px;
+}
+.corp-canvas-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.corp-canvas-grid::-webkit-scrollbar-thumb {
+  background: rgba(43, 53, 48, 0.35);
+  border-radius: 0;
 }
 .corp-canvas-card {
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: 320px;
+  scroll-snap-align: start;
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 0;
@@ -2638,9 +2680,12 @@
   .corp-tour-card {
     grid-template-columns: 1fr;
   }
-  .corp-hosp-pillars-cards,
-  .corp-canvas-grid {
+  .corp-hosp-pillars-cards {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .corp-canvas-card {
+    flex: 0 0 calc(50% - 12px);
+    min-width: 280px;
   }
   .corp-door-config {
     grid-template-columns: repeat(2, 1fr);
@@ -2650,9 +2695,12 @@
 @media (max-width: 640px) {
   .corp-pillar-tabs,
   .corp-hosp-pillars-cards,
-  .corp-canvas-grid,
   .corp-door-config {
     grid-template-columns: 1fr;
+  }
+  .corp-canvas-card {
+    flex: 0 0 88%;
+    min-width: 260px;
   }
   .corp-pillar-tab {
     border-right: none;
