@@ -14,7 +14,10 @@ export async function serveLocalizedHtml(request, env, url) {
     '/about/vr': '/about-vr',
     '/vr': '/about-vr',
     '/about/videos': '/about-videos',
-    '/videos': '/about-videos'
+    '/videos': '/about-videos',
+    '/about/faq': '/faq',
+    '/about/faq.html': '/faq',
+    '/about-faq.html': '/faq'
   };
   if (ROUTE_ALIAS[p]) {
     const mappedUrl = new URL(request.url);

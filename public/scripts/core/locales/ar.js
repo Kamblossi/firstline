@@ -356,6 +356,7 @@ export default {
   "nav_about_showroom": "صالة العرض والتجربة",
   "nav_about_vr": "جولات VR",
   "nav_about_videos": "الفيديوهات",
+  "nav_about_faq": "الأسئلة الشائعة",
   "about.hero.kicker": "فيرست لاين إنتيريورز · FirstLine Limited · شرق أفريقيا",
   "about.hero.title": "شريك واحد. لمساحتك بالكامل.",
   "about.hero.lead": "توحد فيرست لاين إنتيريورز (FirstLine Limited) التصميم الداخلي المعماري، والتوريد المباشر من مصانع فوشان وقوانغتشو، والخدمات اللوجستية في ميناء مومباسا، والتركيب الميداني في كينيا بعقد واحد."

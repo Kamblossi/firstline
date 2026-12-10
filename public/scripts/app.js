@@ -281,6 +281,9 @@ async function init() {
   } else if (page === 'brief') {
     const mod = await import('./pages/brief.js');
     mod.initBriefPage();
+  } else if (page === 'faq') {
+    const mod = await import('./pages/faq.js');
+    mod.initFaqPage();
   } else if (page.startsWith('about')) {
     const mod = await import('./pages/about.js');
     mod.initAboutPage();

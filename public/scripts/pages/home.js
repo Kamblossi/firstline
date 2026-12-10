@@ -1,6 +1,7 @@
+import { fetchCatalog } from '../core/api-client.js';
 import { addBriefItem, isInBrief } from '../core/brief-store.js';
 import { EASE_ARCH, animate, inView, prefersReducedMotion, stagger } from '../core/motion.js';
-import { closeModal, dispatchWhatsApp, esc, initElementisMotion, openModal, showToast, state } from '../core/shared.js';
+import { COLLECTION_ORDER, closeModal, dispatchWhatsApp, esc, initElementisMotion, openModal, showToast, state } from '../core/shared.js';
 import { CANVAS_ARTWORKS, CANVAS_COLLECTIONS, CANVAS_LOOKBOOK, CANVAS_PILLARS } from './canvas-catalog-data.js';
 
 function initBrandIntroPreloader() {
@@ -184,6 +185,7 @@ function initCanvasCatalog() {
             );
           }).join('') +
         '</div>';
+      initGalleryTiltCards(stageEl);
       return;
     }
 
@@ -230,6 +232,7 @@ function initCanvasCatalog() {
               );
             }).join('')) +
       '</div>';
+    initGalleryTiltCards(stageEl);
   }
 
   tabsEl.addEventListener('click', (e) => {
@@ -364,6 +367,78 @@ function initCanvasCatalog() {
   renderStage();
 }
 
+function initGalleryTiltCards(container) {
+  if (!container || prefersReducedMotion()) return;
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+  const cards = Array.from(container.querySelectorAll('.corp-canvas-card'));
+  cards.forEach((card) => {
+    if (card.dataset.tiltBound === '1') return;
+    card.dataset.tiltBound = '1';
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetScale = 1;
+    let curRx = 0;
+    let curRy = 0;
+    let curScale = 1;
+    let rafId = 0;
+
+    const tick = () => {
+      const lerp = 0.16;
+      curRx += (targetRx - curRx) * lerp;
+      curRy += (targetRy - curRy) * lerp;
+      curScale += (targetScale - curScale) * lerp;
+
+      card.style.transform =
+        'perspective(1000px) rotateX(' + curRx.toFixed(2) + 'deg) rotateY(' + curRy.toFixed(2) + 'deg) scale3d(' + curScale.toFixed(4) + ', ' + curScale.toFixed(4) + ', 1)';
+
+      const settled =
+        Math.abs(targetRx - curRx) < 0.02 &&
+        Math.abs(targetRy - curRy) < 0.02 &&
+        Math.abs(targetScale - curScale) < 0.0005;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        if (targetRx === 0 && targetRy === 0 && targetScale === 1) {
+          card.style.transform = '';
+        }
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetRx = -ny * 12;
+      targetRy = nx * 12;
+      targetScale = 1.015;
+      card.style.setProperty('--glare-x', ((nx + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--glare-y', ((ny + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--glare-opacity', '1');
+      schedule();
+    });
+
+    const resetTilt = () => {
+      targetRx = 0;
+      targetRy = 0;
+      targetScale = 1;
+      card.style.setProperty('--glare-opacity', '0');
+      schedule();
+    };
+
+    card.addEventListener('pointerleave', resetTilt);
+    card.addEventListener('pointercancel', resetTilt);
+  });
+}
+
 function initQuickSkuDesk() {
   const form = document.getElementById('quickSkuForm');
   const codeInput = document.getElementById('quickSkuCode');
@@ -371,6 +446,53 @@ function initQuickSkuDesk() {
   const dimInput = document.getElementById('quickSkuDim');
   const waBtn = document.getElementById('quickSkuWaBtn');
   if (!form || !codeInput || !catSelect || !dimInput) return;
+
+  const populateCategories = (catalogItems) => {
+    const prevValue = catSelect.value;
+    const subCatsByCol = new Map();
+    COLLECTION_ORDER.forEach((c) => subCatsByCol.set(c, new Set()));
+
+    if (Array.isArray(catalogItems)) {
+      catalogItems.forEach((item) => {
+        const colName = item && item.collection ? String(item.collection).trim() : '';
+        const catName = item && item.category ? String(item.category).trim() : '';
+        if (!colName) return;
+        if (!subCatsByCol.has(colName)) subCatsByCol.set(colName, new Set());
+        if (catName && catName.toLowerCase() !== colName.toLowerCase()) {
+          subCatsByCol.get(colName).add(catName);
+        }
+      });
+    }
+
+    const orderedCollections = Array.from(subCatsByCol.keys());
+    const hasSubCategories = orderedCollections.some((c) => subCatsByCol.get(c).size > 0);
+
+    if (!hasSubCategories) {
+      catSelect.innerHTML = orderedCollections
+        .map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>')
+        .join('');
+    } else {
+      catSelect.innerHTML = orderedCollections
+        .map((col) => {
+          const subs = Array.from(subCatsByCol.get(col)).sort((a, b) => a.localeCompare(b));
+          const opts = ['<option value="' + esc(col) + '">' + esc(col + ' (All)') + '</option>']
+            .concat(subs.map((sub) => '<option value="' + esc(col + ' — ' + sub) + '">' + esc(sub) + '</option>'));
+          return '<optgroup label="' + esc(col) + '">' + opts.join('') + '</optgroup>';
+        })
+        .join('');
+    }
+
+    if (prevValue && Array.from(catSelect.options).some((o) => o.value === prevValue)) {
+      catSelect.value = prevValue;
+    }
+  };
+
+  populateCategories(state.apiCatalog);
+  fetchCatalog().then((res) => {
+    if (res && Array.isArray(res.catalog) && res.catalog.length) {
+      populateCategories(res.catalog);
+    }
+  });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -496,136 +618,13 @@ function initLookbook() {
   render();
 }
 
-function initCorporateEstimator() {
-  const sectorGroup = document.getElementById('estSectorGroup');
-  const slider = document.getElementById('estAreaSlider');
-  const presetGroup = document.getElementById('estPresetGroup');
-  const tierGroup = document.getElementById('estTierGroup');
-  const areaReadout = document.getElementById('estAreaReadout');
-  const containerOut = document.getElementById('estContainerOut');
-  const weeksOut = document.getElementById('estWeeksOut');
-  const savingsOut = document.getElementById('estSavingsOut');
-  const loadBtn = document.getElementById('estLoadBriefBtn');
-
-  if (!sectorGroup || !slider || !tierGroup) return;
-
-  const est = {
-    sector: 'apartment',
-    area: Number(slider.value) || 360,
-    tier: 'signature'
-  };
-
-  const SECTOR_LABELS = {
-    apartment: 'Luxury Apartment',
-    villa: 'Private Villa',
-    hospital: 'Hospital / Healthcare',
-    hotel: 'Hotel / Commercial'
-  };
-  const TIER_LABELS = {
-    contemporary: 'Contemporary / Clinical',
-    signature: 'Signature Executive',
-    bespoke: 'Bespoke Flagship'
-  };
-
-  function computePlan() {
-    const a = est.area;
-    let container = '1 × 20ft GP Mixed Container';
-    if (a > 1400) container = '3+ × 40ft HC (Staged Phased Supply)';
-    else if (a > 600) container = '2 × 40ft High-Cube Containers';
-    else if (a > 220) container = '1 × 40ft High-Cube Container';
-
-    const sectorAdd = est.sector === 'hospital' || est.sector === 'hotel' ? 1 : 0;
-    const areaAdd = a > 1200 ? 3 : a > 550 ? 2 : a > 250 ? 1 : 0;
-    const tierAdd = est.tier === 'bespoke' ? 2 : est.tier === 'signature' ? 1 : 0;
-
-    const w1 = 2 + (a > 1000 ? 1 : 0) + sectorAdd;
-    const w2 = 4 + tierAdd + (a > 1200 ? 2 : a > 450 ? 1 : 0);
-    const w3 = 5 + (a > 1400 ? 1 : 0);
-    const w4 = 3 + areaAdd + sectorAdd + (est.tier === 'bespoke' ? 1 : 0);
-    const total = w1 + w2 + w3 + w4;
-
-    const savingsMap = {
-      contemporary: '25%–32%',
-      signature: '28%–35%',
-      bespoke: '32%–40%'
-    };
-
-    return { container, total, savings: savingsMap[est.tier] || '25%–40%', bars: [w1, w2, w3, w4] };
-  }
-
-  function render() {
-    const plan = computePlan();
-    if (areaReadout) areaReadout.textContent = est.area.toLocaleString('en-US') + ' m²';
-    if (containerOut) containerOut.textContent = plan.container;
-    if (weeksOut) weeksOut.textContent = plan.total + ' Weeks';
-    if (savingsOut) savingsOut.textContent = plan.savings;
-
-    plan.bars.forEach((wks, idx) => {
-      const i = idx + 1;
-      const lbl = document.getElementById('estBar' + i + 'Label');
-      const fill = document.getElementById('estBar' + i + 'Fill');
-      if (lbl) lbl.textContent = wks + ' wks';
-      if (fill) fill.style.width = Math.round((wks / plan.total) * 100) + '%';
-    });
-
-    if (presetGroup) {
-      presetGroup.querySelectorAll('[data-est-preset]').forEach((btn) => {
-        btn.classList.toggle('is-active', Number(btn.getAttribute('data-est-preset')) === est.area);
-      });
-    }
-  }
-
-  sectorGroup.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-est-sector]');
-    if (!btn) return;
-    est.sector = btn.getAttribute('data-est-sector');
-    sectorGroup.querySelectorAll('[data-est-sector]').forEach((b) => b.classList.toggle('is-active', b === btn));
-    render();
-  });
-
-  tierGroup.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-est-tier]');
-    if (!btn) return;
-    est.tier = btn.getAttribute('data-est-tier');
-    tierGroup.querySelectorAll('[data-est-tier]').forEach((b) => b.classList.toggle('is-active', b === btn));
-    render();
-  });
-
-  slider.addEventListener('input', () => {
-    est.area = Number(slider.value) || 360;
-    render();
-  });
-
-  presetGroup?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-est-preset]');
-    if (!btn) return;
-    est.area = Number(btn.getAttribute('data-est-preset')) || 360;
-    slider.value = String(est.area);
-    render();
-  });
-
-  loadBtn?.addEventListener('click', () => {
-    const plan = computePlan();
-    addBriefItem(
-      'Turnkey Estimator Plan — ' +
-      (SECTOR_LABELS[est.sector] || est.sector) + ' · ' + est.area + ' m² · ' +
-      (TIER_LABELS[est.tier] || est.tier) + ' [' + plan.container + ', ' + plan.total + ' Weeks]'
-    );
-    window.location.href = '/brief';
-  });
-
-  render();
-}
-
 function initCorporateMotion() {
   if (prefersReducedMotion()) return;
 
   [
     '#process .corp-vm-grid',
     '#process .corp-pillars-grid',
-    '#healthcare .corp-hosp-pillars-cards',
-    '#estimator .corp-stages-list',
-    '#commercial .corp-terms-grid'
+    '#healthcare .corp-hosp-pillars-cards'
   ].forEach((sel) => {
     const container = document.querySelector(sel);
     if (!container) return;
@@ -639,16 +638,6 @@ function initCorporateMotion() {
       }
     }, { amount: 0.08 });
   });
-
-  const tourCard = document.querySelector('#commercial .corp-tour-card[data-motion-reveal]');
-  if (tourCard) {
-    inView(tourCard, () => {
-      const anim = animate(tourCard, { opacity: 1, y: 0 }, { duration: 0.65, ease: EASE_ARCH });
-      if (anim && anim.finished) {
-        anim.finished.then(() => { tourCard.style.willChange = 'auto'; });
-      }
-    }, { amount: 0.1 });
-  }
 }
 
 export async function initHomePage() {
@@ -658,11 +647,5 @@ export async function initHomePage() {
   initCanvasCatalog();
   initQuickSkuDesk();
   initLookbook();
-  initCorporateEstimator();
   initCorporateMotion();
-
-  document.getElementById('requestTourBtn')?.addEventListener('click', () => {
-    addBriefItem('Guided 5-Day Foshan & Guangzhou Factory Sourcing Tour [TOUR-5D]');
-    window.location.href = '/brief?scope=turnkey';
-  });
 }

@@ -356,6 +356,7 @@ export default {
   "nav_about_showroom": "Showroom & Experiência",
   "nav_about_vr": "Tours VR",
   "nav_about_videos": "Vídeos",
+  "nav_about_faq": "Perguntas Frequentes",
   "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · ÁFRICA ORIENTAL",
   "about.hero.title": "Um Parceiro. Todo o Seu Espaço.",
   "about.hero.lead": "A Firstline Interiors (FirstLine Limited) integra design de interiores, compras diretas em Foshan e Guangzhou, logística no porto de Mombaça e instalação local no Quênia em um único contrato turnkey."

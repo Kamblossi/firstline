@@ -356,6 +356,7 @@ export default {
   "nav_about_showroom": "展厅与体验",
   "nav_about_vr": "VR 全景漫游",
   "nav_about_videos": "视频中心",
+  "nav_about_faq": "常见问题",
   "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · 东非",
   "about.hero.title": "一位伙伴，全案空间交付。",
   "about.hero.lead": "Firstline Interiors（FirstLine Limited）将室内建筑设计、佛山与广州直采供应链、蒙巴萨港物流清关及肯尼亚现场安装整合于单一交钥匙合同。"

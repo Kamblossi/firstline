@@ -356,6 +356,7 @@ export default {
   "nav_about_showroom": "शोरूम और अनुभव",
   "nav_about_vr": "VR टूर्स",
   "nav_about_videos": "वीडियो",
+  "nav_about_faq": "सामान्य प्रश्न",
   "about.hero.kicker": "FIRSTLINE INTERIORS · FIRSTLINE LIMITED · पूर्वी अफ्रीका",
   "about.hero.title": "एक साझेदार। आपका संपूर्ण स्पेस।",
   "about.hero.lead": "Firstline Interiors (FirstLine Limited) इंटीरियर आर्किटेक्चर, फ़ोशान व ग्वांगझू फ़ैक्टरी प्रोक्योरमेंट, मोम्बासा पोर्ट लॉजिस्टिक्स और केन्या में साइट इंस्टॉलेशन को एक ही टर्नकी अनुबंध में जोड़ता है।"
