@@ -2645,6 +2645,79 @@
 }
 .corp-lb-head .ed-display-h2 { max-width: 720px; }
 .corp-lb-head p { max-width: 440px; font-size: 0.9rem; color: var(--slate); }
+.corp-lookbook-controls { display: none; }
+@media (max-width: 1024px) {
+  .corp-lookbook .lookbook-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 4px 18px;
+    perspective: 1100px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(43, 53, 48, 0.35) transparent;
+  }
+  .corp-lookbook .lookbook-grid::-webkit-scrollbar { height: 6px; }
+  .corp-lookbook .lookbook-grid::-webkit-scrollbar-track { background: transparent; }
+  .corp-lookbook .lookbook-grid::-webkit-scrollbar-thumb { background: rgba(43, 53, 48, 0.35); border-radius: 0; }
+  .corp-lookbook .look-card {
+    flex: 0 0 calc(58% - 12px);
+    min-width: 340px;
+    min-height: 340px;
+    scroll-snap-align: start;
+    transform-style: preserve-3d;
+    border-radius: 0;
+    position: relative;
+    will-change: transform;
+  }
+  .corp-lookbook .look-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 220px at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(206, 209, 191, 0.22),
+      transparent 70%
+    );
+    opacity: var(--glare-opacity, 0);
+    transition: opacity 0.25s var(--ease);
+    z-index: 2;
+  }
+  .corp-lookbook .look-card img {
+    transform: translateZ(12px);
+  }
+  .corp-lookbook-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .corp-lookbook-status {
+    font-family: var(--font-head);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+  .corp-lookbook-controls button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+}
+@media (max-width: 767px) {
+  .corp-lookbook .look-card {
+    flex: 0 0 86%;
+    min-width: 270px;
+    min-height: 300px;
+  }
+}
 
 /* Guided 5-Day Sourcing Tour Card (#commercial) */
 .corp-tour-card {
