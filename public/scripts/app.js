@@ -227,6 +227,9 @@ async function init() {
   if (page === 'home') {
     const mod = await import('./pages/home.js');
     await mod.initHomePage();
+  } else if (page === 'showroom') {
+    const mod = await import('./pages/showroom.js');
+    await mod.initHomePage();
   } else if (page === 'studio') {
     const mod = await import('./pages/studio.js');
     mod.initStudioPage();

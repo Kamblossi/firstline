@@ -354,6 +354,26 @@
       transition: color 0.2s var(--ease);
     }
     .footer-links a:hover { color: var(--stone); }
+    .footer-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border: 1px solid rgba(206, 209, 191, 0.35);
+      border-radius: 0;
+      color: #CED1BF !important;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .footer-wa-btn:hover {
+      background: var(--sage);
+      color: var(--forest-deep) !important;
+      border-color: var(--sage);
+    }
     .footer-hq-city {
       font-size: 0.78rem;
       color: rgba(209, 204, 191, 0.68);

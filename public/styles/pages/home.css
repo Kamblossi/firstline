@@ -1576,3 +1576,684 @@
   .ed-plate-wide { grid-column: span 1; }
   .ed-governance-rail { position: static; }
 }
+
+
+/* =========================================================================
+   EXECUTIVE CORPORATE HUB (/) — STRICT ELEMENTIS DESIGN SYSTEM
+   ========================================================================= */
+.btn-sage {
+  background: var(--sage);
+  color: var(--forest-deep);
+  border: 1px solid var(--sage);
+  border-radius: 0;
+}
+.btn-sage:hover {
+  background: var(--stone);
+  border-color: var(--stone);
+  color: var(--forest-deep);
+}
+
+/* Section 01: Executive Hero & Proof Bar */
+.corp-hero {
+  background: var(--forest-deep);
+  color: #F5F3EE;
+  padding: clamp(112px, 11vw, 148px) 0 0;
+  border-bottom: 1px solid rgba(209, 204, 191, 0.16);
+}
+.corp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(32px, 4.5vw, 68px);
+  align-items: center;
+  padding-bottom: 56px;
+}
+.corp-hero-title {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(2.15rem, 4.1vw, 3.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #F5F3EE;
+  margin-top: 14px;
+  margin-bottom: 22px;
+}
+.corp-hero-title .accent-italic {
+  color: var(--sage);
+  font-weight: 400;
+}
+.corp-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(245, 243, 238, 0.9);
+  max-width: 64ch;
+  margin-bottom: 14px;
+}
+.corp-hero-sub {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(209, 204, 191, 0.82);
+  max-width: 64ch;
+  margin-bottom: 28px;
+}
+.corp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.corp-advisory-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(209, 204, 191, 0.16);
+  font-size: 0.78rem;
+  color: rgba(209, 204, 191, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+.corp-advisory-strip a:hover {
+  color: var(--sage);
+}
+.corp-adv-primary {
+  color: var(--sage);
+  font-weight: 500;
+}
+.corp-hero-media {
+  margin: 0;
+}
+.corp-hero-frame {
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(209, 204, 191, 0.22);
+  border-radius: 0;
+}
+.corp-hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  font-family: var(--font-head);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(209, 204, 191, 0.7);
+}
+.corp-proof-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(209, 204, 191, 0.18);
+  background: rgba(255, 255, 255, 0.02);
+}
+.corp-proof-cell {
+  padding: 24px 20px;
+  border-right: 1px solid rgba(209, 204, 191, 0.14);
+  display: grid;
+  gap: 6px;
+}
+.corp-proof-cell:last-child {
+  border-right: none;
+}
+.corp-proof-cell strong {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  color: var(--sage);
+  letter-spacing: -0.015em;
+}
+.corp-proof-cell span {
+  font-size: 0.8rem;
+  color: rgba(209, 204, 191, 0.78);
+}
+
+/* Section 02: Corporate Identity, Vision, Mission & Pillars */
+.corp-identity {
+  background: var(--alabaster);
+  color: var(--forest);
+  padding: clamp(72px, 8vw, 112px) 0;
+  border-bottom: 1px solid var(--border);
+}
+.corp-id-top {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(28px, 4vw, 60px);
+  align-items: end;
+  margin-bottom: 44px;
+}
+.corp-id-why {
+  padding: 24px;
+  background: var(--alabaster-alt);
+  border: 1px solid var(--border);
+}
+.corp-id-why h3 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--moss);
+  margin-bottom: 10px;
+}
+.corp-id-why p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+.corp-vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.corp-vm-card {
+  background: var(--sand);
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+.corp-vm-card p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--forest);
+}
+.corp-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+}
+.corp-pillar-card {
+  padding: 26px 22px;
+  border-right: 1px solid var(--border);
+  background: #FFFFFF;
+}
+.corp-pillar-card:last-child {
+  border-right: none;
+}
+.corp-pillar-card small {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--moss);
+}
+.corp-pillar-card h3 {
+  font-size: 1.08rem;
+  font-weight: 500;
+  margin: 10px 0 8px;
+  color: var(--forest);
+}
+.corp-pillar-card p {
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--slate);
+}
+
+/* Section 03: Four Core Sectors & Hospital Spotlight */
+.corp-sectors {
+  background: var(--forest-deep);
+  color: #F5F3EE;
+  padding: clamp(72px, 8vw, 112px) 0;
+}
+.corp-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.corp-sec-head .ed-display-h2 {
+  max-width: 780px;
+}
+.corp-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.corp-sector-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(209, 204, 191, 0.18);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+.corp-sector-top small {
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--sage);
+}
+.corp-sector-top h3 {
+  font-size: 1.28rem;
+  font-weight: 400;
+  color: #F5F3EE;
+  margin: 10px 0 12px;
+}
+.corp-sector-top p {
+  font-size: 0.88rem;
+  line-height: 1.66;
+  color: rgba(209, 204, 191, 0.84);
+}
+.corp-hospital-spotlight {
+  background: var(--forest);
+  border: 1px solid rgba(206, 209, 191, 0.28);
+  padding: clamp(26px, 3.5vw, 40px);
+}
+.corp-hosp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(209, 204, 191, 0.18);
+  margin-bottom: 24px;
+}
+.corp-hosp-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  color: #F5F3EE;
+  margin: 8px 0 10px;
+}
+.corp-hosp-lead {
+  max-width: 68ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(209, 204, 191, 0.85);
+}
+.corp-hosp-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.corp-hosp-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.corp-hosp-col {
+  padding: 20px;
+  background: rgba(30, 37, 33, 0.55);
+  border: 1px solid rgba(209, 204, 191, 0.14);
+}
+.corp-hosp-col small {
+  font-family: var(--font-head);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--sage);
+}
+.corp-hosp-col h4 {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #F5F3EE;
+  margin: 8px 0 10px;
+}
+.corp-hosp-col p {
+  font-size: 0.84rem;
+  line-height: 1.64;
+  color: rgba(209, 204, 191, 0.82);
+}
+.corp-hosp-col code,
+.corp-eco-card code {
+  font-family: monospace;
+  font-size: 0.78em;
+  background: rgba(206, 209, 191, 0.14);
+  padding: 1px 5px;
+}
+
+/* Section 04: 9-Category Direct-Factory Ecosystem + Quick SKU Strip */
+.corp-ecosystem {
+  background: var(--alabaster);
+  color: var(--forest);
+  padding: clamp(72px, 8vw, 112px) 0;
+  border-bottom: 1px solid var(--border);
+}
+.corp-eco-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.corp-eco-head .ed-display-h2 {
+  max-width: 760px;
+}
+.corp-eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.corp-eco-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.corp-eco-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.corp-eco-card h3 {
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+.corp-eco-card p {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--slate);
+  flex: 1;
+}
+.corp-eco-card code {
+  background: var(--alabaster-alt);
+  color: var(--forest);
+}
+.corp-sku-strip {
+  background: var(--forest);
+  color: #F5F3EE;
+  padding: 32px 28px;
+  border: 1px solid rgba(209, 204, 191, 0.2);
+}
+.corp-sku-head h3 {
+  font-size: 1.32rem;
+  font-weight: 400;
+  color: #F5F3EE;
+  margin: 8px 0 20px;
+}
+.corp-sku-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr auto;
+  gap: 14px;
+  align-items: end;
+}
+.corp-sku-field {
+  display: grid;
+  gap: 6px;
+}
+.corp-sku-field label {
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.corp-sku-field input,
+.corp-sku-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background: #1E2521;
+  border: 1px solid rgba(209, 204, 191, 0.3);
+  border-radius: 0;
+  color: #F5F3EE;
+  font-size: 0.88rem;
+}
+.corp-sku-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Section 05: 5-Stage Methodology & 4-Sector Container Estimator */
+.corp-delivery {
+  background: var(--alabaster-alt);
+  color: var(--forest);
+  padding: clamp(72px, 8vw, 112px) 0;
+  border-bottom: 1px solid var(--border);
+}
+.corp-delivery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: start;
+}
+.corp-stages-list {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.corp-stage-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.corp-stage-num {
+  font-family: var(--font-head);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--moss);
+  padding-top: 3px;
+}
+.corp-stage-row h3 {
+  font-size: 1.06rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.corp-stage-row p {
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--slate);
+}
+.corp-est-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 30px 28px;
+}
+.corp-est-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 8px 0 22px;
+}
+.corp-est-group {
+  margin-bottom: 20px;
+}
+.corp-est-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 10px;
+}
+.corp-est-area-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.corp-est-area-head strong {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+.corp-range {
+  width: 100%;
+  accent-color: var(--forest);
+  margin: 8px 0 12px;
+}
+.corp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.corp-chip {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--alabaster);
+  color: var(--forest);
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.corp-chip.is-active,
+.corp-chip:hover {
+  background: var(--forest);
+  color: #F5F3EE;
+  border-color: var(--forest);
+}
+.corp-est-readout {
+  background: var(--forest);
+  color: #F5F3EE;
+  padding: 24px;
+  border-radius: 0;
+  margin-top: 22px;
+}
+.corp-est-readout-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(209, 204, 191, 0.18);
+  margin-bottom: 18px;
+}
+.corp-est-readout small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+.corp-est-readout strong {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: #F5F3EE;
+}
+.corp-est-kpis {
+  display: flex;
+  gap: 20px;
+}
+.corp-est-bars {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.corp-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(209, 204, 191, 0.88);
+  margin-bottom: 5px;
+}
+.corp-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.corp-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  transition: width 0.3s var(--ease);
+}
+
+/* Section 06: China Sourcing Tour & Commercial Terms */
+.corp-commercial {
+  background: var(--alabaster);
+  color: var(--forest);
+  padding: clamp(72px, 8vw, 112px) 0;
+}
+.corp-tour-banner {
+  background: var(--sage);
+  color: var(--forest-deep);
+  padding: clamp(28px, 3.8vw, 44px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.corp-tour-copy {
+  max-width: 72ch;
+}
+.corp-tour-copy h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  margin: 8px 0 10px;
+}
+.corp-tour-copy p {
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+.corp-terms-head {
+  margin-bottom: 28px;
+}
+.corp-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.corp-term-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+.corp-term-card small {
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--moss);
+}
+.corp-term-card h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 10px 0 10px;
+}
+.corp-term-card p {
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: var(--slate);
+}
+
+@media (max-width: 1024px) {
+  .corp-hero-grid,
+  .corp-id-top,
+  .corp-delivery-grid {
+    grid-template-columns: 1fr;
+  }
+  .corp-proof-bar,
+  .corp-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .corp-sectors-grid,
+  .corp-hosp-pillars,
+  .corp-eco-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .corp-sku-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .corp-proof-bar,
+  .corp-vm-grid,
+  .corp-pillars-grid,
+  .corp-sectors-grid,
+  .corp-hosp-pillars,
+  .corp-eco-grid,
+  .corp-sku-form,
+  .corp-terms-grid {
+    grid-template-columns: 1fr;
+  }
+  .corp-proof-cell,
+  .corp-pillar-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(209, 204, 191, 0.14);
+  }
+}

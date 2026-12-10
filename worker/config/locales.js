@@ -1,4 +1,4 @@
-export const SUPPORTED_LANGS = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar']);
+export const SUPPORTED_LANGS = new Set(['en', 'fr', 'pt', 'it', 'es', 'ar', 'zh', 'hi']);
 export const RTL_LANGS = new Set(['ar']);
 
 export const GEO_COUNTRY_LANG = {
@@ -6,7 +6,9 @@ export const GEO_COUNTRY_LANG = {
   PT: 'pt',
   IT: 'it',
   ES: 'es',
-  AE: 'ar'
+  AE: 'ar',
+  CN: 'zh',
+  IN: 'hi'
 };
 
 export function readCookieValue(cookieHeader, name) {

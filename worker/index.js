@@ -19,6 +19,9 @@ import { jsonResponse, methodNotAllowed } from './services/r2.js';
 const HTML_ROUTES = new Set([
   '/',
   '/index.html',
+  '/showroom',
+  '/showroom/',
+  '/showroom.html',
   '/studio',
   '/studio/',
   '/studio.html',

@@ -1,4 +1,4 @@
-import { RTL_LANGS, resolveInitialLanguage } from '../config/locales.js';
+import { RTL_LANGS, SUPPORTED_LANGS, resolveInitialLanguage } from '../config/locales.js';
 
 export async function serveLocalizedHtml(request, env, url) {
   const detectedLang = resolveInitialLanguage(request, url);
@@ -38,7 +38,12 @@ export async function serveLocalizedHtml(request, env, url) {
     return `<html${updated}>`;
   });
 
-  const injection = `<meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
+  const origin = `${url.protocol}//${url.host}`;
+  const cleanPath = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, '');
+  const hreflangs = Array.from(SUPPORTED_LANGS)
+    .map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}${cleanPath}?lang=${l}">`)
+    .join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${origin}${cleanPath}">`;
+  const injection = `${hreflangs}\n  <meta name="fl-detected-lang" content="${detectedLang}">\n  <script>window.__FL_DETECTED_LANG__=${JSON.stringify(detectedLang)};</script>\n`;
   if (html.includes('</head>')) {
     html = html.replace('</head>', `${injection}</head>`);
   } else {
