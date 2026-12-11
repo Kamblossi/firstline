@@ -1450,6 +1450,13 @@
       .hero-hud-caption { min-width: 0; }
     }
 
+
+    /* Full-clarity media overrides (prevent pale/white overlay or opacity washout) */
+    .prod-media { width: 100%; height: 210px; margin: 0; padding: 0; position: relative; overflow: hidden; background: #1E1C1A; }
+    .prod-media::before, .prod-media::after, .img-box::before, .img-box::after { content: none !important; display: none !important; }
+    .prod-media img, .hc-card-media img, .look-card img, .pillar-media img, .tour-media img, .fin-slide-media img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 1 !important; filter: none !important; mix-blend-mode: normal !important;
+    }
   </style>
 </head>
 <body data-page="home">
@@ -1578,10 +1585,6 @@
       <h1>
         Precision Turnkey <span class="serif-accent">Design, Supply &amp; Fix</span> &mdash; Direct From Factory to Site.
       </h1>
-
-      <p class="hero-lead">
-        Firstline Interiors is an independent international architectural interiors and direct factory procurement house delivering complete turnkey fit-outs worldwide across Luxury Residential, Hospitality, Healthcare &amp; Hospitals, and Commercial projects &mdash; powered by our vetted Foshan &amp; Guangzhou manufacturing network and specialized medical furniture factories.
-      </p>
 
       <div class="hero-cta">
         <a href="#contact" class="btn btn-primary">Submit Your BOQ / Floor Plan &rarr;</a>
@@ -1955,7 +1958,7 @@
             src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85"
             alt="Architectural finishes and luxury material gallery"
             loading="lazy"
-            onerror="this.style.opacity='0'; this.onerror=null;"
+            onerror="this.onerror=null; this.src='/img/wood-joinery.jpg';"
           />
         </div>
       </div>
@@ -2176,7 +2179,7 @@
 
       <div class="modal-preview" style="padding:0; align-items:stretch; justify-content:stretch;">
         <div class="img-box" style="width:100%; height:100%; min-height:300px;">
-          <img id="specModalImg" src="" alt="" onerror="this.style.opacity=\'0\';" />
+          <img id="specModalImg" src="" alt="" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />
           <span class="prod-badge" id="specModalBadge">Direct Factory Collection</span>
           <span class="prod-sku-pill" id="specModalSku">SKU</span>
         </div>
@@ -2278,7 +2281,7 @@
   <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lookbook Lightbox">
     <div class="lightbox-box">
       <div class="lb-media img-box">
-        <img id="lbImg" src="" alt="" onerror="this.style.opacity=\'0\';" />
+        <img id="lbImg" src="" alt="" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />
         <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Space">&lsaquo;</button>
         <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Space">&rsaquo;</button>
         <span class="lb-counter" id="lbCounter">1 / 6</span>
@@ -3168,7 +3171,7 @@
         });
         document.getElementById('pillarStage').innerHTML =
           '<div class="pillar-media img-box">' +
-            '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+            '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
             '<div class="pillar-tag">' + esc(p.tag) + '</div>' +
           '</div>' +
           '<div class="pillar-content">' +
@@ -3201,7 +3204,7 @@
             '<article class="hc-card' + (added ? ' in-brief' : '') + '">' +
               '<div>' +
                 '<div class="hc-card-media img-box">' +
-                  '<img src="' + esc(pkg.img) + '" alt="' + esc(pkg.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+                  '<img src="' + esc(pkg.img) + '" alt="' + esc(pkg.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
                 '</div>' +
                 '<div class="hc-card-body">' +
                   '<span class="hc-card-tag">' + esc(pkg.badge) + '</span>' +
@@ -3278,19 +3281,6 @@
 
         let html = '';
 
-        // Quick SKU Specifier Bar
-        if (cat.specifier) {
-          html +=
-            '<div class="specifier-bar">' +
-              '<label for="quickSkuInput">' + esc(cat.specifier.label) + '</label>' +
-              '<input type="text" id="quickSkuInput" placeholder="' + esc(cat.specifier.skuPlaceholder) + '" />' +
-              '<select id="quickSkuOption">' +
-                cat.specifier.options.map(function (opt) { return '<option value="' + esc(opt) + '">' + esc(opt) + '</option>'; }).join('') +
-              '</select>' +
-              '<button type="button" class="btn btn-brass btn-sm" id="quickSkuAddBtn">+ Add SKU to Brief</button>' +
-            '</div>';
-        }
-
         // Live Aluminum Frame Finish Switcher (Modern Wall Art)
         if (cat.isModernArt) {
           html +=
@@ -3355,7 +3345,7 @@
               '<article class="prod-card' + (added ? ' in-brief' : '') + '">' +
                 '<div>' +
                   '<div class="prod-media img-box" data-open-spec="' + esc(cat.id) + ':' + origIndex + '">' +
-                    '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+                    '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
                     '<span class="prod-badge">' + esc(item.badge) + '</span>' +
                     '<span class="prod-sku-pill">' + esc(item.sku) + '</span>' +
                   '</div>' +
@@ -3471,7 +3461,7 @@
           const added = isInBrief(briefLabel);
           return (
             '<button type="button" class="look-card img-box ' + item.span + '" data-open-lb="' + idx + '">' +
-              '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+              '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
               '<div class="look-overlay">' +
                 '<div class="look-top">' +
                   '<span class="look-cat' + (item.isHealthcare ? ' look-cat-clinical' : '') + '">' + esc(item.category) + '</span>' +
@@ -3667,21 +3657,6 @@
             document.getElementById('catSearchInput').value = '';
             renderCatalogueTabs();
             renderActiveCatalogue();
-            return;
-          }
-
-          if (target.closest('#quickSkuAddBtn')) {
-            const cat = CATALOGUES.find(function (c) { return c.id === state.activeCatId; });
-            const skuInput = document.getElementById('quickSkuInput');
-            const optSelect = document.getElementById('quickSkuOption');
-            const code = skuInput ? skuInput.value.trim() : '';
-            if (!code) {
-              showToast('Please enter a SKU or finish code first');
-              if (skuInput) skuInput.focus();
-              return;
-            }
-            addBriefItem(cat.shortTitle + ' Custom SKU [' + code + '] — ' + (optSelect ? optSelect.value : 'Standard'));
-            skuInput.value = '';
             return;
           }
 
@@ -4080,7 +4055,7 @@
         host.innerHTML = HERO_SLIDES.map(function (s, i) {
           return (
             '<div class="hero-slide' + (i === 0 ? ' active' : '') + '">' +
-              '<img src="' + esc(s.img) + '" alt="' + esc(s.title) + '" ' + (i === 0 ? '' : 'loading="lazy"') + ' onerror="this.style.opacity=\'0\';" />' +
+              '<img src="' + esc(s.img) + '" alt="' + esc(s.title) + '" ' + (i === 0 ? '' : 'loading="lazy"') + ' onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
             '</div>'
           );
         }).join('');
@@ -4154,7 +4129,7 @@
           return (
             '<div class="fin-slide">' +
               '<div class="fin-slide-media img-box">' +
-                '<img src="' + esc(s.img) + '" alt="' + esc(s.title) + '" loading="lazy" onerror="this.style.opacity=\'0\';" />' +
+                '<img src="' + esc(s.img) + '" alt="' + esc(s.title) + '" loading="lazy" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />' +
                 '<span class="fin-type-badge ' + (s.kind === 'exterior' ? 'fin-type-exterior' : 'fin-type-interior') + '">' +
                   (s.kind === 'exterior' ? 'Exterior Finishing' : 'Interior Finishing') +
                 '</span>' +
