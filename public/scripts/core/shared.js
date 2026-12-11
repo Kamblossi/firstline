@@ -9,7 +9,7 @@ export const CONFIG = {
   ],
   email: 'projects@firstlineinteriors.co.ke',
   region: 'Nairobi · Mombasa / Nyali · East Africa',
-  logoImageSrc: '/img/firstline-logo-white.png'
+  logoImageSrc: '/img/firstline-logo-gold.svg'
 };
 
 export const COLLECTION_ORDER = [
