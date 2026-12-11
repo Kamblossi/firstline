@@ -369,14 +369,18 @@ export function initBriefPage() {
         notes
       });
 
+      let inquiryRes = null;
       try {
-        await submitInquiry({
+        inquiryRes = await submitInquiry({
           ref,
           name,
+          organization: org,
           phone,
           email,
           location: loc,
           scope,
+          sector,
+          timeline,
           selected_brief_items: state.briefItems.join(' | '),
           estimator_summary: summaryMeta,
           notes,
@@ -400,7 +404,11 @@ export function initBriefPage() {
       if (rc) rc.style.display = 'block';
       if (rPre) rPre.textContent = latestBriefText;
       if (rRef) rRef.textContent = ref;
-      showToast('Project Brief submitted (' + ref + ')');
+      showToast(
+        inquiryRes && inquiryRes.emailQueued
+          ? 'Project Brief emailed & saved (' + ref + ')'
+          : 'Project Brief saved (' + ref + ')'
+      );
     });
   }
 

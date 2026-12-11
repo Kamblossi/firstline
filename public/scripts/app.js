@@ -249,6 +249,24 @@ function initFooterReveal() {
   updateStickyMode();
 }
 
+function ensureFloatingEmailDesk() {
+  if (document.querySelector('.floating-email')) return;
+  const mailtoUrl =
+    'mailto:' + CONFIG.email +
+    '?subject=' + encodeURIComponent('Turnkey Design, Supply & Fix Consultation') +
+    '&body=' + encodeURIComponent('Hello Firstline Interiors,\n\nI would like to discuss a turnkey interior architecture or direct-factory procurement project.');
+  const link = document.createElement('a');
+  link.href = mailtoUrl;
+  link.className = 'floating-email';
+  link.setAttribute('aria-label', 'Email Firstline Interiors Advisory Desk');
+  link.innerHTML =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">' +
+      '<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>' +
+    '</svg>' +
+    '<span>Email Desk</span>';
+  document.body.appendChild(link);
+}
+
 async function init() {
   const yearEl = document.getElementById('yearNow');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -291,6 +309,7 @@ async function init() {
 
   initElementisMotion();
   initFooterReveal();
+  ensureFloatingEmailDesk();
   applyLanguage(state.currentLang, false);
 }
 

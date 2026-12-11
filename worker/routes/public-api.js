@@ -78,10 +78,13 @@ async function parseSubmission(request) {
     for (const field of [
       'ref',
       'name',
+      'organization',
       'phone',
       'email',
       'location',
       'scope',
+      'sector',
+      'timeline',
       'selected_brief_items',
       'estimator_summary',
       'notes',
@@ -132,10 +135,13 @@ function normalizeLead(data) {
   const lead = {
     ref,
     name: readText(data, 'name', 200, true),
+    organization: readText(data, 'organization', 200),
     phone: readText(data, 'phone', 60, true),
     email: readText(data, 'email', 254, true),
     location: readText(data, 'location', 200, true),
     scope: readText(data, 'scope', 300),
+    sector: readText(data, 'sector', 120),
+    timeline: readText(data, 'timeline', 120),
     selected_brief_items: readText(data, 'selected_brief_items', 8000),
     estimator_summary: readText(data, 'estimator_summary', 1000),
     notes: readText(data, 'notes', 5000),
@@ -212,7 +218,7 @@ export async function handleInquirySubmit(request, env, ctx) {
   }
 
   ctx.waitUntil(sendBriefNotification(lead, new URL(request.url).origin, env));
-  return jsonResponse({ ok: true, ref: lead.ref });
+  return jsonResponse({ ok: true, ref: lead.ref, emailQueued: Boolean(env.RESEND_API_KEY) });
 }
 
 export async function handleUploadBrief(request, env) {
