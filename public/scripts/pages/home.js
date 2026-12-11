@@ -107,7 +107,7 @@ function initPillarStage() {
           p.points.map((pt) => '<span>&#8212; ' + esc(pt) + '</span>').join('') +
         '</div>' +
         '<div style="margin-top:8px;">' +
-          '<a href="/services" class="btn btn-primary btn-sm">Inspect Turnkey Workflow &rarr;</a>' +
+          '<a href="/brief" class="btn btn-primary btn-sm">Request Turnkey Brief &rarr;</a>' +
         '</div>' +
       '</div>';
   }

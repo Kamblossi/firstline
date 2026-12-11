@@ -289,7 +289,7 @@ export function initAboutPage() {
   document.addEventListener('fl:langchange', applyWords);
 
   if (!prefersReducedMotion()) {
-    ['#governance .ed-governance-list', '#sectors .about-grid-2'].forEach((sel) => {
+    ['#governance .ed-governance-list'].forEach((sel) => {
       const c = document.querySelector(sel);
       if (!c) return;
       const items = Array.from(c.querySelectorAll('[data-motion-reveal]'));
