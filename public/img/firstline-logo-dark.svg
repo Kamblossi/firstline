@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 156" role="img" aria-label="Firstline Interiors">
+  <!-- Stepped Architectural Building Louvers Mark -->
+  <g fill="#1A1918">
+    <polygon points="88,48 118,34 118,74 88,74"/>
+    <polygon points="124,22 162,12 162,74 124,74"/>
+    <polygon points="168,30 202,22 202,74 168,74"/>
+    <polygon points="208,44 232,38 232,74 208,74"/>
+  </g>
+  <!-- Architectural louver cutouts -->
+  <g fill="#C29B61">
+    <rect x="131" y="28" width="24" height="3.5" rx="1"/>
+    <rect x="131" y="37" width="24" height="3.5" rx="1"/>
+    <rect x="131" y="46" width="24" height="3.5" rx="1"/>
+    <rect x="131" y="55" width="24" height="3.5" rx="1"/>
+    <rect x="174" y="36" width="21" height="3" rx="1"/>
+    <rect x="174" y="45" width="21" height="3" rx="1"/>
+    <rect x="174" y="54" width="21" height="3" rx="1"/>
+  </g>
+  <!-- Horizontal architectural base line -->
+  <rect x="74" y="76" width="172" height="2.2" fill="#C29B61"/>
+  <!-- Primary Wordmark: FIRST (bold) + LINE (light) -->
+  <text x="160" y="109" text-anchor="middle" font-family="Montserrat, 'BasisGrotesqueArabicPro', 'Plus Jakarta Sans', sans-serif" font-size="30" letter-spacing="5" fill="#1A1918">
+    <tspan font-weight="800">FIRST</tspan><tspan font-weight="300">LINE</tspan>
+  </text>
+  <!-- Secondary Wordmark: Larger, prominent #C29B61 Gold INTERIORS -->
+  <text x="160" y="142" text-anchor="middle" font-family="Montserrat, 'BasisGrotesqueArabicPro', 'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" letter-spacing="8.5" fill="#C29B61">INTERIORS</text>
+</svg>
