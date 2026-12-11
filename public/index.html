@@ -214,14 +214,12 @@
       margin-bottom: 22px;
     }
     .hero-crest-icon {
-      width: 38px; height: 38px;
-      border-radius: 6px;
-      background: #121110;
-      border: 1px solid rgba(194, 155, 97, 0.35);
-      padding: 4px;
+      width: 42px; height: 34px;
+      background: transparent;
+      border: none;
+      padding: 0;
       display: grid;
       place-items: center;
-      overflow: hidden;
       flex-shrink: 0;
     }
     .hero-crest-text strong {
@@ -1465,7 +1463,7 @@
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Firstline Interiors Home">
         <div class="brand-logo-frame" data-logo-slot="navbar">
-          <img src="/img/firstline-logo-gold.svg" alt="Firstline Interiors" width="137" height="64" />
+          <img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" />
         </div>
       </a>
 
@@ -1520,7 +1518,7 @@
       <div class="drawer-head">
         <div class="brand">
           <div class="brand-logo-frame" data-logo-slot="mobile">
-            <img src="/img/firstline-logo-gold.svg" alt="Firstline Interiors" width="111" height="52" />
+            <img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="111" height="52" />
           </div>
         </div>
         <button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button>
@@ -2362,49 +2360,32 @@
         if (variant === 'icon') {
           return (
             '<svg viewBox="0 0 100 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors">' +
-              '<g fill="#C29B61">' +
-                '<polygon points="8,50 26,38 26,70 8,70"/>' +
-                '<polygon points="31,20 55,10 55,70 31,70"/>' +
-                '<polygon points="60,28 80,20 80,70 60,70"/>' +
-                '<polygon points="84,42 94,37 94,70 84,70"/>' +
-                '<rect x="6" y="73" width="90" height="3.5" rx="1"/>' +
+              '<g>' +
+                '<polygon points="8,50 28,42 28,47 8,55" fill="#C29B61"/>' +
+                '<polygon points="8,58 28,51 28,56 8,63" fill="#C29B61"/>' +
+                '<polygon points="28,42 37,46 37,50 28,47" fill="#9E7B44"/>' +
+                '<polygon points="28,51 37,55 37,59 28,56" fill="#9E7B44"/>' +
+                '<polygon points="41,34 80,8 80,14 41,39" fill="#C29B61"/>' +
+                '<polygon points="41,42 80,20 80,26 41,47" fill="#C29B61"/>' +
+                '<polygon points="41,50 80,32 80,38 41,55" fill="#C29B61"/>' +
+                '<polygon points="41,58 80,44 80,50 41,63" fill="#C29B61"/>' +
+                '<polygon points="80,8 94,20 94,25 80,14" fill="#9E7B44"/>' +
+                '<polygon points="80,20 96,34 96,39 80,26" fill="#9E7B44"/>' +
+                '<polygon points="80,32 96,46 96,51 80,38" fill="#9E7B44"/>' +
+                '<polygon points="80,44 96,57 96,62 80,50" fill="#9E7B44"/>' +
               '</g>' +
             '</svg>'
           );
         }
-        const isDark = variant === 'dark';
-        const mainFill = isDark ? '#1A1918' : '#F7F5F0';
-        return (
-          '<svg viewBox="0 0 320 156" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors">' +
-            '<g fill="' + mainFill + '">' +
-              '<polygon points="88,48 118,34 118,74 88,74"/>' +
-              '<polygon points="124,22 162,12 162,74 124,74"/>' +
-              '<polygon points="168,30 202,22 202,74 168,74"/>' +
-              '<polygon points="208,44 232,38 232,74 208,74"/>' +
-            '</g>' +
-            '<g fill="#C29B61">' +
-              '<rect x="131" y="28" width="24" height="3.5" rx="1"/>' +
-              '<rect x="131" y="37" width="24" height="3.5" rx="1"/>' +
-              '<rect x="131" y="46" width="24" height="3.5" rx="1"/>' +
-              '<rect x="131" y="55" width="24" height="3.5" rx="1"/>' +
-              '<rect x="174" y="36" width="21" height="3" rx="1"/>' +
-              '<rect x="174" y="45" width="21" height="3" rx="1"/>' +
-              '<rect x="174" y="54" width="21" height="3" rx="1"/>' +
-            '</g>' +
-            '<rect x="74" y="76" width="172" height="2.2" fill="#C29B61"/>' +
-            '<text x="160" y="109" text-anchor="middle" font-family="Montserrat, Plus Jakarta Sans, sans-serif" font-size="30" letter-spacing="5" fill="' + mainFill + '">' +
-              '<tspan font-weight="800">FIRST</tspan><tspan font-weight="300">LINE</tspan>' +
-            '</text>' +
-            '<text x="160" y="142" text-anchor="middle" font-family="Montserrat, Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700" letter-spacing="8.5" fill="#C29B61">INTERIORS</text>' +
-          '</svg>'
-        );
+        const src = variant === 'light' ? '/img/firstline-logo-light-bg.svg' : '/img/firstline-logo-dark-bg.svg';
+        return '<img src="' + src + '" alt="Firstline Interiors" style="width:100%; height:auto; display:block;" />';
       }
 
       function mountBrandLogos() {
         document.querySelectorAll('[data-logo-slot]').forEach(function (slot) {
           const slotName = slot.getAttribute('data-logo-slot');
           if (slotName === 'navbar' || slotName === 'mobile') return;
-          const variant = slotName === 'hero' ? 'icon' : 'gold';
+          const variant = slotName === 'hero' ? 'icon' : 'dark';
           slot.innerHTML = getFirstlineLogoSVG(variant);
         });
       }

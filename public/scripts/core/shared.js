@@ -9,7 +9,8 @@ export const CONFIG = {
   ],
   email: 'projects@firstlineinteriors.co.ke',
   region: 'Nairobi · Mombasa / Nyali · East Africa',
-  logoImageSrc: '/img/firstline-logo-gold.svg'
+  logoImageSrc: '/img/firstline-logo-dark-bg.svg',
+  logoLightBgSrc: '/img/firstline-logo-light-bg.svg'
 };
 
 export const COLLECTION_ORDER = [
@@ -135,30 +136,39 @@ export function closeAllOverlays() {
 
 export function getFirstlineMonogramSVG() {
   return (
-    '<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors FI Monogram">' +
-      '<rect width="100" height="100" rx="8" fill="#1A1918"/>' +
-      '<rect x="10" y="10" width="9" height="80" fill="#C29B61"/>' +
-      '<rect x="10" y="10" width="64" height="9" fill="#C29B61"/>' +
-      '<rect x="81" y="10" width="9" height="9" fill="#C29B61"/>' +
-      '<rect x="81" y="26" width="9" height="64" fill="#C29B61"/>' +
-      '<rect x="43" y="81" width="47" height="9" fill="#C29B61"/>' +
-      '<rect x="26" y="26" width="32" height="9" fill="#C29B61"/>' +
-      '<rect x="26" y="26" width="9" height="26" fill="#C29B61"/>' +
-      '<rect x="10" y="43" width="48" height="9" fill="#C29B61"/>' +
-      '<rect x="26" y="58" width="9" height="32" fill="#C29B61"/>' +
-      '<rect x="65" y="26" width="9" height="48" fill="#C29B61"/>' +
-      '<rect x="43" y="65" width="31" height="9" fill="#C29B61"/>' +
+    '<svg viewBox="0 0 100 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Firstline Interiors">' +
+      '<g>' +
+        '<polygon points="8,50 28,42 28,47 8,55" fill="#C29B61"/>' +
+        '<polygon points="8,58 28,51 28,56 8,63" fill="#C29B61"/>' +
+        '<polygon points="28,42 37,46 37,50 28,47" fill="#9E7B44"/>' +
+        '<polygon points="28,51 37,55 37,59 28,56" fill="#9E7B44"/>' +
+        '<polygon points="41,34 80,8 80,14 41,39" fill="#C29B61"/>' +
+        '<polygon points="41,42 80,20 80,26 41,47" fill="#C29B61"/>' +
+        '<polygon points="41,50 80,32 80,38 41,55" fill="#C29B61"/>' +
+        '<polygon points="41,58 80,44 80,50 41,63" fill="#C29B61"/>' +
+        '<polygon points="80,8 94,20 94,25 80,14" fill="#9E7B44"/>' +
+        '<polygon points="80,20 96,34 96,39 80,26" fill="#9E7B44"/>' +
+        '<polygon points="80,32 96,46 96,51 80,38" fill="#9E7B44"/>' +
+        '<polygon points="80,44 96,57 96,62 80,50" fill="#9E7B44"/>' +
+      '</g>' +
     '</svg>'
   );
 }
 
 export function mountBrandLogos() {
   document.querySelectorAll('[data-logo-slot]').forEach((slot) => {
-    if (CONFIG.logoImageSrc && CONFIG.logoImageSrc.trim() !== '') {
+    const slotName = slot.getAttribute('data-logo-slot');
+    if (slotName === 'hero') {
+      slot.innerHTML = getFirstlineMonogramSVG();
+      return;
+    }
+    const useLightBg = slot.getAttribute('data-logo-variant') === 'light';
+    const src = useLightBg ? CONFIG.logoLightBgSrc : CONFIG.logoImageSrc;
+    if (src && src.trim() !== '') {
       const existingImg = slot.querySelector('img');
-      if (existingImg && existingImg.getAttribute('src') === CONFIG.logoImageSrc) return;
+      if (existingImg && existingImg.getAttribute('src') === src) return;
       const img = document.createElement('img');
-      img.src = CONFIG.logoImageSrc;
+      img.src = src;
       img.alt = CONFIG.companyName + ' Logo';
       img.onerror = () => { slot.innerHTML = getFirstlineMonogramSVG(); };
       slot.innerHTML = '';
