@@ -31,51 +31,214 @@ function parseSelectedBriefItems(value) {
   return text.split(/\s+\|\s+|\r?\n/).map((item) => item.trim()).filter(Boolean);
 }
 
+function formatSummaryRow(label, valueHtml) {
+  return (
+    '<tr>' +
+      '<td style="padding:10px 14px;border-bottom:1px solid #E5E0D5;width:36%;font-family:\'Segoe UI\',Roboto,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#5E5952;vertical-align:top;">' +
+        escapeHtml(label) +
+      '</td>' +
+      '<td style="padding:10px 14px;border-bottom:1px solid #E5E0D5;font-family:\'Segoe UI\',Roboto,Arial,sans-serif;font-size:14px;color:#1E2521;vertical-align:top;">' +
+        valueHtml +
+      '</td>' +
+    '</tr>'
+  );
+}
+
 export function buildBriefEmailHtml(inquiry, origin) {
   const selectedItems = parseSelectedBriefItems(inquiry.selected_brief_items);
   const attachmentUrl = inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')
     ? `${origin}${inquiry.attachment_url}`
     : '';
-  const itemList = selectedItems.length
-    ? selectedItems.map((item) => `<li style="padding:8px 0;border-bottom:1px solid #e8edf2;">${escapeHtml(item)}</li>`).join('')
-    : '<li style="padding:8px 0;">No items selected.</li>';
+  const hasAttachment = Boolean(inquiry.attachment_name || attachmentUrl);
+
+  const summaryRows = [
+    formatSummaryRow('Client Name', `<strong>${escapeHtml(inquiry.name)}</strong>`),
+    inquiry.organization ? formatSummaryRow('Organization', escapeHtml(inquiry.organization)) : '',
+    formatSummaryRow('Email', `<a href="mailto:${escapeHtml(inquiry.email)}" style="color:#2B3530;text-decoration:underline;">${escapeHtml(inquiry.email)}</a>`),
+    formatSummaryRow('Phone / WhatsApp', `<a href="tel:${escapeHtml(inquiry.phone)}" style="color:#2B3530;text-decoration:none;">${escapeHtml(inquiry.phone)}</a>`),
+    formatSummaryRow('Project Location', escapeHtml(inquiry.location)),
+    formatSummaryRow('Engagement / Scope', escapeHtml(inquiry.scope || 'Not specified')),
+    inquiry.sector ? formatSummaryRow('Sector Typology', escapeHtml(inquiry.sector)) : '',
+    inquiry.timeline ? formatSummaryRow('Target Timeline', escapeHtml(inquiry.timeline)) : ''
+  ].filter(Boolean).join('');
+
+  const specRows = selectedItems.length
+    ? selectedItems.map((item, idx) => {
+        const bg = idx % 2 === 0 ? '#FFFFFF' : '#F5F3EE';
+        const num = String(idx + 1).padStart(2, '0');
+        return (
+          `<tr style="background:${bg};">` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #E5E0D5;width:42px;font-family:Consolas,'Courier New',monospace;font-size:12px;font-weight:700;color:#C29B61;vertical-align:top;">${num}</td>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #E5E0D5;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.5;color:#1E2521;vertical-align:top;">${escapeHtml(item)}</td>` +
+          '</tr>'
+        );
+      }).join('')
+    : '<tr><td style="padding:14px;font-family:\'Segoe UI\',Roboto,Arial,sans-serif;font-size:13px;color:#5E5952;">No catalog items pre-selected &mdash; standalone drawing / BOQ consultation.</td></tr>';
+
+  const attachmentBlock = hasAttachment
+    ? (
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;border:1px solid #CED1BF;background:#F5F3EE;">' +
+        '<tr>' +
+          '<td style="padding:16px 18px;font-family:\'Segoe UI\',Roboto,Arial,sans-serif;">' +
+            '<div style="font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#2B3530;margin-bottom:6px;">Attached Document</div>' +
+            `<div style="font-size:14px;font-weight:700;color:#1E2521;margin-bottom:4px;">${escapeHtml(inquiry.attachment_name || 'Project Attachment')}</div>` +
+            '<div style="font-size:12px;color:#5E5952;margin-bottom:12px;">Included as an email attachment and archived in Firstline R2 storage.</div>' +
+            (attachmentUrl
+              ? `<a href="${escapeHtml(attachmentUrl)}" style="display:inline-block;padding:10px 16px;background:#1E2521;color:#F5F3EE;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:1px solid #C29B61;">Download / View Attachment &rarr;</a>`
+              : '') +
+          '</td>' +
+        '</tr>' +
+      '</table>'
+    )
+    : '';
+
+  const replySubject = encodeURIComponent(`Re: Firstline Interiors Brief ${inquiry.ref}`);
 
   return `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:24px 12px;background:#f4f7fa;color:#182637;font:15px/1.5 Arial,sans-serif;">
-  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #dce3eb;border-radius:12px;overflow:hidden;">
-    <header style="padding:22px 26px;background:#132238;color:#fff;">
-      <div style="font-size:12px;letter-spacing:2px;color:#d9c39d;">FIRSTLINE INTERIORS · PROJECT BRIEF</div>
-      <h1 style="margin:8px 0 2px;font-size:23px;">${escapeHtml(inquiry.ref)}</h1>
-      <div style="color:#dbe3ec;font-size:13px;">Submitted ${escapeHtml(inquiry.submitted_at)}</div>
-    </header>
-    <main style="padding:24px 26px;">
-      <h2 style="margin:0 0 12px;color:#132238;font-size:17px;">Client &amp; Site Details</h2>
-      <table role="presentation" style="width:100%;border-collapse:collapse;">
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;width:34%;">Client</td><td style="padding:7px 0;"><strong>${escapeHtml(inquiry.name)}</strong></td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Phone</td><td style="padding:7px 0;">${escapeHtml(inquiry.phone)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Email</td><td style="padding:7px 0;">${escapeHtml(inquiry.email)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Project location</td><td style="padding:7px 0;">${escapeHtml(inquiry.location)}</td></tr>
-        <tr><td style="padding:7px 8px 7px 0;color:#64748b;">Scope</td><td style="padding:7px 0;">${escapeHtml(inquiry.scope || 'Not specified')}</td></tr>
-      </table>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 10px;color:#132238;font-size:17px;">Estimator Summary</h2>
-        <div style="padding:14px 16px;background:#f4f7fa;border-left:3px solid #c49b58;border-radius:4px;white-space:pre-wrap;">${escapeHtml(inquiry.estimator_summary || 'No estimator summary provided.')}</div>
-      </section>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Selected Brief Items</h2>
-        <ul style="margin:0;padding-left:22px;">${itemList}</ul>
-      </section>
-      <section style="margin-top:22px;">
-        <h2 style="margin:0 0 8px;color:#132238;font-size:17px;">Project Notes</h2>
-        <div style="white-space:pre-wrap;">${escapeHtml(inquiry.notes || 'No additional notes.')}</div>
-      </section>
-      ${attachmentUrl ? `<p style="margin:22px 0 0;"><a href="${escapeHtml(attachmentUrl)}" style="display:inline-block;padding:10px 15px;background:#132238;color:#fff;text-decoration:none;border-radius:6px;">Open project attachment${inquiry.attachment_name ? `: ${escapeHtml(inquiry.attachment_name)}` : ''}</a></p>` : ''}
-    </main>
-  </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Firstline Interiors Project Brief ${escapeHtml(inquiry.ref)}</title>
+</head>
+<body style="margin:0;padding:24px 12px;background:#EFECE4;color:#1E2521;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #D1CCBF;">
+          <!-- Section 1: Top Header Banner -->
+          <tr>
+            <td style="padding:24px 28px;background:#1E2521;color:#F5F3EE;border-bottom:3px solid #C29B61;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="vertical-align:top;">
+                    <div style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:18px;letter-spacing:3px;color:#F5F3EE;line-height:1.2;">
+                      <strong style="font-weight:800;">FIRST</strong><span style="font-weight:300;">LINE</span>
+                      <span style="color:#C29B61;font-weight:700;letter-spacing:3.5px;"> INTERIORS</span>
+                    </div>
+                    <div style="margin-top:6px;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#CED1BF;">
+                      DESIGN &middot; SUPPLY &middot; FIX
+                    </div>
+                  </td>
+                  <td align="right" style="vertical-align:top;">
+                    <div style="display:inline-block;padding:4px 9px;background:#2B3530;border:1px solid #C29B61;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#C29B61;">
+                      NEW PROJECT BRIEF
+                    </div>
+                    <div style="margin-top:8px;font-family:Consolas,'Courier New',monospace;font-size:18px;font-weight:700;color:#C29B61;">
+                      ${escapeHtml(inquiry.ref)}
+                    </div>
+                    <div style="margin-top:3px;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;color:#D1CCBF;">
+                      ${escapeHtml(inquiry.submitted_at)}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Body Content -->
+          <tr>
+            <td style="padding:26px 28px;">
+              <!-- Section 2: Client & Project Summary Table -->
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#1E2521;margin:0 0 12px;">
+                Client &amp; Project Summary
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E5E0D5;border-collapse:collapse;">
+                ${summaryRows}
+              </table>
+
+              <!-- Section 3: Shortlisted Specifications & BOQ Schedule -->
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#1E2521;margin:24px 0 12px;">
+                Shortlisted Specifications &amp; BOQ Schedule (${selectedItems.length})
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E5E0D5;border-collapse:collapse;">
+                ${specRows}
+              </table>
+
+              <!-- Section 4: Estimator & Logistics Summary Callout -->
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#1E2521;margin:24px 0 10px;">
+                Estimator &amp; Logistics Summary
+              </div>
+              <div style="background:#F5F3EE;border-left:4px solid #C29B61;padding:14px 16px;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.55;color:#1E2521;white-space:pre-line;">${escapeHtml(inquiry.estimator_summary || 'No estimator summary provided.')}</div>
+
+              <!-- Section 5: Project Scope Notes -->
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#1E2521;margin:24px 0 10px;">
+                Project Scope Notes
+              </div>
+              <div style="padding:14px 16px;background:#FFFFFF;border:1px solid #E5E0D5;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.6;color:#1E2521;white-space:pre-line;">${escapeHtml(inquiry.notes || 'No additional notes provided.')}</div>
+
+              <!-- Section 6: Attached Document & Quick Action -->
+              ${attachmentBlock}
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;">
+                <tr>
+                  <td>
+                    <a href="mailto:${escapeHtml(inquiry.email)}?subject=${replySubject}" style="display:inline-block;padding:12px 20px;background:#2B3530;color:#F5F3EE;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #C29B61;">
+                      Reply Directly to Client &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:18px 28px;background:#1E2521;color:#CED1BF;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;line-height:1.5;border-top:1px solid #2B3530;">
+              Firstline Interiors &middot; 48 East, Athi River, Mombasa Road &middot; Nairobi, Mombasa, Kisumu &amp; East Africa &middot;
+              <a href="mailto:projects@firstlineinteriors.co.ke" style="color:#C29B61;text-decoration:none;">projects@firstlineinteriors.co.ke</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`;
+}
+
+export function buildBriefEmailText(inquiry, origin) {
+  const selectedItems = parseSelectedBriefItems(inquiry.selected_brief_items);
+  const attachmentUrl = inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')
+    ? `${origin}${inquiry.attachment_url}`
+    : '';
+
+  const lines = [
+    '====================================================',
+    'FIRSTLINE INTERIORS — NEW PROJECT BRIEF',
+    'DESIGN · SUPPLY · FIX',
+    '====================================================',
+    `Reference        : ${inquiry.ref}`,
+    `Submitted        : ${inquiry.submitted_at}`,
+    `Client Name      : ${inquiry.name}`,
+    ...(inquiry.organization ? [`Organization     : ${inquiry.organization}`] : []),
+    `Email            : ${inquiry.email}`,
+    `Phone / WhatsApp : ${inquiry.phone}`,
+    `Project Location : ${inquiry.location}`,
+    `Engagement/Scope : ${inquiry.scope || 'Not specified'}`,
+    ...(inquiry.sector ? [`Sector Typology  : ${inquiry.sector}`] : []),
+    ...(inquiry.timeline ? [`Target Timeline  : ${inquiry.timeline}`] : []),
+    '',
+    `--- SHORTLISTED SPECIFICATIONS & BOQ SCHEDULE (${selectedItems.length}) ---`,
+    ...(selectedItems.length
+      ? selectedItems.map((item, idx) => `${String(idx + 1).padStart(2, '0')}. ${item}`)
+      : ['No catalog items pre-selected — standalone drawing / BOQ consultation.']),
+    '',
+    '--- ESTIMATOR & LOGISTICS SUMMARY ---',
+    inquiry.estimator_summary || 'No estimator summary provided.',
+    '',
+    '--- PROJECT SCOPE NOTES ---',
+    inquiry.notes || 'No additional notes provided.',
+    '',
+    '--- ATTACHED DOCUMENT ---',
+    inquiry.attachment_name || attachmentUrl
+      ? `File: ${inquiry.attachment_name || 'Project Attachment'}${attachmentUrl ? `\nURL : ${attachmentUrl}` : ''}\n(Included as email attachment when available & archived in Firstline R2 storage)`
+      : 'None attached.',
+    '====================================================',
+    'Firstline Interiors · 48 East, Athi River, Mombasa Road · Nairobi, Mombasa, Kisumu & East Africa · projects@firstlineinteriors.co.ke'
+  ];
+
+  return lines.join('\n');
 }
 
 function arrayBufferToBase64(buffer) {
@@ -108,8 +271,10 @@ export async function sendBriefNotification(inquiry, origin, env) {
   const payload = {
     from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <onboarding@resend.dev>',
     to: ['projects@firstlineinteriors.co.ke'],
+    reply_to: inquiry.email,
     subject: `New Firstline Interiors Project Brief: ${inquiry.ref}`,
-    html: buildBriefEmailHtml(inquiry, origin)
+    html: buildBriefEmailHtml(inquiry, origin),
+    text: buildBriefEmailText(inquiry, origin)
   };
 
   if (inquiry.attachment_url && inquiry.attachment_url.startsWith('/media/')) {
