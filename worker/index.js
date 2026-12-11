@@ -45,9 +45,6 @@ const HTML_ROUTES = new Set([
   '/about/faq/',
   '/about-faq.html',
   '/about/faq.html',
-  '/services',
-  '/services/',
-  '/services.html',
   '/collections',
   '/collections/',
   '/collections.html',
@@ -135,6 +132,17 @@ export default {
       url.pathname === '/studio.html'
     ) {
       const target = new URL('/about', url.origin);
+      return Response.redirect(target.toString(), 301);
+    }
+
+    // Redirect removed /services routes -> /brief (301, preserving query string)
+    if (
+      url.pathname === '/services' ||
+      url.pathname === '/services/' ||
+      url.pathname === '/services.html'
+    ) {
+      const target = new URL('/brief', url.origin);
+      target.search = url.search;
       return Response.redirect(target.toString(), 301);
     }
 
