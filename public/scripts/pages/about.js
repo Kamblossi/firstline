@@ -16,18 +16,40 @@ function initAboutGallery() {
 }
 
 function initVrAndVideoModals() {
+  const vrModal = document.getElementById('vrModal');
+  const vrIframe = document.getElementById('vrModalIframe');
+  const ytIframe = document.getElementById('aboutModalYoutube');
+  const mp4Player = document.getElementById('aboutModalVideo');
+
+  function resetMediaModals() {
+    if (vrIframe && vrIframe.src !== 'about:blank') vrIframe.src = 'about:blank';
+    if (ytIframe) {
+      ytIframe.src = 'about:blank';
+      ytIframe.hidden = true;
+    }
+    if (mp4Player) mp4Player.pause();
+  }
+
+  document.getElementById('vrStageFullscreenBtn')?.addEventListener('click', () => {
+    const stage = document.getElementById('featuredVrStage');
+    if (stage && stage.requestFullscreen) {
+      stage.requestFullscreen().catch(() => {});
+    }
+  });
+
   document.addEventListener('click', (e) => {
     const vrBtn = e.target.closest('[data-open-vr]');
     if (vrBtn) {
-      const title = vrBtn.getAttribute('data-vr-title') || '360° VR Environment';
-      const img = vrBtn.getAttribute('data-vr-img') || '/img/about/villa-feature.webp';
+      const title = vrBtn.getAttribute('data-vr-title') || 'Executive Luxury Villa — Full-House 360° VR Walkthrough';
+      const vrUrl = vrBtn.getAttribute('data-vr-url') || 'https://yun.kujiale.com/design/3FO3ECEGYJNN/show';
       const desc = vrBtn.getAttribute('data-vr-desc') || '';
       const titleEl = document.getElementById('vrModalTitle');
-      const imgEl = document.getElementById('vrModalImg');
       const descEl = document.getElementById('vrModalDesc');
+      const extLink = document.getElementById('vrModalExternalLink');
       if (titleEl) titleEl.textContent = title;
-      if (imgEl) imgEl.src = img;
       if (descEl) descEl.textContent = desc;
+      if (extLink) extLink.href = vrUrl;
+      if (vrIframe) vrIframe.src = vrUrl;
       openModal('vrModal');
       return;
     }
@@ -35,24 +57,54 @@ function initVrAndVideoModals() {
     const vidBtn = e.target.closest('[data-open-video]');
     if (vidBtn) {
       const title = vidBtn.getAttribute('data-video-title') || 'Firstline Architectural Film';
-      const poster = vidBtn.getAttribute('data-video-poster') || '/img/about/showroom-tour.webp';
+      const poster = vidBtn.getAttribute('data-video-poster') || '/img/projects-ref/properous-showroom-tour.webp';
+      const embedUrl = vidBtn.getAttribute('data-video-embed') || '';
+      const mp4Url = vidBtn.getAttribute('data-video-src') || '/media/intro.mp4';
       const titleEl = document.getElementById('aboutVideoTitle');
-      const player = document.getElementById('aboutModalVideo');
       if (titleEl) titleEl.textContent = title;
-      if (player) {
-        player.setAttribute('poster', poster);
-        player.currentTime = 0;
-        player.play().catch(() => {});
+      if (embedUrl && ytIframe) {
+        if (mp4Player) {
+          mp4Player.pause();
+          mp4Player.hidden = true;
+        }
+        ytIframe.hidden = false;
+        ytIframe.src = embedUrl;
+      } else if (mp4Player) {
+        if (ytIframe) {
+          ytIframe.src = 'about:blank';
+          ytIframe.hidden = true;
+        }
+        mp4Player.hidden = false;
+        if (mp4Player.getAttribute('src') !== mp4Url && mp4Url) {
+          const srcEl = mp4Player.querySelector('source');
+          if (srcEl) srcEl.src = mp4Url;
+          mp4Player.load();
+        }
+        mp4Player.setAttribute('poster', poster);
+        mp4Player.currentTime = 0;
+        mp4Player.play().catch(() => {});
       }
       openModal('aboutVideoModal');
+      return;
+    }
+
+    if (e.target.classList.contains('modal-backdrop')) {
+      resetMediaModals();
     }
   });
 
-  document.getElementById('closeVrModalBtn')?.addEventListener('click', () => closeModal('vrModal'));
+  document.getElementById('closeVrModalBtn')?.addEventListener('click', () => {
+    resetMediaModals();
+    closeModal('vrModal');
+  });
   document.getElementById('closeAboutVideoBtn')?.addEventListener('click', () => {
-    const player = document.getElementById('aboutModalVideo');
-    if (player) player.pause();
+    resetMediaModals();
     closeModal('aboutVideoModal');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (vrModal?.classList.contains('open') || document.getElementById('aboutVideoModal')?.classList.contains('open'))) {
+      resetMediaModals();
+    }
   });
 
   const filterBar = document.getElementById('videoFilterBar');
