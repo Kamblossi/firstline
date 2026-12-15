@@ -217,8 +217,13 @@ export async function handleInquirySubmit(request, env, ctx) {
     );
   }
 
-  ctx.waitUntil(sendBriefNotification(lead, new URL(request.url).origin, env));
-  return jsonResponse({ ok: true, ref: lead.ref, emailQueued: Boolean(env.RESEND_API_KEY) });
+  const emailResult = await sendBriefNotification(lead, new URL(request.url).origin, env);
+  return jsonResponse({
+    ok: true,
+    ref: lead.ref,
+    emailSent: Boolean(emailResult && emailResult.ok),
+    emailError: emailResult && !emailResult.ok ? emailResult.error : ''
+  });
 }
 
 export async function handleUploadBrief(request, env) {

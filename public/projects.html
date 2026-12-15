@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects, 360° VR Tours &amp; Videos | Firstline Interiors</title>
+  <meta name="description" content="Explore Firstline Interiors signature turnkey projects, 360° VR walkthroughs, and factory &amp; architectural installation films across East Africa." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Firstline Interiors" />
+  <meta property="og:title" content="Projects, 360° VR Tours &amp; Videos | Firstline Interiors" />
+  <meta property="og:description" content="Signature architectural interiors, 360° VR tours, and factory-to-site execution films." />
+  <meta property="og:image" content="/img/architectural-design.jpg" />
+  <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <meta name="theme-color" content="#2b3530" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Light.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/pages/showroom.css" />
+</head>
+<body data-page="projects">
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Firstline Interiors Home">
+        <div class="brand-logo-frame" data-logo-slot="navbar">
+          <img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" />
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" data-i18n="nav_home">Home</a>
+        <a href="/projects" class="is-active" data-i18n="nav_projects">Projects</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span> &#9662;
+          </button>
+          <ul class="nav-submenu" role="menu">
+            <li role="none"><a role="menuitem" href="/about" data-i18n="nav_about_overview">About Firstline</a></li>
+            <li role="none"><a role="menuitem" href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a></li>
+            <li role="none"><a role="menuitem" href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a></li>
+          </ul>
+        </div>
+        <a href="/collections" data-i18n="nav_collections">Collections</a>
+        <a href="/brief" data-i18n="nav_brief">Submit Brief</a>
+        <a href="/faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="sw" aria-pressed="false">SW</button>
+          <button type="button" class="lang-btn" data-lang-switch="fr" aria-pressed="false">FR</button>
+          <button type="button" class="lang-btn" data-lang-switch="ar" aria-pressed="false">AR</button>
+        </div>
+        <a href="/brief" class="btn btn-primary btn-sm nav-cta" data-i18n="nav_cta">Submit Brief</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+        <a href="/projects" class="mobile-nav-link is-active" data-i18n="nav_projects">Projects</a>
+        <div class="mobile-nav-group">
+          <span class="mobile-nav-heading" data-i18n="nav_about">About Us</span>
+          <div class="mobile-nav-sub">
+            <a href="/about" class="mobile-nav-link" data-i18n="nav_about_overview">About Firstline</a>
+            <a href="/about/factory" class="mobile-nav-link" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+            <a href="/about/showroom" class="mobile-nav-link" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+          </div>
+        </div>
+        <a href="/collections" class="mobile-nav-link" data-i18n="nav_collections">Collections</a>
+        <a href="/brief" class="mobile-nav-link" data-i18n="nav_brief">Submit Brief</a>
+        <a href="/faq" class="mobile-nav-link" data-i18n="nav_faq">FAQ</a>
+        <div class="mobile-drawer-actions">
+          <a href="/brief" class="btn btn-primary" data-i18n="nav_cta">Submit Brief</a>
+          <button type="button" class="btn btn-secondary" id="drawerEmailBtn">Email Desk</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="about-hero-bg">
+        <img src="/img/architectural-design.jpg" alt="Firstline Interiors architectural interior project" loading="eager" />
+      </div>
+      <div class="container">
+        <div class="about-hero-eyebrow">Delivered Spaces · 360° VR · Film Archive</div>
+        <h1 class="about-hero-title">Delivered spaces, immersive VR &amp; factory films.</h1>
+        <p class="about-hero-sub">
+          Explore completed commercial, hospitality, and residential fit-outs across East Africa alongside interactive 360° VR walkthroughs and behind-the-scenes fabrication films.
+        </p>
+        <div class="about-hero-cta">
+          <a href="/projects/vr" class="btn btn-primary">Explore 360° VR Tours &rarr;</a>
+          <a href="/projects/videos" class="btn btn-secondary">Watch Factory &amp; Site Videos</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="about-subnav" aria-label="Projects sections">
+      <div class="about-subnav-inner">
+        <a href="/projects" class="is-active">All Projects</a>
+        <a href="/projects/vr">360° VR Tours</a>
+        <a href="/projects/videos">Videos &amp; Films</a>
+        <a href="/collections">10 Collections</a>
+      </div>
+    </nav>
+
+    <section class="about-section" id="signature-projects">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Turnkey Portfolio</span>
+            <h2 class="section-title">Signature East Africa Fit-Outs</h2>
+          </div>
+          <p class="section-lead">Single-contract architectural design, direct-factory procurement, and site installation.</p>
+        </div>
+        <div class="about-grid-3">
+          <article class="about-card">
+            <span class="about-card-num">01</span>
+            <h3>Executive Hospitality &amp; Lounges</h3>
+            <p>Custom acoustic timber ceilings, architectural lighting, and bespoke stone reception joinery delivered for flagship Nairobi hospitality venues.</p>
+            <a href="/brief?scope=Hospitality+Fit-Out" class="btn btn-secondary btn-sm">Request Hospitality Brief</a>
+          </article>
+          <article class="about-card">
+            <span class="about-card-num">02</span>
+            <h3>Corporate Headquarters &amp; Offices</h3>
+            <p>Demountable glass partitioning, raised access flooring, modular workstations, and executive boardrooms engineered for acoustic clarity.</p>
+            <a href="/brief?scope=Corporate+Office" class="btn btn-secondary btn-sm">Request Office Brief</a>
+          </article>
+          <article class="about-card">
+            <span class="about-card-num">03</span>
+            <h3>Luxury Residential &amp; Villas</h3>
+            <p>Factory-direct kitchens, wardrobes, sanitaryware, and porcelain slabs installed across Karen, Runda, Nyali, and Kilimani.</p>
+            <a href="/brief?scope=Residential+Turnkey" class="btn btn-secondary btn-sm">Request Residential Brief</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section about-section--muted" id="vr">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Interactive Spatial Preview</span>
+            <h2 class="section-title">360° VR Walkthroughs</h2>
+          </div>
+          <a href="/projects/vr" class="btn btn-primary">Open Full VR Tours &rarr;</a>
+        </div>
+        <p class="section-lead">Step inside our 48 East Athi River showroom bays and completed architectural interiors in interactive 360°.</p>
+      </div>
+    </section>
+
+    <section class="about-video-band" id="videos">
+      <video autoplay muted loop playsinline preload="metadata" poster="/img/architectural-design.jpg">
+        <source src="/media/intro.mp4" type="video/mp4" />
+      </video>
+      <div class="about-video-scrim"></div>
+      <div class="about-video-lockup">
+        <span class="section-eyebrow" style="color:var(--accent-gold);">Factory &amp; Site Films</span>
+        <h2 class="about-video-title">From Foshan &amp; Guangzhou Production Lines to Kenyan Site Handover</h2>
+        <p style="color:#E5E0D5;margin:12px auto 24px;max-width:60ch;">Watch how our CNC joinery, stone fabrication, and site installation teams deliver verified BOQ specifications on schedule.</p>
+        <a href="/projects/videos" class="btn btn-primary">Watch All Videos &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" />
+        </div>
+        <p class="footer-tagline">Design · Supply · Fix. Direct-factory architectural interiors across East Africa.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/collections">Collections</a></li>
+          <li><a href="/brief">Submit Brief</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Projects &amp; Media</h4>
+        <ul>
+          <li><a href="/projects">All Projects</a></li>
+          <li><a href="/projects/vr">360° VR Tours</a></li>
+          <li><a href="/projects/videos">Videos &amp; Films</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:projects@firstlineinteriors.co.ke">projects@firstlineinteriors.co.ke</a></li>
+          <li>48 East, Athi River, Mombasa Road</li>
+          <li>Nairobi, Kenya</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Firstline Interiors (FirstLine Limited). All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="floating-dock" aria-label="Quick contact actions">
+    <a class="floating-wa" href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <span>WhatsApp</span>
+    </a>
+    <a class="floating-email" href="mailto:projects@firstlineinteriors.co.ke?subject=Firstline%20Interiors%20Project%20Inquiry" aria-label="Email Firstline Desk">
+      <span>Email Desk</span>
+    </a>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>
