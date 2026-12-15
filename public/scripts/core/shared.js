@@ -65,9 +65,22 @@ export function esc(str) {
 
 let toastTimer = null;
 export function showToast(msg) {
-  const toast = document.getElementById('toast');
-  const msgEl = document.getElementById('toastMsg');
-  if (!toast || !msgEl) return;
+  let toast = document.getElementById('toast');
+  if (!toast && document.body) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+  }
+  if (!toast) return;
+  let msgEl = document.getElementById('toastMsg');
+  if (!msgEl) {
+    msgEl = document.createElement('span');
+    msgEl.id = 'toastMsg';
+    toast.appendChild(msgEl);
+  }
   msgEl.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);

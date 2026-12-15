@@ -10,6 +10,7 @@ import {
   initElementisMotion,
   mountBrandLogos,
   openModal,
+  showToast,
   state
 } from './core/shared.js';
 
@@ -270,8 +271,23 @@ function ensureFloatingEmailDesk() {
   if (!link.dataset.emailBound) {
     link.dataset.emailBound = '1';
     link.addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(CONFIG.email).catch(() => {});
+      const copyFallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = CONFIG.email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CONFIG.email).catch(copyFallback);
+      } else {
+        copyFallback();
       }
       showToast('Opening email app for ' + CONFIG.email + ' (copied)');
     });
