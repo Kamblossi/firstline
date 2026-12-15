@@ -10,6 +10,7 @@ import {
 } from './routes/erp-legacy.js';
 import { serveMedia } from './routes/media.js';
 import {
+  handleI18nTranslate,
   handleInquirySubmit,
   handlePublicCatalog,
   handleUploadBrief
@@ -134,6 +135,10 @@ export default {
 
     if (url.pathname === '/api/upload-brief') {
       return handleUploadBrief(request, env);
+    }
+
+    if (url.pathname === '/api/i18n/translate') {
+      return handleI18nTranslate(request, env);
     }
 
     // Media streaming (static /media/intro.mp4 via ASSETS + /media/catalog/* & /media/briefs/* via R2)

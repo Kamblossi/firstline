@@ -25,6 +25,12 @@
       "/services.html",
       "/brief",
       "/brief.html",
+      "/about",
+      "/about/*",
+      "/projects",
+      "/projects/*",
+      "/faq",
+      "/faq.html",
       "/about/vr",
       "/about/videos",
       "/about-vr.html",
@@ -58,5 +64,8 @@
       "name": "EMAIL",
       "remote": true
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI"
+  }
 }

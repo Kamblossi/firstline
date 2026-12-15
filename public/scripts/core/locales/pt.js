@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "Estrutura Comercial & Pagamentos por Marcos",
   "corp.terms.title": "Faturamento institucional claro alinhado a marcos verificados de entrega.",
   "nav_home": "Início",
+  "nav_projects": "Projetos",
   "nav_about": "Sobre Nós",
   "nav_about_overview": "Sobre a Firstline",
   "nav_about_factory": "Fábrica & Manufatura",

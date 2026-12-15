@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "الهيكل التجاري وجدول الدفعات المرحلية",
   "corp.terms.title": "فوترة مؤسسية واضحة مرتبطة بنقاط تحقق معتمدة للتسليم.",
   "nav_home": "الرئيسية",
+  "nav_projects": "المشاريع",
   "nav_about": "من نحن",
   "nav_about_overview": "عن فيرست لاين",
   "nav_about_factory": "المصنع والتصنيع",
