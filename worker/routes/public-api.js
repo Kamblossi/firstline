@@ -232,6 +232,58 @@ export async function handleUploadBrief(request, env) {
   return uploadBriefAttachment(request, env, 'briefs');
 }
 
+export async function handleEmailBrief(request, env) {
+  if (request.method !== 'POST') return methodNotAllowed('POST');
+
+  let rawData;
+  try {
+    rawData = await parseSubmission(request);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, emailSent: false, emailError: error.message }, error.status);
+    }
+    return jsonResponse({ ok: false, emailSent: false, emailError: 'Invalid request payload.' }, 400);
+  }
+
+  const normalizedInput = {
+    ref: typeof rawData.ref === 'string' && rawData.ref.trim() ? rawData.ref.trim() : `FL-QUICK-${Date.now()}`,
+    name: typeof rawData.name === 'string' && rawData.name.trim() ? rawData.name.trim() : 'Website Visitor (Quick Schedule)',
+    organization: typeof rawData.organization === 'string' ? rawData.organization.trim() : '',
+    phone: typeof rawData.phone === 'string' && rawData.phone.trim() ? rawData.phone.trim() : 'Not provided',
+    email: typeof rawData.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawData.email.trim())
+      ? rawData.email.trim()
+      : 'noreply@firstlineinteriors.co.ke',
+    location: typeof rawData.location === 'string' && rawData.location.trim() ? rawData.location.trim() : 'Not specified',
+    scope: typeof rawData.scope === 'string' ? rawData.scope.trim() : 'Quick Schedule / Email Brief',
+    sector: typeof rawData.sector === 'string' ? rawData.sector.trim() : '',
+    timeline: typeof rawData.timeline === 'string' ? rawData.timeline.trim() : '',
+    selected_brief_items: typeof rawData.selected_brief_items === 'string' ? rawData.selected_brief_items.trim() : '',
+    estimator_summary: typeof rawData.estimator_summary === 'string' ? rawData.estimator_summary.trim() : '',
+    notes: typeof rawData.notes === 'string' ? rawData.notes.trim() : '',
+    attachment_name: typeof rawData.attachment_name === 'string' ? rawData.attachment_name.trim() : '',
+    attachment_url: typeof rawData.attachment_url === 'string' ? rawData.attachment_url.trim() : ''
+  };
+
+  let lead;
+  try {
+    lead = normalizeLead(normalizedInput);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, emailSent: false, emailError: error.message }, error.status);
+    }
+    return jsonResponse({ ok: false, emailSent: false, emailError: 'Invalid brief fields.' }, 400);
+  }
+
+  const emailResult = await sendBriefNotification(lead, new URL(request.url).origin, env);
+  const ok = Boolean(emailResult && emailResult.ok);
+  return jsonResponse({
+    ok,
+    ref: lead.ref,
+    emailSent: ok,
+    emailError: !ok && emailResult ? (emailResult.error || 'Delivery error') : ''
+  });
+}
+
 function hashTextKey(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
