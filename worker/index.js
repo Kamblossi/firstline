@@ -19,6 +19,13 @@ import { jsonResponse, methodNotAllowed } from './services/r2.js';
 const HTML_ROUTES = new Set([
   '/',
   '/index.html',
+  '/projects',
+  '/projects/',
+  '/projects.html',
+  '/projects/vr',
+  '/projects/vr/',
+  '/projects/videos',
+  '/projects/videos/',
   '/about',
   '/about/',
   '/about.html',
@@ -59,6 +66,15 @@ const HTML_ROUTES = new Set([
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // 301 redirects for moved VR & Videos subpages
+    const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+    if (cleanPath === '/about/vr') {
+      return Response.redirect(`${url.origin}/projects/vr${url.search}`, 301);
+    }
+    if (cleanPath === '/about/videos') {
+      return Response.redirect(`${url.origin}/projects/videos${url.search}`, 301);
+    }
 
     // Preserved internal ERP / Portal routes (for future erp.firstlineinteriors.co.ke)
     if (

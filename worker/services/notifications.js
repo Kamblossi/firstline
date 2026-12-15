@@ -263,15 +263,15 @@ export async function writeLeadToKv(kv, id, lead) {
 }
 
 export async function sendBriefNotification(inquiry, origin, env) {
-  if (!env.RESEND_API_KEY) {
-    console.warn('Inquiry email skipped because RESEND_API_KEY is not configured.');
-    return;
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
+    console.warn('Inquiry email skipped because Cloudflare EMAIL binding is not configured.');
+    return { ok: false, error: 'Cloudflare EMAIL binding is not configured.' };
   }
 
-  const payload = {
-    from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <onboarding@resend.dev>',
-    to: ['projects@firstlineinteriors.co.ke'],
-    reply_to: inquiry.email,
+  const message = {
+    to: 'projects@firstlineinteriors.co.ke',
+    from: env.BRIEF_FROM_EMAIL || 'Firstline Interiors <noreply@firstlineinteriors.co.ke>',
+    replyTo: inquiry.email,
     subject: `New Firstline Interiors Project Brief: ${inquiry.ref}`,
     html: buildBriefEmailHtml(inquiry, origin),
     text: buildBriefEmailText(inquiry, origin)
@@ -290,10 +290,10 @@ export async function sendBriefNotification(inquiry, origin, env) {
           if (object.size > MAX_MEDIA_BYTES) {
             console.error('Inquiry attachment exceeds the email attachment size limit.');
           } else {
-            payload.attachments = [{
+            message.attachments = [{
               filename: inquiry.attachment_name || match[1].split('/').pop(),
               content: arrayBufferToBase64(await object.arrayBuffer()),
-              content_type: object.httpMetadata && object.httpMetadata.contentType
+              type: object.httpMetadata && object.httpMetadata.contentType
                 ? object.httpMetadata.contentType
                 : 'application/octet-stream'
             }];
@@ -308,19 +308,10 @@ export async function sendBriefNotification(inquiry, origin, env) {
   }
 
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    if (!response.ok) {
-      const details = (await response.text()).slice(0, 1000);
-      console.error('Resend rejected the inquiry email.', response.status, details);
-    }
-  } catch (error) {
-    console.error('Unable to send inquiry email through Resend.', error);
+    const res = await env.EMAIL.send(message);
+    return { ok: true, id: (res && res.messageId) || '' };
+  } catch (err) {
+    console.error('Unable to send inquiry email through Cloudflare Email Service.', err);
+    return { ok: false, error: (err && err.message) || 'Failed to send via Cloudflare Email Service.' };
   }
 }

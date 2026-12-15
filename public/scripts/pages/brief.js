@@ -389,6 +389,7 @@ export function initBriefPage() {
         });
       } catch (err) {
         if (submitBtn) submitBtn.disabled = false;
+        showToast('Failed to send brief: ' + (err.message || 'Network error'));
         if (errBox) {
           errBox.textContent = err.message || 'Could not submit inquiry. Please try again.';
           errBox.style.display = 'block';
@@ -404,11 +405,11 @@ export function initBriefPage() {
       if (rc) rc.style.display = 'block';
       if (rPre) rPre.textContent = latestBriefText;
       if (rRef) rRef.textContent = ref;
-      showToast(
-        inquiryRes && inquiryRes.emailQueued
-          ? 'Project Brief emailed & saved (' + ref + ')'
-          : 'Project Brief saved (' + ref + ')'
-      );
+      if (inquiryRes && inquiryRes.emailSent) {
+        showToast('Project Brief emailed & saved (' + ref + ')');
+      } else {
+        showToast('Brief saved (' + ref + '), but email failed: ' + ((inquiryRes && inquiryRes.emailError) || 'Delivery error'));
+      }
     });
   }
 

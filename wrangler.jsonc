@@ -46,5 +46,11 @@
       "binding": "MEDIA",
       "bucket_name": "firstline-media"
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
+    }
   ]
 }
