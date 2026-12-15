@@ -22,6 +22,12 @@ const HTML_ROUTES = new Set([
   '/projects',
   '/projects/',
   '/projects.html',
+  '/projects/portfolio',
+  '/projects/portfolio/',
+  '/projects-portfolio.html',
+  '/projects/renders',
+  '/projects/renders/',
+  '/projects-renders.html',
   '/projects/vr',
   '/projects/vr/',
   '/projects/videos',
@@ -61,8 +67,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // 301 redirects for moved VR & Videos subpages
+    // 301 redirects for moved VR & Videos subpages and removed /projects/all
     const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+    if (cleanPath === '/projects/all') {
+      return Response.redirect(`${url.origin}/projects${url.search}`, 301);
+    }
     if (cleanPath === '/about/vr' || cleanPath === '/about-vr.html' || cleanPath === '/about-vr') {
       return Response.redirect(`${url.origin}/projects/vr${url.search}`, 301);
     }
