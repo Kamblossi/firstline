@@ -295,7 +295,8 @@ export async function sendBriefNotification(inquiry, origin, env) {
               content: arrayBufferToBase64(await object.arrayBuffer()),
               type: object.httpMetadata && object.httpMetadata.contentType
                 ? object.httpMetadata.contentType
-                : 'application/octet-stream'
+                : 'application/octet-stream',
+              disposition: 'attachment'
             }];
           }
         } else {
