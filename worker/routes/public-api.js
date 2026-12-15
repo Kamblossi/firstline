@@ -246,7 +246,8 @@ export async function handleI18nTranslate(request, env) {
 
   let body;
   try {
-    body = await parseJsonBody(request);
+    const raw = await readBody(request);
+    body = JSON.parse(new TextDecoder().decode(raw));
   } catch (error) {
     if (error instanceof HttpError) {
       return jsonResponse({ ok: false, error: error.message }, error.status);
