@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "Struttura Commerciale & Pagamenti a Stati Avanzamento",
   "corp.terms.title": "Fatturazione istituzionale chiara legata a verifiche di consegna certificate.",
   "nav_home": "Home",
+  "nav_projects": "Progetti",
   "nav_about": "Chi Siamo",
   "nav_about_overview": "Chi è Firstline",
   "nav_about_factory": "Fabbrica & Produzione",

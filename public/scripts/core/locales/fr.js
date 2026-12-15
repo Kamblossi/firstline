@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "Structure Commerciale & Paiements par Jalons",
   "corp.terms.title": "Facturation institutionnelle claire alignée sur des points de contrôle vérifiés.",
   "nav_home": "Accueil",
+  "nav_projects": "Projets",
   "nav_about": "À Propos",
   "nav_about_overview": "À Propos de Firstline",
   "nav_about_factory": "Usine & Fabrication",

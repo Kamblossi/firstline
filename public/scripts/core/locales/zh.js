@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "商务条款与里程碑付款结构",
   "corp.terms.title": "与核验交付节点严格挂钩的清晰机构结算体系。",
   "nav_home": "首页",
+  "nav_projects": "项目案例",
   "nav_about": "关于我们",
   "nav_about_overview": "关于 Firstline",
   "nav_about_factory": "工厂与制造",

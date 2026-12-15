@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "Estructura Comercial y Pagos por Hitos",
   "corp.terms.title": "Facturación institucional clara vinculada a puntos de control verificados.",
   "nav_home": "Inicio",
+  "nav_projects": "Proyectos",
   "nav_about": "Nosotros",
   "nav_about_overview": "Sobre Firstline",
   "nav_about_factory": "Fábrica y Manufactura",

@@ -1,3 +1,4 @@
+import { SUPPORTED_LANGS } from '../config/locales.js';
 import { getActiveCatalogSkus, insertInquiry } from '../services/d1.js';
 import { sendBriefNotification, writeLeadToKv } from '../services/notifications.js';
 import { jsonResponse, methodNotAllowed, uploadBriefAttachment } from '../services/r2.js';
@@ -229,4 +230,95 @@ export async function handleInquirySubmit(request, env, ctx) {
 export async function handleUploadBrief(request, env) {
   if (request.method !== 'POST') return methodNotAllowed('POST');
   return uploadBriefAttachment(request, env, 'briefs');
+}
+
+function hashTextKey(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+export async function handleI18nTranslate(request, env) {
+  if (request.method !== 'POST') return methodNotAllowed('POST');
+
+  let body;
+  try {
+    body = await parseJsonBody(request);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return jsonResponse({ ok: false, error: error.message }, error.status);
+    }
+    return jsonResponse({ ok: false, error: 'Invalid JSON request.' }, 400);
+  }
+
+  const targetLang = String(body.targetLang || '').trim().toLowerCase();
+  if (!SUPPORTED_LANGS.has(targetLang) || targetLang === 'en') {
+    return jsonResponse({ ok: false, error: 'Unsupported targetLang.' }, 400);
+  }
+
+  if (!Array.isArray(body.texts)) {
+    return jsonResponse({ ok: false, error: 'texts must be an array.' }, 400);
+  }
+
+  const uniqueTexts = [];
+  const seen = new Set();
+  for (const item of body.texts) {
+    if (typeof item !== 'string') continue;
+    const trimmed = item.trim();
+    if (!trimmed || trimmed.length > 600 || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    uniqueTexts.push(trimmed);
+    if (uniqueTexts.length >= 60) break;
+  }
+
+  const translations = {};
+  const uncached = [];
+
+  await Promise.all(uniqueTexts.map(async (text) => {
+    const kvKey = `i18n:${targetLang}:${hashTextKey(text)}`;
+    if (env.FIRSTLINE_LEADS) {
+      try {
+        const cached = await env.FIRSTLINE_LEADS.get(kvKey);
+        if (cached) {
+          translations[text] = cached;
+          return;
+        }
+      } catch {}
+    }
+    uncached.push({ text, kvKey });
+  }));
+
+  if (uncached.length > 0 && env.AI && typeof env.AI.run === 'function') {
+    const BATCH = 10;
+    for (let i = 0; i < uncached.length; i += BATCH) {
+      const slice = uncached.slice(i, i + BATCH);
+      await Promise.all(slice.map(async ({ text, kvKey }) => {
+        try {
+          const out = await env.AI.run('@cf/meta/m2m100-1.2b', {
+            text,
+            source_lang: 'en',
+            target_lang: targetLang
+          });
+          const translated = out && typeof out.translated_text === 'string'
+            ? out.translated_text.trim()
+            : '';
+          if (translated) {
+            translations[text] = translated;
+            if (env.FIRSTLINE_LEADS) {
+              await env.FIRSTLINE_LEADS.put(kvKey, translated, {
+                expirationTtl: 60 * 60 * 24 * 90
+              }).catch(() => {});
+            }
+          }
+        } catch (err) {
+          console.error('Workers AI translation error:', err);
+        }
+      }));
+    }
+  }
+
+  return jsonResponse({ ok: true, translations });
 }

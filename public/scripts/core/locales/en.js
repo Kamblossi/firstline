@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "Commercial & Milestone Payment Structure",
   "corp.terms.title": "Clear institutional billing aligned to verified delivery checkpoints.",
   "nav_home": "Home",
+  "nav_projects": "Projects",
   "nav_about": "About Us",
   "nav_about_overview": "About Firstline",
   "nav_about_factory": "Factory & Manufacturing",

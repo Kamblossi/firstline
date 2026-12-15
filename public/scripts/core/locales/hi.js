@@ -350,6 +350,7 @@ export default {
   "corp.terms.kicker": "व्यावसायिक और माइलस्टोन भुगतान संरचना",
   "corp.terms.title": "सत्यापित डिलीवरी चेकपॉइंट्स से जुड़ी स्पष्ट संस्थागत बिलिंग।",
   "nav_home": "होम",
+  "nav_projects": "परियोजनाएं",
   "nav_about": "हमारे बारे में",
   "nav_about_overview": "Firstline के बारे में",
   "nav_about_factory": "फ़ैक्टरी और विनिर्माण",
