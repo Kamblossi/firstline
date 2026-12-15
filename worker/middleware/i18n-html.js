@@ -9,6 +9,8 @@ export async function serveLocalizedHtml(request, env, url) {
   const ROUTE_ALIAS = {
     '/catalog': '/collections',
     '/catalog.html': '/collections',
+    '/projects/portfolio': '/projects-portfolio',
+    '/projects/renders': '/projects-renders',
     '/about/factory': '/about-factory',
     '/about/showroom': '/about-showroom',
     '/projects/vr': '/about-vr',
