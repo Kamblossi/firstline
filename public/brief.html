@@ -272,8 +272,10 @@
                 <strong id="receiptRef">FL-000000</strong>
               </div>
             </div>
+            <div id="receiptEmailStatus" style="margin:14px 0 0; padding:12px 14px; font-size:0.84rem; border:1px solid var(--border); background:var(--sand); display:none;"></div>
             <pre class="receipt-pre" id="receiptPre"></pre>
             <div class="brf-receipt-actions">
+              <button type="button" class="btn btn-brass btn-sm" id="receiptEmailBtn">Send via Email</button>
               <button type="button" class="btn btn-primary btn-sm" id="receiptWaBtn" data-i18n="brf.receipt.waBtn">Open Summary in WhatsApp</button>
               <button type="button" class="btn btn-outline btn-sm" id="receiptCopyBtn" data-i18n="brf.receipt.copyBtn">Copy Summary</button>
               <button type="button" class="btn btn-outline btn-sm" id="receiptDownloadBtn" data-i18n="brf.receipt.downloadBtn">Download .txt</button>
@@ -303,6 +305,9 @@
                 <a href="tel:+254725366284">+254 725 366 284</a>
                 <a href="mailto:projects@firstlineinteriors.co.ke">projects@firstlineinteriors.co.ke</a>
               </div>
+              <button type="button" class="btn btn-brass btn-sm" id="deskEmailBtn" style="width:100%; margin-bottom:8px;">
+                Send Current Schedule via Email
+              </button>
               <button type="button" class="btn btn-outline btn-sm" id="deskWaBtn" style="width:100%;" data-i18n="brf.desk.waBtn">
                 Send Current Schedule via WhatsApp
               </button>
