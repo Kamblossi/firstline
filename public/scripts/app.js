@@ -251,6 +251,30 @@ function initFooterReveal() {
 }
 
 function ensureFloatingEmailDesk() {
+  let dock = document.querySelector('.floating-dock');
+  if (!dock && document.body) {
+    dock = document.createElement('div');
+    dock.className = 'floating-dock';
+    dock.setAttribute('aria-label', 'Quick contact actions');
+    document.body.appendChild(dock);
+  }
+
+  let waLink = document.querySelector('.floating-whatsapp');
+  if (!waLink && dock) {
+    waLink = document.createElement('a');
+    waLink.href = 'https://wa.me/' + CONFIG.primaryWhatsApp;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.className = 'floating-whatsapp';
+    waLink.setAttribute('aria-label', 'Chat with Firstline Interiors on WhatsApp');
+    waLink.innerHTML =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">' +
+        '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.24.59.82 2.04.89 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.75-.16 1.43z"/>' +
+      '</svg>' +
+      '<span>WhatsApp</span>';
+    dock.appendChild(waLink);
+  }
+
   const mailtoUrl =
     'mailto:' + CONFIG.email +
     '?subject=' + encodeURIComponent('Turnkey Design, Supply & Fix Consultation') +
@@ -266,7 +290,9 @@ function ensureFloatingEmailDesk() {
         '<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>' +
       '</svg>' +
       '<span>Email Desk</span>';
-    document.body.appendChild(link);
+    (dock || document.body).appendChild(link);
+  } else if (dock && link.parentElement !== dock) {
+    dock.appendChild(link);
   }
   if (!link.dataset.emailBound) {
     link.dataset.emailBound = '1';

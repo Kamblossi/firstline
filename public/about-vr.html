@@ -18,7 +18,7 @@
       <a href="/" class="brand" aria-label="Firstline Interiors Home"><div class="brand-logo-frame" data-logo-slot="navbar"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" /></div></a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/projects" data-i18n="nav_projects">Projects</a>
+        <a href="/projects" class="is-active" data-i18n="nav_projects">Projects</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span> &#9662;
@@ -109,61 +109,99 @@
 
     <section class="about-band">
       <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:24px;">
+          <div>
+            <span class="ed-kicker">Live Interactive 360&deg; VR Tour</span>
+            <h2 class="ed-display-h2">Executive Luxury Villa &mdash; Full-House 360&deg; VR Walkthrough</h2>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="vrStageFullscreenBtn">Fullscreen VR</button>
+            <a href="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open in New Tab &nearr;</a>
+            <a href="/brief?scope=turnkey" class="btn btn-primary btn-sm" data-toggle-brief="Request Custom 3D &amp; 360° VR Walkthrough [VR-360]">Request Custom 3D &amp; 360&deg; VR Walkthrough &rarr;</a>
+          </div>
+        </div>
+
+        <div id="featuredVrStage" style="position:relative; width:100%; aspect-ratio:16/9; min-height:360px; max-height:72vh; background:#1E2521; border:1px solid var(--border); margin-bottom:52px; overflow:hidden;">
+          <iframe
+            src="https://yun.kujiale.com/design/3FO3ECEGYJNN/show"
+            title="Executive Luxury Villa — Full-House 360° VR Walkthrough"
+            allow="fullscreen; vr; xr-spatial-tracking; gyroscope; accelerometer"
+            allowfullscreen
+            loading="eager"
+            style="width:100%; height:100%; border:0; display:block;"
+          ></iframe>
+        </div>
+
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:32px;">
           <div>
-            <span class="ed-kicker">Six Turnkey Environments</span>
+            <span class="ed-kicker">Eight Turnkey Environments</span>
             <h2 class="ed-display-h2">Preview complete specified rooms before manufacturing sign-off.</h2>
           </div>
-          <a href="/brief?scope=turnkey" class="btn btn-primary" data-toggle-brief="Request Custom 3D &amp; 360° VR Walkthrough [VR-360]">Request Custom 3D &amp; 360&deg; VR Walkthrough &rarr;</a>
         </div>
 
         <div class="about-grid-3">
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/about/villa-feature.webp" alt="Contemporary Cantilevered Villa" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/villa-feature.webp" alt="Executive Luxury Villa — Full-House 360° VR Walkthrough" loading="lazy" /></div>
             <div class="about-media-card-body">
-              <h3>Contemporary Cantilevered Villa</h3>
-              <p>Bookmatched marble salons, acoustic fluted walnut WPC walls, and concealed 3000K architectural lighting.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Contemporary Cantilevered Villa" data-vr-img="/img/about/villa-feature.webp" data-vr-desc="360° spatial walkthrough featuring bookmatched Calacatta slabs, fluted WPC wall cladding, and custom pivot entry doors.">Launch VR Preview &rarr;</button>
+              <h3>Executive Luxury Villa &mdash; Full-House 360&deg; VR Walkthrough</h3>
+              <p>Bookmatched marble salons, acoustic fluted walnut WPC walls, oak cabinetry, and concealed 3000K lighting.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Executive Luxury Villa — Full-House 360° VR Walkthrough" data-vr-desc="360° spatial walkthrough featuring bookmatched Calacatta slabs, fluted WPC wall cladding, and custom pivot entry doors.">Launch VR Preview &rarr;</button>
             </div>
           </article>
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/about/apartments.webp" alt="Double-Height Calacatta Penthouse" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/apartments.webp" alt="Double-Height Calacatta Penthouse" loading="lazy" /></div>
             <div class="about-media-card-body">
               <h3>Double-Height Calacatta Penthouse</h3>
               <p>Handleless UV lacquer kitchens, bronze-glass LED walk-in closets, and panoramic bi-fold glazing.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Double-Height Calacatta Penthouse" data-vr-img="/img/about/apartments.webp" data-vr-desc="Full-floor penthouse walkthrough with sintered stone waterfall island and bespoke bedroom millwork.">Launch VR Preview &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Double-Height Calacatta Penthouse" data-vr-desc="Full-floor penthouse walkthrough with sintered stone waterfall island and bespoke bedroom millwork.">Launch VR Preview &rarr;</button>
             </div>
           </article>
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/about/hotels.webp" alt="Five-Star Boutique Hotel Suite" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/hotels.webp" alt="Five-Star Boutique Hotel Suite" loading="lazy" /></div>
             <div class="about-media-card-body">
               <h3>Five-Star Boutique Hotel Suite</h3>
               <p>Coordinated FF&amp;E/OS&amp;E guestroom suites, acoustic corridor doors, and RFID smart locks.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Five-Star Boutique Hotel Suite" data-vr-img="/img/about/hotels.webp" data-vr-desc="Hospitality suite walkthrough with acoustic wall treatments, 300–600TC linens, and custom brassware.">Launch VR Preview &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Five-Star Boutique Hotel Suite" data-vr-desc="Hospitality suite walkthrough with acoustic wall treatments, 300–600TC linens, and custom brassware.">Launch VR Preview &rarr;</button>
             </div>
           </article>
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/divisions/healthcare-surfaces.jpg" alt="Turnkey Private Hospital Wing &amp; ICU" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/resorts.webp" alt="Coastal Resort &amp; Spa Sanctuary" loading="lazy" /></div>
             <div class="about-media-card-body">
-              <h3>Turnkey Private Hospital Wing &amp; ICU</h3>
-              <p>Antimicrobial B1/E0 wall cladding, hermetic doors, IR sensor taps, and 5-function electric ICU beds.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Turnkey Private Hospital Wing &amp; ICU" data-vr-img="/img/divisions/healthcare-surfaces.jpg" data-vr-desc="Clinical healing environment walkthrough with solid-surface nurse stations and touchless sanitary fixtures.">Launch VR Preview &rarr;</button>
+              <h3>Coastal Resort &amp; Spa Sanctuary</h3>
+              <p>Vein-cut bookmatched travertine, smart LED anti-fog mirrors, and concealed PVD mixers.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Coastal Resort &amp; Spa Sanctuary" data-vr-desc="Resort spa sanctuary walkthrough featuring steam &amp; cedar sauna enclosures and stone soaking tubs.">Launch VR Preview &rarr;</button>
             </div>
           </article>
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/about/offices.webp" alt="Executive Corporate Boardroom" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/offices.webp" alt="Executive Corporate Boardroom" loading="lazy" /></div>
             <div class="about-media-card-body">
               <h3>Executive Corporate Boardroom</h3>
               <p>Dark basalt slab flooring, vertical fluted acoustic panels, and monumental smoked-oak doors.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Executive Corporate Boardroom" data-vr-img="/img/about/offices.webp" data-vr-desc="Corporate headquarters walkthrough with double-glazed acoustic partitions and integrated boardroom millwork.">Launch VR Preview &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Executive Corporate Boardroom" data-vr-desc="Corporate headquarters walkthrough with double-glazed acoustic partitions and integrated boardroom millwork.">Launch VR Preview &rarr;</button>
             </div>
           </article>
           <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/about/resorts.webp" alt="Travertino &amp; Brass Spa Sanctuary" loading="lazy" /></div>
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/single-house.webp" alt="Single House Turnkey Residence" loading="lazy" /></div>
             <div class="about-media-card-body">
-              <h3>Travertino &amp; Brass Spa Sanctuary</h3>
-              <p>Vein-cut bookmatched travertine, smart LED anti-fog mirrors, and concealed PVD mixers.</p>
-              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-title="Travertino &amp; Brass Spa Sanctuary" data-vr-img="/img/about/resorts.webp" data-vr-desc="Resort spa sanctuary walkthrough featuring steam &amp; cedar sauna enclosures and stone soaking tubs.">Launch VR Preview &rarr;</button>
+              <h3>Single House Turnkey Residence</h3>
+              <p>Coordinated living, dining, and bedroom millwork packages delivered from factory to site.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Single House Turnkey Residence" data-vr-desc="Private residence 360° walkthrough covering custom cabinetry, lighting, and flooring.">Launch VR Preview &rarr;</button>
+            </div>
+          </article>
+          <article class="about-media-card">
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/kitchen-wardrobe.webp" alt="Bespoke Kitchen &amp; Wardrobe Bay" loading="lazy" /></div>
+            <div class="about-media-card-body">
+              <h3>Bespoke Kitchen &amp; Wardrobe Bay</h3>
+              <p>Full-height pantry towers, soft-close Blum hardware, and recessed LED wardrobe glazing.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Bespoke Kitchen &amp; Wardrobe Bay" data-vr-desc="Interactive 360° kitchen and dressing room specification preview.">Launch VR Preview &rarr;</button>
+            </div>
+          </article>
+          <article class="about-media-card">
+            <div class="about-media-card-img img-box"><img src="/img/projects-ref/marble-granite.webp" alt="Marble &amp; Sintered Stone Gallery" loading="lazy" /></div>
+            <div class="about-media-card-body">
+              <h3>Marble &amp; Sintered Stone Gallery</h3>
+              <p>Bookmatched natural marble slabs, island waterfalls, and large-format porcelain wall cladding.</p>
+              <button type="button" class="btn btn-outline btn-sm" data-open-vr data-vr-url="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" data-vr-title="Marble &amp; Sintered Stone Gallery" data-vr-desc="360° stone and slab gallery walkthrough for lobbies, kitchens, and feature walls.">Launch VR Preview &rarr;</button>
             </div>
           </article>
         </div>
@@ -172,14 +210,26 @@
   </main>
 
   <div class="modal-backdrop" id="vrModal" role="dialog" aria-modal="true" aria-labelledby="vrModalTitle">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:1040px;">
       <button type="button" class="modal-close" id="closeVrModalBtn" data-close-modal="vrModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" style="padding:0;"><div class="img-box" style="width:100%; height:100%; min-height:320px;"><img id="vrModalImg" src="" alt="" /></div></div>
+      <div class="modal-preview" style="padding:0; background:#1E2521; min-height:420px;">
+        <iframe
+          id="vrModalIframe"
+          src="about:blank"
+          title="360° VR Architectural Walkthrough"
+          allow="fullscreen; vr; xr-spatial-tracking; gyroscope; accelerometer"
+          allowfullscreen
+          style="width:100%; height:100%; min-height:420px; border:0; display:block;"
+        ></iframe>
+      </div>
       <div class="modal-body">
         <span class="ed-kicker">360&deg; Architectural Environment</span>
-        <h3 id="vrModalTitle">Environment Title</h3>
+        <h3 id="vrModalTitle">Executive Luxury Villa &mdash; Full-House 360&deg; VR Walkthrough</h3>
         <p id="vrModalDesc" style="margin:12px 0 20px; color:var(--slate); line-height:1.65;"></p>
-        <a href="/brief?scope=turnkey" class="btn btn-primary" data-toggle-brief="Request Custom 3D &amp; 360° VR Walkthrough [VR-360]">Request Custom 3D &amp; 360&deg; VR Walkthrough &rarr;</a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/brief?scope=turnkey" class="btn btn-primary" data-toggle-brief="Request Custom 3D &amp; 360° VR Walkthrough [VR-360]">Request Custom 3D &amp; 360&deg; VR Walkthrough &rarr;</a>
+          <a id="vrModalExternalLink" href="https://yun.kujiale.com/design/3FO3ECEGYJNN/show" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open in Full Window &nearr;</a>
+        </div>
       </div>
     </div>
   </div>

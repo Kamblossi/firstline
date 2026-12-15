@@ -12,7 +12,12 @@
   <link rel="manifest" href="/favicon/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Light.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Black.woff2" crossorigin />
   <link rel="stylesheet" href="/styles/main.css" />
   <style>
     /* =========================================================================
@@ -43,9 +48,7 @@
       --r-sm: 8px;
       --r-md: 12px;
       --r-lg: 18px;
-      --font-head: 'Montserrat', sans-serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1095,30 +1098,6 @@
     }
     .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--border); background: var(--sand); display: grid; gap: 10px; }
 
-    /* Floating Email Consultation Button */
-    .floating-email {
-      position: fixed;
-      bottom: 22px; right: 22px;
-      z-index: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 18px;
-      border-radius: 99px;
-      background: var(--charcoal);
-      color: var(--brass);
-      font-family: var(--font-head);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border: 1px solid rgba(194, 155, 97, 0.65);
-      box-shadow: 0 14px 32px rgba(26, 25, 24, 0.38);
-      transition: transform 0.24s var(--ease), background 0.24s ease, color 0.24s ease;
-    }
-    .floating-email:hover { background: var(--brass); color: var(--charcoal); transform: translateY(-2px); }
-    .floating-email svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-
     /* Non-blocking Toast Notification */
     .toast {
       position: fixed;
@@ -2121,40 +2100,54 @@
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div data-logo-slot="footer" style="width:220px; height:auto; margin-bottom:16px;"></div>
-          <p style="font-size:0.8rem; color:rgba(247,245,240,0.68); max-width:390px;">
-            Design &middot; Supply &middot; Fix &mdash; Turnkey architectural interiors and direct factory procurement across Residential, Hospitality, Healthcare/Hospitals, and Commercial projects worldwide.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <div class="footer-links">
-            <a href="#process">Design &middot; Supply &middot; Fix</a>
-            <a href="#healthcare">Hospital &amp; Medical Division</a>
-            <a href="#catalog">Direct Factory Collection (685+ Pgs)</a>
-            <a href="#lookbook">Signature Spaces Lookbook</a>
-            <a href="#estimator">Mixed-Container Estimator</a>
-            <a href="#contact">BOQ Inquiry Desk</a>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" aria-label="Firstline Interiors Home">
+              <div class="brand-logo-frame" data-logo-slot="footer">
+                <img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" />
+              </div>
+            </a>
+            <p class="footer-mandate" data-i18n="footer.mandate">Firstline Interiors (FirstLine Limited) &mdash; Architectural interior specification, direct-factory procurement, and turnkey fit-out across East Africa.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.practice">Practice</h4>
+            <div class="footer-links">
+              <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/projects" data-i18n="nav_projects">Projects</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+              <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+              <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.sectors">Sectors</h4>
+            <div class="footer-links">
+              <a href="/about#sectors" data-i18n="sector.hospitality">Hospitality &amp; Resorts</a>
+              <a href="/about#sectors" data-i18n="sector.commercial">Commercial &amp; Corporate</a>
+              <a href="/about#sectors" data-i18n="sector.healthcare">Healthcare &amp; Institutional</a>
+              <a href="/about#sectors" data-i18n="sector.residential">Private Residences</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.hq">Headquarters</h4>
+            <p class="footer-hq-city">48 East, Athi River, Mombasa Road</p>
+            <div class="footer-links">
+              <a href="tel:+254725366284">+254 725 366 284</a>
+              <a href="tel:+254711647056">+254 711 647 056</a>
+              <a href="tel:+254714000692">+254 714 000 692</a>
+              <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a>
+            </div>
           </div>
         </div>
-
-        <div class="footer-col">
-          <h4>Global Advisory Contact</h4>
-          <div class="footer-links">
-            <a href="mailto:projects@firstlineinteriors.co.ke">projects@firstlineinteriors.co.ke</a>
-            <span style="opacity:0.7; font-size:0.76rem; margin-top:4px;">Global Operations &middot; Worldwide Freight &amp; Turnkey Delivery</span>
-          </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span>
+          <span>Design &middot; Supply &middot; Fix</span>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; <span id="yearNow">2026</span> Firstline Interiors. All rights reserved.</span>
-        <span>Design &middot; Supply &middot; Fix &nbsp;|&nbsp; Global Turnkey Architectural Interiors &amp; Direct Factory Procurement</span>
       </div>
     </div>
   </footer>
@@ -2312,20 +2305,6 @@
       </div>
     </div>
   </div>
-
-  <!-- =========================================================================
-       10. FLOATING EMAIL CONSULTATION BUTTON
-       ========================================================================= -->
-  <a
-    href="mailto:projects@firstlineinteriors.co.ke?subject=Turnkey%20Design%2C%20Supply%20%26%20Fix%20Consultation&amp;body=Hello%20Firstline%20Interiors%2C%20I%20would%20like%20to%20request%20a%20turnkey%20Design%2C%20Supply%20%26%20Fix%20consultation."
-    class="floating-email"
-    aria-label="Email Firstline Interiors Global Desk"
-  >
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-    </svg>
-    <span>Email Desk</span>
-  </a>
 
   <!-- Non-Blocking Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">
