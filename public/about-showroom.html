@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add('js-motion');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Showroom &amp; Experience | Firstline Interiors (FirstLine Limited)</title>
-  <meta name="description" content="Explore Firstline Interiors Nairobi / Athi River HQ Showroom &amp; Material Library, 13 interactive building-material showroom zones, walkthrough films, and Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour." />
+  <meta name="description" content="Explore Firstline Interiors interactive showroom bays, walkthrough films, and Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour." />
   <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
   <link rel="shortcut icon" href="/favicon/favicon.ico" />
@@ -90,16 +90,15 @@
 
   <main class="site-curtain">
     <!-- Hero With Full-Bleed Showroom Video (/media/showroom.mp4) -->
-    <section class="about-hero" aria-label="Showroom and Material Specification Experience">
+    <section class="about-hero" id="top" aria-label="Showroom and Material Experience">
       <div class="about-hero-bg" aria-hidden="true">
         <video id="showroomHeroVideo" autoplay muted loop playsinline preload="auto" poster="/img/showroom/showroom-hero-thumb.webp">
           <source src="/media/showroom.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="container">
-        <span class="ed-kicker ed-kicker-light">48 East, Athi River &amp; Foshan Sourcing</span>
+        <span class="ed-kicker ed-kicker-light">Showroom &amp; Material Experience</span>
         <h1 class="about-hero-title">Showroom &amp; Material Specification Experience.</h1>
-        <p class="about-hero-lead">Compare real products, furnished room bays, stone slabs, and custom cabinetry in Kenya&mdash;or explore our one-stop Foshan partner showrooms and guided factory sourcing tour.</p>
       </div>
       <div class="about-video-controls">
         <button type="button" class="el-reel-btn" id="openVideoReelBtn" aria-label="Open full-screen showroom film">Watch Full Film</button>
@@ -116,413 +115,158 @@
       </div>
     </nav>
 
-    <!-- Section A: Nairobi / Athi River HQ Material Library -->
-    <section class="about-band" id="showroom-visit">
+    <!-- Unified Interactive Showroom Slide & Video Viewer -->
+    <section class="about-band" id="showroom-gallery">
       <div class="container">
-        <div class="about-split">
-          <div class="img-box" style="aspect-ratio:16/10; border:1px solid var(--border);">
-            <img src="/img/showroom/global-sourcing.webp" alt="Nairobi and Athi River HQ Showroom Material Library" loading="eager" />
+        <div class="showroom-viewer" id="showroomSlideViewer">
+          <!-- Category Tabs Bar -->
+          <div class="showroom-tabs-rail" id="showroomTabBar" role="tablist" aria-label="Showroom Categories">
+            <button type="button" role="tab" class="showroom-tab-btn is-active" aria-selected="true" data-showroom-tab="all">All</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="custom-cabinetry">Custom Cabinetry</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="furniture">Furniture</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="doors-windows">Doors &amp; Windows</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="flooring-staircases">Flooring &amp; Staircases</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="lighting">Lighting</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="stone">Stone</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="tiles">Tiles</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="sanitary-ware">Sanitary Ware</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="soft-furnishings-wall-panels">Soft Furnishings &amp; Wall Panels</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="appliances">Appliances</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="hotel-supplies">Hotel Supplies</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="global-sourcing">Global Sourcing</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="metal-glass">Metal &amp; Glass</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="videos">Showroom Videos</button>
           </div>
-          <div>
-            <span class="ed-kicker">Nairobi / Athi River HQ Material Library</span>
-            <h2 class="ed-display-h2" style="margin:10px 0 16px;">48 East, Athi River, Mombasa Road</h2>
-            <p style="font-size:0.95rem; line-height:1.7; color:var(--slate); margin-bottom:10px;">
-              Meet our architects and quantity surveyors to review your floor plans, compare physical stone, WPC, porcelain, and joinery sample boards, and reconcile your Bill of Quantities against direct factory rates.
-            </p>
-            <ul class="showroom-benefits-list">
-              <li><strong>Showroom Experience:</strong> Discover material samples, custom cabinetry, and coordinated interior displays.</li>
-              <li><strong>Product Selection:</strong> Match materials, colors, and finishes to your architectural design and budget.</li>
-              <li><strong>Project Consultation:</strong> Discuss floor-plan drawings, dimensions, and customization with our engineering desk.</li>
-              <li><strong>Factory Insight:</strong> Connect directly with our Foshan &amp; Guangzhou production and 3-stage QC process.</li>
-            </ul>
-            <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <a href="/brief" class="btn btn-primary" data-toggle-brief="Showroom Consultation Booking — 48 East, Athi River HQ [SR-BOOK]">Book Showroom Consultation &rarr;</a>
+
+          <!-- Main Split Stage (Zero Fake Descriptions) -->
+          <div class="showroom-stage-card">
+            <div class="showroom-stage-media" id="showroomStageMedia">
+              <img id="showroomStageImg" src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="eager" />
+              <video id="showroomStageVideo" controls playsinline preload="none" hidden></video>
+              <iframe
+                id="showroomStageIframe"
+                src="about:blank"
+                title="Showroom video player"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                hidden
+              ></iframe>
+              <button type="button" class="showroom-stage-play-overlay" id="showroomStagePlayOverlay">&#9654; Watch Video</button>
+            </div>
+
+            <div class="showroom-stage-body">
+              <div>
+                <div class="showroom-stage-meta">
+                  <span id="showroomStageCategory">Custom Cabinetry</span>
+                  <span id="showroomStageCount">01 / 18</span>
+                </div>
+                <h2 class="showroom-stage-title" id="showroomStageTitle">Custom Cabinetry Showroom</h2>
+              </div>
+
+              <div class="showroom-stage-actions">
+                <div class="showroom-stage-nav">
+                  <button type="button" class="showroom-nav-btn" id="showroomPrevBtn" aria-label="Previous slide">&lsaquo;</button>
+                  <button type="button" class="showroom-nav-btn" id="showroomNextBtn" aria-label="Next slide">&rsaquo;</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="showroomStageVideoToggle">Watch Video</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="showroomStageBriefBtn" data-toggle-brief="Custom Cabinetry Showroom [SR-CAB]">+ Add to BOQ Brief</button>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Section B: Interactive Showroom Galleries & Material Bays -->
-    <section class="about-band about-band-sand" id="showroom-gallery">
-      <div class="container">
-        <div class="section-header-split">
-          <div>
-            <span class="ed-kicker">One-Stop Building Materials Showrooms</span>
-            <h2 class="ed-display-h2" style="margin-top:10px;">Interactive Showroom Galleries &amp; Material Bays</h2>
+          <!-- Horizontal Thumbnail Strip -->
+          <div class="showroom-thumb-rail" id="showroomThumbRail" role="region" aria-label="Showroom Slides and Videos">
+            <button type="button" class="showroom-thumb-item is-active" aria-current="true" data-showroom-slide="custom-cabinetry" data-slide-cat="custom-cabinetry" data-slide-category-label="Custom Cabinetry" data-slide-title="Custom Cabinetry Showroom" data-slide-img="/img/showroom/custom-cabinetry.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/PHwhkHV-Of0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Custom Cabinetry Showroom [SR-CAB]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Custom Cabinetry</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="furniture" data-slide-cat="furniture" data-slide-category-label="Furniture" data-slide-title="Furniture Showroom" data-slide-img="/img/showroom/furniture.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/XBrgfQIDSzw?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Furniture Showroom [SR-FURN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/furniture.webp" alt="Furniture Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Furniture</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="doors-windows" data-slide-cat="doors-windows" data-slide-category-label="Doors &amp; Windows" data-slide-title="Doors &amp; Windows Showroom" data-slide-img="/img/showroom/doors-windows.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/9JxPBbr3WUw?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Doors &amp; Windows Showroom [SR-DW]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/doors-windows.webp" alt="Doors &amp; Windows Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Doors &amp; Windows</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="flooring-staircases" data-slide-cat="flooring-staircases" data-slide-category-label="Flooring &amp; Staircases" data-slide-title="Flooring &amp; Staircases Showroom" data-slide-img="/img/showroom/flooring-staircases.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/rpZtZjfGhj0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Flooring &amp; Staircases Showroom [SR-FLR]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/flooring-staircases.webp" alt="Flooring &amp; Staircases Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Flooring &amp; Staircases</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="lighting" data-slide-cat="lighting" data-slide-category-label="Lighting" data-slide-title="Lighting Showroom" data-slide-img="/img/showroom/lighting.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/dT0YR-DK2F0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Lighting Showroom [SR-LGT]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/lighting.webp" alt="Lighting Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Lighting</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="stone" data-slide-cat="stone" data-slide-category-label="Stone" data-slide-title="Stone Showroom" data-slide-img="/img/showroom/stone.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/rhrB1DZ8TH0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Stone Showroom [SR-STN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/stone.webp" alt="Stone Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Stone</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="tiles" data-slide-cat="tiles" data-slide-category-label="Tiles" data-slide-title="Tiles Showroom" data-slide-img="/img/showroom/tiles.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/EZN2k-qttUs?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Tiles Showroom [SR-TILE]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/tiles.webp" alt="Tiles Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Tiles</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="sanitary-ware" data-slide-cat="sanitary-ware" data-slide-category-label="Sanitary Ware" data-slide-title="Sanitary Ware Showroom" data-slide-img="/img/showroom/sanitary-ware.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/6Ygr8vL8Z4c?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Sanitary Ware Showroom [SR-SAN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/sanitary-ware.webp" alt="Sanitary Ware Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Sanitary Ware</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="soft-furnishings-wall-panels" data-slide-cat="soft-furnishings-wall-panels" data-slide-category-label="Soft Furnishings &amp; Wall Panels" data-slide-title="Soft Furnishings &amp; Wall Panels Showroom" data-slide-img="/img/showroom/soft-furnishings-wall-panels.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/qxCu4EY0PrI?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/soft-furnishings-wall-panels.webp" alt="Soft Furnishings &amp; Wall Panels Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Soft Furnishings &amp; Wall Panels</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="appliances" data-slide-cat="appliances" data-slide-category-label="Appliances" data-slide-title="Appliances Showroom" data-slide-img="/img/showroom/appliances.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/QnYhqlRPNcA?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Appliances Showroom [SR-APP]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/appliances.webp" alt="Appliances Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Appliances</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="hotel-supplies" data-slide-cat="hotel-supplies" data-slide-category-label="Hotel Supplies" data-slide-title="Hotel Supplies Showroom" data-slide-img="/img/showroom/hotel-supplies.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/eEuS6Or-QZA?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Hotel Supplies Showroom [SR-HTL]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/hotel-supplies.webp" alt="Hotel Supplies Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Hotel Supplies</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="global-sourcing" data-slide-cat="global-sourcing" data-slide-category-label="Global Sourcing" data-slide-title="Global Sourcing Showroom" data-slide-img="/img/showroom/global-sourcing.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/9ExjWQ7QRG4?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Global Sourcing Showroom [SR-GS]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/global-sourcing.webp" alt="Global Sourcing Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Global Sourcing</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="metal-glass" data-slide-cat="metal-glass" data-slide-category-label="Metal &amp; Glass" data-slide-title="Metal &amp; Glass Showroom" data-slide-img="/img/showroom/metal-glass.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/sqqZZHr92sg?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Metal &amp; Glass Showroom [SR-MG]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/metal-glass.webp" alt="Metal &amp; Glass Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Metal &amp; Glass</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-showroom-tour" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Showroom Walkthrough Film" data-slide-img="/img/showroom/showroom-hero-thumb.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom.mp4" data-slide-brief="Showroom Walkthrough Film [SR-VID1]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-hero-thumb.webp" alt="Showroom Walkthrough Film" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Showroom Film</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-intro-reel" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Architectural &amp; Factory Master Film" data-slide-img="/img/showroom/villa-feature.webp" data-slide-type="video" data-slide-video-mp4="/media/intro.mp4" data-slide-brief="Architectural &amp; Factory Master Film [SR-VID2]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/villa-feature.webp" alt="Architectural &amp; Factory Master Film" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Factory Master Film</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-flagship-showroom" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Flagship Architectural Showroom &amp; Whole-House Customization" data-slide-img="/img/showroom/showroom-visit-1.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/Ku5QSFNYgCU?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Flagship Architectural Showroom Video [SR-VID3]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-1.webp" alt="Flagship Architectural Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Flagship Showroom</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-panama-700" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Inside OPPEIN Panama&rsquo;s 700 m&sup2; Showroom One Year After Opening" data-slide-img="/img/showroom/showroom-visit-2.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/m7SvWZpl2P0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="700 m² Showroom Video [SR-VID4]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-2.webp" alt="700 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">700 m&sup2; Showroom</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-qatar-523" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="OPPEIN Qatar Celebrates the Opening of Its 523 m&sup2; Showroom" data-slide-img="/img/showroom/showroom-visit-3.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/kqYhHHKWl0Y?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="523 m² Showroom Video [SR-VID5]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-3.webp" alt="523 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">523 m&sup2; Showroom</span>
+            </button>
           </div>
-          <p class="section-lead">Explore 13 dedicated building-material showrooms and 6 whole-house concept suites. Inspect finishes, launch each bay&rsquo;s walkthrough film, or shortlist bays directly into your BOQ brief.</p>
-        </div>
-
-        <!-- Featured Interactive Bay Stage -->
-        <div class="showroom-stage-card" id="showroomStageCard">
-          <div class="showroom-stage-media">
-            <img id="showroomStageImg" src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="eager" />
-          </div>
-          <div class="showroom-stage-body">
-            <div class="showroom-stage-meta">
-              <span id="showroomStageCategory">Kitchens &amp; Wardrobes</span>
-              <span id="showroomStageCount">01 / 19</span>
-            </div>
-            <h3 id="showroomStageTitle">Custom Cabinetry Showroom</h3>
-            <p id="showroomStageDesc">Explore kitchen cabinetry, wardrobes, storage layouts, finishes, and hardware. Review material options and discuss dimensions and customization with our project team.</p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
-              <button type="button" class="btn btn-primary btn-sm" id="showroomStageVideoBtn" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/PHwhkHV-Of0?autoplay=1&rel=0" data-video-title="Custom Cabinetry Showroom" data-video-poster="/img/showroom/custom-cabinetry.webp" data-video-desc="Explore kitchen cabinetry, wardrobes, storage layouts, finishes, and hardware.">Watch Zone Film &rarr;</button>
-              <button type="button" class="btn btn-outline btn-sm" id="showroomStageBriefBtn" data-toggle-brief="Showroom Bay Inquiry — Custom Cabinetry Showroom [SR-CAB]">+ Add Bay to BOQ Brief</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
-          <div class="about-faq-tabs" id="showroomFilterBar" style="margin:0;">
-            <button type="button" class="about-faq-tab is-active" data-showroom-filter="all">All Bays (19)</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="kitchens-wardrobes">Kitchens &amp; Wardrobes</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="furniture-soft">Furniture &amp; Soft Furnishings</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="stone-slabs">Marble, Granite &amp; Sintered Slabs</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="porcelain-tiles">Porcelain &amp; Ceramic Tiles</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="lighting-appliances">Architectural Lighting &amp; Appliances</button>
-            <button type="button" class="about-faq-tab" data-showroom-filter="concept-suites">Whole-House Concept Suites</button>
-          </div>
-          <p id="showroomCountStatus" role="status" aria-live="polite" style="font-family:var(--font-head); font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin:0;">19 showroom zones</p>
-        </div>
-
-        <!-- Perusable 3-Column Showroom Grid -->
-        <div class="about-grid-3">
-          <article class="about-media-card" data-showroom-cat="kitchens-wardrobes">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">01 &middot; Kitchens &amp; Wardrobes</small>
-              <h3>Custom Cabinetry Showroom</h3>
-              <p>Explore kitchen cabinetry, wardrobes, storage layouts, finishes, and hardware. Review material options and discuss dimensions and customization with our project team.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/PHwhkHV-Of0?autoplay=1&rel=0" data-video-title="Custom Cabinetry Showroom" data-video-poster="/img/showroom/custom-cabinetry.webp" data-video-desc="Explore kitchen cabinetry, wardrobes, storage layouts, finishes, and hardware.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="01 / 19" data-bay-category="Kitchens &amp; Wardrobes" data-bay-title="Custom Cabinetry Showroom" data-bay-desc="Explore kitchen cabinetry, wardrobes, storage layouts, finishes, and hardware. Review material options and discuss dimensions and customization with our project team." data-bay-img="/img/showroom/custom-cabinetry.webp" data-bay-video="PHwhkHV-Of0" data-bay-brief="Showroom Bay Inquiry — Custom Cabinetry Showroom [SR-CAB]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Custom Cabinetry Showroom [SR-CAB]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="kitchens-wardrobes">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/kitchen-wardrobe.webp" alt="Kitchen &amp; Wardrobe Display Bay" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">02 &middot; Kitchens &amp; Wardrobes</small>
-              <h3>Kitchen &amp; Wardrobe Display Bay</h3>
-              <p>Full-height pantry towers, UV lacquer island joinery, soft-close Blum hardware, and recessed LED bronze-glass wardrobe systems.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/PHwhkHV-Of0?autoplay=1&rel=0" data-video-title="Kitchen &amp; Wardrobe Display Bay" data-video-poster="/img/showroom/kitchen-wardrobe.webp" data-video-desc="Full-height pantry towers, UV lacquer island joinery, and LED wardrobe systems.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="02 / 19" data-bay-category="Kitchens &amp; Wardrobes" data-bay-title="Kitchen &amp; Wardrobe Display Bay" data-bay-desc="Full-height pantry towers, UV lacquer island joinery, soft-close Blum hardware, and recessed LED bronze-glass wardrobe systems." data-bay-img="/img/showroom/kitchen-wardrobe.webp" data-bay-video="PHwhkHV-Of0" data-bay-brief="Showroom Bay Inquiry — Kitchen &amp; Wardrobe Display Bay [SR-KW]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Kitchen &amp; Wardrobe Display Bay [SR-KW]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="furniture-soft">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/furniture.webp" alt="Furniture Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">03 &middot; Furniture &amp; Soft Furnishings</small>
-              <h3>Furniture Showroom</h3>
-              <p>Compare furniture styles, upholstery, materials, and finishes in coordinated room displays. Discuss how each piece fits your floor plan and overall interior design.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/XBrgfQIDSzw?autoplay=1&rel=0" data-video-title="Furniture Showroom" data-video-poster="/img/showroom/furniture.webp" data-video-desc="Compare furniture styles, upholstery, materials, and finishes in coordinated room displays.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="03 / 19" data-bay-category="Furniture &amp; Soft Furnishings" data-bay-title="Furniture Showroom" data-bay-desc="Compare furniture styles, upholstery, materials, and finishes in coordinated room displays. Discuss how each piece fits your floor plan and overall interior design." data-bay-img="/img/showroom/furniture.webp" data-bay-video="XBrgfQIDSzw" data-bay-brief="Showroom Bay Inquiry — Furniture Showroom [SR-FURN]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Furniture Showroom [SR-FURN]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="furniture-soft">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/soft-furnishings-wall-panels.webp" alt="Soft Furnishings &amp; Wall Panels Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">04 &middot; Furniture &amp; Soft Furnishings</small>
-              <h3>Soft Furnishings &amp; Wall Panels Showroom</h3>
-              <p>Discover fabrics, curtains, wall panels, and decorative finishes. Compare colors and textures to create a coordinated interior with your furniture and lighting.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/qxCu4EY0PrI?autoplay=1&rel=0" data-video-title="Soft Furnishings &amp; Wall Panels Showroom" data-video-poster="/img/showroom/soft-furnishings-wall-panels.webp" data-video-desc="Discover fabrics, curtains, wall panels, and decorative finishes.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="04 / 19" data-bay-category="Furniture &amp; Soft Furnishings" data-bay-title="Soft Furnishings &amp; Wall Panels Showroom" data-bay-desc="Discover fabrics, curtains, wall panels, and decorative finishes. Compare colors and textures to create a coordinated interior with your furniture and lighting." data-bay-img="/img/showroom/soft-furnishings-wall-panels.webp" data-bay-video="qxCu4EY0PrI" data-bay-brief="Showroom Bay Inquiry — Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="furniture-soft">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/furnishing-materials.webp" alt="Furnishing Materials Library" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">05 &middot; Furniture &amp; Soft Furnishings</small>
-              <h3>Furnishing Materials Library</h3>
-              <p>Curated upholstery leathers, boucl&eacute; textiles, fluted WPC acoustic wall slats, and motorized drapery track assemblies for residential and hospitality fit-outs.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="05 / 19" data-bay-category="Furniture &amp; Soft Furnishings" data-bay-title="Furnishing Materials Library" data-bay-desc="Curated upholstery leathers, bouclé textiles, fluted WPC acoustic wall slats, and motorized drapery track assemblies for residential and hospitality fit-outs." data-bay-img="/img/showroom/furnishing-materials.webp" data-bay-video="qxCu4EY0PrI" data-bay-brief="Showroom Bay Inquiry — Furnishing Materials Library [SR-MAT]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Furnishing Materials Library [SR-MAT]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="stone-slabs">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/stone.webp" alt="Stone Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">06 &middot; Marble, Granite &amp; Sintered Slabs</small>
-              <h3>Stone Showroom</h3>
-              <p>Explore stone colors, patterns, textures, and surface finishes for floors, walls, and countertops. Discuss material selection and custom dimensions for your project.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/rhrB1DZ8TH0?autoplay=1&rel=0" data-video-title="Stone Showroom" data-video-poster="/img/showroom/stone.webp" data-video-desc="Explore stone colors, patterns, textures, and surface finishes for floors, walls, and countertops.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="06 / 19" data-bay-category="Marble, Granite &amp; Sintered Slabs" data-bay-title="Stone Showroom" data-bay-desc="Explore stone colors, patterns, textures, and surface finishes for floors, walls, and countertops. Discuss material selection and custom dimensions for your project." data-bay-img="/img/showroom/stone.webp" data-bay-video="rhrB1DZ8TH0" data-bay-brief="Showroom Bay Inquiry — Stone Showroom [SR-STN]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Stone Showroom [SR-STN]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="stone-slabs">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/marble-granite.webp" alt="Marble, Granite &amp; Sintered Slab Gallery" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">07 &middot; Marble, Granite &amp; Sintered Slabs</small>
-              <h3>Marble, Granite &amp; Sintered Slab Gallery</h3>
-              <p>Bookmatched natural marble slabs, travertine blocks, quartz countertops, and full-body sintered stone surfaces inspected under daylight and warm architectural LEDs.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="07 / 19" data-bay-category="Marble, Granite &amp; Sintered Slabs" data-bay-title="Marble, Granite &amp; Sintered Slab Gallery" data-bay-desc="Bookmatched natural marble slabs, travertine blocks, quartz countertops, and full-body sintered stone surfaces inspected under daylight and warm architectural LEDs." data-bay-img="/img/showroom/marble-granite.webp" data-bay-video="rhrB1DZ8TH0" data-bay-brief="Showroom Bay Inquiry — Marble, Granite &amp; Sintered Slab Gallery [SR-SLAB]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Marble, Granite &amp; Sintered Slab Gallery [SR-SLAB]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="stone-slabs">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/sanitary-ware.webp" alt="Sanitary Ware Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">08 &middot; Marble, Granite &amp; Sintered Slabs</small>
-              <h3>Sanitary Ware Showroom</h3>
-              <p>Explore basins, bathtubs, faucets, showers, and bathroom fixtures. Compare designs and finishes together with the stone, tiles, and cabinetry in your bathroom plan.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/6Ygr8vL8Z4c?autoplay=1&rel=0" data-video-title="Sanitary Ware Showroom" data-video-poster="/img/showroom/sanitary-ware.webp" data-video-desc="Explore basins, bathtubs, faucets, showers, and bathroom fixtures.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="08 / 19" data-bay-category="Marble, Granite &amp; Sintered Slabs" data-bay-title="Sanitary Ware Showroom" data-bay-desc="Explore basins, bathtubs, faucets, showers, and bathroom fixtures. Compare designs and finishes together with the stone, tiles, and cabinetry in your bathroom plan." data-bay-img="/img/showroom/sanitary-ware.webp" data-bay-video="6Ygr8vL8Z4c" data-bay-brief="Showroom Bay Inquiry — Sanitary Ware Showroom [SR-SAN]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Sanitary Ware Showroom [SR-SAN]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="porcelain-tiles">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/tiles.webp" alt="Tiles Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">09 &middot; Porcelain &amp; Ceramic Tiles</small>
-              <h3>Tiles Showroom</h3>
-              <p>Compare tile sizes, colors, textures, and finishes for walls and floors. Explore coordinated options for kitchens, bathrooms, and other interior spaces.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/EZN2k-qttUs?autoplay=1&rel=0" data-video-title="Tiles Showroom" data-video-poster="/img/showroom/tiles.webp" data-video-desc="Compare tile sizes, colors, textures, and finishes for walls and floors.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="09 / 19" data-bay-category="Porcelain &amp; Ceramic Tiles" data-bay-title="Tiles Showroom" data-bay-desc="Compare tile sizes, colors, textures, and finishes for walls and floors. Explore coordinated options for kitchens, bathrooms, and other interior spaces." data-bay-img="/img/showroom/tiles.webp" data-bay-video="EZN2k-qttUs" data-bay-brief="Showroom Bay Inquiry — Tiles Showroom [SR-TILE]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Tiles Showroom [SR-TILE]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="porcelain-tiles">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/ceramic-tiles.webp" alt="Porcelain &amp; Ceramic Tile Wall" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">10 &middot; Porcelain &amp; Ceramic Tiles</small>
-              <h3>Porcelain &amp; Ceramic Tile Wall</h3>
-              <p>Rectified large-format porcelain planks, slip-rated exterior terrace tiles, matte terrazzo finishes, and glazed architectural mosaics.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="10 / 19" data-bay-category="Porcelain &amp; Ceramic Tiles" data-bay-title="Porcelain &amp; Ceramic Tile Wall" data-bay-desc="Rectified large-format porcelain planks, slip-rated exterior terrace tiles, matte terrazzo finishes, and glazed architectural mosaics." data-bay-img="/img/showroom/ceramic-tiles.webp" data-bay-video="EZN2k-qttUs" data-bay-brief="Showroom Bay Inquiry — Porcelain &amp; Ceramic Tile Wall [SR-CER]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Porcelain &amp; Ceramic Tile Wall [SR-CER]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="porcelain-tiles">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/flooring-staircases.webp" alt="Flooring &amp; Staircases Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">11 &middot; Porcelain &amp; Ceramic Tiles</small>
-              <h3>Flooring &amp; Staircases Showroom</h3>
-              <p>Compare flooring textures, staircase designs, railings, and finishes. Discuss material combinations and the measurements required to coordinate these elements with your space.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/rpZtZjfGhj0?autoplay=1&rel=0" data-video-title="Flooring &amp; Staircases Showroom" data-video-poster="/img/showroom/flooring-staircases.webp" data-video-desc="Compare flooring textures, staircase designs, railings, and finishes.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="11 / 19" data-bay-category="Porcelain &amp; Ceramic Tiles" data-bay-title="Flooring &amp; Staircases Showroom" data-bay-desc="Compare flooring textures, staircase designs, railings, and finishes. Discuss material combinations and the measurements required to coordinate these elements with your space." data-bay-img="/img/showroom/flooring-staircases.webp" data-bay-video="rpZtZjfGhj0" data-bay-brief="Showroom Bay Inquiry — Flooring &amp; Staircases Showroom [SR-FLR]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Flooring &amp; Staircases Showroom [SR-FLR]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="lighting-appliances">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/lighting.webp" alt="Lighting Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">12 &middot; Architectural Lighting &amp; Appliances</small>
-              <h3>Lighting Showroom</h3>
-              <p>Discover decorative lighting and fixtures for different interior settings. Compare shapes, materials, finishes, and lighting effects alongside your furniture and room design.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/dT0YR-DK2F0?autoplay=1&rel=0" data-video-title="Lighting Showroom" data-video-poster="/img/showroom/lighting.webp" data-video-desc="Discover decorative lighting and fixtures for different interior settings.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="12 / 19" data-bay-category="Architectural Lighting &amp; Appliances" data-bay-title="Lighting Showroom" data-bay-desc="Discover decorative lighting and fixtures for different interior settings. Compare shapes, materials, finishes, and lighting effects alongside your furniture and room design." data-bay-img="/img/showroom/lighting.webp" data-bay-video="dT0YR-DK2F0" data-bay-brief="Showroom Bay Inquiry — Lighting Showroom [SR-LGT]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Lighting Showroom [SR-LGT]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="lighting-appliances">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/appliances.webp" alt="Appliances Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">13 &middot; Architectural Lighting &amp; Appliances</small>
-              <h3>Appliances Showroom</h3>
-              <p>Explore kitchen and household appliance options alongside cabinetry and room displays. Discuss product dimensions and installation space as part of your project planning.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/QnYhqlRPNcA?autoplay=1&rel=0" data-video-title="Appliances Showroom" data-video-poster="/img/showroom/appliances.webp" data-video-desc="Explore kitchen and household appliance options alongside cabinetry and room displays.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="13 / 19" data-bay-category="Architectural Lighting &amp; Appliances" data-bay-title="Appliances Showroom" data-bay-desc="Explore kitchen and household appliance options alongside cabinetry and room displays. Discuss product dimensions and installation space as part of your project planning." data-bay-img="/img/showroom/appliances.webp" data-bay-video="QnYhqlRPNcA" data-bay-brief="Showroom Bay Inquiry — Appliances Showroom [SR-APP]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Appliances Showroom [SR-APP]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="lighting-appliances">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/doors-windows.webp" alt="Doors &amp; Windows Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">14 &middot; Architectural Lighting &amp; Appliances</small>
-              <h3>Doors &amp; Windows Showroom</h3>
-              <p>Explore door and window styles, frame finishes, glass, and hardware. Review opening methods and discuss the dimensions and specifications needed for your project.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/9JxPBbr3WUw?autoplay=1&rel=0" data-video-title="Doors &amp; Windows Showroom" data-video-poster="/img/showroom/doors-windows.webp" data-video-desc="Explore door and window styles, frame finishes, glass, and hardware.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="14 / 19" data-bay-category="Architectural Lighting &amp; Appliances" data-bay-title="Doors &amp; Windows Showroom" data-bay-desc="Explore door and window styles, frame finishes, glass, and hardware. Review opening methods and discuss the dimensions and specifications needed for your project." data-bay-img="/img/showroom/doors-windows.webp" data-bay-video="9JxPBbr3WUw" data-bay-brief="Showroom Bay Inquiry — Doors &amp; Windows Showroom [SR-DW]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Doors &amp; Windows Showroom [SR-DW]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="lighting-appliances">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/metal-glass.webp" alt="Metal &amp; Glass Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">15 &middot; Architectural Lighting &amp; Appliances</small>
-              <h3>Metal &amp; Glass Showroom</h3>
-              <p>Explore architectural metal, glass, partitions, and decorative details. Compare material finishes and discuss custom dimensions for your interior project.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/sqqZZHr92sg?autoplay=1&rel=0" data-video-title="Metal &amp; Glass Showroom" data-video-poster="/img/showroom/metal-glass.webp" data-video-desc="Explore architectural metal, glass, partitions, and decorative details.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="15 / 19" data-bay-category="Architectural Lighting &amp; Appliances" data-bay-title="Metal &amp; Glass Showroom" data-bay-desc="Explore architectural metal, glass, partitions, and decorative details. Compare material finishes and discuss custom dimensions for your interior project." data-bay-img="/img/showroom/metal-glass.webp" data-bay-video="sqqZZHr92sg" data-bay-brief="Showroom Bay Inquiry — Metal &amp; Glass Showroom [SR-MG]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Metal &amp; Glass Showroom [SR-MG]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="concept-suites">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/hotel-supplies.webp" alt="Hotel Supplies Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">16 &middot; Whole-House Concept Suites</small>
-              <h3>Hotel Supplies Showroom</h3>
-              <p>Explore coordinated product options for hospitality interiors. Review materials and finishes with your project team and discuss guest rooms and shared spaces.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/eEuS6Or-QZA?autoplay=1&rel=0" data-video-title="Hotel Supplies Showroom" data-video-poster="/img/showroom/hotel-supplies.webp" data-video-desc="Explore coordinated product options for hospitality interiors.">Watch Film &rarr;</button>
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="16 / 19" data-bay-category="Whole-House Concept Suites" data-bay-title="Hotel Supplies Showroom" data-bay-desc="Explore coordinated product options for hospitality interiors. Review materials and finishes with your project team and discuss guest rooms and shared spaces." data-bay-img="/img/showroom/hotel-supplies.webp" data-bay-video="eEuS6Or-QZA" data-bay-brief="Showroom Bay Inquiry — Hotel Supplies Showroom [SR-HTL]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Hotel Supplies Showroom [SR-HTL]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="concept-suites">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/villa-feature.webp" alt="Whole-House Villa Concept Suite" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">17 &middot; Whole-House Concept Suites</small>
-              <h3>Whole-House Villa Concept Suite</h3>
-              <p>Coordinated living, dining, oak cabinetry, stone island, and acoustic wall panelling unified around a single architectural villa floor plan.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="17 / 19" data-bay-category="Whole-House Concept Suites" data-bay-title="Whole-House Villa Concept Suite" data-bay-desc="Coordinated living, dining, oak cabinetry, stone island, and acoustic wall panelling unified around a single architectural villa floor plan." data-bay-img="/img/showroom/villa-feature.webp" data-bay-video="9ExjWQ7QRG4" data-bay-brief="Showroom Bay Inquiry — Whole-House Villa Concept Suite [SR-VILLA]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Whole-House Villa Concept Suite [SR-VILLA]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="concept-suites">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/apartments.webp" alt="Apartment &amp; Multi-Unit Concept Suite" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">18 &middot; Whole-House Concept Suites</small>
-              <h3>Apartment &amp; Multi-Unit Concept Suite</h3>
-              <p>Repeatable factory-direct kitchens, wardrobes, interior doors, and sanitaryware engineered for multi-storey residential developments.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="18 / 19" data-bay-category="Whole-House Concept Suites" data-bay-title="Apartment &amp; Multi-Unit Concept Suite" data-bay-desc="Repeatable factory-direct kitchens, wardrobes, interior doors, and sanitaryware engineered for multi-storey residential developments." data-bay-img="/img/showroom/apartments.webp" data-bay-video="9ExjWQ7QRG4" data-bay-brief="Showroom Bay Inquiry — Apartment &amp; Multi-Unit Concept Suite [SR-APT]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Apartment &amp; Multi-Unit Concept Suite [SR-APT]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="about-media-card" data-showroom-cat="concept-suites">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/offices.webp" alt="Commercial Office &amp; Resort Concept Suite" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">19 &middot; Whole-House Concept Suites</small>
-              <h3>Commercial &amp; Executive Office Suite</h3>
-              <p>Acoustic partitions, executive boardroom joinery, stone reception counters, and commercial lighting displayed as turnkey mockups.</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-outline btn-sm" data-select-bay data-bay-index="19 / 19" data-bay-category="Whole-House Concept Suites" data-bay-title="Commercial &amp; Executive Office Suite" data-bay-desc="Acoustic partitions, executive boardroom joinery, stone reception counters, and commercial lighting displayed as turnkey mockups." data-bay-img="/img/showroom/offices.webp" data-bay-video="9ExjWQ7QRG4" data-bay-brief="Showroom Bay Inquiry — Commercial &amp; Executive Office Suite [SR-OFF]">Inspect</button>
-                <button type="button" class="btn btn-outline btn-sm" data-toggle-brief="Showroom Bay Inquiry — Commercial &amp; Executive Office Suite [SR-OFF]">+ BOQ</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section C: Showroom Walkthrough Films -->
-    <section class="about-band" id="showroom-films">
-      <div class="container">
-        <div class="section-header-split">
-          <div>
-            <span class="ed-kicker">Showroom Walkthrough Films</span>
-            <h2 class="ed-display-h2" style="margin-top:10px;">Tour the Showrooms in Motion</h2>
-          </div>
-          <a href="/projects/videos" class="btn btn-outline">Open Full Video Collection &rarr;</a>
-        </div>
-
-        <div class="about-grid-3">
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/showroom-hero-thumb.webp" alt="Firstline Showroom Master Walkthrough" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">Master Film</small>
-              <h3>Showroom &amp; Material Library Walkthrough</h3>
-              <p>Full guided motion tour through showroom displays, coordinated cabinetry, stone galleries, and furnished concept bays.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-src="/media/showroom.mp4" data-video-title="Showroom &amp; Material Library Walkthrough" data-video-poster="/img/showroom/showroom-hero-thumb.webp" data-video-desc="Full guided motion tour through showroom displays, coordinated cabinetry, stone galleries, and furnished concept bays." style="margin-top:auto;">Play Video &rarr;</button>
-            </div>
-          </article>
-
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/showroom-visit-1.webp" alt="Flagship Architectural Showroom Tour" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">Showroom Tour</small>
-              <h3>Flagship Architectural Showroom &amp; Whole-House Customization</h3>
-              <p>Walk inside full-scale showroom bays showcasing integrated cabinetry, natural stone, and architectural lighting.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/Ku5QSFNYgCU?autoplay=1&rel=0" data-video-title="Flagship Architectural Showroom &amp; Whole-House Customization" data-video-poster="/img/showroom/showroom-visit-1.webp" data-video-desc="Walk inside full-scale showroom bays showcasing integrated cabinetry, natural stone, and architectural lighting." style="margin-top:auto;">Play Video &rarr;</button>
-            </div>
-          </article>
-
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/showroom-visit-2.webp" alt="700 m² Whole-House Showroom Experience" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">Showroom Tour</small>
-              <h3>700 m&sup2; Whole-House Showroom Experience</h3>
-              <p>Guided tour across 700 m&sup2; of kitchens, wardrobes, interior doors, and coordinated residential joinery.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/m7SvWZpl2P0?autoplay=1&rel=0" data-video-title="700 m² Whole-House Showroom Experience" data-video-poster="/img/showroom/showroom-visit-2.webp" data-video-desc="Guided tour across 700 m² of kitchens, wardrobes, interior doors, and coordinated residential joinery." style="margin-top:auto;">Play Video &rarr;</button>
-            </div>
-          </article>
-
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/showroom-visit-3.webp" alt="523 m² Interior Gallery &amp; Material Showcase" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">Showroom Tour</small>
-              <h3>523 m&sup2; Interior Gallery &amp; Material Showcase</h3>
-              <p>Showroom gallery tour highlighting marble slabs, sanitaryware, and coordinated room displays.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/kqYhHHKWl0Y?autoplay=1&rel=0" data-video-title="523 m² Interior Gallery &amp; Material Showcase" data-video-poster="/img/showroom/showroom-visit-3.webp" data-video-desc="Showroom gallery tour highlighting marble slabs, sanitaryware, and coordinated room displays." style="margin-top:auto;">Play Video &rarr;</button>
-            </div>
-          </article>
-
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/showroom-visit-4.webp" alt="Global Sourcing One-Stop Showroom" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">Showroom Bay</small>
-              <h3>Global Sourcing One-Stop Showroom</h3>
-              <p>Compare multiple building-material categories in one visit to plan consolidated container procurement.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-video data-video-embed="https://www.youtube-nocookie.com/embed/9ExjWQ7QRG4?autoplay=1&rel=0" data-video-title="Global Sourcing One-Stop Showroom" data-video-poster="/img/showroom/showroom-visit-4.webp" data-video-desc="Compare multiple building-material categories in one visit to plan consolidated container procurement." style="margin-top:auto;">Play Video &rarr;</button>
-            </div>
-          </article>
-
-          <article class="about-media-card">
-            <div class="about-media-card-img img-box"><img src="/img/showroom/resorts.webp" alt="360 Degree Virtual Showroom Tours" loading="lazy" /></div>
-            <div class="about-media-card-body">
-              <small style="font-family:var(--font-head); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--moss);">360&deg; Virtual Tours</small>
-              <h3>Explore Spaces in 360&deg; VR</h3>
-              <p>Step inside 5 real commercial, apartment, single-house, and villa projects before visiting the physical showroom.</p>
-              <a href="/projects/vr" class="btn btn-outline btn-sm" style="margin-top:auto;">Open 360&deg; VR Tours &rarr;</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -546,32 +290,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Showroom Walkthrough Video Modal -->
-  <div class="modal-backdrop" id="aboutVideoModal" role="dialog" aria-modal="true" aria-labelledby="aboutVideoTitle">
-    <div class="modal-box" style="max-width:980px;">
-      <button type="button" class="modal-close" id="closeAboutVideoBtn" data-close-modal="aboutVideoModal" aria-label="Close">&times;</button>
-      <div class="modal-preview" style="padding:0; background:#1E2521; min-height:360px;">
-        <iframe
-          id="aboutModalYoutube"
-          src="about:blank"
-          title="Firstline Interiors Showroom Video Player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowfullscreen
-          hidden
-          style="width:100%; height:100%; min-height:360px; border:0; display:block;"
-        ></iframe>
-        <video id="aboutModalVideo" controls playsinline preload="none" poster="/img/showroom/showroom-hero-thumb.webp" style="width:100%; height:100%; min-height:360px; object-fit:cover;"></video>
-      </div>
-      <div class="modal-body">
-        <span class="ed-kicker">Showroom Walkthrough</span>
-        <h3 id="aboutVideoTitle" style="margin:8px 0 8px;">Showroom Film</h3>
-        <p id="aboutVideoDesc" style="margin:0 0 12px; color:var(--slate); line-height:1.6;"></p>
-        <p id="aboutVideoCreditWrap" style="margin:0 0 16px; font-size:0.8rem; color:var(--slate);" hidden>Source: <a id="aboutVideoCreditLink" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;"></a></p>
-        <a href="/brief" class="btn btn-primary">Book Showroom Consultation &rarr;</a>
-      </div>
-    </div>
-  </div>
 
   <!-- Full-Screen Hero Film Modal -->
   <div class="el-video-modal" id="videoReelModal" role="dialog" aria-modal="true" aria-label="Showroom Master Film" hidden>
