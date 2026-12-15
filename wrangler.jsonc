@@ -25,6 +25,12 @@
       "/services.html",
       "/brief",
       "/brief.html",
+      "/about/vr",
+      "/about/videos",
+      "/about-vr.html",
+      "/about-vr",
+      "/about-videos.html",
+      "/about-videos",
       "/media/*"
     ]
   },

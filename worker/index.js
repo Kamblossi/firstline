@@ -63,10 +63,10 @@ export default {
 
     // 301 redirects for moved VR & Videos subpages
     const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
-    if (cleanPath === '/about/vr' || cleanPath === '/about-vr.html') {
+    if (cleanPath === '/about/vr' || cleanPath === '/about-vr.html' || cleanPath === '/about-vr') {
       return Response.redirect(`${url.origin}/projects/vr${url.search}`, 301);
     }
-    if (cleanPath === '/about/videos' || cleanPath === '/about-videos.html') {
+    if (cleanPath === '/about/videos' || cleanPath === '/about-videos.html' || cleanPath === '/about-videos') {
       return Response.redirect(`${url.origin}/projects/videos${url.search}`, 301);
     }
 
