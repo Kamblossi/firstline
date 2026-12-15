@@ -15,7 +15,8 @@
   z-index: 0;
   pointer-events: none;
 }
-.about-hero-bg img {
+.about-hero-bg img,
+.about-hero-bg video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -444,4 +445,81 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--brass);
+}
+
+/* Interactive Showroom Stage & Specs */
+.showroom-stage-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.showroom-stage-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #1E2521;
+  overflow: hidden;
+}
+.showroom-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.showroom-stage-body {
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.showroom-stage-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.showroom-stage-body h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.showroom-stage-body p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--slate);
+  flex: 1;
+}
+.showroom-benefits-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 22px;
+  padding-left: 0;
+  list-style: none;
+}
+.showroom-benefits-list li {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--slate);
+  padding-left: 16px;
+  position: relative;
+}
+.showroom-benefits-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 1px;
+  background: var(--brass);
+}
+@media (max-width: 900px) {
+  .showroom-stage-card {
+    grid-template-columns: 1fr;
+  }
 }
