@@ -369,3 +369,91 @@
 @media (max-width: 960px) {
   .about-phil-grid { grid-template-columns: 1fr; }
 }
+
+/* Projects & Shared Hero/Section Helpers */
+.about-hero-eyebrow,
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.about-hero-sub {
+  max-width: 66ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(245, 243, 238, 0.88);
+}
+.about-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid rgba(245, 243, 238, 0.45);
+  color: #F5F3EE;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.btn-outline-light:hover {
+  background: rgba(245, 243, 238, 0.12);
+  border-color: #F5F3EE;
+}
+.about-section {
+  background: var(--alabaster);
+  color: var(--forest);
+  padding: clamp(64px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--border);
+}
+.about-section--muted { background: var(--sand); }
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 500;
+  margin-top: 8px;
+}
+.section-lead {
+  max-width: 48ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+.about-card-num {
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+}
+.floating-dock {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.floating-dock .floating-email {
+  position: static;
+}
