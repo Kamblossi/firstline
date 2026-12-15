@@ -179,6 +179,17 @@ function initAboutVideoHero() {
     }
   }
 
+  ambient.addEventListener('stalled', () => {
+    if (!userPaused && !reduced && modal.hidden) {
+      ambient.play().catch(() => {});
+    }
+  });
+  ambient.addEventListener('waiting', () => {
+    if (!userPaused && !reduced && modal.hidden && ambient.paused) {
+      ambient.play().catch(() => {});
+    }
+  });
+
   toggleBtn?.addEventListener('click', () => {
     if (ambient.paused) {
       userPaused = false;
