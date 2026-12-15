@@ -92,7 +92,7 @@
     <!-- Hero With Full-Bleed Showroom Video (/media/showroom.mp4) -->
     <section class="about-hero" id="top" aria-label="Showroom and Material Experience">
       <div class="about-hero-bg" aria-hidden="true">
-        <video id="showroomHeroVideo" autoplay muted loop playsinline preload="auto" poster="/img/showroom/showroom-hero-thumb.webp">
+        <video id="showroomHeroVideo" autoplay muted loop playsinline preload="metadata" poster="/img/showroom/showroom-hero-thumb.webp">
           <source src="/media/showroom.mp4" type="video/mp4" />
         </video>
       </div>
@@ -296,7 +296,7 @@
     <div class="el-video-modal-backdrop" id="videoReelBackdrop"></div>
     <button type="button" class="el-video-modal-close" id="closeVideoReelBtn" aria-label="Close video player">&times;</button>
     <div class="el-video-modal-frame">
-      <video id="modalReelVideo" playsinline preload="metadata"><source src="/media/showroom.mp4" type="video/mp4" /></video>
+      <video id="modalReelVideo" playsinline preload="none"><source src="/media/showroom.mp4" type="video/mp4" /></video>
       <div class="el-video-controls" aria-label="Video player controls">
         <button type="button" class="el-vc-btn" id="reelPlayPauseBtn" aria-label="Pause video" aria-pressed="true">Pause</button>
         <input type="range" class="el-video-seek" id="reelSeekBar" min="0" max="100" value="0" step="0.1" aria-label="Seek video timeline" />

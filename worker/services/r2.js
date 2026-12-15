@@ -154,21 +154,5 @@ export async function streamR2Object(request, env) {
   }
 
   const key = `${match[1]}/${match[2]}`;
-  try {
-    const object = await env.MEDIA.get(key);
-    if (!object) return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);
-
-    const headers = new Headers();
-    object.writeHttpMetadata(headers);
-    headers.set('Content-Type', object.httpMetadata && object.httpMetadata.contentType
-      ? object.httpMetadata.contentType
-      : 'application/octet-stream');
-    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-    headers.set('X-Content-Type-Options', 'nosniff');
-    headers.set('ETag', object.httpEtag);
-    return new Response(object.body, { headers });
-  } catch (error) {
-    console.error('Unable to read media from R2.', error);
-    return jsonResponse({ ok: false, error: 'Unable to retrieve the media object.' }, 500);
-  }
+  return streamR2RangeObject(request, env, key, 'application/octet-stream');
 }
