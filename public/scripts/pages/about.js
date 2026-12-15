@@ -27,7 +27,13 @@ function initVrAndVideoModals() {
       ytIframe.src = 'about:blank';
       ytIframe.hidden = true;
     }
-    if (mp4Player) mp4Player.pause();
+    if (mp4Player) {
+      mp4Player.pause();
+      mp4Player.removeAttribute('src');
+      const srcEl = mp4Player.querySelector('source');
+      if (srcEl) srcEl.removeAttribute('src');
+      mp4Player.load();
+    }
   }
 
   document.getElementById('vrStageFullscreenBtn')?.addEventListener('click', () => {
@@ -40,7 +46,7 @@ function initVrAndVideoModals() {
   document.addEventListener('click', (e) => {
     const vrBtn = e.target.closest('[data-open-vr]');
     if (vrBtn) {
-      const title = vrBtn.getAttribute('data-vr-title') || 'Executive Luxury Villa — Full-House 360° VR Walkthrough';
+      const title = vrBtn.getAttribute('data-vr-title') || '360° VR Tour';
       const vrUrl = vrBtn.getAttribute('data-vr-url') || 'https://yun.kujiale.com/design/3FO3ECEGYJNN/show';
       const desc = vrBtn.getAttribute('data-vr-desc') || '';
       const titleEl = document.getElementById('vrModalTitle');
@@ -56,31 +62,48 @@ function initVrAndVideoModals() {
 
     const vidBtn = e.target.closest('[data-open-video]');
     if (vidBtn) {
-      const title = vidBtn.getAttribute('data-video-title') || 'Firstline Architectural Film';
-      const poster = vidBtn.getAttribute('data-video-poster') || '/img/projects-ref/properous-showroom-tour.webp';
+      const title = vidBtn.getAttribute('data-video-title') || 'Video';
+      const poster = vidBtn.getAttribute('data-video-poster') || '/img/videos/george-group-showroom.webp';
       const embedUrl = vidBtn.getAttribute('data-video-embed') || '';
-      const mp4Url = vidBtn.getAttribute('data-video-src') || '/media/intro.mp4';
+      const mp4Url = vidBtn.getAttribute('data-video-src') || '';
+      const desc = vidBtn.getAttribute('data-video-desc') || '';
+      const credit = vidBtn.getAttribute('data-video-credit') || '';
+      const creditUrl = vidBtn.getAttribute('data-video-credit-url') || '';
+
       const titleEl = document.getElementById('aboutVideoTitle');
+      const descEl = document.getElementById('aboutVideoDesc');
+      const creditWrap = document.getElementById('aboutVideoCreditWrap');
+      const creditLink = document.getElementById('aboutVideoCreditLink');
       if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (creditWrap && creditLink) {
+        if (credit && creditUrl) {
+          creditLink.textContent = credit;
+          creditLink.href = creditUrl;
+          creditWrap.hidden = false;
+        } else {
+          creditWrap.hidden = true;
+        }
+      }
+
       if (embedUrl && ytIframe) {
         if (mp4Player) {
           mp4Player.pause();
+          mp4Player.removeAttribute('src');
+          mp4Player.load();
           mp4Player.hidden = true;
         }
         ytIframe.hidden = false;
         ytIframe.src = embedUrl;
-      } else if (mp4Player) {
+      } else if (mp4Player && mp4Url) {
         if (ytIframe) {
           ytIframe.src = 'about:blank';
           ytIframe.hidden = true;
         }
         mp4Player.hidden = false;
-        if (mp4Player.getAttribute('src') !== mp4Url && mp4Url) {
-          const srcEl = mp4Player.querySelector('source');
-          if (srcEl) srcEl.src = mp4Url;
-          mp4Player.load();
-        }
         mp4Player.setAttribute('poster', poster);
+        mp4Player.src = mp4Url;
+        mp4Player.load();
         mp4Player.currentTime = 0;
         mp4Player.play().catch(() => {});
       }
@@ -108,15 +131,22 @@ function initVrAndVideoModals() {
   });
 
   const filterBar = document.getElementById('videoFilterBar');
+  const countEl = document.getElementById('videoCountStatus');
   if (filterBar) {
     filterBar.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-video-filter]');
       if (!btn) return;
       const f = btn.getAttribute('data-video-filter');
       filterBar.querySelectorAll('[data-video-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      let visible = 0;
       document.querySelectorAll('[data-video-cat]').forEach((card) => {
-        card.hidden = f !== 'all' && card.getAttribute('data-video-cat') !== f;
+        const show = f === 'all' || card.getAttribute('data-video-cat') === f;
+        card.hidden = !show;
+        if (show) visible += 1;
       });
+      if (countEl) {
+        countEl.textContent = `${visible} ${visible === 1 ? 'video' : 'videos'}`;
+      }
     });
   }
 }
