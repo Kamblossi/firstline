@@ -147,7 +147,7 @@ export async function streamR2Object(request, env) {
   if (!env.MEDIA) return jsonResponse({ ok: false, error: 'Media storage is unavailable.' }, 503);
 
   const match = new URL(request.url).pathname.match(
-    /^\/media\/(catalog|briefs)\/([A-Za-z0-9][A-Za-z0-9._\/-]{0,200})$/
+    /^\/media\/(catalog|briefs|showroom|videos)\/([A-Za-z0-9][A-Za-z0-9._\/-]{0,200})$/
   );
   if (!match || match[2].includes('..') || match[2].includes('//')) {
     return jsonResponse({ ok: false, error: 'Media object not found.' }, 404);

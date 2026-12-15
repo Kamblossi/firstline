@@ -383,7 +383,6 @@ function initShowroomSlideViewer() {
   const thumbs = Array.from(viewer.querySelectorAll('[data-showroom-slide]'));
   const stageImg = document.getElementById('showroomStageImg');
   const stageVideo = document.getElementById('showroomStageVideo');
-  const stageIframe = document.getElementById('showroomStageIframe');
   const playOverlay = document.getElementById('showroomStagePlayOverlay');
   const stageCategory = document.getElementById('showroomStageCategory');
   const stageCount = document.getElementById('showroomStageCount');
@@ -407,36 +406,24 @@ function initShowroomSlideViewer() {
       stageVideo.load();
       stageVideo.hidden = true;
     }
-    if (stageIframe) {
-      stageIframe.src = 'about:blank';
-      stageIframe.hidden = true;
-    }
     stageImg.hidden = false;
   }
 
   function startStageVideo(slideEl) {
     const mp4 = slideEl.getAttribute('data-slide-video-mp4') || '';
-    const embed = slideEl.getAttribute('data-slide-video-embed') || '';
     const img = slideEl.getAttribute('data-slide-img') || '';
-    const title = slideEl.getAttribute('data-slide-title') || '';
-    if (!mp4 && !embed) return;
+    if (!mp4 || !stageVideo) return;
 
     stopStageMedia();
     stagePlaying = true;
     stageImg.hidden = true;
     if (playOverlay) playOverlay.hidden = true;
 
-    if (mp4 && stageVideo) {
-      if (img) stageVideo.setAttribute('poster', img);
-      stageVideo.hidden = false;
-      stageVideo.src = mp4;
-      stageVideo.load();
-      stageVideo.play().catch(() => {});
-    } else if (embed && stageIframe) {
-      stageIframe.title = title;
-      stageIframe.hidden = false;
-      stageIframe.src = embed;
-    }
+    if (img) stageVideo.setAttribute('poster', img);
+    stageVideo.hidden = false;
+    stageVideo.src = mp4;
+    stageVideo.load();
+    stageVideo.play().catch(() => {});
 
     if (stageVideoToggle && slideEl.getAttribute('data-slide-type') === 'image') {
       stageVideoToggle.hidden = false;
@@ -475,7 +462,7 @@ function initShowroomSlideViewer() {
     const img = slideEl.getAttribute('data-slide-img') || '';
     const brief = slideEl.getAttribute('data-slide-brief') || title;
     const slideType = slideEl.getAttribute('data-slide-type') || 'image';
-    const hasVideo = Boolean(slideEl.getAttribute('data-slide-video-mp4') || slideEl.getAttribute('data-slide-video-embed'));
+    const hasVideo = Boolean(slideEl.getAttribute('data-slide-video-mp4'));
 
     const vis = visibleThumbs();
     const pos = Math.max(0, vis.indexOf(slideEl));

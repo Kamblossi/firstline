@@ -142,16 +142,7 @@
           <div class="showroom-stage-card">
             <div class="showroom-stage-media" id="showroomStageMedia">
               <img id="showroomStageImg" src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="eager" />
-              <video id="showroomStageVideo" controls playsinline preload="none" hidden></video>
-              <iframe
-                id="showroomStageIframe"
-                src="about:blank"
-                title="Showroom video player"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-                hidden
-              ></iframe>
+              <video id="showroomStageVideo" controls playsinline preload="metadata" controlsList="nodownload" hidden></video>
               <button type="button" class="showroom-stage-play-overlay" id="showroomStagePlayOverlay">&#9654; Watch Video</button>
             </div>
 
@@ -177,67 +168,67 @@
 
           <!-- Horizontal Thumbnail Strip -->
           <div class="showroom-thumb-rail" id="showroomThumbRail" role="region" aria-label="Showroom Slides and Videos">
-            <button type="button" class="showroom-thumb-item is-active" aria-current="true" data-showroom-slide="custom-cabinetry" data-slide-cat="custom-cabinetry" data-slide-category-label="Custom Cabinetry" data-slide-title="Custom Cabinetry Showroom" data-slide-img="/img/showroom/custom-cabinetry.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/PHwhkHV-Of0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Custom Cabinetry Showroom [SR-CAB]">
+            <button type="button" class="showroom-thumb-item is-active" aria-current="true" data-showroom-slide="custom-cabinetry" data-slide-cat="custom-cabinetry" data-slide-category-label="Custom Cabinetry" data-slide-title="Custom Cabinetry Showroom" data-slide-img="/img/showroom/custom-cabinetry.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/custom-cabinetry.mp4" data-slide-brief="Custom Cabinetry Showroom [SR-CAB]">
               <span class="showroom-thumb-media"><img src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Custom Cabinetry</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="furniture" data-slide-cat="furniture" data-slide-category-label="Furniture" data-slide-title="Furniture Showroom" data-slide-img="/img/showroom/furniture.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/XBrgfQIDSzw?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Furniture Showroom [SR-FURN]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="furniture" data-slide-cat="furniture" data-slide-category-label="Furniture" data-slide-title="Furniture Showroom" data-slide-img="/img/showroom/furniture.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/furniture.mp4" data-slide-brief="Furniture Showroom [SR-FURN]">
               <span class="showroom-thumb-media"><img src="/img/showroom/furniture.webp" alt="Furniture Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Furniture</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="doors-windows" data-slide-cat="doors-windows" data-slide-category-label="Doors &amp; Windows" data-slide-title="Doors &amp; Windows Showroom" data-slide-img="/img/showroom/doors-windows.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/9JxPBbr3WUw?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Doors &amp; Windows Showroom [SR-DW]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="doors-windows" data-slide-cat="doors-windows" data-slide-category-label="Doors &amp; Windows" data-slide-title="Doors &amp; Windows Showroom" data-slide-img="/img/showroom/doors-windows.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/doors-windows.mp4" data-slide-brief="Doors &amp; Windows Showroom [SR-DW]">
               <span class="showroom-thumb-media"><img src="/img/showroom/doors-windows.webp" alt="Doors &amp; Windows Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Doors &amp; Windows</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="flooring-staircases" data-slide-cat="flooring-staircases" data-slide-category-label="Flooring &amp; Staircases" data-slide-title="Flooring &amp; Staircases Showroom" data-slide-img="/img/showroom/flooring-staircases.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/rpZtZjfGhj0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Flooring &amp; Staircases Showroom [SR-FLR]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="flooring-staircases" data-slide-cat="flooring-staircases" data-slide-category-label="Flooring &amp; Staircases" data-slide-title="Flooring &amp; Staircases Showroom" data-slide-img="/img/showroom/flooring-staircases.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/flooring-staircases.mp4" data-slide-brief="Flooring &amp; Staircases Showroom [SR-FLR]">
               <span class="showroom-thumb-media"><img src="/img/showroom/flooring-staircases.webp" alt="Flooring &amp; Staircases Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Flooring &amp; Staircases</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="lighting" data-slide-cat="lighting" data-slide-category-label="Lighting" data-slide-title="Lighting Showroom" data-slide-img="/img/showroom/lighting.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/dT0YR-DK2F0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Lighting Showroom [SR-LGT]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="lighting" data-slide-cat="lighting" data-slide-category-label="Lighting" data-slide-title="Lighting Showroom" data-slide-img="/img/showroom/lighting.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/lighting.mp4" data-slide-brief="Lighting Showroom [SR-LGT]">
               <span class="showroom-thumb-media"><img src="/img/showroom/lighting.webp" alt="Lighting Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Lighting</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="stone" data-slide-cat="stone" data-slide-category-label="Stone" data-slide-title="Stone Showroom" data-slide-img="/img/showroom/stone.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/rhrB1DZ8TH0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Stone Showroom [SR-STN]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="stone" data-slide-cat="stone" data-slide-category-label="Stone" data-slide-title="Stone Showroom" data-slide-img="/img/showroom/stone.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/stone.mp4" data-slide-brief="Stone Showroom [SR-STN]">
               <span class="showroom-thumb-media"><img src="/img/showroom/stone.webp" alt="Stone Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Stone</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="tiles" data-slide-cat="tiles" data-slide-category-label="Tiles" data-slide-title="Tiles Showroom" data-slide-img="/img/showroom/tiles.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/EZN2k-qttUs?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Tiles Showroom [SR-TILE]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="tiles" data-slide-cat="tiles" data-slide-category-label="Tiles" data-slide-title="Tiles Showroom" data-slide-img="/img/showroom/tiles.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/tiles.mp4" data-slide-brief="Tiles Showroom [SR-TILE]">
               <span class="showroom-thumb-media"><img src="/img/showroom/tiles.webp" alt="Tiles Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Tiles</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="sanitary-ware" data-slide-cat="sanitary-ware" data-slide-category-label="Sanitary Ware" data-slide-title="Sanitary Ware Showroom" data-slide-img="/img/showroom/sanitary-ware.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/6Ygr8vL8Z4c?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Sanitary Ware Showroom [SR-SAN]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="sanitary-ware" data-slide-cat="sanitary-ware" data-slide-category-label="Sanitary Ware" data-slide-title="Sanitary Ware Showroom" data-slide-img="/img/showroom/sanitary-ware.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/sanitary-ware.mp4" data-slide-brief="Sanitary Ware Showroom [SR-SAN]">
               <span class="showroom-thumb-media"><img src="/img/showroom/sanitary-ware.webp" alt="Sanitary Ware Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Sanitary Ware</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="soft-furnishings-wall-panels" data-slide-cat="soft-furnishings-wall-panels" data-slide-category-label="Soft Furnishings &amp; Wall Panels" data-slide-title="Soft Furnishings &amp; Wall Panels Showroom" data-slide-img="/img/showroom/soft-furnishings-wall-panels.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/qxCu4EY0PrI?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="soft-furnishings-wall-panels" data-slide-cat="soft-furnishings-wall-panels" data-slide-category-label="Soft Furnishings &amp; Wall Panels" data-slide-title="Soft Furnishings &amp; Wall Panels Showroom" data-slide-img="/img/showroom/soft-furnishings-wall-panels.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/soft-furnishings-wall-panels.mp4" data-slide-brief="Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">
               <span class="showroom-thumb-media"><img src="/img/showroom/soft-furnishings-wall-panels.webp" alt="Soft Furnishings &amp; Wall Panels Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Soft Furnishings &amp; Wall Panels</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="appliances" data-slide-cat="appliances" data-slide-category-label="Appliances" data-slide-title="Appliances Showroom" data-slide-img="/img/showroom/appliances.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/QnYhqlRPNcA?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Appliances Showroom [SR-APP]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="appliances" data-slide-cat="appliances" data-slide-category-label="Appliances" data-slide-title="Appliances Showroom" data-slide-img="/img/showroom/appliances.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/appliances.mp4" data-slide-brief="Appliances Showroom [SR-APP]">
               <span class="showroom-thumb-media"><img src="/img/showroom/appliances.webp" alt="Appliances Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Appliances</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="hotel-supplies" data-slide-cat="hotel-supplies" data-slide-category-label="Hotel Supplies" data-slide-title="Hotel Supplies Showroom" data-slide-img="/img/showroom/hotel-supplies.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/eEuS6Or-QZA?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Hotel Supplies Showroom [SR-HTL]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="hotel-supplies" data-slide-cat="hotel-supplies" data-slide-category-label="Hotel Supplies" data-slide-title="Hotel Supplies Showroom" data-slide-img="/img/showroom/hotel-supplies.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/hotel-supplies.mp4" data-slide-brief="Hotel Supplies Showroom [SR-HTL]">
               <span class="showroom-thumb-media"><img src="/img/showroom/hotel-supplies.webp" alt="Hotel Supplies Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Hotel Supplies</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="global-sourcing" data-slide-cat="global-sourcing" data-slide-category-label="Global Sourcing" data-slide-title="Global Sourcing Showroom" data-slide-img="/img/showroom/global-sourcing.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/9ExjWQ7QRG4?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Global Sourcing Showroom [SR-GS]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="global-sourcing" data-slide-cat="global-sourcing" data-slide-category-label="Global Sourcing" data-slide-title="Global Sourcing Showroom" data-slide-img="/img/showroom/global-sourcing.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/global-sourcing.mp4" data-slide-brief="Global Sourcing Showroom [SR-GS]">
               <span class="showroom-thumb-media"><img src="/img/showroom/global-sourcing.webp" alt="Global Sourcing Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Global Sourcing</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="metal-glass" data-slide-cat="metal-glass" data-slide-category-label="Metal &amp; Glass" data-slide-title="Metal &amp; Glass Showroom" data-slide-img="/img/showroom/metal-glass.webp" data-slide-type="image" data-slide-video-embed="https://www.youtube-nocookie.com/embed/sqqZZHr92sg?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Metal &amp; Glass Showroom [SR-MG]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="metal-glass" data-slide-cat="metal-glass" data-slide-category-label="Metal &amp; Glass" data-slide-title="Metal &amp; Glass Showroom" data-slide-img="/img/showroom/metal-glass.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/metal-glass.mp4" data-slide-brief="Metal &amp; Glass Showroom [SR-MG]">
               <span class="showroom-thumb-media"><img src="/img/showroom/metal-glass.webp" alt="Metal &amp; Glass Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
               <span class="showroom-thumb-label">Metal &amp; Glass</span>
             </button>
@@ -252,17 +243,17 @@
               <span class="showroom-thumb-label">Factory Master Film</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-flagship-showroom" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Flagship Architectural Showroom &amp; Whole-House Customization" data-slide-img="/img/showroom/showroom-visit-1.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/Ku5QSFNYgCU?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="Flagship Architectural Showroom Video [SR-VID3]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-flagship-showroom" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Flagship Architectural Showroom &amp; Whole-House Customization" data-slide-img="/img/showroom/showroom-visit-1.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/flagship-showroom.mp4" data-slide-brief="Flagship Architectural Showroom Video [SR-VID3]">
               <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-1.webp" alt="Flagship Architectural Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
               <span class="showroom-thumb-label">Flagship Showroom</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-panama-700" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Inside OPPEIN Panama&rsquo;s 700 m&sup2; Showroom One Year After Opening" data-slide-img="/img/showroom/showroom-visit-2.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/m7SvWZpl2P0?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="700 m² Showroom Video [SR-VID4]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-panama-700" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="700 m&sup2; Whole-House Showroom Tour" data-slide-img="/img/showroom/showroom-visit-2.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/panama-700-showroom.mp4" data-slide-brief="700 m² Showroom Video [SR-VID4]">
               <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-2.webp" alt="700 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
               <span class="showroom-thumb-label">700 m&sup2; Showroom</span>
             </button>
 
-            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-qatar-523" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="OPPEIN Qatar Celebrates the Opening of Its 523 m&sup2; Showroom" data-slide-img="/img/showroom/showroom-visit-3.webp" data-slide-type="video" data-slide-video-embed="https://www.youtube-nocookie.com/embed/kqYhHHKWl0Y?autoplay=1&amp;rel=0&amp;playsinline=1" data-slide-brief="523 m² Showroom Video [SR-VID5]">
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-qatar-523" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="523 m&sup2; Showroom Opening Showcase" data-slide-img="/img/showroom/showroom-visit-3.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/qatar-523-showroom.mp4" data-slide-brief="523 m² Showroom Video [SR-VID5]">
               <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-3.webp" alt="523 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
               <span class="showroom-thumb-label">523 m&sup2; Showroom</span>
             </button>
