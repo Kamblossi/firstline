@@ -5,8 +5,8 @@ export async function serveMedia(request, env, url) {
     return methodNotAllowed('GET, HEAD');
   }
 
-  // Always serve bundled static media assets (/media/intro.mp4) directly from ASSETS
-  if (url.pathname === '/media/intro.mp4' && env.ASSETS) {
+  // Always serve bundled static media assets (/media/intro.mp4 and /media/videos/*) directly from ASSETS
+  if ((url.pathname === '/media/intro.mp4' || url.pathname.startsWith('/media/videos/')) && env.ASSETS) {
     return env.ASSETS.fetch(request);
   }
 
