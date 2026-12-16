@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 128" role="img" aria-label="Firstline Interiors">
+  <!-- Two-Point Perspective Architectural Louver Mark (Alabaster White for Dark Backgrounds) -->
+  <g>
+    <!-- Left 2-tier wing (front face) -->
+    <polygon points="62,48 92,40 92,45 62,53" fill="#F7F5F0"/>
+    <polygon points="62,56 92,49 92,54 62,61" fill="#F7F5F0"/>
+    <!-- Left 2-tier wing (return side) -->
+    <polygon points="92,40 105,45 105,49 92,45" fill="#CFCAC0"/>
+    <polygon points="92,49 105,53 105,57 92,54" fill="#CFCAC0"/>
+
+    <!-- Main 4-tier wing (front face rising to apex) -->
+    <polygon points="109,32 182,6 182,12 109,37" fill="#F7F5F0"/>
+    <polygon points="109,40 182,18 182,24 109,45" fill="#F7F5F0"/>
+    <polygon points="109,48 182,30 182,36 109,53" fill="#F7F5F0"/>
+    <polygon points="109,56 182,42 182,48 109,61" fill="#F7F5F0"/>
+
+    <!-- Main 4-tier wing (receding right return side) -->
+    <polygon points="182,6 204,19 204,24 182,12" fill="#CFCAC0"/>
+    <polygon points="182,18 212,33 212,38 182,24" fill="#CFCAC0"/>
+    <polygon points="182,30 212,44 212,49 182,36" fill="#CFCAC0"/>
+    <polygon points="182,42 212,55 212,60 182,48" fill="#CFCAC0"/>
+  </g>
+  <!-- Primary Wordmark: FIRST (bold) + LINE (light) -->
+  <text x="140" y="90" text-anchor="middle" font-family="Montserrat, 'BasisGrotesqueArabicPro', 'Plus Jakarta Sans', sans-serif" font-size="30" letter-spacing="5.5" fill="#F7F5F0">
+    <tspan font-weight="700">FIRST</tspan><tspan font-weight="300">LINE</tspan>
+  </text>
+  <!-- Secondary Wordmark: Enlarged Brushed Gold #C29B61 INTERIORS -->
+  <text x="140" y="121" text-anchor="middle" font-family="Montserrat, 'BasisGrotesqueArabicPro', 'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="700" letter-spacing="7.2" fill="#C29B61">INTERIORS</text>
+</svg>

@@ -536,3 +536,53 @@
       .spec-tear-media { border-right: none; border-bottom: 1px solid var(--border); }
       .spec-tear-controls { grid-template-columns: 1fr; }
     }
+
+.spec-art-controls {
+  margin: 14px 0;
+  padding: 14px;
+  background: var(--alabaster);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+.spec-art-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 8px;
+}
+.spec-art-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.spec-art-pill {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: #FFFFFF;
+  color: var(--forest);
+  font-size: 0.74rem;
+}
+.spec-art-pill.is-active {
+  background: var(--forest);
+  color: #F5F3EE;
+  border-color: var(--forest);
+}
+.spec-art-led-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--forest);
+  cursor: pointer;
+}
+.spec-tear-frame.frame-yao-gold { border: 6px solid #B79C6B; }
+.spec-tear-frame.frame-dazzle-black { border: 6px solid #1E2521; }
+.spec-tear-frame.frame-rose-gold { border: 6px solid #B98C7A; }
+.spec-tear-frame.has-led-3000k {
+  box-shadow: 0 0 28px rgba(245, 210, 145, 0.55);
+}

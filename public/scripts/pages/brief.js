@@ -220,6 +220,71 @@ export function initBriefPage() {
   const deskWaBtn = document.getElementById('deskWaBtn');
   if (deskWaBtn) deskWaBtn.addEventListener('click', () => dispatchWhatsApp(buildQuickWhatsAppMessage()));
 
+  async function sendBriefViaApi(payload, btn, statusEl) {
+    if (btn) btn.disabled = true;
+    showToast('Sending brief to projects@firstlineinteriors.co.ke...');
+    try {
+      const res = await fetch('/api/email-brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.emailSent) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.borderColor = '#30493D';
+          statusEl.style.color = '#1E2521';
+          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.co.ke' + (payload.attachment_name ? ' (with attachment: ' + payload.attachment_name + ')' : '') + '.';
+        }
+        showToast('Brief emailed to projects@firstlineinteriors.co.ke');
+      } else {
+        const errMsg = (data && data.emailError) || 'Delivery error';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.borderColor = '#9E3B33';
+          statusEl.style.color = '#9E3B33';
+          statusEl.textContent = 'Email delivery failed: ' + errMsg;
+        }
+        showToast('Email failed: ' + errMsg);
+      }
+    } catch (err) {
+      showToast('Email failed: ' + (err.message || 'Network error'));
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  const deskEmailBtn = document.getElementById('deskEmailBtn');
+  if (deskEmailBtn) {
+    deskEmailBtn.addEventListener('click', () => {
+      const fName = document.getElementById('fName')?.value.trim();
+      const fOrg = document.getElementById('fOrg')?.value.trim();
+      const fPhone = document.getElementById('fPhone')?.value.trim();
+      const fEmail = document.getElementById('fEmail')?.value.trim();
+      const fLocation = document.getElementById('fLocation')?.value.trim();
+      const fScope = document.getElementById('fScope')?.value;
+      const fSector = document.getElementById('fSector')?.value;
+      const fTimeline = document.getElementById('fTimeline')?.value;
+      const fNotes = document.getElementById('fNotes')?.value.trim();
+      sendBriefViaApi({
+        ref: 'FL-DESK-' + Date.now(),
+        name: fName || 'Website Visitor (Quick Schedule)',
+        organization: fOrg || '',
+        phone: fPhone || 'Not provided',
+        email: fEmail || 'noreply@firstlineinteriors.co.ke',
+        location: fLocation || 'Not specified',
+        scope: fScope || 'Quick Schedule / Email Brief',
+        sector: fSector || '',
+        timeline: fTimeline || '',
+        selected_brief_items: state.briefItems.join(' | '),
+        notes: fNotes || buildQuickWhatsAppMessage(),
+        attachment_name: state.uploadedFileName || '',
+        attachment_url: state.uploadedFileUrl || ''
+      }, deskEmailBtn, null);
+    });
+  }
+
   const dropzone = document.getElementById('brfDropzone');
   const fileInput = document.getElementById('fileInput');
   const fileLabel = document.getElementById('fileLabel');
@@ -323,6 +388,7 @@ export function initBriefPage() {
   const form = document.getElementById('boqForm');
   const formCard = document.getElementById('formCard');
   let latestBriefText = '';
+  let latestInquiryPayload = null;
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -369,22 +435,29 @@ export function initBriefPage() {
         notes
       });
 
+      let inquiryRes = null;
+      latestInquiryPayload = {
+        ref,
+        name,
+        organization: org,
+        phone,
+        email,
+        location: loc,
+        scope,
+        sector,
+        timeline,
+        selected_brief_items: state.briefItems.join(' | '),
+        estimator_summary: summaryMeta,
+        notes,
+        attachment_name: fileName,
+        attachment_url: state.uploadedFileUrl || ''
+      };
+      showToast('Sending brief to projects@firstlineinteriors.co.ke...');
       try {
-        await submitInquiry({
-          ref,
-          name,
-          phone,
-          email,
-          location: loc,
-          scope,
-          selected_brief_items: state.briefItems.join(' | '),
-          estimator_summary: summaryMeta,
-          notes,
-          attachment_name: fileName,
-          attachment_url: state.uploadedFileUrl || ''
-        });
+        inquiryRes = await submitInquiry(latestInquiryPayload);
       } catch (err) {
         if (submitBtn) submitBtn.disabled = false;
+        showToast('Failed to send brief: ' + (err.message || 'Network error'));
         if (errBox) {
           errBox.textContent = err.message || 'Could not submit inquiry. Please try again.';
           errBox.style.display = 'block';
@@ -400,7 +473,24 @@ export function initBriefPage() {
       if (rc) rc.style.display = 'block';
       if (rPre) rPre.textContent = latestBriefText;
       if (rRef) rRef.textContent = ref;
-      showToast('Project Brief submitted (' + ref + ')');
+      const statusEl = document.getElementById('receiptEmailStatus');
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        if (inquiryRes && inquiryRes.emailSent) {
+          statusEl.style.borderColor = '#30493D';
+          statusEl.style.color = '#1E2521';
+          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.co.ke' + (fileName ? ' (with attachment: ' + fileName + ')' : '') + '.';
+        } else {
+          statusEl.style.borderColor = '#9E3B33';
+          statusEl.style.color = '#9E3B33';
+          statusEl.textContent = 'Brief saved (' + ref + '), but email failed: ' + ((inquiryRes && inquiryRes.emailError) || 'Delivery error');
+        }
+      }
+      if (inquiryRes && inquiryRes.emailSent) {
+        showToast('Project Brief emailed & saved (' + ref + ')');
+      } else {
+        showToast('Brief saved (' + ref + '), but email failed: ' + ((inquiryRes && inquiryRes.emailError) || 'Delivery error'));
+      }
     });
   }
 
@@ -411,6 +501,20 @@ export function initBriefPage() {
   bind('receiptCopyBtn', () => copyTextSafely(latestBriefText));
   bind('receiptDownloadBtn', () => downloadBriefTxt(latestBriefText));
   bind('receiptWaBtn', () => dispatchWhatsApp(latestBriefText));
+  const receiptEmailBtn = document.getElementById('receiptEmailBtn');
+  if (receiptEmailBtn) {
+    receiptEmailBtn.addEventListener('click', () => {
+      const ref = document.getElementById('receiptRef')?.textContent || ('FL-' + Date.now());
+      const payload = latestInquiryPayload || {
+        ref,
+        notes: latestBriefText || '',
+        selected_brief_items: state.briefItems.join(' | '),
+        attachment_name: state.uploadedFileName || '',
+        attachment_url: state.uploadedFileUrl || ''
+      };
+      sendBriefViaApi(payload, receiptEmailBtn, document.getElementById('receiptEmailStatus'));
+    });
+  }
   bind('receiptResetBtn', () => {
     const rc = document.getElementById('receiptCard');
     if (rc) rc.style.display = 'none';

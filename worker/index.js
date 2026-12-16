@@ -10,6 +10,8 @@ import {
 } from './routes/erp-legacy.js';
 import { serveMedia } from './routes/media.js';
 import {
+  handleEmailBrief,
+  handleI18nTranslate,
   handleInquirySubmit,
   handlePublicCatalog,
   handleUploadBrief
@@ -19,12 +21,39 @@ import { jsonResponse, methodNotAllowed } from './services/r2.js';
 const HTML_ROUTES = new Set([
   '/',
   '/index.html',
-  '/studio',
-  '/studio/',
-  '/studio.html',
-  '/services',
-  '/services/',
-  '/services.html',
+  '/projects',
+  '/projects/',
+  '/projects.html',
+  '/projects/portfolio',
+  '/projects/portfolio/',
+  '/projects-portfolio.html',
+  '/projects/renders',
+  '/projects/renders/',
+  '/projects-renders.html',
+  '/projects/vr',
+  '/projects/vr/',
+  '/projects/videos',
+  '/projects/videos/',
+  '/about',
+  '/about/',
+  '/about.html',
+  '/about/factory',
+  '/about/factory/',
+  '/about-factory.html',
+  '/about/showroom',
+  '/about/showroom/',
+  '/about-showroom.html',
+  '/vr',
+  '/vr/',
+  '/videos',
+  '/videos/',
+  '/faq',
+  '/faq/',
+  '/faq.html',
+  '/about/faq',
+  '/about/faq/',
+  '/about-faq.html',
+  '/about/faq.html',
   '/collections',
   '/collections/',
   '/collections.html',
@@ -39,6 +68,18 @@ const HTML_ROUTES = new Set([
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // 301 redirects for moved VR & Videos subpages and removed /projects/all
+    const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+    if (cleanPath === '/projects/all') {
+      return Response.redirect(`${url.origin}/projects${url.search}`, 301);
+    }
+    if (cleanPath === '/about/vr' || cleanPath === '/about-vr.html' || cleanPath === '/about-vr') {
+      return Response.redirect(`${url.origin}/projects/vr${url.search}`, 301);
+    }
+    if (cleanPath === '/about/videos' || cleanPath === '/about-videos.html' || cleanPath === '/about-videos') {
+      return Response.redirect(`${url.origin}/projects/videos${url.search}`, 301);
+    }
 
     // Preserved internal ERP / Portal routes (for future erp.firstlineinteriors.co.ke)
     if (
@@ -97,9 +138,41 @@ export default {
       return handleUploadBrief(request, env);
     }
 
+    if (url.pathname === '/api/email-brief') {
+      return handleEmailBrief(request, env);
+    }
+
+    if (url.pathname === '/api/i18n/translate') {
+      return handleI18nTranslate(request, env);
+    }
+
     // Media streaming (static /media/intro.mp4 via ASSETS + /media/catalog/* & /media/briefs/* via R2)
     if (url.pathname.startsWith('/media/')) {
       return serveMedia(request, env, url);
+    }
+
+    // Legacy route consolidation: /showroom & /studio -> /about (301)
+    if (
+      url.pathname === '/showroom' ||
+      url.pathname === '/showroom/' ||
+      url.pathname === '/showroom.html' ||
+      url.pathname === '/studio' ||
+      url.pathname === '/studio/' ||
+      url.pathname === '/studio.html'
+    ) {
+      const target = new URL('/about', url.origin);
+      return Response.redirect(target.toString(), 301);
+    }
+
+    // Redirect removed /services routes -> /brief (301, preserving query string)
+    if (
+      url.pathname === '/services' ||
+      url.pathname === '/services/' ||
+      url.pathname === '/services.html'
+    ) {
+      const target = new URL('/brief', url.origin);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
     }
 
     // Public localized HTML pages

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js-motion');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showroom &amp; Experience | Firstline Interiors (FirstLine Limited)</title>
+  <meta name="description" content="Explore Firstline Interiors interactive showroom bays, walkthrough films, and Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour." />
+  <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <meta name="theme-color" content="#2b3530" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body data-page="about-showroom">
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Firstline Interiors Home"><div class="brand-logo-frame" data-logo-slot="navbar"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" /></div></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" data-i18n="nav_home">Home</a>
+        <a href="/projects" data-i18n="nav_projects">Projects</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span> &#9662;
+          </button>
+          <ul class="nav-submenu" role="menu">
+            <li role="none"><a role="menuitem" href="/about" data-i18n="nav_about_overview">About Firstline</a></li>
+            <li role="none"><a role="menuitem" href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a></li>
+            <li role="none"><a role="menuitem" href="/about/showroom" data-i18n="nav_about_showroom">Showroom &amp; Experience</a></li>
+            <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
+          </ul>
+        </div>
+        <a href="/collections" data-i18n="nav_collections">Collections</a>
+        <a href="/brief" data-i18n="nav_brief">Brief</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language"><span id="langCurrentCode">EN</span> &#9662;</button>
+          <ul class="lang-menu" id="langMenu" role="listbox" hidden>
+            <li><button type="button" class="lang-option is-active" role="option" aria-selected="true" data-lang-choice="en">EN</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="fr">FR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="pt">PT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="it">IT</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="es">ES</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="ar">AR</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="zh">ZH</button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang-choice="hi">HI</button></li>
+          </ul>
+        </div>
+        <button type="button" class="nav-schedule-btn" id="navScheduleBtn"><span data-i18n="nav_schedule">Schedule</span> (<span id="navBriefCount">0</span>)</button>
+        <a href="/brief" class="nav-inquire-btn" data-i18n="nav_inquire">BOQ Inquiry</a>
+        <button type="button" class="menu-btn" id="openMobileBtn" aria-label="Open Mobile Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-panel">
+      <div class="drawer-head"><div class="brand"><div class="brand-logo-frame" data-logo-slot="mobile"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="111" height="52" /></div></div><button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button></div>
+      <div class="drawer-body">
+        <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
+        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
+        <div class="mobile-about-group">
+          <button type="button" class="mobile-about-toggle" aria-expanded="false">
+            <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
+          </button>
+          <div class="mobile-about-sub" hidden>
+            <a href="/about" class="mobile-nav-link" data-i18n="nav_about_overview">About Firstline</a>
+            <a href="/about/factory" class="mobile-nav-link" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+            <a href="/about/showroom" class="mobile-nav-link" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+            <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
+          </div>
+        </div>
+        <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
+        <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
+        <div class="mobile-lang-row" aria-label="Language Selector">
+          <button type="button" class="mobile-lang-btn is-active" data-lang-choice="en">EN</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="fr">FR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="pt">PT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="it">IT</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="es">ES</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="ar">AR</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="zh">ZH</button>
+          <button type="button" class="mobile-lang-btn" data-lang-choice="hi">HI</button>
+        </div>
+      </div>
+      <div class="drawer-foot"><a href="/brief" class="btn btn-primary mobile-nav-link" style="width:100%;" data-i18n="nav_inquire">BOQ Inquiry</a></div>
+    </div>
+  </div>
+
+  <main class="site-curtain">
+    <!-- Hero With Full-Bleed Showroom Video (/media/showroom.mp4) -->
+    <section class="about-hero" id="top" aria-label="Showroom and Material Experience">
+      <div class="about-hero-bg" aria-hidden="true">
+        <video id="showroomHeroVideo" autoplay muted loop playsinline preload="metadata" poster="/img/showroom/showroom-hero-thumb.webp">
+          <source src="/media/showroom.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="container">
+        <span class="ed-kicker ed-kicker-light">Showroom &amp; Material Experience</span>
+        <h1 class="about-hero-title">Showroom &amp; Material Specification Experience.</h1>
+      </div>
+      <div class="about-video-controls">
+        <button type="button" class="el-reel-btn" id="openVideoReelBtn" aria-label="Open full-screen showroom film">Watch Full Film</button>
+        <button type="button" class="el-reel-btn" id="toggleAmbientVideoBtn" aria-pressed="false" aria-label="Pause background video">Pause Video</button>
+      </div>
+    </section>
+
+    <nav class="about-subnav" aria-label="About Us Sections">
+      <div class="container about-subnav-inner">
+        <a href="/about" data-i18n="nav_about_overview">About Firstline</a>
+        <a href="/about/factory" data-i18n="nav_about_factory">Factory &amp; Manufacturing</a>
+        <a href="/about/showroom" class="is-active" data-i18n="nav_about_showroom">Showroom &amp; Experience</a>
+        <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+      </div>
+    </nav>
+
+    <!-- Unified Interactive Showroom Slide & Video Viewer -->
+    <section class="about-band" id="showroom-gallery">
+      <div class="container">
+        <div class="showroom-viewer" id="showroomSlideViewer">
+          <!-- Category Tabs Bar -->
+          <div class="showroom-tabs-rail" id="showroomTabBar" role="tablist" aria-label="Showroom Categories">
+            <button type="button" role="tab" class="showroom-tab-btn is-active" aria-selected="true" data-showroom-tab="all">All</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="custom-cabinetry">Custom Cabinetry</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="furniture">Furniture</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="doors-windows">Doors &amp; Windows</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="flooring-staircases">Flooring &amp; Staircases</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="lighting">Lighting</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="stone">Stone</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="tiles">Tiles</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="sanitary-ware">Sanitary Ware</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="soft-furnishings-wall-panels">Soft Furnishings &amp; Wall Panels</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="appliances">Appliances</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="hotel-supplies">Hotel Supplies</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="global-sourcing">Global Sourcing</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="metal-glass">Metal &amp; Glass</button>
+            <button type="button" role="tab" class="showroom-tab-btn" aria-selected="false" data-showroom-tab="videos">Showroom Videos</button>
+          </div>
+
+          <!-- Main Split Stage (Zero Fake Descriptions) -->
+          <div class="showroom-stage-card">
+            <div class="showroom-stage-media" id="showroomStageMedia">
+              <img id="showroomStageImg" src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="eager" />
+              <video id="showroomStageVideo" controls playsinline preload="metadata" controlsList="nodownload" hidden></video>
+              <button type="button" class="showroom-stage-play-overlay" id="showroomStagePlayOverlay">&#9654; Watch Video</button>
+            </div>
+
+            <div class="showroom-stage-body">
+              <div>
+                <div class="showroom-stage-meta">
+                  <span id="showroomStageCategory">Custom Cabinetry</span>
+                  <span id="showroomStageCount">01 / 18</span>
+                </div>
+                <h2 class="showroom-stage-title" id="showroomStageTitle">Custom Cabinetry Showroom</h2>
+              </div>
+
+              <div class="showroom-stage-actions">
+                <div class="showroom-stage-nav">
+                  <button type="button" class="showroom-nav-btn" id="showroomPrevBtn" aria-label="Previous slide">&lsaquo;</button>
+                  <button type="button" class="showroom-nav-btn" id="showroomNextBtn" aria-label="Next slide">&rsaquo;</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="showroomStageVideoToggle">Watch Video</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="showroomStageBriefBtn" data-toggle-brief="Custom Cabinetry Showroom [SR-CAB]">+ Add to BOQ Brief</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Thumbnail Strip -->
+          <div class="showroom-thumb-rail" id="showroomThumbRail" role="region" aria-label="Showroom Slides and Videos">
+            <button type="button" class="showroom-thumb-item is-active" aria-current="true" data-showroom-slide="custom-cabinetry" data-slide-cat="custom-cabinetry" data-slide-category-label="Custom Cabinetry" data-slide-title="Custom Cabinetry Showroom" data-slide-img="/img/showroom/custom-cabinetry.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/custom-cabinetry.mp4" data-slide-brief="Custom Cabinetry Showroom [SR-CAB]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/custom-cabinetry.webp" alt="Custom Cabinetry Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Custom Cabinetry</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="furniture" data-slide-cat="furniture" data-slide-category-label="Furniture" data-slide-title="Furniture Showroom" data-slide-img="/img/showroom/furniture.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/furniture.mp4" data-slide-brief="Furniture Showroom [SR-FURN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/furniture.webp" alt="Furniture Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Furniture</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="doors-windows" data-slide-cat="doors-windows" data-slide-category-label="Doors &amp; Windows" data-slide-title="Doors &amp; Windows Showroom" data-slide-img="/img/showroom/doors-windows.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/doors-windows.mp4" data-slide-brief="Doors &amp; Windows Showroom [SR-DW]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/doors-windows.webp" alt="Doors &amp; Windows Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Doors &amp; Windows</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="flooring-staircases" data-slide-cat="flooring-staircases" data-slide-category-label="Flooring &amp; Staircases" data-slide-title="Flooring &amp; Staircases Showroom" data-slide-img="/img/showroom/flooring-staircases.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/flooring-staircases.mp4" data-slide-brief="Flooring &amp; Staircases Showroom [SR-FLR]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/flooring-staircases.webp" alt="Flooring &amp; Staircases Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Flooring &amp; Staircases</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="lighting" data-slide-cat="lighting" data-slide-category-label="Lighting" data-slide-title="Lighting Showroom" data-slide-img="/img/showroom/lighting.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/lighting.mp4" data-slide-brief="Lighting Showroom [SR-LGT]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/lighting.webp" alt="Lighting Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Lighting</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="stone" data-slide-cat="stone" data-slide-category-label="Stone" data-slide-title="Stone Showroom" data-slide-img="/img/showroom/stone.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/stone.mp4" data-slide-brief="Stone Showroom [SR-STN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/stone.webp" alt="Stone Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Stone</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="tiles" data-slide-cat="tiles" data-slide-category-label="Tiles" data-slide-title="Tiles Showroom" data-slide-img="/img/showroom/tiles.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/tiles.mp4" data-slide-brief="Tiles Showroom [SR-TILE]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/tiles.webp" alt="Tiles Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Tiles</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="sanitary-ware" data-slide-cat="sanitary-ware" data-slide-category-label="Sanitary Ware" data-slide-title="Sanitary Ware Showroom" data-slide-img="/img/showroom/sanitary-ware.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/sanitary-ware.mp4" data-slide-brief="Sanitary Ware Showroom [SR-SAN]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/sanitary-ware.webp" alt="Sanitary Ware Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Sanitary Ware</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="soft-furnishings-wall-panels" data-slide-cat="soft-furnishings-wall-panels" data-slide-category-label="Soft Furnishings &amp; Wall Panels" data-slide-title="Soft Furnishings &amp; Wall Panels Showroom" data-slide-img="/img/showroom/soft-furnishings-wall-panels.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/soft-furnishings-wall-panels.mp4" data-slide-brief="Soft Furnishings &amp; Wall Panels Showroom [SR-SOFT]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/soft-furnishings-wall-panels.webp" alt="Soft Furnishings &amp; Wall Panels Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Soft Furnishings &amp; Wall Panels</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="appliances" data-slide-cat="appliances" data-slide-category-label="Appliances" data-slide-title="Appliances Showroom" data-slide-img="/img/showroom/appliances.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/appliances.mp4" data-slide-brief="Appliances Showroom [SR-APP]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/appliances.webp" alt="Appliances Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Appliances</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="hotel-supplies" data-slide-cat="hotel-supplies" data-slide-category-label="Hotel Supplies" data-slide-title="Hotel Supplies Showroom" data-slide-img="/img/showroom/hotel-supplies.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/hotel-supplies.mp4" data-slide-brief="Hotel Supplies Showroom [SR-HTL]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/hotel-supplies.webp" alt="Hotel Supplies Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Hotel Supplies</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="global-sourcing" data-slide-cat="global-sourcing" data-slide-category-label="Global Sourcing" data-slide-title="Global Sourcing Showroom" data-slide-img="/img/showroom/global-sourcing.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/global-sourcing.mp4" data-slide-brief="Global Sourcing Showroom [SR-GS]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/global-sourcing.webp" alt="Global Sourcing Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Global Sourcing</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="metal-glass" data-slide-cat="metal-glass" data-slide-category-label="Metal &amp; Glass" data-slide-title="Metal &amp; Glass Showroom" data-slide-img="/img/showroom/metal-glass.webp" data-slide-type="image" data-slide-video-mp4="/media/showroom/metal-glass.mp4" data-slide-brief="Metal &amp; Glass Showroom [SR-MG]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/metal-glass.webp" alt="Metal &amp; Glass Showroom" loading="lazy" /><span class="showroom-thumb-badge">Photo + Video</span></span>
+              <span class="showroom-thumb-label">Metal &amp; Glass</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-showroom-tour" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Showroom Walkthrough Film" data-slide-img="/img/showroom/showroom-hero-thumb.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom.mp4" data-slide-brief="Showroom Walkthrough Film [SR-VID1]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-hero-thumb.webp" alt="Showroom Walkthrough Film" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Showroom Film</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-intro-reel" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Architectural &amp; Factory Master Film" data-slide-img="/img/showroom/villa-feature.webp" data-slide-type="video" data-slide-video-mp4="/media/intro.mp4" data-slide-brief="Architectural &amp; Factory Master Film [SR-VID2]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/villa-feature.webp" alt="Architectural &amp; Factory Master Film" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Factory Master Film</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-flagship-showroom" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="Flagship Architectural Showroom &amp; Whole-House Customization" data-slide-img="/img/showroom/showroom-visit-1.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/flagship-showroom.mp4" data-slide-brief="Flagship Architectural Showroom Video [SR-VID3]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-1.webp" alt="Flagship Architectural Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">Flagship Showroom</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-panama-700" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="700 m&sup2; Whole-House Showroom Tour" data-slide-img="/img/showroom/showroom-visit-2.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/panama-700-showroom.mp4" data-slide-brief="700 m² Showroom Video [SR-VID4]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-2.webp" alt="700 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">700 m&sup2; Showroom</span>
+            </button>
+
+            <button type="button" class="showroom-thumb-item" data-showroom-slide="video-qatar-523" data-slide-cat="videos" data-slide-category-label="Showroom Videos" data-slide-title="523 m&sup2; Showroom Opening Showcase" data-slide-img="/img/showroom/showroom-visit-3.webp" data-slide-type="video" data-slide-video-mp4="/media/showroom/qatar-523-showroom.mp4" data-slide-brief="523 m² Showroom Video [SR-VID5]">
+              <span class="showroom-thumb-media"><img src="/img/showroom/showroom-visit-3.webp" alt="523 m² Showroom" loading="lazy" /><span class="showroom-thumb-badge">&#9654; Video</span></span>
+              <span class="showroom-thumb-label">523 m&sup2; Showroom</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retained Section: Guided 5-Day Foshan & Guangzhou Factory Sourcing Tour -->
+    <section class="about-band about-band-sand" id="sourcing-tour">
+      <div class="container">
+        <div class="about-split">
+          <div>
+            <span class="ed-kicker">Hosted Executive Procurement</span>
+            <h2 class="ed-display-h2" style="margin:10px 0 16px;">Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour</h2>
+            <p style="font-size:0.95rem; line-height:1.7; color:var(--slate); margin-bottom:20px;">
+              Designed for private villa owners, hotel investors, and hospital directors: pre-trip BOQ preparation in Nairobi, curated factory floor visits across Foshan &amp; Guangzhou, physical sample sign-off, and consolidated container negotiation.
+            </p>
+            <a href="/brief?scope=turnkey" class="btn btn-primary" data-toggle-brief="Guided 5-Day Foshan &amp; Guangzhou Factory Sourcing Tour [TOUR-5D]">Request 5-Day China Sourcing Itinerary &rarr;</a>
+          </div>
+          <div class="img-box" style="aspect-ratio:16/10; border:1px solid var(--border);">
+            <img src="/img/showroom/hotels.webp" alt="Foshan &amp; Guangzhou Sourcing Tour" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Hero Film Modal -->
+  <div class="el-video-modal" id="videoReelModal" role="dialog" aria-modal="true" aria-label="Showroom Master Film" hidden>
+    <div class="el-video-modal-backdrop" id="videoReelBackdrop"></div>
+    <button type="button" class="el-video-modal-close" id="closeVideoReelBtn" aria-label="Close video player">&times;</button>
+    <div class="el-video-modal-frame">
+      <video id="modalReelVideo" playsinline preload="none"><source src="/media/showroom.mp4" type="video/mp4" /></video>
+      <div class="el-video-controls" aria-label="Video player controls">
+        <button type="button" class="el-vc-btn" id="reelPlayPauseBtn" aria-label="Pause video" aria-pressed="true">Pause</button>
+        <input type="range" class="el-video-seek" id="reelSeekBar" min="0" max="100" value="0" step="0.1" aria-label="Seek video timeline" />
+        <span class="el-vc-time" id="reelTimeDisplay">00:00 / 00:00</span>
+        <button type="button" class="el-vc-btn" id="reelMuteBtn" aria-label="Unmute video" aria-pressed="true">Muted</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="container">
+        <div class="footer-grid">
+          <div><a href="/" class="brand" aria-label="Firstline Interiors Home"><div class="brand-logo-frame" data-logo-slot="footer"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" /></div></a><p class="footer-mandate" data-i18n="footer.mandate">Firstline Interiors (FirstLine Limited) &mdash; Architectural interior specification, direct-factory procurement, and turnkey fit-out across East Africa.</p></div>
+          <div class="footer-col"><h4 data-i18n="footer.practice">Practice</h4><div class="footer-links"><a href="/" data-i18n="nav_home">Home</a><a href="/about" data-i18n="nav_about">About Us</a><a href="/about/faq" data-i18n="nav_about_faq">FAQ</a><a href="/collections" data-i18n="footer.collections">Material Collections</a><a href="/brief" data-i18n="footer.brief">Project Brief</a></div></div>
+          <div class="footer-col"><h4 data-i18n="footer.sectors">Sectors</h4><div class="footer-links"><a href="/studio#sectors" data-i18n="sector.hospitality">Hospitality &amp; Resorts</a><a href="/studio#sectors" data-i18n="sector.commercial">Commercial &amp; Corporate</a><a href="/studio#sectors" data-i18n="sector.healthcare">Healthcare &amp; Institutional</a><a href="/studio#sectors" data-i18n="sector.residential">Private Residences</a></div></div>
+          <div class="footer-col"><h4 data-i18n="footer.hq">Headquarters</h4><p class="footer-hq-city">48 East, Athi River, Mombasa Road</p><p class="footer-hq-city">Nairobi &middot; Mombasa / Nyali &middot; Kisumu &amp; East Africa</p><div class="footer-links"><a href="tel:+254725366284">+254 725 366 284</a><a href="tel:+254711647056">+254 711 647 056</a><a href="tel:+254714000692">+254 714 000 692</a><a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a><a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a></div></div>
+        </div>
+        <div class="footer-bottom"><span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span><span>48 East, Athi River &middot; Nairobi &middot; Mombasa &middot; Kisumu</span></div>
+      </div>
+    </div>
+  </footer>
+  <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Brief Tray"><div class="drawer-panel"><div class="drawer-head"><div><span class="ed-kicker" style="margin-bottom:4px;">Firstline Interiors</span><h3 style="font-size:1.25rem;" data-i18n="drawer.title">BOQ Specification Schedule</h3></div><button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 10px;" aria-label="Close Brief Tray">&times;</button></div><div class="drawer-body" id="briefDrawerBody"></div><div class="drawer-foot"><button type="button" class="btn btn-primary" id="drawerProceedBtn" style="width:100%;" data-i18n="col.proceedBrief">Proceed to Project Brief &rarr;</button><button type="button" class="btn btn-outline" id="drawerWaBtn" style="width:100%;" data-i18n="drawer.waBtn">Send Schedule via WhatsApp</button><button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn" style="width:100%;" data-i18n="drawer.clearBtn">Clear Schedule</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toastMsg">Updated Project Brief</span></div>
+  <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

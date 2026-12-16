@@ -24,6 +24,16 @@
       "/services.html",
       "/brief",
       "/brief.html",
+      "/about",
+      "/about/*",
+      "/projects",
+      "/projects/*",
+      "/faq",
+      "/faq.html",
+      "/about-vr.html",
+      "/about-vr",
+      "/about-videos.html",
+      "/about-videos",
       "/media/*"
     ]
   },
@@ -45,5 +55,14 @@
       "binding": "MEDIA",
       "bucket_name": "firstline-media"
     }
-  ]
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
 }

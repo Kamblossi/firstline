@@ -438,6 +438,26 @@ function openApiSpecModal(idx) {
   if (qtyEl) qtyEl.value = '1';
   if (customEl) customEl.value = '';
 
+  const artControls = document.getElementById('specArtControls');
+  const frameEl = document.querySelector('#specModalPreview .spec-tear-frame');
+  const ledToggle = document.getElementById('specLedToggle');
+  const isArtwork = (item.collection || '').toLowerCase().includes('art');
+  if (artControls) {
+    artControls.hidden = !isArtwork;
+  }
+  if (frameEl) {
+    frameEl.classList.remove('frame-yao-gold', 'frame-dazzle-black', 'frame-rose-gold', 'has-led-3000k');
+    if (isArtwork) {
+      state.activeFrame = 'yao-gold';
+      state.artLedOn = false;
+      frameEl.classList.add('frame-yao-gold');
+      if (ledToggle) ledToggle.checked = false;
+      document.querySelectorAll('#specFrameGroup [data-spec-frame]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-spec-frame') === 'yao-gold');
+      });
+    }
+  }
+
   openModal('specModal');
   if (!prefersReducedMotion()) {
     const modalBackdrop = document.getElementById('specModal');
@@ -577,11 +597,39 @@ export async function initCollectionsPage() {
     specAddBtn.addEventListener('click', () => {
       const qty = Math.max(1, Number((document.getElementById('specModalQty') && document.getElementById('specModalQty').value) || 1));
       const customNote = (document.getElementById('specCustomSku') && document.getElementById('specCustomSku').value.trim()) || '';
+      const artControls = document.getElementById('specArtControls');
+      const artSuffix = artControls && !artControls.hidden
+        ? ' [Frame: ' + state.activeFrame + (state.artLedOn ? ' + 3000K LED' : '') + ']'
+        : '';
       const qtySuffix = qty > 1 ? ' × ' + qty : '';
       const noteSuffix = customNote ? ' (' + customNote + ')' : '';
-      const label = (state.activeSpecLabel || 'Architectural Specification') + qtySuffix + noteSuffix;
+      const label = (state.activeSpecLabel || 'Architectural Specification') + artSuffix + qtySuffix + noteSuffix;
       addBriefItem(label);
       closeModal('specModal');
+    });
+  }
+
+  const specFrameGroup = document.getElementById('specFrameGroup');
+  if (specFrameGroup) {
+    specFrameGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-spec-frame]');
+      if (!btn) return;
+      state.activeFrame = btn.getAttribute('data-spec-frame');
+      specFrameGroup.querySelectorAll('[data-spec-frame]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      const frameEl = document.querySelector('#specModalPreview .spec-tear-frame');
+      if (frameEl) {
+        frameEl.classList.remove('frame-yao-gold', 'frame-dazzle-black', 'frame-rose-gold');
+        frameEl.classList.add('frame-' + state.activeFrame);
+      }
+    });
+  }
+
+  const specLedToggle = document.getElementById('specLedToggle');
+  if (specLedToggle) {
+    specLedToggle.addEventListener('change', () => {
+      state.artLedOn = Boolean(specLedToggle.checked);
+      const frameEl = document.querySelector('#specModalPreview .spec-tear-frame');
+      if (frameEl) frameEl.classList.toggle('has-led-3000k', state.artLedOn);
     });
   }
 
