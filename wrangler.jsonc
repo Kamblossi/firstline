@@ -1,11 +1,11 @@
 {
-  "name": "firstlineinteriors",
+  "name": "firstlineinteriors-com",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
-    { "pattern": "firstlineinteriors.co.ke", "custom_domain": true },
-    { "pattern": "www.firstlineinteriors.co.ke", "custom_domain": true }
+    { "pattern": "firstlineinteriors.com", "custom_domain": true },
+    { "pattern": "www.firstlineinteriors.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",
