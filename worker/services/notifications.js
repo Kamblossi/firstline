@@ -185,7 +185,7 @@ export function buildBriefEmailHtml(inquiry, origin) {
           <!-- Footer -->
           <tr>
             <td style="padding:18px 28px;background:#1E2521;color:#CED1BF;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;line-height:1.5;border-top:1px solid #2B3530;">
-              Firstline Interiors &middot; 48 East, Athi River, Mombasa Road &middot; Nairobi, Mombasa, Kisumu &amp; East Africa &middot;
+              Firstline Interiors &middot; Architectural Specification &amp; Direct-Factory Procurement &middot;
               <a href="mailto:projects@firstlineinteriors.co.ke" style="color:#C29B61;text-decoration:none;">projects@firstlineinteriors.co.ke</a>
             </td>
           </tr>
@@ -235,7 +235,7 @@ export function buildBriefEmailText(inquiry, origin) {
       ? `File: ${inquiry.attachment_name || 'Project Attachment'}${attachmentUrl ? `\nURL : ${attachmentUrl}` : ''}\n(Included as email attachment when available & archived in Firstline R2 storage)`
       : 'None attached.',
     '====================================================',
-    'Firstline Interiors · 48 East, Athi River, Mombasa Road · Nairobi, Mombasa, Kisumu & East Africa · projects@firstlineinteriors.co.ke'
+    'Firstline Interiors · Architectural Specification & Direct-Factory Procurement · projects@firstlineinteriors.co.ke'
   ];
 
   return lines.join('\n');

@@ -71,7 +71,7 @@ export let CATALOGUES = [
               badge: 'Standard Gypsum Ceiling',
               title: 'Standard gypsum board ceiling - supply and installation',
               img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
-              desc: 'Indicative Nairobi supply-and-install benchmark for a standard flat gypsum ceiling. Final rate depends on ceiling height, framing, access, board specification and site conditions.',
+              desc: 'Indicative supply-and-install benchmark for a standard flat gypsum ceiling. Final rate depends on ceiling height, framing, access, board specification and site conditions.',
               tags: ['Supply & Install', 'Indicative 2026 Rate'],
               unit: 'm²',
               unit_price_kes: 2200
@@ -259,7 +259,7 @@ export let CATALOGUES = [
               badge: 'Modern Division',
               title: 'UV Lacquer & Skin-Touch Kitchens',
               img: 'https://static.asianpaints.com/content/dam/asianpaintsbeautifulhomes/gallery/modular-kitchen/modern-kitchen-with-matte-black-cabinets-and-marble-island/contemporary-black-kitchen-with-marble-island.jpg',
-              desc: 'Ultra-durable UV-cured satin and anti-fingerprint cabinetry engineered for Nairobi & Mombasa coastal humidity with recessed 3000K task lighting.',
+              desc: 'Ultra-durable UV-cured satin and anti-fingerprint cabinetry engineered for coastal and tropical humidity with recessed 3000K task lighting.',
               tags: ['Anti-Fingerprint UV', '3000K Task LED', 'Custom Island Layouts']
             },
             {
@@ -414,7 +414,7 @@ export let CATALOGUES = [
               title: 'In-Room Small Appliances & Safes',
               img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
               desc: 'Whisper-quiet absorption minibars, digital laptop safes, cordless kettle sets, wall-mounted hairdryers & garment steamers (220–240V/50Hz).',
-              tags: ['Silent Minibars', 'Digital Laptop Safes', 'Kenya 240V/50Hz']
+              tags: ['Silent Minibars', 'Digital Laptop Safes', '220–240V / 50Hz']
             },
             {
               sku: 'FL-HOS-04',
@@ -467,7 +467,7 @@ export let CATALOGUES = [
           items: [
             { sku: 'MA-01', badge: '3D Relief', title: 'Sculpted Alabaster Arch Relief', desc: 'Minimalist recessed plaster arch with architectural shadow play, framed in 0.8cm × 3.5cm anodized alloy.', svgKind: 'arch' },
             { sku: 'MA-02', badge: 'Black & Gold', title: 'Obsidian & Gold Leaf Horizon', desc: 'Deep charcoal mineral relief intersected by brushed 24k-tone metallic veins for executive spaces.', svgKind: 'gold' },
-            { sku: 'MA-03', badge: 'Terracotta', title: 'Sienna Clay Geometric Study', desc: 'Warm terracotta and espresso interlocking forms curated for modern East African penthouses.', svgKind: 'terracotta' },
+            { sku: 'MA-03', badge: 'Terracotta', title: 'Sienna Clay Geometric Study', desc: 'Warm terracotta and espresso interlocking forms curated for modern architectural penthouses.', svgKind: 'terracotta' },
             { sku: 'MA-04', badge: 'Calm Landscape', title: 'Misty Sandstone Dunes', desc: 'Restorative tonal desert contours suited for hotel suites, executive boardrooms & VIP hospital lounges.', svgKind: 'dunes' },
             { sku: 'MA-05', badge: 'Botanical', title: 'Brushed Brass Palm Silhouette', desc: 'Refined botanical linework on warm textured linen with optional 3000K indirect LED backlighting.', svgKind: 'botanical' },
             { sku: 'MA-06', badge: 'Abstract Ink', title: 'Monochrome Ink Equilibrium', desc: 'Balanced architectural ink brushwork encased in razor-thin anodized aluminum gallery profiles.', svgKind: 'ink' }

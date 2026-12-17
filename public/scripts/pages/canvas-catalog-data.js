@@ -19,12 +19,12 @@ export const CANVAS_PILLARS = {
     meta: '8–12 Weeks · Pre-Shipment QC Sign-Off',
     img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85',
     fallback: '/img/material-worlds/stone-slabs.jpg',
-    desc: 'Direct Foshan & Guangzhou factory production across vetted mills, quarries, and medical furniture lines, backed by 3-stage QC, mixed-container consolidation, and Port of Mombasa clearing.',
+    desc: 'Direct Foshan & Guangzhou factory production across vetted mills, quarries, and medical furniture lines, backed by 3-stage QC, mixed-container consolidation, and international freight clearing.',
     points: [
       'Direct allocation from tier-one Foshan & Guangzhou factories',
       '3-stage pre-shipment dimensional, finish & 220–240V/50Hz QC',
       '20ft & 40ft High-Cube mixed-container optimization',
-      'Port of Mombasa customs clearance & bonded Nairobi warehousing'
+      'International customs clearance & bonded logistics staging'
     ]
   },
   fix: {
@@ -33,9 +33,9 @@ export const CANVAS_PILLARS = {
     meta: '4–8 Weeks · Turnkey Handover Certificate',
     img: 'https://s3.poliform.it/2025/10/poliform-cucine-phoenix-lifestyle-01-1.jpg',
     fallback: '/img/material-worlds/kitchens-wardrobes.jpg',
-    desc: 'Full Kenyan site execution covering wet works, large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery, door installation, and FF&E commissioning.',
+    desc: 'Full site execution covering wet works, large-format slab laying, WPC cladding, hospital hygiene interiors, bespoke joinery, door installation, and FF&E commissioning.',
     points: [
-      'Dedicated Kenyan site engineers, joiners & stone masons',
+      'Dedicated site engineers, joiners & stone masons',
       'Large-format porcelain & book-matched marble installation',
       'Clinical hermetic doors, IR taps & ICU ward fit-out',
       'Formal snag-free handover & post-handover support'

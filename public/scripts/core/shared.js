@@ -8,7 +8,7 @@ export const CONFIG = {
     { display: '+254 714 000 692', tel: '+254714000692', wa: '254714000692', primary: false }
   ],
   email: 'projects@firstlineinteriors.co.ke',
-  region: 'Nairobi · Mombasa / Nyali · East Africa',
+  region: 'Global · Design · Supply · Fix',
   logoImageSrc: '/img/firstline-logo-dark-bg.svg',
   logoLightBgSrc: '/img/firstline-logo-light-bg.svg'
 };

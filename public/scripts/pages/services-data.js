@@ -4,7 +4,7 @@ export       const PILLARS = {
           tag: 'Phase 01 · Architectural Design, Clinical Zoning & Audited BOQ',
           eyebrow: 'Concept & Technical Engineering',
           title: 'Spatial Design & Factory-Audited BOQ Engineering',
-          desc: 'Every luxury residence, boutique hotel, commercial floor, and modern hospital wing is engineered to exact manufacturing tolerances before a single deposit leaves Kenya.',
+          desc: 'Every luxury residence, boutique hotel, commercial floor, and modern hospital wing is engineered to exact manufacturing tolerances before production begins.',
           points: [
             'Photorealistic 3D interior renders & reflected ceiling plans (RCP) with 3000K architectural lighting',
             'Healthcare spatial compliance: sterile corridors, nurse stations, VIP wards & outpatient reception flow',
@@ -16,23 +16,23 @@ export       const PILLARS = {
         },
         supply: {
           img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85',
-          tag: 'Phase 02 · Foshan & Guangzhou Direct Manufacturing + Mombasa Clearing',
+          tag: 'Phase 02 · Foshan & Guangzhou Direct Manufacturing + Freight Clearing',
           eyebrow: 'Direct Factory Procurement',
           title: 'Direct Manufacturing, 3-Stage QC & Mixed-Container Logistics',
-          desc: 'Through our vetted Foshan & Guangzhou manufacturing network and medical furniture partners, we execute 3-stage factory QC and manage Port of Mombasa clearing right to your site.',
+          desc: 'Through our vetted Foshan & Guangzhou manufacturing network and medical furniture partners, we execute 3-stage factory QC and manage international freight clearing right to your site.',
           points: [
             '25–40% direct-sourcing savings across all 9 white-labeled Direct Factory Collections & hospital furniture',
             'Mandatory 3-stage QC: dry-lay slab inspection, 220–240V/50Hz voltage verification & veneer color checks',
             'Export-grade timber crating & optimized 20ft GP / 40ft High-Cube mixed-container consolidation',
-            'End-to-end sea freight tracking, customs documentation & Port of Mombasa clearing to Nairobi & East Africa'
+            'End-to-end sea freight tracking, customs documentation & destination port clearing worldwide'
           ],
           duration: '8–12 Weeks',
           gate: 'Pre-Shipment QC Sign-Off'
         },
         fix: {
           img: 'https://s3.poliform.it/2025/10/poliform-cucine-phoenix-lifestyle-01-1.jpg',
-          tag: 'Phase 03 · Turnkey Site Execution & Commissioning Across East Africa',
-          eyebrow: 'Kenya & East Africa Execution',
+          tag: 'Phase 03 · Turnkey Site Execution & Commissioning Worldwide',
+          eyebrow: 'Global Site Execution',
           title: 'Precision On-Site Installation & Zero-Snag Handover',
           desc: 'Dedicated local engineering and fit-out teams execute wet works, large-format slabs, hygienic clinical interiors, custom cabinetry, doors, and furniture commissioning.',
           points: [
