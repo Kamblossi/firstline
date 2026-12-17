@@ -15,8 +15,8 @@ export async function serveMedia(request, env, url) {
     if (env.ASSETS) return env.ASSETS.fetch(request);
   }
 
-  // Serve bundled static video clips (/media/videos/*) directly from ASSETS
-  if (url.pathname.startsWith('/media/videos/') && env.ASSETS) {
+  // Serve bundled static video clips (/media/videos/* and /media/com-hero-showroom.mp4) directly from ASSETS
+  if ((url.pathname === '/media/com-hero-showroom.mp4' || url.pathname.startsWith('/media/videos/')) && env.ASSETS) {
     return env.ASSETS.fetch(request);
   }
 

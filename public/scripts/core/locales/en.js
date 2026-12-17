@@ -71,7 +71,7 @@ export default {
   "form.phoneLabel": "WhatsApp / Phone *",
   "form.phonePlaceholder": "+254 7XX XXX XXX",
   "form.emailLabel": "Email Address *",
-  "form.emailPlaceholder": "you@organization.co.ke",
+  "form.emailPlaceholder": "you@organization.com",
   "form.locationLabel": "Project Location *",
   "form.locationPlaceholder": "e.g., London, Dubai, New York, Singapore",
   "form.scopeLabel": "Service Scope",

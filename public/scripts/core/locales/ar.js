@@ -71,7 +71,7 @@ export default {
   "form.phoneLabel": "واتساب / الهاتف *",
   "form.phonePlaceholder": "+254 7XX XXX XXX",
   "form.emailLabel": "البريد الإلكتروني *",
-  "form.emailPlaceholder": "you@organization.co.ke",
+  "form.emailPlaceholder": "you@organization.com",
   "form.locationLabel": "موقع المشروع *",
   "form.locationPlaceholder": "مثال: لندن، دبي، نيويورك، سنغافورة",
   "form.scopeLabel": "نطاق الخدمة",

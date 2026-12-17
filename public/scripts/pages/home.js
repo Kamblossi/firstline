@@ -97,6 +97,8 @@ function initVideoHeroControls() {
   if (!heroSection || !ambient || !modal || !modalVideo) return;
 
   let userPausedAmbient = false;
+  ambient.loop = true;
+  modalVideo.loop = true;
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
     ambient.pause();
@@ -191,6 +193,7 @@ function initVideoHeroControls() {
     document.body.style.overflow = 'hidden';
     if (cursorEl) cursorEl.classList.remove('is-visible');
     ambient.pause();
+    modalVideo.loop = true;
     modalVideo.muted = true;
     if (Number.isFinite(ambient.currentTime) && modalVideo.readyState >= 1) {
       try { modalVideo.currentTime = ambient.currentTime; } catch {}
@@ -207,6 +210,7 @@ function initVideoHeroControls() {
     modal.hidden = true;
     document.body.style.overflow = '';
     if (!userPausedAmbient && !prefersReduced) {
+      ambient.loop = true;
       const p = ambient.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
@@ -222,6 +226,7 @@ function initVideoHeroControls() {
     toggleAmbientBtn.addEventListener('click', () => {
       if (ambient.paused) {
         userPausedAmbient = false;
+        ambient.loop = true;
         const p = ambient.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
         toggleAmbientBtn.textContent = 'Pause Reel';
@@ -236,6 +241,14 @@ function initVideoHeroControls() {
       }
     });
   }
+  ambient.addEventListener('ended', () => {
+    if (!userPausedAmbient && modal.hidden) {
+      ambient.loop = true;
+      ambient.currentTime = 0;
+      const p = ambient.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+  });
 
   if (openReelBtn) openReelBtn.addEventListener('click', (e) => { e.stopPropagation(); openReelModal(); });
   if (closeReelBtn) closeReelBtn.addEventListener('click', closeReelModal);
@@ -247,6 +260,7 @@ function initVideoHeroControls() {
   if (playPauseBtn) {
     playPauseBtn.addEventListener('click', () => {
       if (modalVideo.paused || modalVideo.ended) {
+        modalVideo.loop = true;
         const p = modalVideo.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
       } else {
@@ -255,6 +269,14 @@ function initVideoHeroControls() {
       syncModalControls();
     });
   }
+  modalVideo.addEventListener('ended', () => {
+    if (!modal.hidden) {
+      modalVideo.loop = true;
+      modalVideo.currentTime = 0;
+      const p = modalVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+  });
   if (muteBtn) {
     muteBtn.addEventListener('click', () => {
       modalVideo.muted = !modalVideo.muted;

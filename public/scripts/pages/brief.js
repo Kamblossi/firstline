@@ -222,7 +222,7 @@ export function initBriefPage() {
 
   async function sendBriefViaApi(payload, btn, statusEl) {
     if (btn) btn.disabled = true;
-    showToast('Sending brief to projects@firstlineinteriors.co.ke...');
+    showToast('Sending brief to projects@firstlineinteriors.com...');
     try {
       const res = await fetch('/api/email-brief', {
         method: 'POST',
@@ -235,9 +235,9 @@ export function initBriefPage() {
           statusEl.style.display = 'block';
           statusEl.style.borderColor = '#30493D';
           statusEl.style.color = '#1E2521';
-          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.co.ke' + (payload.attachment_name ? ' (with attachment: ' + payload.attachment_name + ')' : '') + '.';
+          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.com' + (payload.attachment_name ? ' (with attachment: ' + payload.attachment_name + ')' : '') + '.';
         }
-        showToast('Brief emailed to projects@firstlineinteriors.co.ke');
+        showToast('Brief emailed to projects@firstlineinteriors.com');
       } else {
         const errMsg = (data && data.emailError) || 'Delivery error';
         if (statusEl) {
@@ -272,7 +272,7 @@ export function initBriefPage() {
         name: fName || 'Website Visitor (Quick Schedule)',
         organization: fOrg || '',
         phone: fPhone || 'Not provided',
-        email: fEmail || 'noreply@firstlineinteriors.co.ke',
+        email: fEmail || 'noreply@firstlineinteriors.com',
         location: fLocation || 'Not specified',
         scope: fScope || 'Quick Schedule / Email Brief',
         sector: fSector || '',
@@ -452,7 +452,7 @@ export function initBriefPage() {
         attachment_name: fileName,
         attachment_url: state.uploadedFileUrl || ''
       };
-      showToast('Sending brief to projects@firstlineinteriors.co.ke...');
+      showToast('Sending brief to projects@firstlineinteriors.com...');
       try {
         inquiryRes = await submitInquiry(latestInquiryPayload);
       } catch (err) {
@@ -479,7 +479,7 @@ export function initBriefPage() {
         if (inquiryRes && inquiryRes.emailSent) {
           statusEl.style.borderColor = '#30493D';
           statusEl.style.color = '#1E2521';
-          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.co.ke' + (fileName ? ' (with attachment: ' + fileName + ')' : '') + '.';
+          statusEl.textContent = 'Email delivered to projects@firstlineinteriors.com' + (fileName ? ' (with attachment: ' + fileName + ')' : '') + '.';
         } else {
           statusEl.style.borderColor = '#9E3B33';
           statusEl.style.color = '#9E3B33';

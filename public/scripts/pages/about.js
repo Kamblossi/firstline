@@ -204,9 +204,11 @@ function initAboutVideoHero() {
     }
   });
 
+  let modalIsOpen = false;
   modalVideo.loop = true;
 
   const closeReel = () => {
+    modalIsOpen = false;
     modalVideo.pause();
     modalVideo.currentTime = 0;
     modal.hidden = true;
@@ -216,6 +218,7 @@ function initAboutVideoHero() {
 
   openBtn?.addEventListener('click', () => {
     ambient.pause();
+    modalIsOpen = true;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     modalVideo.loop = true;
@@ -228,6 +231,13 @@ function initAboutVideoHero() {
       if (muteBtn) muteBtn.textContent = 'Muted';
       modalVideo.play().catch(() => {});
     });
+  });
+  modalVideo.addEventListener('ended', () => {
+    if (modalIsOpen) {
+      modalVideo.loop = true;
+      modalVideo.currentTime = 0;
+      modalVideo.play().catch(() => {});
+    }
   });
   closeBtn?.addEventListener('click', closeReel);
   backdrop?.addEventListener('click', closeReel);

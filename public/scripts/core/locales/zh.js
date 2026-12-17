@@ -71,7 +71,7 @@ export default {
   "form.phoneLabel": "WhatsApp / 联系电话 *",
   "form.phonePlaceholder": "+254 7XX XXX XXX",
   "form.emailLabel": "电子邮箱 *",
-  "form.emailPlaceholder": "you@organization.co.ke",
+  "form.emailPlaceholder": "you@organization.com",
   "form.locationLabel": "项目所在地 *",
   "form.locationPlaceholder": "例如：伦敦、迪拜、纽约、新加坡",
   "form.scopeLabel": "服务范围",

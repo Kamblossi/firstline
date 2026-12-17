@@ -93,7 +93,7 @@
       }, 4500);
     }
   </script>
-  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css?v=20261217-v2" />
 </head>
 <body data-page="home">
   <div class="el-preloader" id="elBrandIntro" aria-hidden="true">
@@ -169,7 +169,6 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span> &#9662;
@@ -181,6 +180,7 @@
             <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
           </ul>
         </div>
+        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
         <a href="/brief" data-i18n="nav_brief">Brief</a>
       </nav>
@@ -223,7 +223,6 @@
       </div>
       <div class="drawer-body">
         <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
-        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <div class="mobile-about-group">
           <button type="button" class="mobile-about-toggle" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
@@ -235,6 +234,7 @@
             <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
           </div>
         </div>
+        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
         <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
         <div class="mobile-lang-row" aria-label="Select Language">
@@ -252,7 +252,7 @@
           <a href="tel:+254725366284" style="display:block; padding:3px 0;">+254 725 366 284</a>
           <a href="tel:+254711647056" style="display:block; padding:3px 0;">+254 711 647 056</a>
           <a href="tel:+254714000692" style="display:block; padding:3px 0;">+254 714 000 692</a>
-          <a href="mailto:projects@firstlineinteriors.co.ke" style="display:block; padding:3px 0;">projects@firstlineinteriors.co.ke</a>
+          <a href="mailto:projects@firstlineinteriors.com" style="display:block; padding:3px 0;">projects@firstlineinteriors.com</a>
         </div>
       </div>
       <div class="drawer-foot">
@@ -266,8 +266,8 @@
   <section class="el-video-hero" id="top" aria-label="Firstline Interiors Introduction">
     <div class="el-motion-mask" aria-hidden="true"></div>
     <div class="el-video-hero-media">
-      <video id="heroAmbientVideo" autoplay muted loop playsinline preload="auto" poster="/img/living-room.jpg">
-        <source src="/media/intro.mp4" type="video/mp4" />
+      <video id="heroAmbientVideo" autoplay muted loop playsinline preload="auto" poster="/img/showroom/com-hero-poster.jpg">
+        <source src="/media/com-hero-showroom.mp4" type="video/mp4" />
       </video>
     </div>
     <div class="el-video-hero-scrim-top" aria-hidden="true"></div>
@@ -548,13 +548,13 @@
         <div class="footer-col">
           <h4 data-i18n="footer.practice">Practice</h4>
           <div class="footer-links">
-            <a href="/" data-i18n="nav_home">Home</a>
-            <a href="/projects" data-i18n="nav_projects">Projects</a>
-            <a href="/about" data-i18n="nav_about">About Us</a>
-            <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
-            <a href="/collections" data-i18n="footer.collections">Material Collections</a>
-            <a href="/brief" data-i18n="footer.brief">Project Brief</a>
-          </div>
+              <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/projects" data-i18n="nav_projects">Projects</a>
+              <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+              <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+            </div>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.sectors">Sectors</h4>
@@ -566,11 +566,14 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.advisory">Advisory Desk</h4>
-          <div class="footer-links">
-            <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a>
+            <h4 data-i18n="footer.advisory">Advisory Desk</h4>
+            <div class="footer-links" style="margin-bottom: 1rem;">
+              <a href="mailto:projects@firstlineinteriors.com" id="displayEmail">projects@firstlineinteriors.com</a>
+            </div>
+            <div class="footer-links">
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a>
+            </div>
           </div>
-        </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span>
@@ -719,8 +722,8 @@
     <div class="el-video-modal-backdrop" id="videoReelBackdrop"></div>
     <button type="button" class="el-video-modal-close" id="closeVideoReelBtn" aria-label="Close video player">&times;</button>
     <div class="el-video-modal-frame">
-      <video id="modalReelVideo" playsinline preload="auto">
-        <source src="/media/intro.mp4" type="video/mp4" />
+      <video id="modalReelVideo" loop playsinline preload="auto">
+        <source src="/media/com-hero-showroom.mp4" type="video/mp4" />
       </video>
       <div class="el-video-controls" aria-label="Video player controls">
         <button type="button" class="el-vc-btn" id="reelPlayPauseBtn" aria-label="Pause video" aria-pressed="true">Pause</button>
@@ -731,6 +734,6 @@
     </div>
   </div>
 
-  <script type="module" src="/scripts/app.js"></script>
+  <script type="module" src="/scripts/app.js?v=20261217-v2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
   <link rel="shortcut icon" href="/favicon/favicon.ico" />
   <meta name="theme-color" content="#2b3530" />
-  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css?v=20261217-v2" />
 </head>
 <body data-page="about-showroom">
   <header class="navbar scrolled" id="navbar">
@@ -18,7 +18,6 @@
       <a href="/" class="brand" aria-label="Firstline Interiors Home"><div class="brand-logo-frame" data-logo-slot="navbar"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" /></div></a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span> &#9662;
@@ -30,6 +29,7 @@
             <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
           </ul>
         </div>
+        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
         <a href="/brief" data-i18n="nav_brief">Brief</a>
       </nav>
@@ -59,7 +59,6 @@
       <div class="drawer-head"><div class="brand"><div class="brand-logo-frame" data-logo-slot="mobile"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="111" height="52" /></div></div><button type="button" id="closeMobileBtn" style="font-size:1.6rem; padding:4px 10px;" aria-label="Close Menu">&times;</button></div>
       <div class="drawer-body">
         <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
-        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <div class="mobile-about-group">
           <button type="button" class="mobile-about-toggle" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
@@ -71,6 +70,7 @@
             <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
           </div>
         </div>
+        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
         <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
         <div class="mobile-lang-row" aria-label="Language Selector">
@@ -302,9 +302,24 @@
       <div class="container">
         <div class="footer-grid">
           <div><a href="/" class="brand" aria-label="Firstline Interiors Home"><div class="brand-logo-frame" data-logo-slot="footer"><img src="/img/firstline-logo-dark-bg.svg" alt="Firstline Interiors" width="137" height="64" /></div></a><p class="footer-mandate" data-i18n="footer.mandate">Firstline Interiors (FirstLine Limited) &mdash; Architectural interior specification, direct-factory procurement, and turnkey fit-out worldwide.</p></div>
-          <div class="footer-col"><h4 data-i18n="footer.practice">Practice</h4><div class="footer-links"><a href="/" data-i18n="nav_home">Home</a><a href="/about" data-i18n="nav_about">About Us</a><a href="/about/faq" data-i18n="nav_about_faq">FAQ</a><a href="/collections" data-i18n="footer.collections">Material Collections</a><a href="/brief" data-i18n="footer.brief">Project Brief</a></div></div>
+          <div class="footer-col"><h4 data-i18n="footer.practice">Practice</h4><div class="footer-links">
+              <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/projects" data-i18n="nav_projects">Projects</a>
+              <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+              <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+            </div></div>
           <div class="footer-col"><h4 data-i18n="footer.sectors">Sectors</h4><div class="footer-links"><a href="/studio#sectors" data-i18n="sector.hospitality">Hospitality &amp; Resorts</a><a href="/studio#sectors" data-i18n="sector.commercial">Commercial &amp; Corporate</a><a href="/studio#sectors" data-i18n="sector.healthcare">Healthcare &amp; Institutional</a><a href="/studio#sectors" data-i18n="sector.residential">Private Residences</a></div></div>
-          <div class="footer-col"><h4 data-i18n="footer.advisory">Advisory Desk</h4><div class="footer-links"><a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a></div></div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.advisory">Advisory Desk</h4>
+            <div class="footer-links" style="margin-bottom: 1rem;">
+              <a href="mailto:projects@firstlineinteriors.com" id="displayEmail">projects@firstlineinteriors.com</a>
+            </div>
+            <div class="footer-links">
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a>
+            </div>
+          </div>
         </div>
         <div class="footer-bottom"><span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span><span>Design &middot; Supply &middot; Fix</span></div>
       </div>
@@ -312,6 +327,6 @@
   </footer>
   <div class="drawer-backdrop" id="briefDrawer" role="dialog" aria-modal="true" aria-label="Project Brief Tray"><div class="drawer-panel"><div class="drawer-head"><div><span class="ed-kicker" style="margin-bottom:4px;">Firstline Interiors</span><h3 style="font-size:1.25rem;" data-i18n="drawer.title">BOQ Specification Schedule</h3></div><button type="button" id="closeBriefBtn" style="font-size:1.5rem; padding:4px 10px;" aria-label="Close Brief Tray">&times;</button></div><div class="drawer-body" id="briefDrawerBody"></div><div class="drawer-foot"><button type="button" class="btn btn-primary" id="drawerProceedBtn" style="width:100%;" data-i18n="col.proceedBrief">Proceed to Project Brief &rarr;</button><button type="button" class="btn btn-outline" id="drawerWaBtn" style="width:100%;" data-i18n="drawer.waBtn">Send Schedule via WhatsApp</button><button type="button" class="btn btn-outline btn-sm" id="drawerClearBtn" style="width:100%;" data-i18n="drawer.clearBtn">Clear Schedule</button></div></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toastMsg">Updated Project Brief</span></div>
-  <script type="module" src="/scripts/app.js"></script>
+  <script type="module" src="/scripts/app.js?v=20261217-v2"></script>
 </body>
 </html>

@@ -71,7 +71,7 @@ export default {
   "form.phoneLabel": "WhatsApp / फ़ोन नंबर *",
   "form.phonePlaceholder": "+254 7XX XXX XXX",
   "form.emailLabel": "ईमेल पता *",
-  "form.emailPlaceholder": "you@organization.co.ke",
+  "form.emailPlaceholder": "you@organization.com",
   "form.locationLabel": "प्रोजेक्ट स्थान *",
   "form.locationPlaceholder": "उदा. लंदन, दुबई, न्यूयॉर्क, सिंगापुर",
   "form.scopeLabel": "सेवा का दायरा",

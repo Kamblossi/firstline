@@ -7,7 +7,7 @@ export const CONFIG = {
     { display: '+254 711 647 056', tel: '+254711647056', wa: '254711647056', primary: false },
     { display: '+254 714 000 692', tel: '+254714000692', wa: '254714000692', primary: false }
   ],
-  email: 'projects@firstlineinteriors.co.ke',
+  email: 'projects@firstlineinteriors.com',
   region: 'Global · Design · Supply · Fix',
   logoImageSrc: '/img/firstline-logo-dark-bg.svg',
   logoLightBgSrc: '/img/firstline-logo-light-bg.svg'
