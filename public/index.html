@@ -18,7 +18,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Black.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css?v=20261217-v2" />
   <style>
     /* =========================================================================
        1. DESIGN SYSTEM TOKENS — EXECUTIVE LUXURY ARCHITECTURAL PALETTE
@@ -1446,7 +1446,6 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span> &#9662;
@@ -1458,8 +1457,10 @@
             <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
           </ul>
         </div>
+        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
         <a href="/brief" data-i18n="nav_brief">Brief</a>
+        <a href="/contact" data-i18n="nav_contact">Contact Us</a>
       </nav>
 
       <div class="nav-actions">
@@ -1500,7 +1501,6 @@
       </div>
       <div class="drawer-body">
         <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
-        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <div class="mobile-about-group">
           <button type="button" class="mobile-about-toggle" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
@@ -1512,8 +1512,10 @@
             <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
           </div>
         </div>
+        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
         <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
+        <a href="/contact" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_contact">Contact Us</span><span>&rarr;</span></a>
         <div class="mobile-lang-row" aria-label="Select Language">
           <button type="button" class="mobile-lang-btn is-active" data-lang-choice="en">EN</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="fr">FR</button>
@@ -1550,7 +1552,7 @@
         <div class="hero-crest-icon" data-logo-slot="hero"></div>
         <div class="hero-crest-text">
           <strong>Firstline Interiors</strong>
-          <span>Design &middot; Supply &middot; Fix &nbsp;|&nbsp; Global Operations &middot; Worldwide Delivery</span>
+          <span data-i18n="hero.africaTagline">Design &middot; Supply &middot; Fix &nbsp;|&nbsp; Serving clients across Africa</span>
         </div>
       </div>
 
@@ -1565,9 +1567,9 @@
       </div>
 
       <div class="hero-bottom-row">
-        <div class="hero-phone-strip" aria-label="Global Desk Email Contact">
-          <span class="hero-phone-label">Global Desk:</span>
-          <a href="mailto:projects@firstlineinteriors.co.ke" class="phone-link">projects@firstlineinteriors.co.ke</a>
+        <div class="hero-phone-strip" aria-label="Africa Desk Contact">
+          <span class="hero-phone-label" data-i18n="hero.africaDesk">Africa Desk:</span>
+          <a href="/contact" class="phone-link" data-i18n="hero.contactUs">Contact Us &rarr;</a>
         </div>
 
         <div class="hero-slider-hud" aria-label="Hero Architectural Slideshow Controls">
@@ -1964,8 +1966,8 @@
 
           <div class="desk-list">
             <div class="desk-item">
-              <small>Global Operations</small>
-              <strong>Worldwide Turnkey Delivery &amp; Direct Export</strong>
+              <small>Africa Operations</small>
+              <strong>Turnkey Delivery Across Africa</strong>
               <span style="display:block; font-size:0.76rem; color:rgba(247,245,240,0.62); margin-top:2px;">Direct Foshan &amp; Guangzhou Factory QC Desk</span>
             </div>
 
@@ -2114,11 +2116,12 @@
             <h4 data-i18n="footer.practice">Practice</h4>
             <div class="footer-links">
               <a href="/" data-i18n="nav_home">Home</a>
-              <a href="/projects" data-i18n="nav_projects">Projects</a>
               <a href="/about" data-i18n="nav_about">About Us</a>
-              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
+              <a href="/projects" data-i18n="nav_projects">Projects</a>
               <a href="/collections" data-i18n="footer.collections">Material Collections</a>
               <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+              <a href="/contact" data-i18n="nav_contact">Contact Us</a>
+              <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
             </div>
           </div>
           <div class="footer-col">
@@ -2131,14 +2134,10 @@
             </div>
           </div>
           <div class="footer-col">
-            <h4 data-i18n="footer.hq">Headquarters</h4>
-            <p class="footer-hq-city">48 East, Athi River, Mombasa Road</p>
+            <h4 data-i18n="nav_contact">Contact Us</h4>
             <div class="footer-links">
-              <a href="tel:+254725366284">+254 725 366 284</a>
-              <a href="tel:+254711647056">+254 711 647 056</a>
-              <a href="tel:+254714000692">+254 714 000 692</a>
-              <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
-              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a>
+              <a href="/contact" data-i18n="footer.contactPage">Contact Us &rarr;</a>
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a>
             </div>
           </div>
         </div>
@@ -2159,7 +2158,7 @@
 
       <div class="modal-preview" style="padding:0; align-items:stretch; justify-content:stretch;">
         <div class="img-box" style="width:100%; height:100%; min-height:300px;">
-          <img id="specModalImg" src="" alt="" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />
+          <img id="specModalImg" src="" alt="" onerror="this.onerror=null; this.src='/img/wood-joinery.jpg';" />
           <span class="prod-badge" id="specModalBadge">Direct Factory Collection</span>
           <span class="prod-sku-pill" id="specModalSku">SKU</span>
         </div>
@@ -2261,7 +2260,7 @@
   <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Lookbook Lightbox">
     <div class="lightbox-box">
       <div class="lb-media img-box">
-        <img id="lbImg" src="" alt="" onerror="this.onerror=null; this.src=\'/img/wood-joinery.jpg\';" />
+        <img id="lbImg" src="" alt="" onerror="this.onerror=null; this.src='/img/wood-joinery.jpg';" />
         <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Space">&lsaquo;</button>
         <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next Space">&rsaquo;</button>
         <span class="lb-counter" id="lbCounter">1 / 6</span>
@@ -2324,7 +2323,7 @@
         companyName: 'Firstline Interiors',
         tagline: 'Design · Supply · Fix | Global Turnkey Architectural Interiors & Direct Factory Procurement',
         email: 'projects@firstlineinteriors.co.ke',
-        region: 'Global Operations · Worldwide Delivery',
+        region: 'Serving clients across Africa',
         logoImageSrc: '' // Optional: set to './firstline-logo.jpg' to swap the vector monogram for a raster file
       };
 
@@ -2425,7 +2424,7 @@
           briefLabel: 'Hospital Division: Clinical Architectural Interiors (Antibacterial Vinyl/Epoxy, B1 E0 WPC & HPL Cladding, Flush/Hermetic Doors, IR Sensor Taps N-8001–N-8030, SUS 304 Grab Bars JSJ-7074/A6080/A4234)',
           badge: '01 · Clinical Architecture',
           title: 'Clinical Architectural Interiors',
-          img: 'https://www.dlrgroup.com/media/2022/07/AtriumHealth_Pineville-Ph-3-Bed-Tower_12-1920x1280.jpg',
+          img: '/img/divisions/clinical-architectural-interiors.jpg',
           desc: 'Infection-control architectural interiors engineered for continuous hospital sanitation, impact durability, and calm acoustics.',
           points: [
             'Seamless antibacterial vinyl & medical-grade epoxy flooring with coved hospital skirting',
@@ -2453,7 +2452,7 @@
           briefLabel: 'Hospital Division: Non-Medical & Patient Public Spaces (Executive Hospital Reception Desks, Heavy-Duty Antimicrobial Beam Seating, Doctors Consultation Offices, VIP Maternity Suites & Cafeteria Fit-Outs)',
           badge: '03 · Non-Medical & Public Spaces',
           title: 'Non-Medical & Patient Public Spaces',
-          img: 'https://www.dlrgroup.com/media/2022/07/AtriumHealth_Pineville-Ph-3-Bed-Tower_12-1920x1280.jpg',
+          img: '/img/divisions/non-medical-patient-spaces.jpg',
           desc: 'High-traffic hospitality-inspired public zones and administrative offices engineered for 24/7 hospital operations.',
           points: [
             'Executive solid-surface & fluted-timber hospital reception desks with integrated wayfinding',
@@ -4408,7 +4407,7 @@
 
       function init() {
         document.getElementById('yearNow').textContent = String(new Date().getFullYear());
-        document.getElementById('displayEmail').textContent = CONFIG.email;
+        var dEmailEl = document.getElementById('displayEmail'); if (dEmailEl) dEmailEl.textContent = CONFIG.email;
 
         mountBrandLogos();
         initHeroSlider();
@@ -4431,7 +4430,7 @@
       }
     })();
   </script>
-  <script type="module" src="/scripts/app.js"></script>
+  <script type="module" src="/scripts/app.js?v=20261217-v2"></script>
 </body>
 </html>
 

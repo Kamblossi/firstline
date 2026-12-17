@@ -25,6 +25,8 @@
       "/services.html",
       "/brief",
       "/brief.html",
+      "/contact",
+      "/contact/*",
       "/about",
       "/about/*",
       "/projects",

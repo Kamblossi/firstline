@@ -53,7 +53,7 @@ export       const HEALTHCARE_PACKAGES = [
           briefLabel: 'Hospital Division: Clinical Architectural Interiors (Antibacterial Vinyl/Epoxy, B1 E0 WPC & HPL Cladding, Flush/Hermetic Doors, IR Sensor Taps N-8001–N-8030, SUS 304 Grab Bars JSJ-7074/A6080/A4234)',
           badge: '01 · Clinical Architecture',
           title: 'Clinical Architectural Interiors',
-          img: 'https://www.dlrgroup.com/media/2022/07/AtriumHealth_Pineville-Ph-3-Bed-Tower_12-1920x1280.jpg',
+          img: '/img/divisions/clinical-architectural-interiors.jpg',
           desc: 'Infection-control architectural interiors engineered for continuous hospital sanitation, impact durability, and calm acoustics.',
           points: [
             'Seamless antibacterial vinyl & medical-grade epoxy flooring with coved hospital skirting',
@@ -81,7 +81,7 @@ export       const HEALTHCARE_PACKAGES = [
           briefLabel: 'Hospital Division: Non-Medical & Patient Public Spaces (Executive Hospital Reception Desks, Heavy-Duty Antimicrobial Beam Seating, Doctors Consultation Offices, VIP Maternity Suites & Cafeteria Fit-Outs)',
           badge: '03 · Non-Medical & Public Spaces',
           title: 'Non-Medical & Patient Public Spaces',
-          img: 'https://www.dlrgroup.com/media/2022/07/AtriumHealth_Pineville-Ph-3-Bed-Tower_12-1920x1280.jpg',
+          img: '/img/divisions/non-medical-patient-spaces.jpg',
           desc: 'High-traffic hospitality-inspired public zones and administrative offices engineered for 24/7 hospital operations.',
           points: [
             'Executive solid-surface & fluted-timber hospital reception desks with integrated wayfinding',

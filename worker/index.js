@@ -62,7 +62,10 @@ const HTML_ROUTES = new Set([
   '/catalog.html',
   '/brief',
   '/brief/',
-  '/brief.html'
+  '/brief.html',
+  '/contact',
+  '/contact/',
+  '/contact.html'
 ]);
 
 export default {

@@ -27,7 +27,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Medium.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BasisGrotesqueArabicPro-Bold.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css?v=20261217-v2" />
 </head>
 <body data-page="collections">
   <header class="navbar" id="navbar">
@@ -40,7 +40,6 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span> &#9662;
@@ -52,8 +51,10 @@
             <li role="none"><a role="menuitem" href="/about/faq" data-i18n="nav_about_faq">FAQ</a></li>
           </ul>
         </div>
+        <a href="/projects" data-i18n="nav_projects">Projects</a>
         <a href="/collections" data-i18n="nav_collections">Collections</a>
         <a href="/brief" data-i18n="nav_brief">Brief</a>
+        <a href="/contact" data-i18n="nav_contact">Contact Us</a>
       </nav>
 
       <div class="nav-actions">
@@ -94,7 +95,6 @@
       </div>
       <div class="drawer-body">
         <a href="/" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_home">Home</span><span>&rarr;</span></a>
-        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <div class="mobile-about-group">
           <button type="button" class="mobile-about-toggle" aria-expanded="false">
             <span data-i18n="nav_about">About Us</span><span>&#9662;</span>
@@ -106,8 +106,10 @@
             <a href="/about/faq" class="mobile-nav-link" data-i18n="nav_about_faq">FAQ</a>
           </div>
         </div>
+        <a href="/projects" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_projects">Projects</span><span>&rarr;</span></a>
         <a href="/collections" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_collections">Collections</span><span>&rarr;</span></a>
         <a href="/brief" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_brief">Brief</span><span>&rarr;</span></a>
+        <a href="/contact" class="mobile-editorial-link mobile-nav-link"><span data-i18n="nav_contact">Contact Us</span><span>&rarr;</span></a>
         <div class="mobile-lang-row" aria-label="Select Language">
           <button type="button" class="mobile-lang-btn is-active" data-lang-choice="en">EN</button>
           <button type="button" class="mobile-lang-btn" data-lang-choice="fr">FR</button>
@@ -229,12 +231,14 @@
         <div class="footer-col">
           <h4 data-i18n="footer.practice">Practice</h4>
           <div class="footer-links">
-            <a href="/" data-i18n="nav_home">Home</a>
+              <a href="/" data-i18n="nav_home">Home</a>
               <a href="/about" data-i18n="nav_about">About Us</a>
+              <a href="/projects" data-i18n="nav_projects">Projects</a>
+              <a href="/collections" data-i18n="footer.collections">Material Collections</a>
+              <a href="/brief" data-i18n="footer.brief">Project Brief</a>
+              <a href="/contact" data-i18n="nav_contact">Contact Us</a>
               <a href="/about/faq" data-i18n="nav_about_faq">FAQ</a>
-            <a href="/collections" data-i18n="footer.collections">Material Collections</a>
-            <a href="/brief" data-i18n="footer.brief">Project Brief</a>
-          </div>
+            </div>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.sectors">Sectors</h4>
@@ -246,21 +250,16 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.hq">Headquarters</h4>
-          <p class="footer-hq-city">48 East, Athi River, Mombasa Road</p>
-          <p class="footer-hq-city">Nairobi &middot; Mombasa / Nyali &middot; Kisumu &amp; East Africa</p>
-          <div class="footer-links">
-            <a href="tel:+254725366284">+254 725 366 284</a>
-            <a href="tel:+254711647056">+254 711 647 056</a>
-            <a href="tel:+254714000692">+254 714 000 692</a>
-            <a href="mailto:projects@firstlineinteriors.co.ke" id="displayEmail">projects@firstlineinteriors.co.ke</a>
-            <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn">WhatsApp Advisory Desk &rarr;</a>
+            <h4 data-i18n="nav_contact">Contact Us</h4>
+            <div class="footer-links">
+              <a href="/contact" data-i18n="footer.contactPage">Contact Us &rarr;</a>
+              <a href="https://wa.me/254725366284" target="_blank" rel="noopener" class="footer-wa-btn" style="margin-top:0;">WhatsApp Advisory Desk &rarr;</a>
+            </div>
           </div>
-        </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="yearNow"></span> Firstline Interiors (FirstLine Limited). All rights reserved.</span>
-        <span>48 East, Athi River &middot; Nairobi &middot; Mombasa &middot; Kisumu</span>
+        <span>Serving clients across Africa &middot; Design &middot; Supply &middot; Fix</span>
       </div>
     </div>
     </div>
@@ -362,6 +361,6 @@
     <span id="toastMsg">Updated BOQ Schedule</span>
   </div>
 
-  <script type="module" src="/scripts/app.js"></script>
+  <script type="module" src="/scripts/app.js?v=20261217-v2"></script>
 </body>
 </html>
