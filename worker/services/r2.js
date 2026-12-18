@@ -100,7 +100,9 @@ export async function streamR2RangeObject(request, env, key, defaultContentType 
     head.writeHttpMetadata(baseHeaders);
     baseHeaders.set('Content-Type', contentType);
     baseHeaders.set('Accept-Ranges', 'bytes');
-    baseHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
+    if (!baseHeaders.has('Cache-Control')) {
+      baseHeaders.set('Cache-Control', 'public, max-age=86400');
+    }
     baseHeaders.set('X-Content-Type-Options', 'nosniff');
     if (head.httpEtag) baseHeaders.set('ETag', head.httpEtag);
 
